@@ -2134,17 +2134,31 @@ public class AutoSamplingDAO extends BaseDAO {
     }
 
     private List<BuildProcessIPQueryDTO> getNonconformForZ14Or1916(String aSampleType, SetupParameters setupParameters) {
+        // in the s/w requirement there was a variable stmpUsedInSamp which was used, but no value assigned to it in earlier
+        // assigning some possible string to the variable
+        String stmpUsedInSamp;
+        if("Z14".equals(aSampleType)) {
+            stmpUsedInSamp = "AND ipr.USED_IN_Z14_SAMP = 'F' ";
+        } else if("1916".equals(aSampleType)) {
+            stmpUsedInSamp = "AND ipr.USED_IN_1916_SAMP = 'F' ";
+        } else {
+            stmpUsedInSamp = "AND 1=1 ";
+        }
+
         SelectQuery<BuildProcessIPQueryDTO> query = new SelectQuery<>();
-        query.append(" SELECT nc.MOD_LINK_SN AS SN, nc.NC_PN AS PART_NUMBER, nc.OPERATION_CODE, nc.NC_DATE_CREAT AS DATE_COMPLETED ")
-                .append(" , 'N' as ID, IPS.CURR_LEVEL, nc.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
-                .append(" FROM NONCONFORM nc INNER JOIN IP_MASTER IPM ON ")
-                .append(" (nc.NC_PN = IPM.PART_NUMBER) AND (nc.OPERATION_CODE = IPM.OPERATION_CODE) ")
-                .append(" INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK ")
-                .append(" AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ")
-                .append(" AND (nc.NC_DATE_CREAT >= IPS.CHANGE_EVENT) ")
-                .append(" AND (nc.NC_STATUS <> 'VD') AND (nc.MOD_LINK_FROM = 'IP') ")
-                .append(" AND (IPS.R_STATUS = 'A') ")
-                .append(" AND (IPS.BUSINESS_UNIT =:BU) ")
+        query.append("SELECT nc.MOD_LINK_SN AS SN, nc.NC_PN AS PART_NUMBER, nc.OPERATION_CODE, nc.NC_DATE_CREAT AS DATE_COMPLETED, ")
+                .append("'N' as ID, IPS.CURR_LEVEL, nc.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
+                .append("FROM NONCONFORM nc ")
+                .append("INNER JOIN IP_MASTER IPM ON nc.NC_PN = IPM.PART_NUMBER ")
+                .append("AND nc.OPERATION_CODE = IPM.OPERATION_CODE AND nc.BUSINESS_UNIT = IPM.BUSINESS_UNIT ")
+                .append("INNER JOIN IP_RECORD ipr ON nc.MOD_LINK_SN = ipr.IPSN ")
+                .append("AND ipr.BUSINESS_UNIT = nc.BUSINESS_UNIT AND ipr.REINSPECT = 'F' ")
+                .append(stmpUsedInSamp)
+                .append("INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK ")
+                .append("AND IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT AND nc.NC_DATE_CREAT >= IPS.CHANGE_EVENT ")
+                .append("WHERE nc.NC_STATUS <> 'VD' AND nc.MOD_LINK_FROM = 'IP' ")
+                .append("AND IPS.R_STATUS = 'A' AND IPS.DISCONTINUE = 'F' ")
+                .append("AND IPS.USE_AS_SAMP = 'T' AND IPS.BUSINESS_UNIT = :BU ")
                 .addParameter("BU", setupParameters.businessUnit);
 
         if(setupParameters.inMBU) {
@@ -2154,30 +2168,11 @@ public class AutoSamplingDAO extends BaseDAO {
             query.append(" AND (ips.BUSINESS_UNIT = nc.BUSINESS_UNIT) ");
         }
 
-        query.append(" AND (IPS.USE_AS_SAMP = 'T') ");
-
         if("Z14".equals(aSampleType)) {
-            query.append(" AND (IPS.PLAN_CODE = 'Z14') ");
+            query.append("AND IPS.PLAN_CODE = 'Z14' ");
         } else if("1916".equals(aSampleType)) {
-            query.append(" AND (IPS.PLAN_CODE = '1916') ");
+            query.append("AND IPS.PLAN_CODE = '1916' ");
         }
-
-        // in the s/w requirement there was a variable stmpUsedInSamp which was used, but no value assigned to it in earlier
-        // assigning some possible string to the variable
-        String stmpUsedInSamp;
-        if("Z14".equals(aSampleType)) {
-            stmpUsedInSamp = " (USED_IN_Z14_SAMP = 'F') ";
-        } else if("1916".equals(aSampleType)) {
-            stmpUsedInSamp = " (USED_IN_1916_SAMP = 'F') ";
-        } else {
-            stmpUsedInSamp = " 1=1 ";
-        }
-
-        query.append(" AND (ips.DISCONTINUE = 'F') ")
-                .append(" AND (nc.MOD_LINK_SN = (SELECT IPSN FROM IP_RECORD")
-                .append(" WHERE (IPSN = nc.MOD_LINK_SN) AND ")
-                .append(stmpUsedInSamp)
-                .append(" AND REINSPECT = 'F' and BUSINESS_UNIT = NC.BUSINESS_UNIT)) ");
 
         query.fetchTypedResultList(BuildProcessIPQueryDTO::new);
         return query.getTypedResultList();
@@ -2185,38 +2180,30 @@ public class AutoSamplingDAO extends BaseDAO {
 
     private List<BuildProcessIPQueryDTO> getGoodIpForZ14Or1916(String aSampleType, SetupParameters setupParameters) {
         SelectQuery<BuildProcessIPQueryDTO> query = new SelectQuery<>();
-        query.append(" SELECT ip.IPSN as SN, ip.PART_NUMBER, ip.OPERATION_CODE,")
-                .append(" ip.DATE_COMPLETED, 'G' as ID,  ")
-                .append(" ips.CURR_LEVEL, ip.BUSINESS_UNIT, IPS.PLAN_CODE,")
-                .append(" IPM.IP_MASTER_PK FROM IP_RECORD ip")
-                .append(" INNER JOIN IP_MASTER IPM ON ")
-                .append(" (ip.PART_NUMBER = IPM.PART_NUMBER)")
-                .append(" AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) ");
-
-        if("Z14".equals(aSampleType)) {
-            query.append(" AND (ip.USED_IN_Z14_SAMP = 'F') ");
-        } else if("1916".equals(aSampleType)) {
-            query.append(" AND (ip.USED_IN_1916_SAMP = 'F') ");
-        }
-
-        query.append(" INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK ")
-                .append(" AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ")
-                .append(" AND ((ip.QTY_SCRAP = 0) or (ip.QTY_SCRAP is null)) ")
-                .append(" AND (ip.DATE_COMPLETED >= IPS.CHANGE_EVENT) ")
-                .append(" AND (ip.DATE_COMPLETED >= IPS.CHANGE_EVENT) ")
-                .append(" AND (IPS.R_STATUS = 'A')")
-                .append(" AND (IPS.USE_AS_SAMP = 'T')")
-                .append(" AND (IPS.DISCONTINUE = 'F')")
-                .append(" AND (ip.REINSPECT = 'F') ");
-
-        if("Z14".equals(aSampleType)) {
-            query.append(" AND (IPS.PLAN_CODE = 'Z14') ");
-        } else if("1916".equals(aSampleType)) {
-            query.append(" AND (IPS.PLAN_CODE = '1916') ");
-        }
-
-        query.append(" AND (IPS.BUSINESS_UNIT = :BU) ")
+        query.append("SELECT ip.IPSN as SN, ip.PART_NUMBER, ip.OPERATION_CODE, ip.DATE_COMPLETED, 'G' as ID, ")
+                .append("ips.CURR_LEVEL, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
+                .append("FROM IP_RECORD ip")
+                .append("INNER JOIN IP_MASTER IPM ON ip.PART_NUMBER = IPM.PART_NUMBER ")
+                .append("AND ip.OPERATION_CODE = IPM.OPERATION_CODE AND ip.BUSINESS_UNIT = IPM.BUSINESS_UNIT ")
+                .append("INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK ")
+                .append("AND IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT AND ip.DATE_COMPLETED >= IPS.CHANGE_EVENT ")
+                .append("WHERE (ip.QTY_SCRAP = 0 OR ip.QTY_SCRAP IS NULL) ")
+                .append("AND ip.REINSPECT = 'F' AND IPS.R_STATUS = 'A' ")
+                .append("AND IPS.USE_AS_SAMP = 'T' AND IPS.DISCONTINUE = 'F'")
+                .append(" AND (IPS.BUSINESS_UNIT = :BU) ")
                 .addParameter("BU", setupParameters.businessUnit);
+
+        if("Z14".equals(aSampleType)) {
+            query.append("AND ip.USED_IN_Z14_SAMP = 'F' ");
+        } else if("1916".equals(aSampleType)) {
+            query.append("AND ip.USED_IN_1916_SAMP = 'F' ");
+        }
+
+        if("Z14".equals(aSampleType)) {
+            query.append("AND IPS.PLAN_CODE = 'Z14' ");
+        } else if("1916".equals(aSampleType)) {
+            query.append("AND IPS.PLAN_CODE = '1916' ");
+        }
 
         if(setupParameters.inMBU) {
             query.append(this.addBusinessUnit("AND", setupParameters.businessUnit, "ip.",
@@ -2232,33 +2219,29 @@ public class AutoSamplingDAO extends BaseDAO {
     private List<BuildProcessIPQueryDTO> getScrapIpForZ14Or1916(String aSampleType, SetupParameters setupParameters) {
         SelectQuery<BuildProcessIPQueryDTO> query = new SelectQuery<>();
 
-        query.append(" SELECT ip.IPSN as SN, ip.part_number, ip.operation_code,")
-                .append(" ip.date_completed, 'B' as id, ")
-                .append(" ips.CURR_LEVEL, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
-                .append(" FROM IP_RECORD ip INNER JOIN IP_MASTER IPM ON ")
-                .append(" (ip.PART_NUMBER = IPM.PART_NUMBER) AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) ");
-
-        if("Z14".equals(aSampleType)) {
-            query.append(" AND (ip.USED_IN_Z14_SAMP = 'F') ");
-        } else if("1916".equals(aSampleType)) {
-            query.append(" AND (ip.USED_IN_1916_SAMP = 'F') ");
-        }
-
-        query.append(" INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK")
-                .append(" AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ")
-                .append(" AND (ip.QTY_SCRAP > 0) ")
-                .append(" AND (ip.date_completed >= CHANGE_EVENT) ")
-                .append(" AND (IPS.r_status = 'A') AND (IPS.USE_AS_SAMP = 'T') ");
-
-        if("Z14".equals(aSampleType)) {
-            query.append(" AND (IPS.PLAN_CODE = 'Z14') ");
-        } else if("1916".equals(aSampleType)) {
-            query.append(" AND (IPS.PLAN_CODE = '1916') ");
-        }
-
-        query.append(" AND (IPS.DISCONTINUE = 'F') AND (ip.REINSPECT = 'F') ")
-                .append(" AND (IPS.Business_Unit =:BU) ")
+        query.append("SELECT ip.IPSN as SN, ip.part_number, ip.operation_code, ip.date_completed, 'B' as id, ")
+                .append("ips.CURR_LEVEL, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
+                .append("FROM IP_RECORD ip ")
+                .append("INNER JOIN IP_MASTER IPM ON ip.PART_NUMBER = IPM.PART_NUMBER ")
+                .append("AND ip.OPERATION_CODE = IPM.OPERATION_CODE AND ip.BUSINESS_UNIT = IPM.BUSINESS_UNIT ")
+                .append("INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK ")
+                .append("AND IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT AND ip.DATE_COMPLETED >= IPS.CHANGE_EVENT ")
+                .append("WHERE ip.QTY_SCRAP > 0 AND ip.REINSPECT = 'F' ")
+                .append("AND IPS.R_STATUS = 'A' AND IPS.USE_AS_SAMP = 'T' ")
+                .append("AND IPS.DISCONTINUE = 'F' AND IPS.BUSINESS_UNIT = :BU ")
                 .addParameter("BU", setupParameters.businessUnit);
+
+        if("Z14".equals(aSampleType)) {
+            query.append("AND ip.USED_IN_Z14_SAMP = 'F' ");
+        } else if("1916".equals(aSampleType)) {
+            query.append("AND ip.USED_IN_1916_SAMP = 'F' ");
+        }
+
+        if("Z14".equals(aSampleType)) {
+            query.append("AND IPS.PLAN_CODE = 'Z14' ");
+        } else if("1916".equals(aSampleType)) {
+            query.append("AND IPS.PLAN_CODE = '1916' ");
+        }
 
         if(setupParameters.inMBU) {
             query.append(this.addBusinessUnit("AND", setupParameters.businessUnit, "ip.",
@@ -2374,8 +2357,8 @@ public class AutoSamplingDAO extends BaseDAO {
                                  List<AgentLogDTO> logs,
                                  boolean saveLog,
                                  AgentInfoDTO agentInfo) {
-        StringBuilder message = new StringBuilder();
-        message.append("Changing Current Level for PN: ").append(partNumber)
+        StringBuilder message = new StringBuilder()
+                .append("Changing Current Level for PN: ").append(partNumber)
                 .append(", Operation Code: ").append(operCode)
                 .append(" to ").append(currentLevel);
         if(stop) {
@@ -2384,8 +2367,8 @@ public class AutoSamplingDAO extends BaseDAO {
         message.append(" Last IPSN: ").append(ipsn);
         addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, message.toString(), logs, saveLog);
 
-        StringBuilder recDetailStr = new StringBuilder();
-        recDetailStr.append("Business Unit: ").append(businessUnit)
+        StringBuilder recDetailStr = new StringBuilder()
+                .append("Business Unit: ").append(businessUnit)
                 .append(" Record Key: Part Number = ").append(partNumber)
                 .append(" Operation Code =  ").append(operCode)
                 .append(" CURR LEVEL = ").append(currentLevel)
@@ -2458,147 +2441,176 @@ public class AutoSamplingDAO extends BaseDAO {
         return value == null ? BigDecimal.ZERO : value;
     }
 
-    private List<BuildProcessRIQueryDTO> getRiQueryResultForZ14And1916(String aSampleType, SetupParameters setupParameters) {
-        StringBuilder templCommon = new StringBuilder();
-        if("T".equals(setupParameters.riIgnorePartRev)) {
-            templCommon.append(" AND (RM.PART_REVISION = :DFLT_PR) ");
+    private List<BuildProcessRIQueryDTO> getNonconformanceForRiZ14And1916Sampling(String sampleType, SetupParameters setupParameters, String commonSubSql) {
+        String planCodeFilter = "";
+        if("Z14".equals(sampleType)) {
+            planCodeFilter = "AND RIS.PLAN_CODE = 'Z14' ";
+        } else if("1916".equals(sampleType)) {
+            planCodeFilter = "AND RIS.PLAN_CODE = '1916' ";
         }
-        templCommon.append(" AND (RM.R_STATUS = 'A') AND (RM.BUSINESS_UNIT =:BU) ");
 
-        SelectQuery<BuildProcessRIQueryDTO> qTemp = new SelectQuery<>();
-        qTemp.append(" SELECT MOD_LINK_SN AS SN, NC.NC_PN AS PART_NUMBER, NC.NC_SUPPLIER AS SUPPLIER, NC.SITE_CODE, NC.MANUFACTURER, NC.PART_FAMILY, ")
-                .append(this.getNcDateField(setupParameters.srNcStatusRate) + " AS SOURCE_DATE,'N' AS ID, NC.BUSINESS_UNIT , " )
-                .append(" RIS.DISCONTINUE, RIS.USE_AS_SAMP, RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE , RM.RI_MASTER_PK ")
-                .append(" FROM NONCONFORM NC INNER JOIN RI_MASTER RM ON ")
-                .append(this.wcNcKeyRelSql(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged))
-                .append(templCommon.toString())
-                .append(" INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
-                .append(" AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
-                .append(" AND (RIS.USE_AS_SAMP = 'T') ");
-        if("Z14".equals(aSampleType)) {
-            qTemp.append(" AND (RIS.PLAN_CODE = 'Z14') ");
-        } else if("1916".equals(aSampleType)) {
-            qTemp.append(" AND (RIS.PLAN_CODE = '1916') ");
-        }
-        qTemp.append(" AND (RIS.DISCONTINUE = 'F') ")
-                .append(" AND " + this.getNcDateField(setupParameters.srNcStatusRate) + " > RIS.CHANGE_EVENT ")
-                .append(" AND " + this.buildNcStatusClause(setupParameters.srNcStatusRate));
+        String businessUnitFilter;
         if(setupParameters.inMBU) {
-            qTemp.append(this.addBusinessUnit("AND", setupParameters.businessUnit, "NC.",
-                    false, true, null, setupParameters.mbu));
+            businessUnitFilter = this.addBusinessUnit("AND", setupParameters.businessUnit, "NC.", false, true, null, setupParameters.mbu);
         } else {
-            qTemp.append(" AND (NC.BUSINESS_UNIT = RM.BUSINESS_UNIT) ");
+            businessUnitFilter = " AND (NC.BUSINESS_UNIT = RM.BUSINESS_UNIT) ";
         }
-        qTemp.append(" AND (NC_TYPE IN (SELECT TYPE_CODE FROM NC_TYPE WHERE ")
-                .append(" (BUSINESS_UNIT = NC.BUSINESS_UNIT) AND (APPLIES_TO_SAMPLING= 'T'))) ")
-                .append(" AND (NCSN IN (SELECT NCSN FROM NCLINE_D WHERE (CAUSE_CODE IN ")
-                .append(" (SELECT CAUSE_CODE FROM G_CAUSE_CODES WHERE ")
-                .append(" (BUSINESS_UNIT in (NC.BUSINESS_UNIT, :MBU)) AND (APPLIES_TO_SAMPLING = 'T')) ")
-                .append(" AND BUSINESS_UNIT = NC.BUSINESS_UNIT))) ")
-                .append(" AND ((NC.MOD_LINK_SN = (SELECT RISN FROM RI_RECORD WHERE RISN=NC.MOD_LINK_SN AND INSP_ORIGIN = 'R' ");
-        if("Z14".equals(aSampleType)) {
-            qTemp.append(" AND (USED_IN_Z14_SAMP  = 'F') ");
-        } else if("1916".equals(aSampleType)) {
-            qTemp.append(" AND (USED_IN_1916_SAMP  = 'F') ");
+
+        String riSampleTypeFilter = "";
+        if("Z14".equals(sampleType)) {
+            riSampleTypeFilter = "AND RI.USED_IN_Z14_SAMP  = 'F' ";
+        } else if("1916".equals(sampleType)) {
+            riSampleTypeFilter = "AND RI.USED_IN_1916_SAMP  = 'F' ";
         }
-        qTemp.append(" AND (REINSPECT = 'F') ")
-                .append(" AND BUSINESS_UNIT = NC.BUSINESS_UNIT ")
-                .append(" )) ");
+
+        String riRecordModLinkSnFilter;
         if(setupParameters.riAllowAllNcSamp) {
-            qTemp.append(" OR ((MOD_LINK_SN = 0) OR (MOD_LINK_SN IS NULL)) OR (MOD_LINK_FROM <> 'RI')) ");
+            riRecordModLinkSnFilter = "AND (RI.RISN IS NOT NULL OR NC.MOD_LINK_SN = 0 OR NC.MOD_LINK_SN IS NULL OR NC.MOD_LINK_FROM <> 'RI') ";
         } else {
-            qTemp.append(")");
+            riRecordModLinkSnFilter = "AND RI.RISN IS NOT NULL ";
         }
-        qTemp.append(" UNION ALL ")
-                .append(" SELECT RISN AS SN, RI.PART_NUMBER, RI.SUPPLIER, RI.SITE_CODE, RI.MANUFACTURER, RI.PART_FAMILY, DATE_COMPLETED as SOURCE_DATE, 'B' as ID, RI.BUSINESS_UNIT, ")
-                .append(" RIS.DISCONTINUE, RIS.USE_AS_SAMP, RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE , RM.RI_MASTER_PK ")
-                .append(" FROM RI_RECORD RI INNER JOIN RI_MASTER RM ON ")
-                .append(this.wcRiKeyRelSql(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged))
-                .append(templCommon.toString())
-                .append(" INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
-                .append(" AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
-                .append(" AND (RIS.USE_AS_SAMP = 'T') ");
-        if("Z14".equals(aSampleType)) {
-            qTemp.append(" AND (RIS.PLAN_CODE = 'Z14') ");
-        } else if("1916".equals(aSampleType)) {
-            qTemp.append(" AND (RIS.PLAN_CODE = '1916') ");
-        }
-        qTemp.append(" AND (RIS.DISCONTINUE = 'F') ");
-        if(setupParameters.riAutoSampKeyRel.equals(RI_AUTO_SAMP_RELATION.krMANOnly)) {
-            qTemp.append(" AND (RI.PART_NUMBER NOT LIKE :EXPN) ");
-            qTemp.addParameter("EXPN", "%"+setupParameters.riAutoSampExcludePn);
-        }
-        qTemp.append(" AND DATE_COMPLETED > RIS.CHANGE_EVENT ")
-                .append(" AND (RI.QTY_REJECTED <> 0) AND (RI.INSP_ORIGIN = 'R') ")
-                .append(" AND (RI.R_STATUS = 'A') ");
+
+        SelectQuery<BuildProcessRIQueryDTO> ncQuery = new SelectQuery<>();
+        ncQuery.append("SELECT NC.MOD_LINK_SN AS SN, NC.NC_PN AS PART_NUMBER, NC.NC_SUPPLIER AS SUPPLIER, NC.SITE_CODE, NC.MANUFACTURER, NC.PART_FAMILY, ")
+                .append("NC.").append(this.getNcDateField(setupParameters.srNcStatusRate)).append(" AS SOURCE_DATE, ")
+                .append("'N' AS ID, NC.BUSINESS_UNIT, RIS.DISCONTINUE, RIS.USE_AS_SAMP, RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE , RM.RI_MASTER_PK ")
+                .append("FROM NONCONFORM NC ")
+                .append("INNER JOIN RI_MASTER RM ON ").append(this.wcNcKeyRelSql(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged))
+                .append("INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
+                .append("AND NC.").append(this.getNcDateField(setupParameters.srNcStatusRate)).append(" > RIS.CHANGE_EVENT ")
+                .append(planCodeFilter)
+                .append(businessUnitFilter)
+                .append("INNER JOIN NC_TYPE nt ON NC.NC_TYPE = nt.TYPE_CODE ")
+                .append("AND NC.BUSINESS_UNIT = nt.BUSINESS_UNIT AND nt.APPLIES_TO_SAMPLING = 'T' ")
+                .append("INNER JOIN NCLINE_D nld ON NC.NCSN = nld.NCSN AND NC.BUSINESS_UNIT = nld.BUSINESS_UNIT ")
+                .append("INNER JOIN G_CAUSE_CODES gcc ON nld.CAUSE_CODE = gcc.CAUSE_CODE ")
+                .append("AND (gcc.BUSINESS_UNIT = NC.BUSINESS_UNIT OR gcc.BUSINESS_UNIT = :MBU) AND gcc.APPLIES_TO_SAMPLING = 'T' ")
+                .append("LEFT JOIN RI_RECORD RI ON NC.MOD_LINK_SN = RI.RISN ")
+                .append("AND NC.BUSINESS_UNIT = RI.BUSINESS_UNIT AND RI.INSP_ORIGIN = 'R' ")
+                .append("AND RI.REINSPECT = 'F' ")
+                .append(riSampleTypeFilter)
+                .append("WHERE (RIS.USE_AS_SAMP = 'T') AND (RIS.DISCONTINUE = 'F') ")
+                .append("AND NC.").append(this.buildNcStatusClause(setupParameters.srNcStatusRate))
+                .append(commonSubSql)
+                .append(riRecordModLinkSnFilter)
+                .addParameter("BU", setupParameters.businessUnit)
+                .addParameter("MBU", setupParameters.mbu)
+                .addParameter("DFLT_PR", setupParameters.riSubstPartRev);
+
+        ncQuery.fetchTypedResultList(BuildProcessRIQueryDTO::new);
+        return ncQuery.getTypedResultList();
+    }
+
+    private List<BuildProcessRIQueryDTO> getBadRiRecordsForZ14And1916Sampling(String sampleType, SetupParameters setupParameters, String commonSubSql) {
+        String businessUnitFilter;
         if(setupParameters.inMBU) {
-            qTemp.append(addBusinessUnit("AND",
-                    setupParameters.businessUnit,
-                    "RI.",
-                    false,
-                    true,
-                    null,
-                    setupParameters.mbu));
+            businessUnitFilter = addBusinessUnit("AND", setupParameters.businessUnit, "RI.", false, true, null, setupParameters.mbu);
         } else {
-            qTemp.append(" AND (RI.BUSINESS_UNIT = RM.BUSINESS_UNIT) ");
+            businessUnitFilter = "AND (RI.BUSINESS_UNIT = RM.BUSINESS_UNIT) ";
         }
 
-        qTemp.append(" AND (RI.REINSPECT = 'F') ");
-        if("Z14".equals(aSampleType)) {
-            qTemp.append(" AND (RI.USED_IN_Z14_SAMP  = 'F') ");
-        } else if("1916".equals(aSampleType)) {
-            qTemp.append(" AND (RI.USED_IN_1916_SAMP  = 'F') ");
+        String planCodeFilter = "";
+        if("Z14".equals(sampleType)) {
+            planCodeFilter = "AND (RIS.PLAN_CODE = 'Z14') ";
+        } else if("1916".equals(sampleType)) {
+            planCodeFilter = "AND (RIS.PLAN_CODE = '1916') ";
         }
 
-        qTemp.append(" UNION ALL ")
-                .append(" SELECT RISN AS SN, RI.PART_NUMBER, RI.SUPPLIER, RI.SITE_CODE, RI.MANUFACTURER, RI.PART_FAMILY, DATE_COMPLETED as SOURCE_DATE, 'G' as ID, RI.BUSINESS_UNIT, ")
-                .append(" RIS.DISCONTINUE, RIS.USE_AS_SAMP, RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE , RM.RI_MASTER_PK ")
-                .append(" FROM RI_RECORD RI INNER JOIN RI_MASTER RM ON ")
-                .append(this.wcRiKeyRelSql(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged))
-                .append(templCommon.toString())
-                .append(" INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
-                .append(" AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT ")
-                .append(" AND (RIS.USE_AS_SAMP = 'T') ");
-        if("Z14".equals(aSampleType)) {
-            qTemp.append(" AND (RIS.PLAN_CODE = 'Z14') ");
-        } else if("1916".equals(aSampleType)) {
-            qTemp.append(" AND (RIS.PLAN_CODE = '1916') ");
+        String sampleTypeFilter = "";
+        if("Z14".equals(sampleType)) {
+            sampleTypeFilter = "AND (RI.USED_IN_Z14_SAMP  = 'F') ";
+        } else if("1916".equals(sampleType)) {
+            sampleTypeFilter = "AND (RI.USED_IN_1916_SAMP  = 'F') ";
         }
-        qTemp.append(" AND (RIS.DISCONTINUE = 'F') ");
+
+        SelectQuery<BuildProcessRIQueryDTO> badRiQuery = new SelectQuery<>();
+        badRiQuery.append("SELECT RI.RISN AS SN, RI.PART_NUMBER, RI.SUPPLIER, RI.SITE_CODE, RI.MANUFACTURER, RI.PART_FAMILY, RI.DATE_COMPLETED AS SOURCE_DATE, ")
+                .append("'B' AS ID, RI.BUSINESS_UNIT, RIS.DISCONTINUE, RIS.USE_AS_SAMP,  RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE, RM.RI_MASTER_PK ")
+                .append("FROM RI_RECORD RI ")
+                .append("INNER JOIN RI_MASTER RM ON ").append(this.wcRiKeyRelSql(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged))
+                .append(businessUnitFilter)
+                .append("INNER JOIN RI_SAMP_LEVEL RIS ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
+                .append("AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT AND RI.DATE_COMPLETED > RIS.CHANGE_EVENT ");
         if(setupParameters.riAutoSampKeyRel.equals(RI_AUTO_SAMP_RELATION.krMANOnly)) {
-            qTemp.append(" AND (RI.PART_NUMBER NOT LIKE :EXPN) ");
-            qTemp.addParameter("EXPN", "%"+setupParameters.riAutoSampExcludePn);
+            badRiQuery.append(" AND (RI.PART_NUMBER NOT LIKE :EXPN) ")
+                    .addParameter("EXPN", "%"+setupParameters.riAutoSampExcludePn);
         }
-        qTemp.append(" AND RI.DATE_COMPLETED > RIS.CHANGE_EVENT ")
-                .append(" AND (RI.QTY_REJECTED = 0) AND (RI.INSP_ORIGIN = 'R') ")
-                .append(" AND (RI.R_STATUS = 'A') ");
+
+        badRiQuery.append("WHERE RI.R_STATUS = 'A' AND RI.REINSPECT = 'F' ")
+                .append("AND RI.QTY_REJECTED <> 0 AND RI.INSP_ORIGIN = 'R' ")
+                .append("AND RIS.USE_AS_SAMP = 'T' AND RIS.DISCONTINUE = 'F' ")
+                .append(planCodeFilter)
+                .append(sampleTypeFilter)
+                .append(commonSubSql)
+                .addParameter("BU", setupParameters.businessUnit)
+                .addParameter("MBU", setupParameters.mbu)
+                .addParameter("DFLT_PR", setupParameters.riSubstPartRev);
+
+        badRiQuery.fetchTypedResultList(BuildProcessRIQueryDTO::new);
+        return badRiQuery.getTypedResultList();
+    }
+
+    private List<BuildProcessRIQueryDTO> getGoodRiRecordsForZ14And1916Sampling(String sampleType, SetupParameters setupParameters, String commonSubSql) {
+        String riMasterBuFilter;
         if(setupParameters.inMBU) {
-            qTemp.append(addBusinessUnit("AND",
-                    setupParameters.businessUnit,
-                    "RI.",
-                    false,
-                    true,
-                    null,
-                    setupParameters.mbu));
+            riMasterBuFilter = this.addBusinessUnit("AND", setupParameters.businessUnit, "RI.", false, true, null, setupParameters.mbu);
         } else {
-            qTemp.append(" AND (RI.BUSINESS_UNIT = RM.BUSINESS_UNIT) ");
+            riMasterBuFilter = " AND (RI.BUSINESS_UNIT = RM.BUSINESS_UNIT) ";
         }
 
-        qTemp.append(" AND (RI.REINSPECT = 'F') ");
-        if("Z14".equals(aSampleType)) {
-            qTemp.append(" AND (RI.USED_IN_Z14_SAMP  = 'F') ");
-        } else if("1916".equals(aSampleType)) {
-            qTemp.append(" AND (RI.USED_IN_1916_SAMP  = 'F') ");
+        String planCodeFilter = "";
+        if("Z14".equals(sampleType)) {
+            planCodeFilter = "AND (RIS.PLAN_CODE = 'Z14') ";
+        } else if("1916".equals(sampleType)) {
+            planCodeFilter = "AND (RIS.PLAN_CODE = '1916') ";
         }
 
+        String sampleTypeFilter = "";
+        if("Z14".equals(sampleType)) {
+            sampleTypeFilter = " AND (RI.USED_IN_Z14_SAMP  = 'F') ";
+        } else if("1916".equals(sampleType)) {
+            sampleTypeFilter = " AND (RI.USED_IN_1916_SAMP  = 'F') ";
+        }
+
+        SelectQuery<BuildProcessRIQueryDTO> goodRiQuery = new SelectQuery<>();
+        goodRiQuery.append("SELECT RI.RISN AS SN, RI.PART_NUMBER, RI.SUPPLIER, RI.SITE_CODE, RI.MANUFACTURER, RI.PART_FAMILY, ")
+                .append("RI.DATE_COMPLETED AS SOURCE_DATE, 'G' AS ID, RI.BUSINESS_UNIT, RIS.DISCONTINUE, RIS.USE_AS_SAMP,")
+                .append("RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE, RM.RI_MASTER_PK ")
+                .append("FROM RI_RECORD RI ")
+                .append("INNER JOIN RI_MASTER RM ON ").append(this.wcRiKeyRelSql(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged))
+                .append(riMasterBuFilter)
+                .append("INNER JOIN RI_SAMP_LEVEL RIS  ON RM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
+                .append("AND RM.BUSINESS_UNIT = RIS.BUSINESS_UNIT AND RI.DATE_COMPLETED > RIS.CHANGE_EVENT ");
+        if(setupParameters.riAutoSampKeyRel.equals(RI_AUTO_SAMP_RELATION.krMANOnly)) {
+            goodRiQuery.append("AND (RI.PART_NUMBER NOT LIKE :EXPN) ")
+                    .addParameter("EXPN", "%"+setupParameters.riAutoSampExcludePn);
+        }
+        goodRiQuery.append("WHERE RI.R_STATUS = 'A' AND RIS.USE_AS_SAMP = 'T' AND RIS.DISCONTINUE = 'F' ")
+                .append("AND RI.QTY_REJECTED = 0 AND RI.INSP_ORIGIN = 'R' AND RI.REINSPECT = 'F' ")
+                .append(planCodeFilter)
+                .append(sampleTypeFilter)
+                .append(commonSubSql)
+                .addParameter("BU", setupParameters.businessUnit)
+                .addParameter("MBU", setupParameters.mbu)
+                .addParameter("DFLT_PR", setupParameters.riSubstPartRev);
+
+        goodRiQuery.fetchTypedResultList(BuildProcessRIQueryDTO::new);
+        return goodRiQuery.getTypedResultList();
+    }
+
+    private List<BuildProcessRIQueryDTO> getRiQueryResultForZ14And1916(String sampleType, SetupParameters setupParameters) {
+        StringBuilder commonSubSql = new StringBuilder();
         if("T".equals(setupParameters.riIgnorePartRev)) {
-            qTemp.addParameter("DFLT_PR", setupParameters.riSubstPartRev);
+            commonSubSql.append(" AND (RM.PART_REVISION = :DFLT_PR) ");
         }
+        commonSubSql.append(" AND (RM.R_STATUS = 'A') AND (RM.BUSINESS_UNIT =:BU) ");
 
-        qTemp.addParameter("BU", setupParameters.businessUnit)
-                .addParameter("MBU", setupParameters.mbu);
-        qTemp.fetchTypedResultList(BuildProcessRIQueryDTO::new);
-        qTemp.getTypedResultList().forEach((element) -> {
+        List<BuildProcessRIQueryDTO> resultList = new ArrayList<>();
+        resultList.addAll(this.getNonconformanceForRiZ14And1916Sampling(sampleType, setupParameters, commonSubSql.toString()));
+        resultList.addAll(this.getBadRiRecordsForZ14And1916Sampling(sampleType, setupParameters, commonSubSql.toString()));
+        resultList.addAll(this.getGoodRiRecordsForZ14And1916Sampling(sampleType, setupParameters, commonSubSql.toString()));
+
+        resultList.forEach((element) -> {
             if(element.partNumber == null || element.partNumber.isEmpty()) {
                 element.partNumber = setupParameters.riDfltKeyRelVal;
             }
@@ -2616,7 +2628,7 @@ public class AutoSamplingDAO extends BaseDAO {
             }
         });
 
-        return qTemp.getTypedResultList();
+        return resultList;
     }
 
     private void updateProcessRI(TDirection changeDir,
@@ -2637,8 +2649,8 @@ public class AutoSamplingDAO extends BaseDAO {
             List<AgentLogDTO> logs,
             boolean saveLog,
             AgentInfoDTO agentInfo) {
-        StringBuilder message = new StringBuilder();
-        message.append("Changing Current Level for PN: ").append(partNumber)
+        StringBuilder message = new StringBuilder()
+                .append("Changing Current Level for PN: ").append(partNumber)
                 .append(", Supplier:").append(supplier)
                 .append(", Site Code:").append(siteCode)
                 .append(", Manuf.:").append(manufacturer)
@@ -2737,94 +2749,61 @@ public class AutoSamplingDAO extends BaseDAO {
         return (badCount >= 2);
     }
 
-    private List<BuildRIQueryDTO> getRiListForMovement(String PN, String SN, String SC, String MAN, String PFAM,
-            Date GDate, Date BDate, SetupParameters setupParameters) {
-        SelectQuery<BuildRIQueryDTO> query = new SelectQuery<>();
-        query.append("SELECT ")
-            .append(this.getNcDateField(setupParameters.srNcStatusRate))
-            .append(" as DC, MOD_LINK_SN as SN,MOD_LINK_FROM, 'N' as ID, BUSINESS_UNIT ")
-            .append(" FROM NONCONFORM ")
-            .append(" WHERE " + this.wcNcKeyRel(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged));
-        if(BDate != null) {
-            query.append(" AND " + this.getNcDateField(setupParameters.srNcStatusRate) + " > :BDate ");
-        }
-        query.append(" AND " + this.buildNcStatusClause(setupParameters.srNcStatusRate))
-                .append(" AND (NC_TYPE IN (SELECT TYPE_CODE FROM NC_TYPE WHERE (BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) AND (APPLIES_TO_SAMPLING = 'T'))) ")
-                .append(" AND (NCSN IN (SELECT NCSN FROM NCLINE_D WHERE ")
-                .append(" (CAUSE_CODE IN (SELECT CAUSE_CODE FROM G_CAUSE_CODES WHERE ")
-                .append(" (BUSINESS_UNIT in (NONCONFORM.BUSINESS_UNIT, :MBU)) AND (APPLIES_TO_SAMPLING = 'T'))) ")
-                .append(" AND (BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT))) ");
+    private List<BuildRIQueryDTO> getNcListForRiMovement(String PN, String SN, String SC, String MAN, String PFAM,
+                                                         Date GDate, Date BDate, SetupParameters setupParameters) {
+        String businessUnitFilter;
         if(setupParameters.inMBU) {
-            query.append(this.addBusinessUnit("AND",
-                    setupParameters.businessUnit,
-                    "",
-                    false,
-                    true,
-                    null,
-                    setupParameters.mbu));
+            businessUnitFilter = this.addBusinessUnit("AND", setupParameters.businessUnit, "", false, true, null, setupParameters.mbu);
         } else {
-            query.append(" AND (BUSINESS_UNIT =:BU) ");
+            businessUnitFilter = " AND (BUSINESS_UNIT =:BU) ";
         }
-        query.append(" AND (MOD_LINK_SN = (SELECT RISN FROM RI_RECORD WHERE (RISN = NONCONFORM.MOD_LINK_SN) AND (INSP_ORIGIN = 'R') ")
-                .append(" AND (USED_IN_AUTO_SAMP = 'F') ")
-                .append(" AND (BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT) ")
-                .append(" AND (MOD_LINK_FROM = 'RI') ) ");
+
+        String riRecordJoinCondition;
         if(setupParameters.riAllowAllNcSamp) {
-            query.append(" or ((MOD_LINK_SN = 0) OR (MOD_LINK_SN IS NULL)) OR (MOD_LINK_FROM <> 'RI')) ");
+            riRecordJoinCondition = "AND (RIR.RISN IS NOT NULL OR NC.MOD_LINK_SN = 0 OR NC.MOD_LINK_SN IS NULL OR NC.MOD_LINK_FROM <> 'RI') ";
         } else {
-            query.append(" ) ");
+            riRecordJoinCondition = "AND RIR.RISN IS NOT NULL ";
         }
-        query.append(" UNION ALL ")
-                .append(" SELECT DATE_COMPLETED as DC, RISN as SN,'RI' as MOD_LINK_FROM , 'B' as ID, BUSINESS_UNIT FROM RI_RECORD ")
-                .append(" WHERE "+ this.wcRiKeyRel(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged));
-        if(setupParameters.riAutoSampKeyRel.equals(RI_AUTO_SAMP_RELATION.krMANOnly) && setupParameters.riAutoSampExcludePn != null && !setupParameters.riAutoSampExcludePn.isEmpty()) {
-            query.append(" AND (PART_NUMBER NOT LIKE :EXPN) ");
-            query.addParameter("EXPN", "%"+setupParameters.riAutoSampExcludePn);
-        }
+
+        SelectQuery<BuildRIQueryDTO> query = new SelectQuery<>();
+        query.append("SELECT NC.").append(this.getNcDateField(setupParameters.srNcStatusRate)).append("as DC, ")
+                .append("NC.MOD_LINK_SN as SN, NC.MOD_LINK_FROM, 'N' as ID, NC.BUSINESS_UNIT ")
+                .append("FROM NONCONFORM NC ")
+                .append("INNER JOIN NC_TYPE NCT ON NCT.TYPE_CODE = NC.NC_TYPE ")
+                .append("AND NCT.BUSINESS_UNIT = NC.BUSINESS_UNIT AND NCT.APPLIES_TO_SAMPLING = 'T' ")
+                .append("INNER JOIN NCLINE_D NLD ON NLD.NCSN = NC.NCSN AND NLD.BUSINESS_UNIT = NC.BUSINESS_UNIT ")
+                .append("INNER JOIN G_CAUSE_CODES GCC ON GCC.CAUSE_CODE = NLD.CAUSE_CODE ")
+                .append("AND GCC.BUSINESS_UNIT IN (NC.BUSINESS_UNIT, :MBU) AND GCC.APPLIES_TO_SAMPLING = 'T' ")
+                .append("LEFT JOIN RI_RECORD RIR ON RIR.RISN = NC.MOD_LINK_SN AND RIR.INSP_ORIGIN = 'R' ")
+                .append("AND RIR.USED_IN_AUTO_SAMP = 'F' AND RIR.BUSINESS_UNIT = NC.BUSINESS_UNIT ")
+                .append("AND NC.MOD_LINK_FROM = 'RI'")
+                .append("WHERE ").append(this.wcNcKeyRel(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged))
+                .append("AND NC.").append(this.buildNcStatusClause(setupParameters.srNcStatusRate))
+                .append(businessUnitFilter)
+                .append(riRecordJoinCondition);
         if(BDate != null) {
-            query.append(" AND DATE_COMPLETED > :BDate ");
+            query.append("AND NC.").append(this.getNcDateField(setupParameters.srNcStatusRate)).append(" > :BDate ");
         }
-        query.append(" AND (QTY_REJECTED <> 0) AND (INSP_ORIGIN = 'R') ");
+        query.addParameter("SC", SC)
+                .addParameter("PN", PN)
+                .addParameter("SN", SN)
+                .addParameter("MAN", MAN)
+                .addParameter("PFAM", PFAM)
+                .addParameter("GDate", GDate)
+                .addParameter("BDate", BDate)
+                .addParameter("MBU", setupParameters.mbu)
+                .addParameter("BU", setupParameters.businessUnit);
+        query.fetchTypedResultList(BuildRIQueryDTO::new);
+        return query.getTypedResultList();
+    }
 
-        if(setupParameters.inMBU) {
-            query.append(this.addBusinessUnit("AND",
-                    setupParameters.businessUnit,
-                    "",
-                    false,
-                    true,
-                    null,
-                    setupParameters.mbu));
-        } else {
-            query.append(" AND (BUSINESS_UNIT =:BU) ");
-        }
-
-        query.append(" AND (USED_IN_AUTO_SAMP = 'F') ")
-                .append(" UNION ALL ")
-                .append(" SELECT DATE_COMPLETED as DC, RISN as SN,'RI' as MOD_LINK_FROM , 'G' as ID, BUSINESS_UNIT FROM RI_RECORD ")
-                .append(" WHERE "+ this.wcRiKeyRel(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged));
-        if(setupParameters.riAutoSampKeyRel.equals(RI_AUTO_SAMP_RELATION.krMANOnly) && setupParameters.riAutoSampExcludePn != null && !setupParameters.riAutoSampExcludePn.isEmpty()) {
-            query.append(" AND (PART_NUMBER NOT LIKE :EXPN) ")
-                    .addParameter("EXPN", "%"+setupParameters.riAutoSampExcludePn);
-        }
-        if(GDate != null) {
-            query.append(" AND DATE_COMPLETED > :GDate ");
-        }
-        query.append(" AND (QTY_REJECTED = 0) AND (INSP_ORIGIN = 'R') ");
-
-        if(setupParameters.inMBU) {
-            query.append(this.addBusinessUnit("AND",
-                    setupParameters.businessUnit,
-                    "",
-                    false,
-                    true,
-                    null,
-                    setupParameters.mbu));
-        } else {
-            query.append(" AND (BUSINESS_UNIT =:BU) ");
-        }
-
-        query.append(" AND (USED_IN_AUTO_SAMP = 'F') ")
-                .append(" ORDER BY 1 ASC ")
+    private List<BuildRIQueryDTO> getBadRiListForRiMovement(String PN, String SN, String SC, String MAN, String PFAM,
+                                                             Date GDate, Date BDate, SetupParameters setupParameters) {
+        SelectQuery<BuildRIQueryDTO> query = new SelectQuery<>();
+        query.append("SELECT DATE_COMPLETED as DC, RISN as SN,'RI' as MOD_LINK_FROM , 'B' as ID, BUSINESS_UNIT FROM RI_RECORD ")
+                .append("WHERE ").append(this.wcRiKeyRel(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged))
+                .append("AND (QTY_REJECTED <> 0) AND (INSP_ORIGIN = 'R') ")
+                .append("AND (USED_IN_AUTO_SAMP = 'F') ")
                 .addParameter("SC", SC)
                 .addParameter("PN", PN)
                 .addParameter("SN", SN)
@@ -2835,7 +2814,68 @@ public class AutoSamplingDAO extends BaseDAO {
                 .addParameter("MBU", setupParameters.mbu)
                 .addParameter("BU", setupParameters.businessUnit);
 
+        if(setupParameters.riAutoSampKeyRel.equals(RI_AUTO_SAMP_RELATION.krMANOnly) && setupParameters.riAutoSampExcludePn != null && !setupParameters.riAutoSampExcludePn.isEmpty()) {
+            query.append(" AND (PART_NUMBER NOT LIKE :EXPN) ");
+            query.addParameter("EXPN", "%"+setupParameters.riAutoSampExcludePn);
+        }
+
+        if(BDate != null) {
+            query.append(" AND DATE_COMPLETED > :BDate ");
+        }
+
+        if(setupParameters.inMBU) {
+            query.append(this.addBusinessUnit("AND", setupParameters.businessUnit, "", false, true, null, setupParameters.mbu));
+        } else {
+            query.append(" AND (BUSINESS_UNIT =:BU) ");
+        }
+
+        query.fetchTypedResultList(BuildRIQueryDTO::new);
         return query.getTypedResultList();
+    }
+
+    private List<BuildRIQueryDTO> getGoodRiListForRiMovement(String PN, String SN, String SC, String MAN, String PFAM,
+                                                            Date GDate, Date BDate, SetupParameters setupParameters) {
+        SelectQuery<BuildRIQueryDTO> query = new SelectQuery<>();
+        query.append("SELECT DATE_COMPLETED as DC, RISN as SN,'RI' as MOD_LINK_FROM , 'G' as ID, BUSINESS_UNIT FROM RI_RECORD ")
+                .append("WHERE ").append(this.wcRiKeyRel(setupParameters.riAutoSampKeyRel, setupParameters.siteIsManaged))
+                .append("AND (QTY_REJECTED = 0) AND (INSP_ORIGIN = 'R') ")
+                .append("AND (USED_IN_AUTO_SAMP = 'F') ")
+                .addParameter("SC", SC)
+                .addParameter("PN", PN)
+                .addParameter("SN", SN)
+                .addParameter("MAN", MAN)
+                .addParameter("PFAM", PFAM)
+                .addParameter("BDate", BDate)
+                .addParameter("GDate", GDate)
+                .addParameter("MBU", setupParameters.mbu)
+                .addParameter("BU", setupParameters.businessUnit);
+
+        if(setupParameters.riAutoSampKeyRel.equals(RI_AUTO_SAMP_RELATION.krMANOnly) && setupParameters.riAutoSampExcludePn != null && !setupParameters.riAutoSampExcludePn.isEmpty()) {
+            query.append(" AND (PART_NUMBER NOT LIKE :EXPN) ")
+                    .addParameter("EXPN", "%"+setupParameters.riAutoSampExcludePn);
+        }
+        if(GDate != null) {
+            query.append(" AND DATE_COMPLETED > :GDate ");
+        }
+        if(setupParameters.inMBU) {
+            query.append(this.addBusinessUnit("AND", setupParameters.businessUnit, "", false, true, null, setupParameters.mbu));
+        } else {
+            query.append(" AND (BUSINESS_UNIT =:BU) ");
+        }
+
+        query.fetchTypedResultList(BuildRIQueryDTO::new);
+        return query.getTypedResultList();
+    }
+
+    private List<BuildRIQueryDTO> getRiListForMovement(String PN, String SN, String SC, String MAN, String PFAM,
+            Date GDate, Date BDate, SetupParameters setupParameters) {
+        List<BuildRIQueryDTO> resultList = new ArrayList<>();
+
+        resultList.addAll(this.getNcListForRiMovement(PN, SN, SC, MAN, PFAM, GDate, BDate, setupParameters));
+        resultList.addAll(this.getGoodRiListForRiMovement(PN, SN, SC, MAN, PFAM, GDate, BDate, setupParameters));
+        resultList.addAll(this.getBadRiListForRiMovement(PN, SN, SC, MAN, PFAM, GDate, BDate, setupParameters));
+
+        return resultList;
     }
 
     private void updateRI(TDirection changeDir, String partNumber, String partRev, String supplier, String siteCode, String manufacturer,
@@ -2968,24 +3008,23 @@ public class AutoSamplingDAO extends BaseDAO {
         String result = "";
         String strSiteCode = "";
         if (isSiteManaged) {
-            strSiteCode = " AND (SITE_CODE = :SC) ";
+            strSiteCode = "AND NC.SITE_CODE = :SC ";
         }
         switch (relation) {
             case krPNtoSN:
-                result = "(NC_PN = :PN) AND (NC_SUPPLIER = :SN)" + strSiteCode;
+                result = "NC.NC_PN = :PN AND NC.NC_SUPPLIER = :SN " + strSiteCode;
                 break;
             case krPNtoMAN:
-                result = "(NC_PN = :PN) AND (MANUFACTURER = :MAN)";
+                result = "NC.NC_PN = :PN AND NC.MANUFACTURER = :MAN ";
                 break;
             case krPNtoSNtoMAN:
-                result = "(NC_PN = :PN) AND (NC_SUPPLIER = :SN) AND (MANUFACTURER = :MAN)"
-                        + strSiteCode;
+                result = "NC.NC_PN = :PN AND NC.NC_SUPPLIER = :SN AND NC.MANUFACTURER = :MAN " + strSiteCode;
                 break;
             case krMANOnly:
-                result = "(MANUFACTURER = :MAN)";
+                result = "NC.MANUFACTURER = :MAN ";
                 break;
             case krPFAMtoSN:
-                result = "(PART_FAMILY =:PFAM) AND (NC_SUPPLIER = :SN)" + strSiteCode;
+                result = "NC.PART_FAMILY = :PFAM AND NC.NC_SUPPLIER = :SN " + strSiteCode;
                 break;
             default:
                 break;
@@ -2997,24 +3036,23 @@ public class AutoSamplingDAO extends BaseDAO {
         String result = "";
         String strSiteCode = "";
         if (isSiteManaged) {
-            strSiteCode = " AND (NC.SITE_CODE = RM.SITE_CODE) ";
+            strSiteCode = "AND (NC.SITE_CODE = RM.SITE_CODE) ";
         }
         switch (relation) {
             case krPNtoSN:
-                result = "(NC.NC_PN = RM.PART_NUMBER) AND (NC.NC_SUPPLIER = RM.SUPPLIER)" + strSiteCode;
+                result = "(NC.NC_PN = RM.PART_NUMBER) AND (NC.NC_SUPPLIER = RM.SUPPLIER) " + strSiteCode;
                 break;
             case krPNtoMAN:
-                result = "(NC.NC_PN = RM.PART_NUMBER) AND (NC.MANUFACTURER = RM.MANUFACTURER)";
+                result = "(NC.NC_PN = RM.PART_NUMBER) AND (NC.MANUFACTURER = RM.MANUFACTURER) ";
                 break;
             case krPNtoSNtoMAN:
-                result = "(NC.NC_PN = RM.PART_NUMBER) AND (NC.NC_SUPPLIER = RM.SUPPLIER) AND (NC.MANUFACTURER = RM.MANUFACTURER)"
-                        + strSiteCode;
+                result = "(NC.NC_PN = RM.PART_NUMBER) AND (NC.NC_SUPPLIER = RM.SUPPLIER) AND (NC.MANUFACTURER = RM.MANUFACTURER) " + strSiteCode;
                 break;
             case krMANOnly:
-                result = "(NC.MANUFACTURER = RM.MANUFACTURER)";
+                result = "(NC.MANUFACTURER = RM.MANUFACTURER) ";
                 break;
             case krPFAMtoSN:
-                result = "(NC.PART_FAMILY = RM.PART_FAMILY) AND (NC.NC_SUPPLIER = RM.SUPPLIER)" + strSiteCode;
+                result = "(NC.PART_FAMILY = RM.PART_FAMILY) AND (NC.NC_SUPPLIER = RM.SUPPLIER) " + strSiteCode;
                 break;
             default:
                 break;
@@ -3055,24 +3093,23 @@ public class AutoSamplingDAO extends BaseDAO {
         String result = "";
         String strSiteCode = "";
         if (isSiteManaged) {
-            strSiteCode = " AND (RI.SITE_CODE = RM.SITE_CODE) ";
+            strSiteCode = "AND (RI.SITE_CODE = RM.SITE_CODE) ";
         }
         switch (relation) {
             case krPNtoSN:
-                result = "(RI.PART_NUMBER = RM.PART_NUMBER) AND (RI.SUPPLIER = RM.SUPPLIER)" + strSiteCode;
+                result = "(RI.PART_NUMBER = RM.PART_NUMBER) AND (RI.SUPPLIER = RM.SUPPLIER) " + strSiteCode;
                 break;
             case krPNtoMAN:
-                result = "(RI.PART_NUMBER = RM.PART_NUMBER) AND (RI.MANUFACTURER = RM.MANUFACTURER)";
+                result = "(RI.PART_NUMBER = RM.PART_NUMBER) AND (RI.MANUFACTURER = RM.MANUFACTURER) ";
                 break;
             case krPNtoSNtoMAN:
-                result = "(RI.PART_NUMBER = RM.PART_NUMBER) AND (RI.SUPPLIER = RM.SUPPLIER) AND (RI.MANUFACTURER = RM.MANUFACTURER)"
-                        + strSiteCode;
+                result = "(RI.PART_NUMBER = RM.PART_NUMBER) AND (RI.SUPPLIER = RM.SUPPLIER) AND (RI.MANUFACTURER = RM.MANUFACTURER) " + strSiteCode;
                 break;
             case krMANOnly:
-                result = "(RI.MANUFACTURER = RM.MANUFACTURER)";
+                result = "(RI.MANUFACTURER = RM.MANUFACTURER) ";
                 break;
             case krPFAMtoSN:
-                result = "(RI.PART_FAMILY = RM.PART_FAMILY) AND (RI.SUPPLIER = RM.SUPPLIER)" + strSiteCode;
+                result = "(RI.PART_FAMILY = RM.PART_FAMILY) AND (RI.SUPPLIER = RM.SUPPLIER) " + strSiteCode;
                 break;
             default:
                 break;
@@ -3085,9 +3122,9 @@ public class AutoSamplingDAO extends BaseDAO {
             status = "";
         }
         return switch (status) {
-            case "WA" -> " NC_DATE_DIS ";
-            case "WCL" -> " NC_DATE_APPR ";
-            default -> " NC_DATE_CLS ";
+            case "WA" -> "NC_DATE_DIS ";
+            case "WCL" -> "NC_DATE_APPR ";
+            default -> "NC_DATE_CLS ";
         };
     }
 
@@ -3096,9 +3133,9 @@ public class AutoSamplingDAO extends BaseDAO {
             status = "";
         }
         return switch (status) {
-            case "WA" -> " (NC_STATUS in ('WA', 'WCL', 'CLS')) ";
-            case "WCL" -> " (NC_STATUS in ('WCL', 'CLS')) ";
-            default -> " (NC_STATUS in ('CLS')) ";
+            case "WA" -> "NC_STATUS in ('WA', 'WCL', 'CLS') ";
+            case "WCL" -> "NC_STATUS in ('WCL', 'CLS') ";
+            default -> "NC_STATUS in ('CLS') ";
         };
     }
 
