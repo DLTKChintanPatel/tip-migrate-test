@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -18,7 +17,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
-import { SmReportSetupComponent } from "./smReportSetup.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -39,14 +37,19 @@ import { SmReportSetupComponent } from "./smReportSetup.component";
         TipInfoDrilldownModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./smReportSetup.component').then(m => m., )
+  }
+]),
         // SmReportSetupComponent removed - standalone components don't need wrapper modules
     ],
     declarations: [
         // SmReportSetupComponent removed - standalone components cannot be declared
     ],
     exports: [
-        // SmReportSetupComponent removed - standalone components used directly
+        // , removed - standalone components used directly
     ]
 })
 export class SmReportSetupModule {}

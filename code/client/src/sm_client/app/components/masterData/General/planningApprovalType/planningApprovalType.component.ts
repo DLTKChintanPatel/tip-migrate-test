@@ -21,8 +21,7 @@ import { PlanningApprovalTypeCommonController } from "./planningApprovalTypeComm
         FormsModule
     ],})
 export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonController  implements OnInit, OnDestroy {
-    constructor(private planningApprovalTypeService: PlanningApprovalTypeService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
-        navigationService: NavigationService, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {	
+    constructor(private planningApprovalTypeService: PlanningApprovalTypeService, planningApprovalTypeDomain: PlanningApprovalTypeDomain, navigationService: NavigationService, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router) {	
 		super("planningApprovalType", navigationService, planningApprovalTypeDomain, tipSharedService);
 
         this.domain.resetDomain();
@@ -66,7 +65,7 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
         this.domain.setEditModeBtnState();
         this.domain.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW;
         this.domain.dispatchEvent("APPROVAL_TYPE_ADD");
-        this.navigationService.goToState('app.planningapprovaltype.planningapprovaltypeformview');
+        this.router.navigate([this.navigationService.getRouteForState('app.planningapprovaltype.planningapprovaltypeformview')]));
     }
 
     deleteOrReactiveRecord(btnName) {

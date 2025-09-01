@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
@@ -22,7 +21,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         DxTextBoxModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([])  // Modal component - no routing needed,
         ProgramToPlanApprovalRelationFormView
     ],
 })

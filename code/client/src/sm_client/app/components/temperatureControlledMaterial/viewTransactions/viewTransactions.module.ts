@@ -3,7 +3,6 @@ import { ViewTransactionsComponent } from './viewTransactions.component'
 // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // MIGRATION: State files will be converted to Angular Router routes
 // 

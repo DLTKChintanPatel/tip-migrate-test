@@ -26,6 +26,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'source-list',
@@ -80,7 +81,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         this.poNumberFindForm.componentSetter(element);
     }
 
-    constructor(public sourceListService: SourceListService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
+    constructor(public sourceListService: SourceListService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService, private router: Router)  {
         super("sourceList", sourceInspectionService, domain, tipSharedService);
     }
     ngOnInit(): void {
@@ -410,7 +411,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     }
 
     navigateToIdentification(params) {
-        this.navigationService.goToState('app.sourceinspection.sourceidentification', params);
+        this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceidentification')]), { queryParams: params });
     }
 
     // PO Number tab

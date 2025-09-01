@@ -2,6 +2,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SerialNumAssignmentsQueryService } from "./serialNumAssignmentsQuery.service";
@@ -76,8 +77,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
         this.serialAssignFindForm.componentSetter(element);
     }
 
-    constructor(serialNumAssignmentsService: SerialNumAssignmentsService, private serialNumAssignmentsQueryService: SerialNumAssignmentsQueryService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
+    constructor(serialNumAssignmentsService: SerialNumAssignmentsService, private serialNumAssignmentsQueryService: SerialNumAssignmentsQueryService, serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, private router: Router) {
             super("serialNumAssignmentsQuery", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService);
 
     }
@@ -174,7 +174,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
                 for (let serialAssign of this.domain.serialNumAssignmentsGridData) {
                     serialAssign.opdatetime = frmtDateToDate(serialAssign.opdatetime);
                 }
-                this.tipSharedService.navigationService.goToState( 'app.serialnumassignments.serialnumassignmentslist' );
+                this.router.navigate([this.navigationService.getRouteForState('app.serialnumassignments.serialnumassignmentslist')]));
             }
         });
     }

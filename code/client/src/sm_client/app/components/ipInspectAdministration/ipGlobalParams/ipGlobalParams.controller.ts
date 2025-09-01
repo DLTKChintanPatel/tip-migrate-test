@@ -26,7 +26,7 @@ export class IpGlobalParamsController extends BaseComponentController {
     classCodeList: GClassCode[];
     autoLevelList: GAutoLevel[];
 
-    constructor(name: string, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService | null ) {
+    constructor(name: string, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService | null, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.domain = domain;
@@ -245,7 +245,7 @@ export class IpGlobalParamsController extends BaseComponentController {
             let warningMessage = this.getVariMessage("SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL_CAN_NOT_BE_BLANK");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.ipglobalparams.ipglobalparamsvalidation")) {
-                this.tipSharedService.navigationService.goToState("app.ipglobalparams.ipglobalparamsvalidation");
+                this.router.navigate(["app.ipglobalparams.ipglobalparamsvalidation"]);
             } 
             return;
         }

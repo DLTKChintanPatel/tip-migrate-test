@@ -35,7 +35,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     domain: AcSecurityGroupDomain;
     languageOptionClassName: string;
 
-    constructor(acSecurityGroupService : AcSecurityGroupService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain){
+    constructor(acSecurityGroupService : AcSecurityGroupService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, private router: Router){
         super("acSecurityGroupItemMaster", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupDomain = acSecurityGroupDomain;
@@ -211,7 +211,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     // createNewUiConfig() {
     //     this.itemmasteruiconfigdomain.setDefaults(this.userData);
     //     this.dataModified();
-    //     this.navigationService.goToState( 'app.nctypesetup.nctypesetupactivation.general', { "focus": "uiConfigFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
+    //     this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupactivation.general')]), { queryParams: { "focus": "uiConfigFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' } });
     // }
 
     // deleteRecord() {
@@ -249,7 +249,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //                     this.itemmasteruiconfigdomain.uiConfigListGridData.splice( rowIndex, 1 );
     //                 }
     //                 this.itemmasteruiconfigdomain.uiConfig = null;
-    //                 this.navigationService.goToState( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
+    //                 this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupnctypelist')]), { queryParams: {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' } });
     //             }
     //         }
     //     });
@@ -385,7 +385,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //     this.warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
     //     angular.element("#parentWarningMess").modal("show");
     //     this.preventWarningMessageClickOk = function() {
-    //         this.navigationService.goToState( 'app.nctypesetup.nctypesetupcodeusage.force');
+    //         this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupcodeusage.force')]));
     //     };
     //     return false;
     // }

@@ -25,8 +25,7 @@ class ApqTypeCommonController extends BaseComponentController {
     stateInfoService: StateInfoService;
     hasSavedAttachmentBars: boolean;
 
-    constructor(name: string, apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(name: string, apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, navigationService, apqTypeDomain, tipSharedService);
         this.apqTypeService = apqTypeService;
         this.domain = apqTypeDomain;
@@ -138,7 +137,7 @@ class ApqTypeCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.navigationService.goToState(goingToState, goingToStateParams);
+                            this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                         });
                         return false; 
                     }

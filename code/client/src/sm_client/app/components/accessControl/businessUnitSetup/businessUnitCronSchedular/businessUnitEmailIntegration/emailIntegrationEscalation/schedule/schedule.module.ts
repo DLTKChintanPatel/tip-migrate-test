@@ -2,7 +2,6 @@
 
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../../../services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -11,7 +10,6 @@ import { FormsModule } from "@angular/forms";
 // 
 import { RouterModule } from "@angular/router";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { ScheduleComponent } from "./schedule.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -25,7 +23,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         LoginIdFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./schedule.component').then(m => m., )
+  }
+]),
         ScheduleComponent
     ],
 })

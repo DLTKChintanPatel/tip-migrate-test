@@ -1,9 +1,7 @@
 import { NgModule  } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
-import { WarehousePartNumber } from "./warehousePartNumber.component";
 import { FormsModule } from "@angular/forms";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
@@ -25,7 +23,12 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         GridModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./warehousePartNumber').then(m => m., )
+  }
+]),
         WarehousePartNumber
     ],
 })

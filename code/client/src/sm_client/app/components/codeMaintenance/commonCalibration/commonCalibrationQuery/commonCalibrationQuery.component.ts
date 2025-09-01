@@ -7,6 +7,7 @@ import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -31,8 +32,7 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
         this.inspSkillLevelFindForm.componentSetter(element);
     }
 
-    constructor(public commonCalibrationQueryService: CommonCalibrationQueryService, commonCalibrationService: CommonCalibrationService, 
-        domain: CommonCalibrationDomain, tipSharedService: TipSharedService) {
+    constructor(public commonCalibrationQueryService: CommonCalibrationQueryService, commonCalibrationService: CommonCalibrationService, domain: CommonCalibrationDomain, tipSharedService: TipSharedService, private router: Router) {
         super("commonCalibrationQuery", domain, commonCalibrationService, tipSharedService);
     }
 
@@ -51,7 +51,7 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
                 this.domain.originalGridData = data.gtCommCritList ?? [];
                 this.domain.currentRecordIndex = -1;
                 this.domain.currentSelectedRecord = {};
-                this.navigationService.goToState("app.commoncalibration.commoncalibrationlist");
+                this.router.navigate([this.navigationService.getRouteForState('app.commoncalibration.commoncalibrationlist')]));
             }
         });
     }

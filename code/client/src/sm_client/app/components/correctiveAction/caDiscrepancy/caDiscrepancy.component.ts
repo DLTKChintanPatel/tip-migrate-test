@@ -2,6 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 // TODO: Fix hlog import - import $log from "hlog";
@@ -136,10 +137,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     }
 	@ViewChild(CaSupplierRecoveryPopUpComponent) caSupplierRecoveryPopUpComponent: CaSupplierRecoveryPopUpComponent;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
-		public correctiveActionService: CorrectiveActionService,
-		private caDiscrepancyService: CaDiscrepancyService) {
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caDiscrepancyService: CaDiscrepancyService, private router: Router) {
 		super('caDiscrepancy', domain, tipSharedService, notificationService, correctiveActionService);
 
 		this.caData = this.domain.getCaData();
@@ -177,7 +175,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
-				this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+				this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -185,13 +183,13 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
-				this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+				this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 			});
 		}
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
 			this.domain.clearMemoText();
-			this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_SAVE", () => {
@@ -220,7 +218,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.domain.clearMemoText();
-			this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
         });
 	}
 
@@ -1376,7 +1374,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			} else {
 				this.setScreenViewOnly();
 				this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-				this.navigationService.goToState('error', { "data": this.warningMessage });
+				this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
 			}
 		}
 	}
@@ -1668,11 +1666,11 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
 					if(response) {
 						if (this.getMenuAccessMatch('CAtsCauseCorrect336') == 'N') {
-							this.tipSharedService.navigationService.goToState( this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()} );
+							this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()} );
 						} else {
 							let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
 							params.autoDisplayPopup82 = isautoDisplayPopup82;
-							this.tipSharedService.navigationService.goToState( 'app.correctiveaction.cacausecorrectiveaction', params );
+							this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')]), { queryParams: params });
 						}
 					}
 				});
@@ -1821,7 +1819,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 											this.domain.setSelectedListRow(this.caRecord);
 											this.domain.caData.caResults = this.caRecord;
 											this.domain.setIsCaUpdating(false);
-											this.navigationService.goToState('app.correctiveaction.caidentification', {});
+											this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]));
 										}
 									}
 									this.caDataCopy = lodash.cloneDeep(this.caData);
@@ -1914,7 +1912,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
         //showModal('#warnOnUnSavedData');
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {
@@ -2651,7 +2649,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-					this.navigationService.goToState('error', { "data": data.message });
+					this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     if (data && data.calineCls) {
                         this.closureAttachmentSettings.attachmentGrp = data.calineCls.attachmentGrp;
@@ -2666,7 +2664,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                         if ( params1.mtsn != null && params1.mtsn != 0 ) {
                             this.caDiscrepancyService.getMemoText(params1).subscribe(data1 => {
                                 if ( data1.message ) {
-									this.navigationService.goToState('error', { "data": data1.message });
+									this.router.navigate(['error'], { queryParams: { "data": data1.message } });
                                 } else {
                                     this.closureCommentsModel = data1.text;
                                 }

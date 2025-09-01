@@ -5,7 +5,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { ManufacturerQuery } from './manufacturerQuery.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { FormsModule } from '@angular/forms';
@@ -21,7 +20,12 @@ import { CountryCodeFindFormModule } from 'src/sm_client/app/components/common/f
         CommonModule,
         CountryCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./manufacturerQuery').then(m => m., )
+  }
+]),
         ManufacturerQuery
     ],
 })

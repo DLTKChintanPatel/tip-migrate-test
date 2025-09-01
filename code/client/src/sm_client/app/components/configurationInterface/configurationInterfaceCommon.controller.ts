@@ -14,8 +14,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     screenIsViewOnly: boolean;
     SapECCAgents: string[] = ['VendorApproval'];
 
-    constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService,
-        public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService, public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService, private router: Router) {
 
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
@@ -126,10 +125,8 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
                 "hostMapping":       'app.configurationinterface.hostmapping',
             };
             const url = nameToUrl[this.domain.currentScreenName];
-            this.tipSharedService.navigationService.goToState(url, {
-                'listData':  this.domain.originalGridDataFromInterface,
-                'agentData': params
-            });
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {
+                'listData':  this.domain.originalGridDataFromInterface });
 
         } else {
             this.showWarningMessage('SAVE_DATA_WARNING');
@@ -140,9 +137,9 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         if (!this.domain.recordEdited) {
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("configurationinterface.hostmapping")) {
                 this.domain.hostOrganizationMapOpen = false;
-                this.tipSharedService.navigationService.goToState('app.configurationinterface.agentlog');
+                this.router.navigate(['app.configurationinterface.agentlog']);
             } else {
-                this.tipSharedService.navigationService.goToState('app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface');
+                this.router.navigate(['app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface']);
             }
         }
     }
@@ -150,7 +147,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     openHostOrganizationMapping() {
         if (!this.domain.recordEdited) {
             this.domain.hostOrganizationMapOpen = true;
-            this.tipSharedService.navigationService.goToState('app.configurationinterface.hostmapping');
+            this.router.navigate(['app.configurationinterface.hostmapping']);
         }
     }
 

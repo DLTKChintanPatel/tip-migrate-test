@@ -15,7 +15,7 @@ export class ProjectCommonController extends BaseComponentController {
     projectService: any;
     domain: ProjectDomain;
  
-    constructor(name: string,ProjectService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, ProjectDomain: ProjectDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, ProjectService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, ProjectDomain: ProjectDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, ProjectDomain, tipSharedService);
         this.domain = ProjectDomain;
         this.projectService = ProjectService;
@@ -23,7 +23,7 @@ export class ProjectCommonController extends BaseComponentController {
     }
     createNewProject() {
         this.domain.newRecord = true;
-        this.navigationService.goToState('app.codemaintenance.project.projectformview');
+        this.router.navigate(['app.codemaintenance.project.projectformview']);
         this.domain.dispatchEvent('CREATE_PROJECT_RECORD');
     }
     setRecord(record) {

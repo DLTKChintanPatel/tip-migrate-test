@@ -4,6 +4,7 @@ import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
@@ -64,12 +65,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.dataSegmentFindForm.componentSetter(element);
     }
 
-    constructor(public fmeProcessingService: FmeProcessingService, 
-        public domain: FailureModeEffectsDomain, 
-        public failureModeEffectsService: FailureModeEffectsService,
-        public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public fmeTypeDomain: FmeTypeDomain) {
+    constructor(public fmeProcessingService: FmeProcessingService, public domain: FailureModeEffectsDomain, public failureModeEffectsService: FailureModeEffectsService, public tipSharedService: TipSharedService, public notificationService: NotificationService, public fmeTypeDomain: FmeTypeDomain, private router: Router) {
         super('fmeProcessing', failureModeEffectsService, domain, tipSharedService, notificationService);
     }
 
@@ -750,7 +746,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     openTaskPlanning() {
-        this.navigationService.goToState('app.failuremodeeffects.fmetaskplan');
+        this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmetaskplan')]));
     }
 
     disableAllValidationIcons() {

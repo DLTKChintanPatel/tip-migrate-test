@@ -10,7 +10,7 @@ export class TmPersonnelTypeCommonController extends BaseComponentController {
 
     domain: TmPersonnelTypeDomain;
 
-    constructor(name: string, navigationService: NavigationService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, navigationService: NavigationService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, navigationService, tmPersonnelTypeDomain, tipSharedService);
         this.domain = tmPersonnelTypeDomain;
     }
@@ -67,15 +67,15 @@ export class TmPersonnelTypeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonneltype.tmpersonneltypelist');
+        this.router.navigate(['app.trainingmanagement.tmpersonneltype.tmpersonneltypelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonneltype.tmpersonneltypequery');
+        this.router.navigate(['app.trainingmanagement.tmpersonneltype.tmpersonneltypequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonneltype.tmpersonneltypeformview');
+        this.router.navigate(['app.trainingmanagement.tmpersonneltype.tmpersonneltypeformview']);
     }
 
 }

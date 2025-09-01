@@ -29,8 +29,7 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
-    constructor(subscriptionIdentifierService: SubscriptionIdentifierService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(subscriptionIdentifierService: SubscriptionIdentifierService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('subscriptionIdentifier', angularDataService, navigationService, subscriptionIdentifierDomain, tipSharedService);
         this.subscriptionIdentifierService = subscriptionIdentifierService;
         this.angularDataService = angularDataService;
@@ -172,7 +171,7 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
 
     createNewSubscriptionIdentifier() {
         this.domain.newRecord = true;
-        this.navigationService.goToState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview')]));
         this.domain.dispatchEvent('CREATE_SUBSCRIPTION_IDENTIFIER_RECORD');
     }
 

@@ -36,6 +36,7 @@ import { map } from 'rxjs/operators';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'gt-process-list',
@@ -187,7 +188,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         };
         return this.gtProcessListService.getToolTypeToStockRoom(request).subscribe(data => {
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
                 this.stockRoomMap = {};

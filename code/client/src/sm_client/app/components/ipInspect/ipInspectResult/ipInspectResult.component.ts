@@ -4,6 +4,7 @@ import { AfterViewChecked, AfterViewInit, Component, ElementRef, OnDestroy, OnIn
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent, gridDoubleClick, gridGetSelectedRowKeys } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { IpInspectCommonController } from '../ipInspectCommon.controller';
@@ -319,9 +320,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         this.spcResultDetailsComponent.componentSetter(element);
     }
 
-    constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
-        public ipInspectService: IpInspectService, public ipInspectResultService: ipInspectResultService,
-        public notificationService: NotificationService, public tcDetailService: TcDetailService) {
+    constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public ipInspectService: IpInspectService, public ipInspectResultService: ipInspectResultService, public notificationService: NotificationService, public tcDetailService: TcDetailService, private router: Router) {
         super('ipInspectResult', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
 
         this.angularDataService = tipSharedService.angularDataService;
@@ -543,9 +542,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                             "stateToReturn": this.stateInfoService.getCurrentState()
                         };
                         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
-                            this.navigationService.goToState('app.shopfloorexecution.sfenonconformance.sfencidentification', params);
+                            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencidentification')]), { queryParams: params });
                         } else {
-                            this.navigationService.goToState('app.nonconformance.ncidentification', params);
+                            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: params });
                         }
                     }
                 } else {
@@ -574,7 +573,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.ncsn) {
-                    this.navigationService.goToState("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.stateInfoService.getCurrentState() });
+                    this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": rowData.ncsn, "stateToReturn": this.stateInfoService.getCurrentState( }) });
                 }
             }
         };
@@ -3430,9 +3429,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "accessType": "E"
                     };
                     if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-                        this.navigationService.goToState( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]), { queryParams: params  });
                     } else {
-                        this.navigationService.goToState( 'app.traceableconfiguration.tcdetail', params );
+                        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]), { queryParams: params  });
                     }
                 } else {
                     this.createTcForNonTraceableIp();
@@ -3518,9 +3517,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "accessType": "E"
         };
         if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-            this.navigationService.goToState( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]), { queryParams: params  });
         } else {
-            this.navigationService.goToState( 'app.traceableconfiguration.tcdetail', params );
+            this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]), { queryParams: params  });
         }
     }
 

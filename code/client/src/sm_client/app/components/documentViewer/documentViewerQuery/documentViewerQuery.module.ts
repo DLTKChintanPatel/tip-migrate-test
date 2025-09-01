@@ -1,5 +1,4 @@
 import { NgModule  } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RouterModule } from "@angular/router";
 import { DocumentViewerQuery } from './documentViewerQuery.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';

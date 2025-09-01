@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -8,7 +7,6 @@ import { FormsModule } from '@angular/forms';
 // 
 import { RouterModule } from "@angular/router";
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
-import { CaTypeUiConfig } from "./caTypeUiConfig.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -29,7 +27,13 @@ import { caTypeUiConfigCaFollowUpModule } from "./uiConfigCaFollowUp/uiConfigCaF
         caTypeUiConfigCaFollowUpModule,
         // caTypeUiConfigCaClosureModule removed - was empty class, not real NgModule
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caTypeUiConfig').then(m => m.caTypeUiConfigCaIdentificationModule),
+    children: []
+  }
+]),
         CaTypeUiConfig
     ],
 })

@@ -5,6 +5,7 @@ import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -51,8 +52,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     ipTypeParamsListGridConfig: TipGridConfig<IpType>;
     firstLoad: boolean;
 
-    constructor(public ipTypeParamsListService: IpTypeParamsListService, ipTypeParamsDomain: IpTypeParamsDomain, 
-        ipTypeParamsService: IpTypeParamsService, public tipSharedService: TipSharedService) {
+    constructor(public ipTypeParamsListService: IpTypeParamsListService, ipTypeParamsDomain: IpTypeParamsDomain, ipTypeParamsService: IpTypeParamsService, public tipSharedService: TipSharedService, private router: Router) {
         super("ipTypeParamsList", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
         this.ipTypeParamsListService = ipTypeParamsListService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -201,7 +201,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     }
 
     navigateToActivationPage() {
-        this.navigationService.goToState( 'app.iptypeparams.iptypeparamsactivation' );
+        this.router.navigate([this.navigationService.getRouteForState('app.iptypeparams.iptypeparamsactivation')]));
     }
     
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {

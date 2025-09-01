@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
@@ -88,12 +89,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.dataSegmentFindForm.componentSetter(element)
     }
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
-        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService,
-        private apqProcessingService: ApqProcessingService,
-        public apqTypeDomain: ApqTypeDomain) {
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private apqProcessingService: ApqProcessingService, public apqTypeDomain: ApqTypeDomain, private router: Router) {
         super( 'apqProcessing', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
@@ -1006,7 +1002,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     openTaskPlanning() {
-        this.navigationService.goToState('app.advproductquality.apqtaskplan');
+        this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqtaskplan')]));
     }
 
     updateDmWhereUsedList(): void {

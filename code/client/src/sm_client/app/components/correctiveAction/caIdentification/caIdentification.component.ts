@@ -2,6 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 // TODO: Fix hlog import - import $log from "hlog";
@@ -276,11 +277,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	@ViewChild('associatedNcLetterListGrid') associatedNcLetterListGrid: GridComponent;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
-		public correctiveActionService: CorrectiveActionService,
-		private caIdentificationService: CaIdentificationService, public nonconformancedomain: NonconformanceDomain,
-		public complainthandlingdomain: ComplaintHandlingDomain, public changeManagementDomain: ChangeManagementDomain) {
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caIdentificationService: CaIdentificationService, public nonconformancedomain: NonconformanceDomain, public complainthandlingdomain: ComplaintHandlingDomain, public changeManagementDomain: ChangeManagementDomain, private router: Router) {
 		super('caIdentification', domain, tipSharedService, notificationService, correctiveActionService);
 
 		this.isFromCaUIConfig = false;
@@ -336,7 +333,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// TODO: Fix hlog usage - $log.info("CANCEL_CA_TYPE_CHANGES");
-				this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+				this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -346,7 +343,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
 				// TODO: Fix hlog usage - $log.info("CA_TYPE_RECORD_CHANGED_CHILD");
-				this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+				this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 			});
 			this.setLanguageFromUiConfiguration();
 		}
@@ -357,7 +354,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
 			this.continueWithoutSaving = true;
-			this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_SAVE", () => {
@@ -392,7 +389,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.continueWithoutSaving = true;
-			this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
         });
 
 	}
@@ -434,9 +431,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					if (data.message && data.message == 'ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME') {
 						this.warningMessage = this.vari[0][data.message];
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-						this.navigationService.goToState('app.correctiveaction.calist', {});
+						this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.calist')]));
 					} else if (data.message && data.messageType === 'ERROR') {
-						this.navigationService.goToState('error', { "data": data.message });
+						this.router.navigate(['error'], { queryParams: { "data": data.message } });
 					} else {
 						if (data) {
 							// this.domain.setDomainData( data );
@@ -450,7 +447,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							this.domain.setCaRecord(this.caRecord);
 							// this.domain.currentGridResults = [];
 							if (this.goToApprovals) {
-								this.navigationService.goToState('app.correctiveaction.caapprovals', {});
+								this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')]));
 							} else {
 								this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
 								this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
@@ -1112,7 +1109,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			} else {
 				this.setScreenViewOnly();
 				// this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-				// this.navigationService.goToState('error', { "data": this.warningMessage });
+				// this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
 			}
 		} else {
 			this.setIsStatusViewOnly(true);
@@ -1296,7 +1293,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									//     this.domain.isCAFromAM = false;
 									//     this.domain.setIsCaCreating(false);
 									//     this.domain.setIsCaUpdating(false);
-									//     this.navigationService.goToState('app.auditprocess.auditresult', this.stateParams);
+									//     this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditresult')]), { queryParams: this.stateParams });
 									// }
 
 									this.domain.setIsCaCreating(false);
@@ -1377,10 +1374,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 											this.handleCreatedCaRecordFromNC(this.caRecord);
 										} else {
 											if (this.getMenuAccessMatch('CAtsDiscrepancy336') == 'N') {
-												this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState.name, {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState.name });
+												this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState.name)]).then(() => window.location.reload());
 											} else {
 												this.domain.firstLetterAdded = true;
-												this.navigationService.goToState('app.correctiveaction.cadiscrepancy');
+												this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
 											}
 										}
 									}
@@ -1680,7 +1677,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.caData.calineCaCo = data.calineCaCo;
 				let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
 				params.autoDisplayPopup82 = isautoDisplayPopup82;
-                this.navigationService.goToState('app.correctiveaction.cacausecorrectiveaction', params);
+                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')]), { queryParams: params });
             }
         });
     }
@@ -4383,22 +4380,22 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
            row.modLinkFrom) {
             if (row.modLinkFrom == 'CA') {
                 let casn = row.modLinkSn;
-				this.navigationService.goToState('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.tipSharedService.navigationService.getCurrentState().name, "caReturnStateCasn": this.caRecord.casn }, { "reload": 'app.correctiveaction.caidentification' });
+				this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { "casn": casn, "caReturnState": this.tipSharedService.navigationService.getCurrentState( }).name, "caReturnStateCasn": this.caRecord.casn }, { "reload": 'app.correctiveaction.caidentification' });
             } else if (row.modLinkFrom == 'NC') {
                 let ncsn = row.modLinkSn;
-                this.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState().name });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": ncsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
             } else if (row.modLinkFrom == 'CH') {
                 let chsn = row.modLinkSn;
-                this.navigationService.goToState('app.complainthandling.chidentification', { "chsn": chsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState().name });
+                this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]), { queryParams: { "chsn": chsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
             } else if (row.modLinkFrom == 'AM') {
                 let amsn = row.modLinkSn;
-                this.navigationService.goToState('app.auditprocess.auditidentification', { "amsn": amsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState().name });
+                this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditidentification')]), { queryParams: { "amsn": amsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
             } else if (row.modLinkFrom == 'CM') {
                 let cmsn = row.modLinkSn;
-                this.navigationService.goToState('app.changemanagement.cmidentification', { "cmsn": cmsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState().name });
+                this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmidentification')]), { queryParams: { "cmsn": cmsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
             } else if (row.modLinkFrom == 'RSK') {
                 let rsksn = row.modLinkSn;
-                this.navigationService.goToState('app.riskmanagement.rskidentification', { "rsksn": rsksn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState().name });
+                this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rskidentification')]), { queryParams: { "rsksn": rsksn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
             }
         }
     }
@@ -4454,7 +4451,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     }
                     this.getCaRecordInfoAfterDescrpCreation().then(() => {
                         if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
-                            this.navigationService.goToState('app.correctiveaction.cadiscrepancy');
+                            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
                         }
                     });
                 }
@@ -4487,10 +4484,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         this.chData.chProductComplaint = data2.chProductComplaint;
                         this.getCaRecordInfoAfterDescrpCreation().then(() => {
                             if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
-                                this.navigationService.goToState('app.correctiveaction.cadiscrepancy');
+                                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
                             }
                         });
-                        // this.navigationService.goToState('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
+                        // this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { "casn": caRecord.casn, "caReturnState": this.$state.current.name } });
                     }
                 });
         }
@@ -4516,7 +4513,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             } else {
                 this.getCaRecordInfoAfterDescrpCreation().then(() => {
                     if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
-                        this.navigationService.goToState('app.correctiveaction.cadiscrepancy');
+                        this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
                     }
                 });
             }
@@ -4543,7 +4540,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             } else {
                 this.getCaRecordInfoAfterDescrpCreation().then(() => {
                     if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
-                        this.navigationService.goToState('app.correctiveaction.cadiscrepancy');
+                        this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
                     }
                 });
             }
@@ -4574,7 +4571,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 }
                 this.getCaRecordInfoAfterDescrpCreation().then(() => {
                     if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
-						this.navigationService.goToState('app.correctiveaction.cadiscrepancy');
+						this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
                     }
                 });
             }
@@ -4973,7 +4970,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {
@@ -5178,7 +5175,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     .subscribe(data => {
                         // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                         if (data?.message) {
-                            this.navigationService.goToState('error', { "data": data.message });
+                            this.router.navigate(['error'], { queryParams: { "data": data.message } });
                         } else {
                             this.domain.setCaPwadmin(data?.caPwadmin);
                             resolve([]);

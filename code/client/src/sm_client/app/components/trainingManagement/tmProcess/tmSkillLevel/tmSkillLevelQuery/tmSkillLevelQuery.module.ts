@@ -1,5 +1,4 @@
 import { NgModule  } from "@angular/core";
-import { NavigationService } from '../../../../../services/navigation.service';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { RouterModule } from "@angular/router";
 import { TmSkillLevelQuery } from './tmSkillLevelQuery.component';

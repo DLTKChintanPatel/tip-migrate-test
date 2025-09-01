@@ -32,7 +32,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
     specificInstructionListService: SpecificInstructionListService;
     mapSource: DataSource;
 
-    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
+    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService, private router: Router){
         super(name, angularDataService, navigationService, specificInstructionDomain, tipSharedService);
         this.tipSharedService = tipSharedService;
         this.domain = specificInstructionDomain;
@@ -272,7 +272,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
     broadCastToRefreshSpecList() {
         this.domain.goToFormViewWithSingleInst = true;
         this.setCurrentOpFilter(true);
-        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+        this.router.navigate(['app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist']);
     }
 
     initStateForManufacturingPlan() {

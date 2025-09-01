@@ -8,6 +8,7 @@ import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -33,8 +34,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    constructor(projectQueryService: ProjectQueryService, angularDataService: AngularDataService, 
-        projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(projectQueryService: ProjectQueryService, angularDataService: AngularDataService, projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
             super("projectQuery",projectQueryService, angularDataService,messageDialogBoxService, navigationService, projectDomain, tipSharedService);
             this.projectQueryService = projectQueryService;
             this.angularDataService = angularDataService;
@@ -100,7 +100,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.domain.gridSettings = {};
-                    this.navigationService.goToState('app.codemaintenance.project.projectlist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.project.projectlist')]));
                 }
             });
     }

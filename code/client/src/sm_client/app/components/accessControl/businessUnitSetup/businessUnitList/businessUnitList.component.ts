@@ -12,6 +12,7 @@ import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/busine
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'business-unit-list',
@@ -31,7 +32,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
-    constructor(private businessUnitListService: BusinessUnitListService,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessunitSetupService: BusinessUnitSetupService) {
+    constructor(private businessUnitListService: BusinessUnitListService, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessunitSetupService: BusinessUnitSetupService, private router: Router) {
         super("businessUnitList", domain, tipSharedService, businessunitSetupService);
     }
     
@@ -158,7 +159,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.lastRowCLickedId == e.rowIndex && this.rerouteOnDoubleClick) {
-                    this.navigationService.goToState('app.accesscontrol.businessunitsetup.businessunitactivation');
+                    this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.businessunitsetup.businessunitactivation')]));
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
                     this.rerouteOnDoubleClick = true;

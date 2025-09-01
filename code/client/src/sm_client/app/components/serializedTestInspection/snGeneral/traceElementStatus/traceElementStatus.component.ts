@@ -1,6 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import $log from 'hlog'
 // MIGRATION: UI-Router removed
@@ -41,8 +42,7 @@ export class TraceElementStatus extends BaseComponentController {
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(traceElementStatusService: TraceElementStatusService,
-        traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
+    constructor(traceElementStatusService: TraceElementStatusService, traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService, private router: Router) {
         super("traceElementStatus", tipSharedService.angularDataService, tipSharedService.navigationService, traceElementStatusDomain, tipSharedService);
 
         this.domain = traceElementStatusDomain;
@@ -120,7 +120,7 @@ export class TraceElementStatus extends BaseComponentController {
         this.domain.currentSelectedRecord.addPageFooter = "F";
         this.domain.currentSelectedRecord.pageFooterMtsn = 0;
         this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
-        this.navigationService.goToState(  "app.traceelementstatus.traceelementstatusformview", {},  { "reload": 'app.traceelementstatus.traceelementstatusformview' } );
+        this.router.navigate([this.navigationService.getRouteForState('app.traceelementstatus.traceelementstatusformview')]), { queryParams: {},  { "reload": 'app.traceelementstatus.traceelementstatusformview' }  });
     }
 
     cancelEdit() {

@@ -4,6 +4,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 // import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
@@ -41,7 +42,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     isBUOracleERPIntegrated: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService){
+    constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router){
         super("mdRoutingRoute", angularDataService, navigationService, mdRoutingDomain,  tipSharedService);
         this.domain = mdRoutingDomain;
         this.angularDataService = angularDataService;
@@ -111,7 +112,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         this.appyMenuAccess();
@@ -134,7 +135,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         //     // this.domain.deleteDisable = true;
         //     if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
         //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-        //         this.navigationService.goToState( 'error', { "data": this.warningMessage } );
+        //         this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
         //     } else if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" ) {
         //         // this.domain.createNewDisable = true;
         //     }

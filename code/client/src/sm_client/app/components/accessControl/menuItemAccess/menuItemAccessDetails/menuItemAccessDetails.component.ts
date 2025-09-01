@@ -6,6 +6,7 @@ import lodash, { isEmpty } from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { MenuItemAccessCommonController } from 'src/sm_client/app/components/accessControl/menuItemAccess/menuItemAccessCommon.controller';
 import { MenuItemAccessDetailsService } from './menuItemAccessDetails.service';
 import { MenuItemAccessDomain } from 'src/sm_client/app/components/accessControl/menuItemAccess/menuItemAccess.domain';
@@ -178,8 +179,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
     //@ViewChild(AccessControlModuleComponent) accessControlModule: AccessControlModuleComponent;
 
-    constructor(private menuItemAccessDetailsService: MenuItemAccessDetailsService, public domain: MenuItemAccessDomain,
-        public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService) {
+    constructor(private menuItemAccessDetailsService: MenuItemAccessDetailsService, public domain: MenuItemAccessDomain, public menuItemAccessSerive: MenuItemAccessService, public tipSharedService: TipSharedService, private router: Router) {
         super("menuItemAccessDetails", domain, tipSharedService);
     }
 
@@ -197,7 +197,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.setAccessOptions();
         this.domain.accessTypeChanged = false;
         if (!this.domain.currentSelectedModule) {
-            this.navigationService.goToState('app.accesscontrol.menuitemaccess.securitygrouplist');
+            this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.menuitemaccess.securitygrouplist')]));
         }
 
         if ((this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") && (this.userData.consolidatedSecurityGroup.viewOnlySecurityGroup == "F")) {

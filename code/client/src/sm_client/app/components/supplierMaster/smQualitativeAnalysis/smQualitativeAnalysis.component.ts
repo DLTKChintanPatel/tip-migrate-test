@@ -3,6 +3,7 @@ import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -65,8 +66,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     @ViewChild('smQAGrid') smQAGrid: GridComponent;
     @ViewChild('smQAAuditGrid') smQAAuditGrid: GridComponent;
     
-    constructor(public smQAService: SmQualitativeAnalysisService, domain: SupplierMasterDomainNew,
-        tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
+    constructor(public smQAService: SmQualitativeAnalysisService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, private router: Router) {
         super("smQualitativeAnalysis", domain, tipSharedService, notificationService, supplierMasterService);
     }
 
@@ -81,7 +81,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.qic == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -115,7 +115,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -137,7 +137,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -514,7 +514,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                                 this.domain.dataEdited = false;
                                 this.recordEdited = false;
                                 this.domain.isCreating = false;
-                                this.navigationService.goToState(transitionInfo.goingToState, {});
+                                this.router.navigate([this.navigationService.getRouteForState(transitionInfo.goingToState)]);
                             });
                         }
                     });

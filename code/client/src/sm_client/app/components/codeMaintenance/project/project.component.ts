@@ -31,9 +31,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     readOnly: boolean;
-    constructor(projectService: ProjectService, angularDataService: AngularDataService,
-        projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(projectService: ProjectService, angularDataService: AngularDataService, projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
             super("project", projectService,angularDataService,messageDialogBoxService, navigationService, projectDomain, tipSharedService);
         this.domain = projectDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -185,7 +183,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
-            this.navigationService.goToState('app.codemaintenance.project.projectquery');
+            this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.project.projectquery')]));
         }
     }
 

@@ -52,11 +52,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     isRecordLockProcessing: boolean = false;
-    constructor(public name: string, 
-        public failureModeEffectsService: FailureModeEffectsService,
-        public domain: FailureModeEffectsDomain,
-        public tipSharedService: TipSharedService,
-        public notificationService: NotificationService) {
+    constructor(public name: string, public failureModeEffectsService: FailureModeEffectsService, public domain: FailureModeEffectsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -77,7 +73,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         } else {
             // access state error, you shouldn't have gotten here
             this.domain.userHasEditAccess = false;
-            this.tipSharedService.navigationService.goToState('error', { "data": this.getVariMessage('NOT_AUTHORIZED') });
+            this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage('NOT_AUTHORIZED' }) });
         }
     }
 
@@ -574,20 +570,20 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.tipSharedService.navigationService.goToState( 'app.failuremodeeffects.fmeidentification', stateParams );
+            this.router.navigate(['app.failuremodeeffects.fmeidentification'], { queryParams: stateParams });
         }
     }
 
     navigateToProcessing() {
-        this.tipSharedService.navigationService.goToState('app.failuremodeeffects.fmeprocessing');
+        this.router.navigate(['app.failuremodeeffects.fmeprocessing']);
     }
 
     navigateToApproval() {
-        this.tipSharedService.navigationService.goToState('app.failuremodeeffects.fmeapprovals');
+        this.router.navigate(['app.failuremodeeffects.fmeapprovals']);
     }
 
     navigateToClosure() {
-        this.tipSharedService.navigationService.goToState('app.failuremodeeffects.fmeclosure');
+        this.router.navigate(['app.failuremodeeffects.fmeclosure']);
     }
 
     validateRequiredCustomFields(viewList: string[] = []) {

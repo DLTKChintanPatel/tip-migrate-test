@@ -1,16 +1,15 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes, PreloadAllModules } from '@angular/router';
+import { Routes } from '@angular/router';
 import { AuthGuard, AuthChildGuard } from './services/auth.guard';
 import { ModuleAccessGuard } from './services/module-access.guard';
 
 /**
- * Main Angular Router configuration
- * This will gradually replace UI-Router as modules are migrated
+ * Main Angular Router configuration - Angular 20 Optimized
+ * Migrated from NgModule to standalone configuration with Component Input Binding
  * 
- * Migration Status: Phase 1 - Foundation
- * TODO: Add routes as modules are migrated from UI-Router
+ * Migration Status: Phase 2 - Angular 20 Optimization
+ * Features: withComponentInputBinding(), functional guards, loadComponent for standalone components
  */
-const routes: Routes = [
+export const routes: Routes = [
   // Start with basic route structure
   { 
     path: '', 
@@ -18,18 +17,66 @@ const routes: Routes = [
     pathMatch: 'full' 
   },
   
-  // Error route at root level (matches UI-Router pattern)
+  // Error route at root level (optimized for standalone component)
   {
     path: 'error',
-    loadChildren: () => import('./components/error/error.module').then(m => m.ErrorModule)
+    loadComponent: () => import('./components/error/error.component').then(m => m.ErrorComponent)
   },
   
-  // Main app route will be the container for all feature routes
+  // Main app route will be the container for all feature routes (optimized for standalone component)
   {
     path: 'app',
-    loadChildren: () => import('./app-shell/app-shell.module').then(m => m.AppShellModule),
+    loadComponent: () => import('./app-shell/app-shell.component').then(m => m.AppShellComponent),
     canActivate: [AuthGuard],
-    canActivateChild: [AuthChildGuard, ModuleAccessGuard]
+    canActivateChild: [AuthChildGuard, ModuleAccessGuard],
+    children: [
+      // Feature routes will be added here as modules are migrated
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      },
+      {
+        path: 'dashboard',
+        loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
+      },
+      {
+        path: 'nonconformance',
+        loadChildren: () => import('./components/nonconformance/nonconformance-routing.module').then(m => m.routes)
+      },
+      {
+        path: 'corrective-action', 
+        loadChildren: () => import('./components/correctiveAction/correctiveAction-routing.module').then(m => m.routes)
+      },
+      {
+        path: 'complaint-handling',
+        loadChildren: () => import('./components/complaintHandling/complaintHandling-routing.module').then(m => m.routes)
+      },
+      {
+        path: 'document-management',
+        loadChildren: () => import('./components/documentManagement/documentManagement-routing.module').then(m => m.routes)
+      },
+      {
+        path: 'master-data',
+        loadChildren: () => import('./components/masterData/masterData-routing.module').then(m => m.routes)
+      },
+      {
+        path: 'traceable-configuration',
+        loadChildren: () => import('./components/traceableConfiguration/traceableConfiguration-routing.module').then(m => m.routes)
+      },
+      {
+        path: 'work-instruction',
+        loadChildren: () => import('./components/workInstruction/workInstruction-routing.module').then(m => m.routes)
+      },
+      {
+        path: 'ca-void',
+        loadChildren: () => import('./components/caVoid/caVoid-routing.module').then(m => m.routes)
+      },
+      {
+        path: 'nc-void',
+        loadChildren: () => import('./components/ncVoid/ncVoid-routing.module').then(m => m.routes)
+      }
+    ]
   },
   
   // Fallback route for unmigrated UI-Router routes
@@ -40,22 +87,5 @@ const routes: Routes = [
   }
 ];
 
-@NgModule({
-  imports: [RouterModule.forRoot(routes, {
-    // Use hash routing to maintain compatibility with current URL structure,
-    useHash: true,
-    
-    // Enable router tracing for debugging during migration
-    enableTracing: false, // Set to true during development
-    
-    // Preload strategy for lazy loaded modules
-    preloadingStrategy: PreloadAllModules // Preload all modules for better performance
-  })],
-  exports: [],
-})
-export class AppRoutingModule { 
-  
-  constructor() {
-    // console.log('Angular Router initialized - Phase 1 Foundation'); // Disabled to prevent colorette overflow
-  }
-}
+// Angular 20 Configuration moved to app.config.ts with provideRouter()
+// This module is now a routes export for the standalone application configuration

@@ -4,6 +4,7 @@ import { OnInit, OnDestroy, Component, ViewChild, AfterViewInit } from '@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
@@ -31,7 +32,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     @ViewChild("setupMemoContainer") setupMemoContainerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("attachmentGrpForTmParams") attachmentGrpForTmParamsComponent: TipAttachmentBarComponent;
 
-    constructor(tmSetupCommentsService: TmSetupCommentsService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
+    constructor(tmSetupCommentsService: TmSetupCommentsService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, private router: Router) {
         super('tmSetupComments', tmSetupDomain, tipSharedService);
     
         this.tmSetupCommentsService = tmSetupCommentsService;
@@ -158,7 +159,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                             let goingToStateParams = transitionInfo.goingToStateParams;
                             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                                 this.hasSavedAttachmentBars = true;
-                                this.navigationService.goToState(goingToState, goingToStateParams);
+                                this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                             });
                             return false;
                         }

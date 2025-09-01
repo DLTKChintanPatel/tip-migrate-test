@@ -2,6 +2,7 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SerialNumAssignmentsListService } from "./serialNumAssignmentsList.service";
@@ -32,8 +33,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(serialNumAssignmentsService: SerialNumAssignmentsService, private serialNumAssignmentsListService: SerialNumAssignmentsListService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
+    constructor(serialNumAssignmentsService: SerialNumAssignmentsService, private serialNumAssignmentsListService: SerialNumAssignmentsListService, serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, private router: Router) {
             super("serialNumAssignmentsList", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService);
         
         this.userData = this.angularDataService.getUser().getUserData();
@@ -172,7 +172,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
     }
 
     navigateToDetailPage() {
-        this.navigationService.goToState('app.serialnumassignments.serialnumassignmentsformview');
+        this.router.navigate([this.navigationService.getRouteForState('app.serialnumassignments.serialnumassignmentsformview')]));
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

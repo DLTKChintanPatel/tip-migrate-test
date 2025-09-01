@@ -5,6 +5,7 @@ import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
 import { MachineCodeQueryService } from './machineCodeQuery.service';
 import { SpcMachineListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcMachineListRequestDTO.model';
@@ -34,9 +35,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService,
-        machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
+    constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService, machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('machineCodeQuery', angularDataService, navigationService, machineCodeQueryDomain, tipSharedService);
 
         this.machineCodeQueryService = machineCodeQueryService;
@@ -93,7 +92,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.navigationService.goToState('app.codemaintenance.machinecode.machinecodelist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodelist')]));
                 }
             } );
     }

@@ -20,6 +20,7 @@ import { map } from 'rxjs/operators';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { GtReverseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtReverseRequestDTO.model';
 import { ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipEmailReportComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { GtProcessDomain } from './gtProcess.domain';
@@ -77,7 +78,7 @@ export class GtProcessCommonController extends BaseComponentController {
     gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     procedureListGridComponent: GridComponent;
  
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService,public gtProcessService: GtProcessService,gtProcessDomain : GtProcessDomain,public notificationService: NotificationService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService, public gtProcessService: GtProcessService, gtProcessDomain : GtProcessDomain, public notificationService: NotificationService, private router: Router) {
         super(name, angularDataService, navigationService, null, tipSharedService);
         this.domain = gtProcessDomain;
     }
@@ -481,9 +482,9 @@ export class GtProcessCommonController extends BaseComponentController {
 
     navigateToState(stateName, params?, reloadPage?) {
         if (reloadPage) {
-            this.navigationService.goToState(stateName,params,{ "reload": stateName });
+            this.router.navigate([this.navigationService.getRouteForState(stateName)], { queryParams: params,{ "reload": stateName } }).then(() => window.location.reload());
         } else {
-            this.navigationService.goToState(stateName,params);
+            this.router.navigate([this.navigationService.getRouteForState(stateName)], { queryParams: params });
         }
     }
 
@@ -838,7 +839,7 @@ export class GtProcessCommonController extends BaseComponentController {
                         this.domain.gtProcessListGridData = this.domain.gtProcessListGridData.filter(element => element.gtsn != gtsn);
                         // this.domain.gtSelectRow.inspStatus = "W";
                         // this.domain.gtSelectRow.gtsn = "";
-                        this.navigationService.goToState( "app.gtprocess.gtprocesslist", {},  { "reload": 'app.gtprocess.gtprocesslist' } );
+                        this.router.navigate(['app.gtprocess.gtprocesslist'], { queryParams: {},  { "reload": 'app.gtprocess.gtprocesslist' }  });
                     }
                 }
             });
@@ -962,7 +963,7 @@ export class GtProcessCommonController extends BaseComponentController {
         return firstValueFrom(this.angularDataService.getGtPwadmin(params)).then(data => {
             // TODO: Fix hlog usage - $log.info("updatePwAdminForGt: ", data);
             if (data?.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 this.domain.gtData.gtPwadmin = data.gtPwadmin;
             }

@@ -3,6 +3,7 @@ import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
@@ -54,8 +55,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
-		tipSharedService: TipSharedService, private sfeTestInspectListService: SfeTestInspectListService ) {
+    constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private sfeTestInspectListService: SfeTestInspectListService, private router: Router) {
 
 	super("sfeTestInspectList", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
         this.domain = shopFloorExecutiondomain;
@@ -138,7 +138,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
     getGridAndData() {
         if (this.domain.step) {
             if (this.domain.step.launchExternalType != 'S') {
-                this.navigationService.goToState('app.shopfloorexecution.sfeinstructions');
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]));
                 return Promise.resolve();
             }
             let parms: TestInspectListRequestDTO = {
@@ -189,7 +189,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
                     return (data.testInspectList.length > 1);
                 });
         } else {
-            this.navigationService.goToState('app.shopfloorexecution.sfeinstructions');
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeinstructions')]));
             return Promise.resolve();
         }
     }
@@ -213,7 +213,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 
     createTestInspect(): void {
         let parms = {};
-        this.navigationService.goToState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate', { "data": parms });
+        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]), { queryParams: { "data": parms } });
     }
 
     checkClockOn(): Promise<void> {

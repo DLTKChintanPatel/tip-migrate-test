@@ -5,6 +5,7 @@ import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
 import { PartCriticalityCodeQueryService } from './partCriticalityCodeQuery.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
@@ -32,8 +33,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(partCriticalityCodeQueryService: PartCriticalityCodeQueryService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(partCriticalityCodeQueryService: PartCriticalityCodeQueryService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("partCriticalityCodeQuery", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeQueryService = partCriticalityCodeQueryService;
@@ -89,7 +89,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.navigationService.goToState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')]));
                 }
             });
     }

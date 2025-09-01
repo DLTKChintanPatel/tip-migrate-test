@@ -9,6 +9,7 @@ import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { WorkShiftDomain} from "../workShift.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { WorkShiftQueryService} from "./workShiftQuery.service";
@@ -30,8 +31,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
 	messageDialogBoxService: MessageDialogBoxService;
 	vari: any[];
 
-	constructor(workShiftQueryService: WorkShiftQueryService, angularDataService: AngularDataService, navigationService: NavigationService,
-		tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
+	constructor(workShiftQueryService: WorkShiftQueryService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, private router: Router) {
 		super("programCodeQuery", angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService);
 		this.workShiftQueryService = workShiftQueryService;
 		this.domain = workShiftDomain;
@@ -80,7 +80,7 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-					this.navigationService.goToState('app.codemaintenance.workshift.workshiftlist');
+					this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workshift.workshiftlist')]));
                 }
             });
     }

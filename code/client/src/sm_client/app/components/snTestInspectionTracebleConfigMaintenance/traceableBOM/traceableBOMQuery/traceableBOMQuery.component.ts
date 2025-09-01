@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
@@ -59,7 +60,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
         this.partCriticalityFindForm.componentSetter(element);
     }
 
-    constructor(traceableBOMQueryService: TraceableBOMQueryService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService ) {
+    constructor(traceableBOMQueryService: TraceableBOMQueryService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService, private router: Router) {
         super("traceableBOM", traceableBOMService, domain, tipSharedService);
 
         this.traceableBOMQueryService = traceableBOMQueryService;
@@ -120,7 +121,7 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
                 this.domain.ulCommentsAttachSettings.attachmentGrp = 0;
                 this.domain.ulCommentsAttachSettings.isViewOnly = this.upperCommentsDisabled();
                 this.domain.lowerLevelGridSettings = {};
-                this.navigationService.goToState('app.traceablebom.traceablebomupperlist');
+                this.router.navigate([this.navigationService.getRouteForState('app.traceablebom.traceablebomupperlist')]));
                 this.loadTraceableConfiguration();
             }
         });

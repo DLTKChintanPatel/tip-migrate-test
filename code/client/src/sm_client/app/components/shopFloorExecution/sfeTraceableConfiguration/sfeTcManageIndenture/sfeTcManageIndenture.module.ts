@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
@@ -37,7 +36,12 @@ import {SfeTcManageIndentureTiModule} from './sfeTcManageIndentureTi/sfeTcManage
         SfeTcManageIndentureRoutingModule,
         SfeTcManageIndentureTiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([
+  {
+    path: '',
+    component: SfeTcManageIndentureConfigModule
+  }
+])
     ]
 })
 export class SfeTcManageIndentureModule {}

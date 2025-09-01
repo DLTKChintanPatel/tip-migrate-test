@@ -6,6 +6,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } fr
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupTaskPlanTemplateService } from './ncTypeSetupTaskPlanTemplate.service';
@@ -75,8 +76,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateUpper>;
     taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
 
-    constructor(relationService: NcTypeSetupTaskPlanTemplateService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
+    constructor(relationService: NcTypeSetupTaskPlanTemplateService, ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, private router: Router) {
         super("ncTypeSetupTaskPlanTemplate", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
@@ -427,7 +427,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: taskPlanTemplates', data );
                 if ( data.message ) {
-                    this.navigationService.goToState( 'error', { "data": data.message } );
+                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                 } else {
                     this.taskPlanTemplates = data.taskPlanTemplates;
                 }

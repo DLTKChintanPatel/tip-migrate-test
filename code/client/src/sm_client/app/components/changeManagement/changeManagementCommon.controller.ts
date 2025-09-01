@@ -64,8 +64,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     dmWhereUsedDataChanged: boolean;
     recordLockIsProcessing: boolean;
 
-    constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
+    constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: ChangeManagementService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
         // Removed UI-Router reference - replaced with NavigationService
@@ -120,20 +119,20 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.navigationService.goToState( 'app.changemanagement.cmidentification', stateParams );
+            this.router.navigate(['app.changemanagement.cmidentification'], { queryParams: stateParams  });
         }
     }
 
     navigateToProcessing(): void {
-        this.navigationService.goToState('app.changemanagement.cmprocessing');
+        this.router.navigate(['app.changemanagement.cmprocessing']);
     }
 
     navigateToApproval(): void {
-        this.navigationService.goToState('app.changemanagement.cmapprovals');
+        this.router.navigate(['app.changemanagement.cmapprovals']);
     }
 
     navigateToClosure(): void {
-        this.navigationService.goToState('app.changemanagement.cmclosure');
+        this.router.navigate(['app.changemanagement.cmclosure']);
     }
 
     showCmTypeModal(): void {

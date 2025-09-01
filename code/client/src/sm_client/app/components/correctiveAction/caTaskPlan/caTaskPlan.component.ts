@@ -2,6 +2,7 @@ import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChi
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 // TODO: Fix hlog import - import $log from "hlog";
@@ -170,10 +171,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         this.taskPlanCommonComponent.componentSetter(element);
     }
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
-		public correctiveActionService: CorrectiveActionService,
-		private caTaskPlanService: CaTaskPlanService) {
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caTaskPlanService: CaTaskPlanService, private router: Router) {
 		super('caClosure', domain, tipSharedService, notificationService, correctiveActionService);
 
 		this.caData = this.domain.getCaData();
@@ -918,9 +916,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	changeStateOnCloseOrCancel() {
 		if (this.fromState == "app.correctiveaction.cacausecorrectiveaction") {
-			this.navigationService.goToState('app.correctiveaction.cacausecorrectiveaction', { "caTaskPlanSaved": this.caTaskPlanSaved });
+			this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')]), { queryParams: { "caTaskPlanSaved": this.caTaskPlanSaved } });
 		} else if (this.fromState == "app.correctiveaction.cafollowup") {
-			this.navigationService.goToState('app.correctiveaction.cafollowup', {});
+			this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cafollowup')]));
 		}
 	}
 

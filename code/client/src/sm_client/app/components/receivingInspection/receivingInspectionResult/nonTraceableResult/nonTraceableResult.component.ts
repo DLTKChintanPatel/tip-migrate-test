@@ -6,6 +6,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, Vie
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { RIResultController } from '../RIResultController';
 import { NonTraceableResultService } from './nonTraceableResult.service';
 import { ExtendedLinkedNcDTO, ReceivingInspectionDomain } from '../../receivingInspection.domain';
@@ -175,9 +176,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.riNcHistoryModal.componentSetter(element);
     }
     
-    constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionDomain, 
-        public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, 
-        public notificationService: NotificationService, public tipSharedService: TipSharedService) {
+    constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, private router: Router) {
         super(receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
@@ -434,7 +433,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 if (gridDoubleClick(e)) {
                     let rowData = e.data;
                     if (rowData && rowData.ncsn) {
-                        this.navigationService.goToState("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.navigationService.getCurrentState().name  });
+                        this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": rowData.ncsn, "stateToReturn": this.navigationService.getCurrentState( }).name  });
                     }
                 } else {
                     this.domain.currentRINonTraceableResultRecord = e.data;
@@ -452,7 +451,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if (row.ncnumber) {
             let ncsn = getSnFromNumber(row.ncnumber);
             if (ncsn) {
-                this.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.navigationService.getCurrentState().name });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": ncsn, "stateToReturn": this.navigationService.getCurrentState( }).name });
             }
         }
     }
@@ -1245,9 +1244,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         "accessType":     "E"
                     };
                     if ( this.previousState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-                        this.navigationService.goToState( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]), { queryParams: params  });
                     } else {
-                        this.navigationService.goToState( 'app.traceableconfiguration.tcdetail', params );
+                        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]), { queryParams: params  });
                     }
                 } else {
                     this.createTc();

@@ -13,7 +13,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
 
     hasSavedAttachmentBars: boolean;
 
-    constructor(name: string, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, globalProductParametersDomain, tipSharedService);
         this.domain = globalProductParametersDomain;
         this.setAccess();
@@ -21,9 +21,9 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
 
     navToTab(url: string, params?: any, reload?: boolean): void {
         if (reload) {
-            this.navigationService.goToState(url, params, {reload:url});
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: params, {reload:url} });
         } else {
-            this.navigationService.goToState(url, params);
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: params });
         }
 
     }

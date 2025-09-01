@@ -2,7 +2,6 @@
 'use strict';
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
@@ -10,7 +9,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { MdManufacturingPlanRoutingComponent } from "./mdManufacturingPlanRouting.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -31,7 +29,12 @@ import { MdManufacturingPlanRoutingOpStepModule } from "./mdManufacturingPlanRou
         MdManufacturingPlanRoutingRouteModule,
         MdManufacturingPlanRoutingOpStepModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./mdManufacturingPlanRouting.component').then(m => m.MdManufacturingPlanRoutingRouteModule)
+  }
+]),
         MdManufacturingPlanRoutingComponent
     ],
 })

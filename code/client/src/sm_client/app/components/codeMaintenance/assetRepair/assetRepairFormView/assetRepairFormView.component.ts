@@ -32,6 +32,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @Component({
@@ -75,8 +76,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipLinkedNcCreationPromptComponent) linkedNcCreationPrompt: TipLinkedNcCreationPromptComponent;
 
-    constructor(assetRepairFormViewService: AssetRepairFormViewService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, 
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(assetRepairFormViewService: AssetRepairFormViewService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("assetRepairFormView", angularDataService, navigationService, assetRepairDomain, tipSharedService);
         this.assetRepairFormViewService = assetRepairFormViewService;
         this.domain = assetRepairDomain;
@@ -491,7 +491,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     navigateToNc (record) {
         if (record && record.ncsn) {
-            this.navigationService.goToState("app.nonconformance.ncidentification", { "ncsn": record.ncsn, "stateToReturn": this.navigationService.getCurrentState().name });
+            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": record.ncsn, "stateToReturn": this.navigationService.getCurrentState( }).name });
         }
     }
 

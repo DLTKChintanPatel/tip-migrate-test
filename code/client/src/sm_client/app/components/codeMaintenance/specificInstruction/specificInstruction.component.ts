@@ -88,7 +88,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         this.operationFindFormComponent.componentSetter(element);
     }
   
-  constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService){
+  constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService, private router: Router){
         super("specificinstruction", angularDataService, specificInstructionDomain, navigationService,  tipSharedService, mdManufactruingPlanDomain, specificInstrucionListService, notificationService);
         this.domain = specificInstructionDomain;    
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
@@ -122,7 +122,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         }
         if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         }
         this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
         this.approvalStateUrl = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionapprovals";
@@ -433,7 +433,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
                 "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
             };
         }
-        this.navigationService.goToState(state, stateParams);
+        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: stateParams });
     }
 
     getStateInfoForOpCodeRedirection() : StateInfoObjectType {
@@ -492,7 +492,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     goToRoutingOperationSteps() {
         this.mdManufacturingPlanDomain.currentSelectedSpecificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose = this.domain.selectedStep;
-        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
+        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep')]));
     }
 
     // getOperationStepsOfRoutingUnderMFGPlan() {
@@ -626,7 +626,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     // broadCastToRefreshSpecList() {
     //     this.domain.goToFormViewWithSingleInst = true;
-    //     this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+    //     this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]));
     // }
 
     // setCurrentOpFilter(flag) {
@@ -700,19 +700,19 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     }
 
     goToQuery(): void {
-        this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructionquery');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionquery')]));
     }
 
     goToList(): void {
-        this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructionlist');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionlist')]));
     }
 
     goToDetails(): void {
-        this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructiondetails');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]));
     }
 
     goToApprovals(): void {
-        this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructionapprovals');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionapprovals')]));
     }
  }
 

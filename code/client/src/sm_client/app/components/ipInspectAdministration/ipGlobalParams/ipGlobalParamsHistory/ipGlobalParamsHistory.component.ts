@@ -3,6 +3,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -44,7 +45,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
 
    @ViewChild(GridComponent) ipGlobalParamsHistDataGrid: GridComponent;
 
-  constructor(ipGlobalParamsCriteriaService: IpGlobalParamsHistoryService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
+  constructor(ipGlobalParamsCriteriaService: IpGlobalParamsHistoryService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService, private router: Router) {
     super("ipGlobalParamsHistory", domain, tipSharedService, ipGlobalParamsService);
 
     domain = domain;
@@ -271,7 +272,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
     }
 
     navigateToActivationPage() {
-        this.tipSharedService.navigationService.goToState( 'app.ipglobalparams.ipglobalparamsactivation' );
+        this.router.navigate([this.navigationService.getRouteForState('app.ipglobalparams.ipglobalparamsactivation')]));
     }
 }
 

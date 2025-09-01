@@ -12,7 +12,7 @@ export class ApqVoidCommonController extends BaseComponentController {
     apqVoidService: any;
     domain: ApqVoidDomain;
  
-    constructor(name: string,apqVoidService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, apqVoidService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, apqVoidDomain, tipSharedService);
         this.domain = apqVoidDomain;
         this.apqVoidService = apqVoidService;
@@ -31,15 +31,15 @@ export class ApqVoidCommonController extends BaseComponentController {
             // access state error, you shouldn't have gotten here
             this.domain.readOnly = true;
             this.warningMessage = "You are not authorized to access APQ Void";
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         }
     }
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.apqvoid.' + pageName;
         if (reloadPage) {
-            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
         } else {
-            this.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
 }

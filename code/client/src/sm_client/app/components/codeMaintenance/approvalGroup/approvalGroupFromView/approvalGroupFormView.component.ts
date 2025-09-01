@@ -29,7 +29,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
     currentSelectedRecordBackup: GApprGroups;
     dataChanged: boolean;
     
-    constructor(public approvalGroupFormViewService: ApprovalGroupFormViewService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
+    constructor(public approvalGroupFormViewService: ApprovalGroupFormViewService, public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, private router: Router) {
         super("approvalgroupformview", approvalGroupService, domain,tipSharedService);
     }
     ngOnInit(): void {
@@ -137,7 +137,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
                 this.loadData();
                 if (this.domain.isNew) {
                     this.domain.isNew = false;
-                    this.tipSharedService.navigationService.goToState( 'app.approvalgroup.approvalgroupformview.amloginidrelation', {}, { "reload": 'app.approvalgroup.approvalgroupformview.amloginidrelation' } );
+                    this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgroupformview.amloginidrelation')])).then(() => window.location.reload());
                 }
                 this.setUserAccess();
             });
@@ -158,7 +158,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
         this.domain.saveDataDisable = true;
         if (this.domain.isNew) {
             this.domain.isNew = false;
-            this.tipSharedService.navigationService.goToState( 'app.approvalgroup.approvalgroupformview.amloginidrelation', {}, { "reload": 'app.approvalgroup.approvalgroupformview.amloginidrelation' } );
+            this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgroupformview.amloginidrelation')])).then(() => window.location.reload());
         }
     }
 

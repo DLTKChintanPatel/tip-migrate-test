@@ -4,6 +4,7 @@
 
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -49,8 +50,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
     doubleClickDelay: boolean;
     suppressSelectionEvent = false;
 
-    constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
-        public riMaintenanceListService: RiMaintenanceListService, public tipSharedService: TipSharedService) {
+    constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, public riMaintenanceListService: RiMaintenanceListService, public tipSharedService: TipSharedService, private router: Router) {
 		super('riMaintenanceList', receivingMaintenanceService, domain, tipSharedService);
 
         this.angularDataService = tipSharedService.angularDataService;
@@ -234,7 +234,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                     super.initializeRiRecord();
                     this.changeSelectedRow();
                     setTimeout(() => {
-                        this.navigationService.goToState("app.rimaintenance.rimaintenanceidentification");
+                        this.router.navigate([this.navigationService.getRouteForState('app.rimaintenance.rimaintenanceidentification')]));
                     }, 300);
                 } else {
                     if (!this.doubleClickDelay) {

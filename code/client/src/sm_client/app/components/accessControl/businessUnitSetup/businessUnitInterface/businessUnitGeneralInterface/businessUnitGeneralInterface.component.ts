@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
@@ -87,9 +88,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.notificationTempFindForm.componentSetter(element);
     }
 
-    constructor(private businessUnitGeneralInterfaceService: BusinessUnitGeneralInterfaceService
-        ,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,
-         businessUnitSetupService: BusinessUnitSetupService, encryptDecryptService : EncryptDecryptService) {
+    constructor(private businessUnitGeneralInterfaceService: BusinessUnitGeneralInterfaceService, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessUnitSetupService: BusinessUnitSetupService, encryptDecryptService : EncryptDecryptService, private router: Router) {
         
         super("businessUnitGeneralInterface", domain, tipSharedService, businessUnitSetupService);
         this.encryptDecryptService = encryptDecryptService;
@@ -597,11 +596,11 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     redirectTo(to, query) {
         let params = query;
         let buRecord = this.domain.currentBuRecord;
-        this.navigationService.goToState('app.configurationinterface.agentlog', {
+        this.router.navigate([this.navigationService.getRouteForState('app.configurationinterface.agentlog')]), { queryParams: {
             "listData":        params,
             "agentData":       null,
             "currentBuRecord": buRecord
-        });
+        } });
     }
 
     exportDclDml() {

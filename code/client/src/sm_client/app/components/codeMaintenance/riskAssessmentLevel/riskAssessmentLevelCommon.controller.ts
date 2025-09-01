@@ -8,11 +8,11 @@ import BaseComponentController from '../../baseComponent.controller';
 
 export class RiskAssessmentLevelCommonController extends BaseComponentController {
  
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService);
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.mdriskassessmentlevel.mdriskassessmentlevellist');
+        this.router.navigate(['app.mdriskassessmentlevel.mdriskassessmentlevellist']);
     }
 }

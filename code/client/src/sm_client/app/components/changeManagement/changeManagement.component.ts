@@ -149,8 +149,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
 
-    constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public flowOverService: FlowOverService) {
+    constructor(public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: ChangeManagementService, public flowOverService: FlowOverService, private router: Router) {
             super('changemanagement', domain, tipSharedService, notificationService, changeManagementService);
             this.domain.setUserData(this.userData);
             this.thisContext = this;
@@ -448,7 +447,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]);
                 } else {
                     this.domain.currentCmRecordIndex = 0;
-                    this.navigationService.goToState("app.changemanagement.cmlist");
+                    this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmlist')]));
                 }
             }
         });
@@ -733,7 +732,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.resetEditFlags();
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
-                this.navigationService.goToState('app.changemanagement.cmlist');
+                this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmlist')]));
             }
         });
     }

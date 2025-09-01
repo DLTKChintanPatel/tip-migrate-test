@@ -26,8 +26,7 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
-    constructor(correctiveActionCodeService: CorrectiveActionCodeService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(correctiveActionCodeService: CorrectiveActionCodeService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('correctiveActionCode', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService);
         this.correctiveActionCodeService = correctiveActionCodeService;
         this.angularDataService = angularDataService;
@@ -189,6 +188,6 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.correctiveactioncode.correctiveactioncodequery');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.correctiveactioncode.correctiveactioncodequery')]));
     }
 }// Missing CommonModule export

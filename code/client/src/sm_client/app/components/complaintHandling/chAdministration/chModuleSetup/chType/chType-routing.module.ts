@@ -34,23 +34,23 @@ const routes: Routes = [
       },
       {
         path: 'activation',
-        loadChildren: () => import('./chActivation/chActivation.module').then(m => m.ChActivationModule)
+        loadComponent: () => import('./chActivation/chActivation.component').then(m => m.ChActivationComponent)
       },
       {
         path: 'list',
-        loadChildren: () => import('./chTypeList/chTypeList.module').then(m => m.ChTypeListModule)
+        loadComponent: () => import('./chTypeList/chTypeList.component').then(m => m.ChTypeListComponent)
       },
       {
         path: 'integration',
-        loadChildren: () => import('./chIntegration/chIntegration.module').then(m => m.ChIntegrationModule)
+        loadComponent: () => import('./chIntegration/chIntegration.component').then(m => m.ChIntegrationComponent)
       },
       {
         path: 'defaults',
-        loadChildren: () => import('./chDefaults/chDefaults.module').then(m => m.ChDefaultsModule)
+        loadComponent: () => import('./chDefaults/chDefaults.component').then(m => m.ChDefaultsComponent)
       },
       {
         path: 'comments',
-        loadChildren: () => import('./chTypeComments/chTypeComments.module').then(m => m.ChTypeCommentsModule)
+        loadComponent: () => import('./chTypeComments/chTypeComments.component').then(m => m.ChTypeCommentsComponent)
       },
       {
         path: 'relations',
@@ -58,15 +58,15 @@ const routes: Routes = [
       },
       {
         path: 'popup',
-        loadChildren: () => import('./chTypePopup/chTypePopup.module').then(m => m.ChTypePopupModule)
+        loadComponent: () => import('./chTypePopup/chTypePopup.component').then(m => m.ChTypePopupComponent)
       },
       {
         path: 'void-revision-reassignment',
-        loadChildren: () => import('./chVoidRevisionReassignment/chVoidRevisionReassignment.module').then(m => m.ChVoidRevisionReassignmentModule)
+        loadComponent: () => import('./chVoidRevisionReassignment/chVoidRevisionReassignment.component').then(m => m.ChVoidRevisionReassignmentComponent)
       },
       {
         path: 'escalation',
-        loadChildren: () => import('./chEscalation/chEscalation.module').then(m => m.ChEscalationModule)
+        loadComponent: () => import('./chEscalation/chEscalation.component').then(m => m.ChEscalationComponent)
       },
       {
         path: 'ui-config',

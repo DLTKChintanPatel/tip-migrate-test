@@ -3,6 +3,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedSnSetupDTO, SnParamsDomain } from '../snParams.domain';
@@ -38,8 +39,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
     gridDataSource: TipGridDataSource<ExtendedSnSetupDTO>;
 	screenIsViewOnly: boolean;
 	
-    constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, 
-        private snParamsHistListService: SnParamsHistListService, snParamsService: SnParamsService) {
+    constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, private snParamsHistListService: SnParamsHistListService, snParamsService: SnParamsService, private router: Router) {
 		super("snParamsList", domain, tipSharedService, snParamsService);
     }
 	ngOnInit(): void {
@@ -56,7 +56,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
             this.changeSelectedRow();
         });
         this.subscribeToEventQueueService(this.domain, 'RECORD_EDITABLE', ( ) => {
-            this.tipSharedService.navigationService.goToState( "app.snparams.snparamsvalidation");
+            this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]));
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', ( ) => {
@@ -157,7 +157,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
     }
 
     navigateToValidationPage() {
-        this.tipSharedService.navigationService.goToState( 'app.snparams.snparamsvalidation' );
+        this.router.navigate([this.navigationService.getRouteForState('app.snparams.snparamsvalidation')]));
     }
 
     getLatestSnSetupSn() {

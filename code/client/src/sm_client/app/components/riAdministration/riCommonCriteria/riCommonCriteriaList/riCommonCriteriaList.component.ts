@@ -2,6 +2,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
@@ -38,8 +39,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
     @ViewChild(GridComponent) riCommonCritGrid: GridComponent;
 	gridDataSource: TipGridDataSource<RiCommCrit>;
 
-	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-	public riCommonCriteriaListService: RiCommonCriteriaListService, public riCommonCriteriaService: RiCommonCriteriaService) {
+	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, public riCommonCriteriaListService: RiCommonCriteriaListService, public riCommonCriteriaService: RiCommonCriteriaService, private router: Router) {
 		super("riCommonCriteriaList", domain, tipSharedService, riCommonCriteriaService);
 
 		this.userData = this.angularDataService.getUser().getUserData();
@@ -168,6 +168,6 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
     }
 
     navigateToDetailPage() {
-        this.navigationService.goToState( 'app.ricommoncriteria.ricommoncriteriadetail' );
+        this.router.navigate([this.navigationService.getRouteForState('app.ricommoncriteria.ricommoncriteriadetail')]));
     }
 }

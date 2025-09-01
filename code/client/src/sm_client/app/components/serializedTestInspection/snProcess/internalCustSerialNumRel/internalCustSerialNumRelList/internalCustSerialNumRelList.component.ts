@@ -6,6 +6,7 @@ import * as lodash from 'lodash';
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelListService} from "./internalCustSerialNumRelList.service";
@@ -38,7 +39,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     internalCustSerialNumRelGridDataSource: TipGridDataSource<InternalCustSerialNumRelQueryResponseObj>;
     internalCustSerialNumRelGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(internalCustSerialNumRelListService: InternalCustSerialNumRelListService,internalcustserialnumreldomain: InternalCustSerialNumRelDomain,public tipSharedService: TipSharedService) {
+    constructor(internalCustSerialNumRelListService: InternalCustSerialNumRelListService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService, private router: Router) {
         super('internalCustSerialNumRelList', internalcustserialnumreldomain, tipSharedService);
 
         this.domain = internalcustserialnumreldomain;
@@ -145,7 +146,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     }
 
     navigateToDetailPage() {
-        this.tipSharedService.navigationService.goToState( 'app.internalcustserialnumrel.internalcustserialnumrelformview' );
+        this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrelformview')]));
     }
 
 }

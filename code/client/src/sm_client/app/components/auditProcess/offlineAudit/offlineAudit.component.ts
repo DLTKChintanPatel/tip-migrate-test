@@ -8,6 +8,7 @@ import { StateTransitionInfo, CleanUpEvents } from './../../baseComponent.contro
 import { Component, OnDestroy, OnInit, Renderer2 } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { OfflineAuditService } from "./offlineAudit.service";
@@ -30,12 +31,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
     amsn: number;
     indexedDB: any;
 
-    constructor(private offlineAuditService: OfflineAuditService, 
-            public auditProcessService: AuditProcessService, 
-            public domain: AuditProcessDomain,
-            public tipSharedSevice: TipSharedService,
-            public notificationService: NotificationService, 
-            private renderer2: Renderer2) {
+    constructor(private offlineAuditService: OfflineAuditService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedSevice: TipSharedService, public notificationService: NotificationService, private renderer2: Renderer2, private router: Router) {
     
         super('offlineAudit', auditProcessService, domain, tipSharedSevice, notificationService);
         this.userData = this.angularDataService.getUser().getUserData();
@@ -73,7 +69,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
     }
 
     cancelAudit() {
-        this.navigationService.goToState('app.auditprocess.auditlist');
+        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
     }
 
     saveAudit() {
@@ -135,7 +131,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                             showModal('#warningMess');
                         }
                         //clear db
-                        this.navigationService.goToState('app.auditprocess.auditlist')
+                        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]))
                         let DBDeleteRequest = this.indexedDB.deleteDatabase(amsn);
                         let openType = this.indexedDB.open("offlineAudit", 1);
 
@@ -220,7 +216,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                         .subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('Received: ', data);
                             if (data.message && data.messageType == 'ERROR') {
-                                this.navigationService.goToState('error', { "data": data.message });
+                                this.router.navigate(['error'], { queryParams: { "data": data.message } });
                             } else {
                                 if (data.amRecord.revision <= getIdentification.result.amRecord.revision) {
                                     _this.saveCriteriaRows(amsn);
@@ -228,7 +224,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                                 } else {
                                     if (confirm('Current version of audit is newer then offline version. Would you like to append audit?')) {
                                         _this.appendResultText(amsn);
-                                        this.navigationService.goToState('app.auditprocess.auditlist');
+                                        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
                                     } else {
                                     //do nothing
                                     }

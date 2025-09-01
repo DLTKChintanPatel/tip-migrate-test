@@ -56,6 +56,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
@@ -256,8 +257,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     fldName: string;
     lookupParams: any;
     
-    constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService,
-            traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain) {
+    constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService, traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain, private router: Router) {
         super("traceableElementTransactionsFormView", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService);
 
         this.traceableElementTransactionsFormViewService = traceableElementTransactionsFormViewService;
@@ -325,7 +325,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         this.subscribeToEventQueueService(this.sfeDomain,  'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTransaction) {
-                this.navigationService.goToState('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist');
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist')]));
             }
         } );
 

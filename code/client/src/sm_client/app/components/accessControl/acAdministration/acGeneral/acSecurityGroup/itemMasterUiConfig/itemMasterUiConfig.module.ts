@@ -2,7 +2,6 @@
 'use strict';
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
@@ -17,8 +16,6 @@ import { LanguageOptionsModule } from 'src/sm_client/app/components/common/langu
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { ItemMasterUiConfigComponent  } from './itemMasterUiConfig.component';
-
 @NgModule({
     imports: [
     CommonModule,
@@ -30,7 +27,12 @@ import { ItemMasterUiConfigComponent  } from './itemMasterUiConfig.component';
     FindFormModule,
     LanguageOptionsModule,
     // MIGRATION: Angular Router will be configured separately
-    RouterModule.forChild([]),
+    RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./itemMasterUiConfig.component').then(m => m., )
+  }
+]),
     ItemMasterUiConfigComponent
 ],
 })

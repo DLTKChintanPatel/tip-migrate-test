@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { Router } from '@angular/router';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -61,7 +62,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
     findFormParams: any;
 
-    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
+    constructor(specificInstructionQueryService: SpecificInstructionQueryService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService, private router: Router){
         super("specificinstructionquery", angularDataService, specificInstructionDomain,navigationService, tipSharedService, mdManufactruingPlanDomain, specificInstructionListService, notificationService);
             super.activate();
             this.specificInstructionQueryService = specificInstructionQueryService;
@@ -102,7 +103,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
             if (this.domain.showCurrentOperationSelected == false) {
-                this.navigationService.goToState("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+                this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]));
             }
         });
 
@@ -135,7 +136,7 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
 
         this.subscribeToEventQueueService(this.domain, 'CREATE_SPECIFIC_INSTRUCTION', () => {
             this.domain.createNewRecord = true;
-            this.navigationService.goToState(this.urlNavigateToDetails);
+            this.router.navigate([this.navigationService.getRouteForState(this.urlNavigateToDetails)]);
         });
     }  
 
@@ -210,18 +211,18 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[0];
                     this.domain.currentSpecificInstructionGridResults = lodash.cloneDeep(this.domain.specificInstructionGridData);
                     if (this.isInMfgPlanSpecificInstruction()) {
-                        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails')]));
                     } else {
-                        this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructiondetails');
+                        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]));
                     }
                 } else if (this.domain.specificInstructionGridData.length > 1 || (this.domain.specificInstructionGridData.length == 0 && !fromOperationScreen)) {
                     if (this.domain.specificInstructionGridData.length > 1) {
                         this.setRecord(this.domain.specificInstructionGridData[0], true);
                     }
                     if (this.isInMfgPlanSpecificInstruction()) {
-                        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]));
                     } else {
-                        this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructionlist');
+                        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionlist')]));
                     }
                 } else if (this.domain.specificInstructionGridData.length == 0 && fromOperationScreen) {
                     let stateParams = {
@@ -231,9 +232,9 @@ export class SpecificInstructionQueryComponent extends SpecificInstructionCommon
                         }
                     };
                     if (this.isInMfgPlanSpecificInstruction()) {
-                        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails')]));
                     } else {
-                        this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructiondetails');
+                        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]));
                     }
                 }
             }

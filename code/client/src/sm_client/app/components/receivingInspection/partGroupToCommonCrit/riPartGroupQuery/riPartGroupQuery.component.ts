@@ -7,6 +7,7 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
@@ -30,8 +31,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     partGroupDesc:string;
     partGroup:string;
 
-    constructor(riPartGroupQueryService: RiPartGroupQueryService,
-                ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService) {
+    constructor(riPartGroupQueryService: RiPartGroupQueryService, ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, private router: Router) {
         super("riPartGroupQuery",tipSharedService.tipHelpModalService.angularDataService,
             tipSharedService.navigationService, ripartgrouptocommonrelationdomain, tipSharedService);
         this.angularDataService = tipSharedService.tipHelpModalService.angularDataService;
@@ -62,7 +62,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
             } else {
                 this.domain.clearPartGroupToCommCritDomain();
                 this.domain.setPartGroupListForUI(data.partGroupList);
-                this.navigationService.goToState('app.ripartgrouptocommonrelation.ripartgrouplist', {});
+                this.router.navigate([this.navigationService.getRouteForState('app.ripartgrouptocommonrelation.ripartgrouplist')]));
             }
         });
     }

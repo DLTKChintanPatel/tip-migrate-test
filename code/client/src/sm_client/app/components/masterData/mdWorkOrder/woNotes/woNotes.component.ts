@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
@@ -36,7 +37,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
 
     @ViewChild("workOrderAttachment") workOrderAttachmentComponent: TipAttachmentBarComponent;
  
-   constructor(private woNotesService: WONotesService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+   constructor(private woNotesService: WONotesService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, private router: Router) {
         super("woOpStepRel", domain, tipSharedService);
 
     }
@@ -141,7 +142,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else {
                         this.workOrderNotes = data.text;
                         this.workOrderAttachSettings.attachmentGrp = data.attachmentGrp;
@@ -169,7 +170,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else {
                         this.updateDmWhereUsedList();
                         this.workOrderNotes = data.text;

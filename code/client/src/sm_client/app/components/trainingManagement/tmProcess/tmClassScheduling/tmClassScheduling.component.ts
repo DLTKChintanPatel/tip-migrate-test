@@ -51,7 +51,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     @ViewChild("classPurposeHistContainer") classPurposeHistContainer: DxHtmlEditorComponent;
     @ViewChild("instructorCommentsHistContainer") instructorCommentsHistContainer: DxHtmlEditorComponent;
     
-    constructor(tmClassSchedulingService: TmClassSchedulingService, domain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
+    constructor(tmClassSchedulingService: TmClassSchedulingService, domain: TmClassSchedulingDomain, tipSharedService: TipSharedService, private router: Router) {
         super('tmClassScheduling', domain, tmClassSchedulingService, tipSharedService);
     }
 
@@ -175,7 +175,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     }
 
     createNewSegment(): void {
-        this.navigationService.goToState('app.trainingmanagement.tmclassscheduling.tmclass', {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' });
+        this.router.navigate([this.navigationService.getRouteForState('app.trainingmanagement.tmclassscheduling.tmclass')]), { queryParams: {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' } });
         this.domain.createRecord();
         this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
     }

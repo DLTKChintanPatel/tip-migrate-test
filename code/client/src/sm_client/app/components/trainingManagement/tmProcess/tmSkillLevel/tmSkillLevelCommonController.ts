@@ -29,7 +29,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
     userAcceptedAllWarnings: boolean;
     warningMessage: string;
 
-    constructor(name: string, tmSkillLevelDomain: TmSkillLevelDomain, tipSharedServie: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
+    constructor(name: string, tmSkillLevelDomain: TmSkillLevelDomain, tipSharedServie: TipSharedService, tmSkillLevelService: TmSkillLevelService, private router: Router) {
         super(name, tipSharedServie.angularDataService, tipSharedServie.navigationService, tmSkillLevelDomain, tipSharedServie);
         this.angularDataService = tipSharedServie.angularDataService;
         this.tmSkillLevelService = tmSkillLevelService;
@@ -280,7 +280,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
     }
 
     navToTab(url: string): void {
-        this.navigationService.goToState(url);
+        this.router.navigate([this.navigationService.getRouteForState(url)]);
     }
 
     checkIfUnsavedDataAvailable(): boolean {

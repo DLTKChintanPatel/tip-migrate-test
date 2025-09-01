@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -41,7 +42,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
     @ViewChild(GridComponent) gridComponent: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
-    constructor(public approvalGroupListService: ApprovalGroupListService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
+    constructor(public approvalGroupListService: ApprovalGroupListService, public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, private router: Router) {
         super("approvalgrouplist", approvalGroupService, domain,tipSharedService );
 
     }
@@ -150,7 +151,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.approvalgroup.approvalgroupformview.amloginidrelation');
+                    this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgroupformview.amloginidrelation')]));
                 }
             }
         };

@@ -15,7 +15,7 @@ export class CmTypeCommonController extends BaseComponentController {
     cmTypeService: CmTypeService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(name: string, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
+    constructor(name: string, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, cmTypeDomain, tipSharedService);
         this.domain = cmTypeDomain;
         this.cmTypeService = cmTypeService;
@@ -66,11 +66,11 @@ export class CmTypeCommonController extends BaseComponentController {
     }
 
     navigateToActivationTab(): void {
-        this.tipSharedService.navigationService.goToState('app.cmtype.cmtypeactivation');
+        this.router.navigate(['app.cmtype.cmtypeactivation']);
     }
 
     navigateToListTab(): void {
-        this.tipSharedService.navigationService.goToState('app.cmtype.cmtypelist');
+        this.router.navigate(['app.cmtype.cmtypelist']);
     }
     
     focusOnGridCell(dataGrid: dxDataGrid, record: any, cellName: string): void {

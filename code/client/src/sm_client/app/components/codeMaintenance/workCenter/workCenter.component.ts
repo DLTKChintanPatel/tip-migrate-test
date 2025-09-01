@@ -27,8 +27,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
-    constructor(workCenterService: WorkCenterService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(workCenterService: WorkCenterService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('workCenter', angularDataService, navigationService, workCenterDomain, tipSharedService);
         this.workCenterService = workCenterService;
         this.angularDataService = angularDataService;
@@ -196,6 +195,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.workcenter.workcenterquery');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workcenter.workcenterquery')]));
     }
 }// Missing CommonModule export

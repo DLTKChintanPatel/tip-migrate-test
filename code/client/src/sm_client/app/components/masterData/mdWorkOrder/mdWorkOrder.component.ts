@@ -35,7 +35,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.domain.auditTrailComponent.componentSetter(element);
     }
-    constructor(public mdWorkOrderService: MdWorkOrderService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+    constructor(public mdWorkOrderService: MdWorkOrderService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, private router: Router) {
         super('mdWorkOrder', domain, tipSharedService);
     }
 
@@ -77,7 +77,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         //that's why if both the access is restricted, then redirect to the error state
         if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.tipSharedService.navigationService.goToState( 'error', { "data": this.warningMessage } );
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         }
         if (this.domain.accessType == "V") {
             this.domain.screenIsViewOnly = true;
@@ -89,18 +89,18 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         //     this.domain.screenIsViewOnly = true;
         //     if ( !this.userData.menuAccessMap.MDfrmWorkOrder953 ) {
         //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-        //         this.navigationService.goToState( 'error', { "data": this.warningMessage } );
+        //         this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
         //     }
         // }
        
     }
 
     navigateToListTab(): void {
-        this.navigationService.goToState('app.masterdata.mdworkorder.wolist');
+        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdworkorder.wolist')]));
     }
 
     navigateToWorkOrderTab(): void {
-        this.navigationService.goToState('app.masterdata.mdworkorder.workorder');
+        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdworkorder.workorder')]));
     }
     isHidden(){
         if(this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdworkorder.wolist' || this.tipSharedService.stateInfoService.getCurrentState() == 'app.masterdata.mdworkorder.woquery'){
@@ -382,7 +382,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                                 }
                             }
                             this.domain.selectedListRow = {};
-                            this.navigationService.goToState('app.masterdata.mdworkorder.wolist');
+                            this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdworkorder.wolist')]));
                         }
                     });
                 }

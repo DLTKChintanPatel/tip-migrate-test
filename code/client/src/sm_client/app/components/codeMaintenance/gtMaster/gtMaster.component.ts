@@ -59,11 +59,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.domain.infoDrillDown.componentSetter(element);
     }
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
-    constructor(public gtMasterService: GtMasterService, 
-        public domain: GtMasterDomain, 
-        public notificationService: NotificationService,
-        public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
+    constructor(public gtMasterService: GtMasterService, public domain: GtMasterDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public gtTypeDomain: GtTypeDomain, private router: Router) {
         super('gtMaster', gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
@@ -349,11 +345,11 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.gtmaster.gtmastergridview');
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]));
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.gtmaster.gtmastergridview');
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]));
     }
 
     convertCheckbox(value) {
@@ -506,7 +502,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                             });
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.clearAllCopy();
-                            this.navigationService.goToState('app.gtmaster.gtmastergridview', { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
+                            this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]), { queryParams: { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" }  });
                         }
                     }
                 });

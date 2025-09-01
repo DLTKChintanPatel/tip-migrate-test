@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ApprGroupsRequestDTOMod, ApprovalGroupDomain } from "../approvalGroup.domain";
@@ -35,7 +36,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
         this.supplierFindForm.componentSetter(element);
     }
 
-    constructor(public approvalGroupQueryService: ApprovalGroupQueryService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
+    constructor(public approvalGroupQueryService: ApprovalGroupQueryService, public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, private router: Router) {
         super("approvalgroupquery", approvalGroupService, domain,tipSharedService );
     }
     ngOnInit(): void {
@@ -94,7 +95,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedRecord = {};
-                this.navigationService.goToState('app.approvalgroup.approvalgrouplist');
+                this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgrouplist')]));
             }
         });
     }

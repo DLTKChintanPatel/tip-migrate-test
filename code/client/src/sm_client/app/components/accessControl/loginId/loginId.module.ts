@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
@@ -11,7 +10,6 @@ import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 
-import { ExportLicenseListModule } from "./exportLicenseList/exportLicenseList.module";
 import { LoginIdComponent } from "./loginId.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -43,7 +41,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     TipAttributeDirectivesModule,
     // TipNavigationBarModule removed - module does not exist
     // MIGRATION: Angular Router will be configured separately
-    RouterModule.forChild([]),
+    RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./exportLicenseListModule').then(m => m.LoginIdComponent),
+    children: []
+  }
+]),
     LoginIdComponent
 ],
 })

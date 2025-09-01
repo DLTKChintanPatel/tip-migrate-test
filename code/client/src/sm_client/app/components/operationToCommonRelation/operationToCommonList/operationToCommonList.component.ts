@@ -6,6 +6,7 @@ import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {Component, AfterViewInit, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import {OperationToCommonListService} from "./operationToCommonList.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
 import {GOperation} from "src/sm_client/app/common/dataservice/domain/gOperation.model";
@@ -143,7 +144,7 @@ export class OperationToCommonList extends BaseComponentController implements On
     }
 
     navToRelTab() {
-        this.navigationService.goToState("app.operationtocommonrelation.operationtocommoncriteria");
+        this.router.navigate([this.navigationService.getRouteForState('app.operationtocommonrelation.operationtocommoncriteria')]));
     }
 
     changeSelectedRow () {

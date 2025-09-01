@@ -1,11 +1,9 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from '@angular/common';
-import { FirstPassYield } from './firstPassYield.component';
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -40,7 +38,12 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         ProgramFindFormModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./firstPassYield').then(m => m., )
+  }
+]),
         FirstPassYield
     ],
 })

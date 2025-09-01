@@ -3,6 +3,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain, ExtendedGtType } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
@@ -41,8 +42,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
     gridDataSource: TipGridDataSource<ExtendedGtType>;
 	screenIsViewOnly: boolean;
 	
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 
-        private gtTypeListService: GtTypeListService, gtTypeService: GtTypeService) {
+    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, private gtTypeListService: GtTypeListService, gtTypeService: GtTypeService, private router: Router) {
 		super("gtTypeList", domain, tipSharedService, gtTypeService);
     }
 	ngOnInit(): void {
@@ -85,7 +85,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-						this.navigationService.goToState( 'error', { "data": data.message } );
+						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                     } else {
                         if (data.gtTypeList.length > 0) {
                             this.gtTypeListGridData = lodash.cloneDeep(data.gtTypeList);
@@ -144,7 +144,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState("app.gttype.gttypeactivation");
+                    this.router.navigate([this.navigationService.getRouteForState('app.gttype.gttypeactivation')]));
                 }
             }
         };

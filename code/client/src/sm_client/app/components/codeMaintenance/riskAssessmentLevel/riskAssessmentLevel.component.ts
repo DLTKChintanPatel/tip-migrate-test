@@ -31,8 +31,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
-    constructor(riskAssessmentLevelService: RiskAssessmentLevelService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(riskAssessmentLevelService: RiskAssessmentLevelService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('riskAssessmentLevel', angularDataService, navigationService, riskAssessmentLevelDomain, tipSharedService);
         this.riskAssessmentLevelService = riskAssessmentLevelService;
         this.angularDataService = angularDataService;
@@ -116,7 +115,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     createRecord() {
         // TODO: Fix hlog usage - $log.info("createRecord");
         this.domain.createRecord();
-        this.navigationService.goToState('app.mdriskassessmentlevel.mdriskassessmentlevelformview');
+        this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]));
         this.domain.dispatchEvent('CREATE_RECORD');
     }
 

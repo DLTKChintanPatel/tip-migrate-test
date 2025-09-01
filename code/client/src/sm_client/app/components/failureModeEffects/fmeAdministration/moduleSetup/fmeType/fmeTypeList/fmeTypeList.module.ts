@@ -7,7 +7,6 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { CommonModule } from "@angular/common";
-import { FmeTypeListComponent } from './fmeTypeList.component';
 import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
 @NgModule({
@@ -16,7 +15,12 @@ import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/d
         GridModule,
         DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./fmeTypeList.component').then(m => m., )
+  }
+]),
         FmeTypeListComponent
     ],
 })

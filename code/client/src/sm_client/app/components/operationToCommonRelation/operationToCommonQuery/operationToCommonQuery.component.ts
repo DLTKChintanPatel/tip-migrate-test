@@ -6,6 +6,7 @@ import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/c
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -87,7 +88,7 @@ export class OperationToCommonQuery extends BaseComponentController implements O
                 this.domain.firstLoad = true;
                // this.domain.currentSelectedOperationRecord = {};
                 this.domain.currentRecordIndex = this.domain.operationToCommonGridData.length > 0 ? 0 : null;
-                this.navigationService.goToState('app.operationtocommonrelation.operationtocommonlist', {});
+                this.router.navigate([this.navigationService.getRouteForState('app.operationtocommonrelation.operationtocommonlist')]));
             }
         } );
     }

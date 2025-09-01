@@ -37,11 +37,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
     @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
     
-    constructor(public faiService: FaiService, 
-        public domain: FaiDomain, 
-        public notificationService: NotificationService,
-        public tipSharedService: TipSharedService
-    ) {
+    constructor(public faiService: FaiService, public domain: FaiDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, private router: Router) {
         super('fai', faiService, domain, tipSharedService, notificationService);
         this.domain.setUserData(this.userData);
     }
@@ -192,7 +188,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
             if ( !this.domain.selectedRow ) {
                 this.domain.currentModified = false;
                 this.domain.isNewRecord = false;
-                this.navigationService.goToState('app.fai.faiquery');
+                this.router.navigate([this.navigationService.getRouteForState('app.fai.faiquery')]));
             } else {
                 this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
             }
@@ -215,7 +211,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
             }
         } else {
             this.domain.isNewRecord = true;
-            this.navigationService.goToState('app.fai.faiinspect');
+            this.router.navigate([this.navigationService.getRouteForState('app.fai.faiinspect')]));
         }
     }
 
@@ -252,9 +248,9 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
                         this.domain.faiListIdx = -1;
                         this.domain.selectedRow = null;
                         if ( this.domain.faiListData.length > 0 ) {
-                            this.tipSharedService.navigationService.goToState( 'app.fai.failist' );
+                            this.router.navigate([this.navigationService.getRouteForState('app.fai.failist')]));
                         } else {
-                            this.tipSharedService.navigationService.goToState( 'app.fai.faiquery' );
+                            this.router.navigate([this.navigationService.getRouteForState('app.fai.faiquery')]));
                         }
                     }
                 } else {

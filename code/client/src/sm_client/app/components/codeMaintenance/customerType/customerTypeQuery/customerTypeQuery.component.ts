@@ -8,6 +8,7 @@ import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { CustomerTypeCommonController } from '../customerTypeCommon.controller';
 import { CustomerTypeQueryService } from './customerTypeQuery.service';
 import { CustomerTypeDomain } from '../customerType.domain';
@@ -32,9 +33,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(customerTypeQueryService: CustomerTypeQueryService, angularDataService: AngularDataService,
-        customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
+    constructor(customerTypeQueryService: CustomerTypeQueryService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('customerTypeQuery', angularDataService, navigationService, customerTypeDomain, tipSharedService);
         
         this.customerTypeQueryService = customerTypeQueryService;
@@ -86,7 +85,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
                     this.domain.originalGridData = data.customerTypeList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.navigationService.goToState('app.codemaintenance.customertype.customertypelist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypelist')]));
                 }
             } );
     }

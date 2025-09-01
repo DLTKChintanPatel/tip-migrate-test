@@ -32,6 +32,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -113,9 +114,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     @ViewChild('inventoryMassUpdateAttachement') inventoryMassUpdateAttachementComponent: TipAttachmentBarComponent;
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
     
-    constructor(public inventoryMasterService: InventoryMasterService,
-        private inventoryMasterListService: InventoryMasterListService,
-        public domain: InventoryMasterDomain, public tipSharedService: TipSharedService) {
+    constructor(public inventoryMasterService: InventoryMasterService, private inventoryMasterListService: InventoryMasterListService, public domain: InventoryMasterDomain, public tipSharedService: TipSharedService, private router: Router) {
         super('inventoryMasterList', inventoryMasterService, domain, tipSharedService);
 
         this.inventoryMasterListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_CONTAINER;
@@ -356,7 +355,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.inventorymaster.inventory');
+                    this.router.navigate([this.navigationService.getRouteForState('app.inventorymaster.inventory')]));
                 } else {
                     this.domain.currentSelectedIM = e.data;
                     this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);

@@ -5,6 +5,7 @@ import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmAssociatedChildDocumentService } from './dmAssociatedChildDocument.service';
 import { DmProcessService } from '../../dmProcess.service';
@@ -68,8 +69,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
         this.auditTrailComponent.componentSetter(element);
     }
 
-    constructor(relationService: DmAssociatedChildDocumentService, DmProcessDomain: DmProcessDomain,
-        DmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+    constructor(relationService: DmAssociatedChildDocumentService, DmProcessDomain: DmProcessDomain, DmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, private router: Router) {
         super("dmAssociatedChildDocument", DmProcessDomain, tipSharedService, DmProcessService, notificationService);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
@@ -120,7 +120,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     selectedRecordChanged(): void {
-        this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+        this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
         this.updateParentDocument();
     }
 
@@ -172,11 +172,11 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.navigationService.goToState("app.documentmanagement.dmapprovals");
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]));
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.navigationService.goToState("app.documentmanagement.dmrelease");
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]));
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.navigationService.goToState("app.documentmanagement.dmrelease");
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]));
                     }
                 }
             });
@@ -374,7 +374,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });
