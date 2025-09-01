@@ -12,7 +12,6 @@ import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/fi
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { SnParamsDeviceAppr } from './snParamsDeviceAppr.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
@@ -23,7 +22,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         SkillLevelFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./snParamsDeviceAppr').then(m => m., )
+  }
+]),
         SnParamsDeviceAppr
     ],
 })

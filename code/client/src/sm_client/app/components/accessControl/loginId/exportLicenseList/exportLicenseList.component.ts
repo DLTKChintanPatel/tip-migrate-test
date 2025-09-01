@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -34,7 +35,7 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
 
     @ViewChild(GridComponent) exportLicenseListDataGrid: GridComponent;
 
-    constructor(public exportLicenseListService: ExportLicenseListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
+    constructor(public exportLicenseListService: ExportLicenseListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, private router: Router) {
 
         super("exportLicenseList", loginIdService, domain, tipSharedService);
         super.activate();
@@ -115,7 +116,7 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else {
                         this.exportLicenseListGridData = data.exportLicenseList;
                     }

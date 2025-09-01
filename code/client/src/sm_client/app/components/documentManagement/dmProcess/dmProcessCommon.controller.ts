@@ -84,8 +84,7 @@ export class DmProcessCommonController extends BaseComponentController {
     screenIsViewOnly: boolean;
     isRecordLockProcessing: boolean = false;
 
-    constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
-            public dmProcessService: DmProcessService, public notificationService: NotificationService) {
+    constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, public dmProcessService: DmProcessService, public notificationService: NotificationService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;      
         this.angularDataService = tipSharedService.angularDataService;
@@ -666,7 +665,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     this.domain.isFetchingDmRecord = false;
                     if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
                         this.showWarningMessage(data.message);
-                        this.navigationService.goToState('app.dashboard');
+                        this.router.navigate(['app.dashboard']);
                         return;
                     } else if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
                         if (data.messageType === 'INFO') {
@@ -677,10 +676,10 @@ export class DmProcessCommonController extends BaseComponentController {
                         }
                         self.domain.setDmData(data);
                         if (nav) {
-                            this.navigationService.goToState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                            this.router.navigate(['app.documentmanagement.dmprocess.dmevaluation.dmparentdocument']);
                         }
                         if (this.goToApprovals) {
-                            this.navigationService.goToState('app.documentmanagement.dmprocess.dmapprovals', {});
+                            this.router.navigate(['app.documentmanagement.dmprocess.dmapprovals']);
                         } else {
                             this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                         }
@@ -690,7 +689,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     }
                 });
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
-            this.navigationService.goToState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+            this.router.navigate(['app.documentmanagement.dmprocess.dmevaluation.dmparentdocument']);
         }
     }
 

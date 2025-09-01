@@ -10,7 +10,6 @@ import { RouterModule } from "@angular/router";// MIGRATION: UI-Router state dis
 // 
 // MIGRATION: State import disabled
 // import {spcParametersGeneralState} from [state file];
-import {SpcParametersGeneral} from './spcParametersGeneral.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
@@ -19,7 +18,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./spcParametersGeneral').then(m => m., )
+  }
+]),
         SpcParametersGeneral
     ],
 })

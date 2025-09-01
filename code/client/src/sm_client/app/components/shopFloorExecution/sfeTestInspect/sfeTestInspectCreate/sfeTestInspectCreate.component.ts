@@ -2,6 +2,7 @@ import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import moment from 'moment';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
@@ -174,8 +175,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     @ViewChild("standardRemarkAttachmentComponent") standardRemarkAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("resultAttachmentComponent") resultAttachmentComponent: TipAttachmentBarComponent;
 
-     constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
-            tipSharedService: TipSharedService, private sfeTestInspectCreateService: SfeTestInspectCreateService ) {
+     constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private sfeTestInspectCreateService: SfeTestInspectCreateService, private router: Router) {
     
         super("sfeTestinspectcreate", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
         this.domain = shopFloorExecutiondomain;
@@ -754,7 +754,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "fromState": 'app.testinspect.testinspectcreate',
             "serials":   this.dataObject.selectedSerials
         };
-        this.navigationService.goToState('app.traceableconfiguration.tclist', { "data": params });
+        this.router.navigate(['app.traceableconfiguration.tclist'], { queryParams: { "data": params } });
     }
 
     navToTCDetail(): void {
@@ -785,7 +785,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "ipStateData": ipStateData, fromState };
         //save current state
         this.saveCurrentState();
-        this.navigationService.goToState('app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate', { "data": params });
+        this.router.navigate(['app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate'], { queryParams: { "data": params } });
     }
 
     saveCurrentState(): void {
@@ -1337,7 +1337,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     navBack(): void {
         this.domain.clearData(); //Going back to the test inspect list, clear any saved domain data.
-        this.navigationService.goToState('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
+        this.router.navigate(['app.shopfloorexecution.sfetestinspect.sfetestinspectlist']);
     }
     
     selectDefectCode(): void {
@@ -2632,7 +2632,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 doLogout = false;
                 TipAttachmentBarComponent.cancelAttachmentBars([this.standardRemarkAttachmentComponent, this.resultAttachmentComponent]).then(() => {
                     this.hasCanceledAttachmentBars = true;
-                    this.navigationService.goToState(goingToState, goingToStateParams);
+                    this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                 });
             } else {
                 setTimeout(() => {

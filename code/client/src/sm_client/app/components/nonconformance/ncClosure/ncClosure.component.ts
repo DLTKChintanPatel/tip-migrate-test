@@ -3,6 +3,7 @@ import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicCom
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
@@ -153,10 +154,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     splittedWarningMsgs: string[];
     ClockOffCompletingSFEOP: boolean;
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService,
-        private ncClosureService: NcClosureService) {
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncClosureService: NcClosureService, private router: Router) {
 		super('ncClosure', domain, tipSharedService, notificationService, nonconformanceService);
 
         this.ncLineItem = {};
@@ -194,11 +192,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
@@ -235,7 +233,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
     }
 
@@ -868,7 +866,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.tipSharedService.navigationService.goToState('app.sourceinspection.sourceresults');
+            this.router.navigate(['app.sourceinspection.sourceresults']);
         }
     }
 
@@ -991,13 +989,13 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     changeState(): void {
         if (this.ncRecord.ncStatus == 'CLS') {
-            // this.tipSharedService.navigationService.goToState('app.nonconformance.ncclosure', {}, { reload: true });
+            // this.router.navigate(['app.nonconformance.ncclosure']).then(() => window.location.reload());
             this.clearSelectedLetterAndLine();
             super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": false }, true );
             if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-                this.tipSharedService.navigationService.goToState('app.sourceinspection.sourceresults');
+                this.router.navigate(['app.sourceinspection.sourceresults']);
             } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-                this.tipSharedService.navigationService.goToState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
+                this.router.navigate(['app.shopfloorexecution.sfetestinspect.sfetestinspectcreate']);
             }
             if (this.domain.isShopFloorNc) {
                 this.tipSharedService.appDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
@@ -1309,9 +1307,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "currentNumber":    this.currentLetterScope.currentNumber
             };
             if (this.domain.isShopFloorNc) {
-                this.tipSharedService.navigationService.goToState('app.shopfloorexecution.sfenonconformance.sfenctaskplan', params);
+                this.router.navigate(['app.shopfloorexecution.sfenonconformance.sfenctaskplan'], { queryParams: params });
             } else {
-                this.tipSharedService.navigationService.goToState('app.nonconformance.nctaskplan', params);
+                this.router.navigate(['app.nonconformance.nctaskplan'], { queryParams: params });
             }
         });
     }
@@ -1618,7 +1616,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.ncClosureService.getStandardClosureData()
             .subscribe(data => {
                 if (data.message) {
-                    this.tipSharedService.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     this.standardClosureGridData = data.standardClosure;
                 }
@@ -1803,7 +1801,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     }
                 }
                 setTimeout(() => {
-                    this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                    this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                 }, 100);
             });
         }

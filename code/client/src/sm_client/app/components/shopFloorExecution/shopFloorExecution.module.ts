@@ -7,7 +7,6 @@ import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipSfeClockModule } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
@@ -92,7 +91,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./shopFloorExecution.component').then(m => m.SfeListModule),
+    children: []
+  }
+]),
         ShopFloorExecutionComponent
     ],
 })

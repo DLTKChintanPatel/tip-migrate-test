@@ -10,7 +10,6 @@ import { NgModule  } from "@angular/core";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { AmTypeActivationComponent } from "./amTypeActivation.component";
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
@@ -24,7 +23,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         NotificationTemplateFindFormModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./amTypeActivation.component').then(m => m., )
+  }
+]),
         AmTypeActivationComponent
     ],
 })

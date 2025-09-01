@@ -3,6 +3,7 @@ import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditIdentificationService } from "./auditIdentification.service";
@@ -242,13 +243,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
-    constructor(private auditIdentificationService: AuditIdentificationService, 
-            public auditProcessService: AuditProcessService,
-            public domain: AuditProcessDomain,
-            public amTypeDomain: AmTypeDomain,
-            public angularDataService: AngularDataService,
-            public tipSharedService: TipSharedService,
-            public notificationService: NotificationService) {
+    constructor(private auditIdentificationService: AuditIdentificationService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public amTypeDomain: AmTypeDomain, public angularDataService: AngularDataService, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
         super('auditIdentification', auditProcessService, domain, tipSharedService, notificationService);
 
         this.angularDataService = angularDataService;
@@ -1552,7 +1547,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.dataChanged = false;
         hideModal('#warnOnUnSavedData');
         if (this.goingToStateWithoutSaving) {
-            this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
+            this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
         }
     }
 
@@ -1566,10 +1561,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     if (data.message == 'AM_DOC_CAN_NOT_BE_VIEWED') {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( ()=> {
-                            this.navigationService.goToState('error', { "data": this.warningMessage });
+                            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
                         });
                     } else {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     }
                 } else {
                     this.domain.auditResults = [];
@@ -2721,7 +2716,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.dataChanged = false;
                     this.unlockAudit();
                     this.clearRecordChanged();
-                    this.navigationService.goToState('app.auditprocess.auditresult');
+                    this.router.navigate(['app.auditprocess.auditresult']);
                 }
             }
         });

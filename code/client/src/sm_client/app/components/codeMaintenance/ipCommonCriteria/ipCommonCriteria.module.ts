@@ -8,7 +8,6 @@ import { CommonModule } from '@angular/common';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { IpCommonCriteria } from "./ipCommonCriteria.component";
 import { IpCommonCriteriaQueryModule } from "./ipCommonCriteriaQuery/ipCommonCriteriaQuery.module";
 import { IpCommonCriteriaListModule } from "./ipCommonCriteriaList/ipCommonCriteriaList.module";
 import { IpCommonCriteriaDetailModule } from "./ipCommonCriteriaDetail/ipCommonCriteriaDetail.module";
@@ -26,7 +25,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         IpCommonCriteriaReviewModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ipCommonCriteria').then(m => m.IpCommonCriteriaQueryModule)
+  }
+]),
         IpCommonCriteria
     ],
 })

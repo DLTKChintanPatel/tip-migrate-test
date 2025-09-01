@@ -9,17 +9,17 @@ import BaseComponentController from '../../baseComponent.controller';
 export class DesignAuthorityCommonController extends BaseComponentController {
     domain: DesignAuthorityDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, designAuthorityDomain: DesignAuthorityDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, designAuthorityDomain: DesignAuthorityDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, designAuthorityDomain, tipSharedService);
 
         this.domain = designAuthorityDomain;
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.designauthority.designauthoritylist');
+        this.router.navigate(['app.codemaintenance.designauthority.designauthoritylist']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.designauthority.designauthorityformview');
+        this.router.navigate(['app.codemaintenance.designauthority.designauthorityformview']);
     }
 }

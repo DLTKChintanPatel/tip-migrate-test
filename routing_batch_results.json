@@ -1,0 +1,360 @@
+[
+  {
+    "processed": 50,
+    "updated": 50,
+    "skipped": 0,
+    "errors": 0,
+    "details": [
+      {
+        "file": "./code/client/src/sm_client/app/components/temperatureControlledMaterial/inventoryMaster/inventoryMaster.module.ts",
+        "component": "InventoryMasterComponent",
+        "mapping": "app.inventorymaster",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/temperatureControlledMaterial/tcmWorkOrderRelation/tcmWorkOrderRelation.module.ts",
+        "component": "TcmWorkOrderRelationComponent",
+        "mapping": "app.tcmworkorderrelation",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/temperatureControlledMaterial/imSetup/comments/comments.module.ts",
+        "component": null,
+        "mapping": "none",
+        "isModal": false,
+        "config": "RouterModule.forChild([])  // No mapping found - manual review needed..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/temperatureControlledMaterial/tcmHostInventory/tcmHostInventoryList/tcmHostInventoryList.module.ts",
+        "component": "TcmHostInventoryList",
+        "mapping": "app.tcmhostinventory.tcmhostinventorylist",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/temperatureControlledMaterial/tcmHostInventory/tcmHostInventory.module.ts",
+        "component": "TcmHostInventory",
+        "mapping": "app.tcmhostinventory",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/temperatureControlledMaterial/imProcess/materialAllocation/materialAllocation.module.ts",
+        "component": "MaterialAllocation",
+        "mapping": "app.materialallocation",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/temperatureControlledMaterial/viewTransactions/viewTransactionsList/viewTransactionsList.module.ts",
+        "component": "ViewTransactionsListComponent",
+        "mapping": "app.viewtransactions.viewtransactionslist",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOM.module.ts",
+        "component": "TraceableBOMComponent",
+        "mapping": "app.traceablebom",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOMLowerRel/traceableBOMLowerRel.module.ts",
+        "component": "TraceableBOMLowerRelComponent",
+        "mapping": "app.traceablebom.traceablebomlowerrel",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/snTestInspectionTracebleConfigMaintenance/traceableBOM/traceableBOMQuery/traceableBOMQuery.module.ts",
+        "component": "TraceableBOMQueryComponent",
+        "mapping": "app.traceablebom.traceablebomquery",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/snTestInspectionTracebleConfigMaintenance/traceableBOM/tracedableBOMUpperList/traceableBOMUpperList.module.ts",
+        "component": "TraceableBOMUpperListComponent",
+        "mapping": "app.traceablebom.traceablebomupperlist",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupUiConfig/ncTypeSetupUiConfigDiscrepancy/ncTypeSetupUiConfigDiscrepancy.module.ts",
+        "component": null,
+        "mapping": "none",
+        "isModal": false,
+        "config": "RouterModule.forChild([])  // No mapping found - manual review needed..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupValidation/ncTypeSetupValidation.module.ts",
+        "component": "NcTypeSetupValidation",
+        "mapping": "app.nctypesetup.nctypesetupvalidation",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupComments/ncTypeSetupComments.module.ts",
+        "component": "NcTypeSetupComments",
+        "mapping": "app.nctypesetup.nctypesetupcomments",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCauseCodeRelation/ncTypeSetupCauseCodeRelation.module.ts",
+        "component": "NcTypeSetupCauseCodeRelation",
+        "mapping": "app.nctypesetup.nctypesetupcausecoderelation",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCATypeRelation/ncTypeSetupCaTypeRelation.module.ts",
+        "component": "NcTypeSetupCaTypeRelation",
+        "mapping": "app.nctypesetup.nctypesetupcatyperelation",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupNcTypeList/ncTypeSetupNcTypeList.module.ts",
+        "component": "NcTypeSetupNcTypeList",
+        "mapping": "app.nctypesetup.nctypesetupnctypelist",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.module.ts",
+        "component": "NcTypeSetupDefectCodeRelation",
+        "mapping": "app.nctypesetup.nctypesetupdefectcoderelation",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupVoidRevReassign/ncTypeSetupVoidRevReassign.module.ts",
+        "component": "NcTypeSetupVoidRevReassign",
+        "mapping": "app.nctypesetup.nctypesetupvoidrevreassign",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupProcessReportTypeRelation/ncTypeSetupProcessReportTypeRelation.module.ts",
+        "component": "NcTypeSetupProcessReportTypeRelation",
+        "mapping": "app.nctypesetup.nctypesetupprocessreporttyperelation",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupActivation/ncTypeSetupActivationAutoAssign/ncTypeSetupActivationAutoAssign.module.ts",
+        "component": "NcTypeSetupActivationAutoAssign",
+        "mapping": "app.nctypesetup.nctypesetupactivation.autoassign",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupActivation/ncTypeSetupActivationGeneral/ncTypeSetupActivationGeneral.module.ts",
+        "component": "NcTypeSetupActivationGeneral",
+        "mapping": "app.nctypesetup.nctypesetupactivation.general",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupTaskPlanTemplate/ncTypeSetupTaskPlanTemplate.module.ts",
+        "component": "NcTypeSetupTaskPlanTemplate",
+        "mapping": "app.nctypesetup.nctypesetuptaskplantemplate",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncReports/ncReports.module.ts",
+        "component": null,
+        "mapping": "none",
+        "isModal": false,
+        "config": "RouterModule.forChild([])  // No mapping found - manual review needed..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncReports/ncReportsPareto/ncReportsPareto.module.ts",
+        "component": "NcReportsPareto",
+        "mapping": "app.ncreports.ncreportspareto",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncReports/ncDailyActivityLog/ncDailyActivityLog.module.ts",
+        "component": "NcDailyActivityLog",
+        "mapping": "app.ncreports.ncdailyactivitylog",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncReports/ncReportsHistory/ncReportsHistory.module.ts",
+        "component": "NcReportsHistory",
+        "mapping": "app.ncreports.ncreportshistory",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncReports/ncReportsListing/ncReportsListing.module.ts",
+        "component": "NcReportsListing",
+        "mapping": "app.ncreports.ncreportslisting",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncReports/ncReportsAging/ncReportsAging.module.ts",
+        "component": "NcReportsAging",
+        "mapping": "app.ncreports.ncreportsaging",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncReports/ncWorkOrderSpecificRouter/ncWorkOrderSpecificRouter.module.ts",
+        "component": "NcWorkOrderSpecificRouter",
+        "mapping": "app.ncreports.ncworkorderspecificrouter",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncProcessReportType/ncProcessReportTypeList/ncProcessReportTypeList.module.ts",
+        "component": "NcProcessReportTypeList",
+        "mapping": "app.ncprocessreporttype.ncprocessreporttypelist",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncProcessReportType/ncProcessReportTypeGeneral/ncProcessReportTypeGeneral.module.ts",
+        "component": "NcProcessReportTypeGeneral",
+        "mapping": "app.ncprocessreporttype.ncprocessreporttypegeneral",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelationList/programToProjectRelationList.module.ts",
+        "component": "ProgramToProjectRelationList",
+        "mapping": "app.programtoprojectrelation.programtoprojectrelationlist",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelationProjectCode/programToProjectRelationProjectCode.module.ts",
+        "component": "ProgramToProjectRelationProjectCode",
+        "mapping": "app.programtoprojectrelation.programtoprojectrelationprojectcode",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/programToProjectRelation/programToProjectRelationQuery/programToProjectRelationQuery.module.ts",
+        "component": "ProgramToProjectRelationQuery",
+        "mapping": "app.programtoprojectrelation.programtoprojectrelationquery",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelationQuery/defectToFactoryRelationQuery.module.ts",
+        "component": "DefectToFactoryRelationQuery",
+        "mapping": "app.defecttofactoryrelation.defecttofactoryrelationquery",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelationList/defectToFactoryRelationList.module.ts",
+        "component": "DefectToFactoryRelationList",
+        "mapping": "app.defecttofactoryrelation.defecttofactoryrelationlist",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/defectToFactoryRelation/defectToFactoryRelationFactoryCode/defectToFactoryRelationFactoryCode.module.ts",
+        "component": "DefectToFactoryRelationFactoryCode",
+        "mapping": "app.defecttofactoryrelation.defecttofactoryrelationfactorycode",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationList/contractToProgramRelationList.module.ts",
+        "component": "ContractToProgramRelationList",
+        "mapping": "app.contracttoprogramrelation.contracttoprogramrelationlist",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationProgramCode/contractToProgramRelationProgramCode.module.ts",
+        "component": "ContractToProgramRelationProgramCode",
+        "mapping": "app.contracttoprogramrelation.contracttoprogramrelationprogramcode",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationQuery/contractToProgramRelationQuery.module.ts",
+        "component": "ContractToProgramRelationQuery",
+        "mapping": "app.contracttoprogramrelation.contracttoprogramrelationquery",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelationList/locationToWorkCenterRelationList.module.ts",
+        "component": "LocationToWorkCenterRelationListComponent",
+        "mapping": "app.locationtoworkCenterrelation.locationtoworkCenterrelationlist",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelation.module.ts",
+        "component": "LocationToWorkCenterRelationComponent",
+        "mapping": "app.locationtoworkCenterrelation",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelationResult/locationToWorkCenterRelationResult.module.ts",
+        "component": "LocationToWorkCenterRelationResultComponent",
+        "mapping": "app.locationtoworkCenterrelation.locationtoworkCenterrelationresult",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/locationToWorkCenterRelation/locationToWorkCenterRelationQuery/locationToWorkCenterRelationQuery.module.ts",
+        "component": "LocationToWorkCenterRelationQueryComponent",
+        "mapping": "app.locationtoworkCenterrelation.locationtoworkCenterrelationquery",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelationQuery/projectToProgramRelationQuery.module.ts",
+        "component": "ProjectToProgramRelationQuery",
+        "mapping": "app.projecttoprogramrelation.projecttoprogramrelationquery",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelationList/projectToProgramRelationList.module.ts",
+        "component": "ProjectToProgramRelationList",
+        "mapping": "app.projecttoprogramrelation.projecttoprogramrelationlist",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/projectToProgramRelation/projectToProgramRelationProgramCode/projectToProgramRelationProgramCode.module.ts",
+        "component": "ProjectToProgramRelationProgramCode",
+        "mapping": "app.projecttoprogramrelation.projecttoprogramrelationprogramcode",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelationQuery/factoryToDefectRelationQuery.module.ts",
+        "component": "FactoryToDefectRelationQuery",
+        "mapping": "app.factorytodefectrelation.factorytodefectrelationquery",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      },
+      {
+        "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/factoryToDefectRelation/factoryToDefectRelationList/factoryToDefectRelationList.module.ts",
+        "component": "FactoryToDefectRelationList",
+        "mapping": "app.factorytodefectrelation.factorytodefectrelationlist",
+        "isModal": false,
+        "config": "RouterModule.forChild([..."
+      }
+    ]
+  }
+]

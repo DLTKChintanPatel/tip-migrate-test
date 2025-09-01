@@ -16,8 +16,6 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CaLoginIdRelationComponent  } from './caLoginIdRelation.component';
-
 @NgModule({
     imports: [
         CommonModule,
@@ -28,7 +26,12 @@ import { CaLoginIdRelationComponent  } from './caLoginIdRelation.component';
         LoginIdFindFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caLoginIdRelation.component').then(m => m., )
+  }
+]),
         CaLoginIdRelationComponent
     ],
 })

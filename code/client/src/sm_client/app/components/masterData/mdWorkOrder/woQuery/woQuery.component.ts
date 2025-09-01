@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { QueryType, MdWorkOrderDomain } from "../mdWorkOrder.domain";
@@ -99,7 +100,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(public woQueryService: WOQueryService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+    constructor(public woQueryService: WOQueryService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, private router: Router) {
         super('workOrderQuery', domain, tipSharedService);
         
     }
@@ -268,7 +269,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.domain.selectedListRow = {};
         let params: WorkOrderQueryRequestDTO = this.setBaseParams();
         this.domain.query = params;
-        this.navigationService.goToState('app.masterdata.mdworkorder.wolist');
+        this.router.navigate(['app.masterdata.mdworkorder.wolist']);
         this.domain.initGridStateInfo();
         this.domain.gridStateInfo.listQueryInitiated = true;
     

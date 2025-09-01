@@ -11,7 +11,7 @@ import BaseComponentController from '../../baseComponent.controller';
 export class DefectLocationCommonController extends BaseComponentController {
     domain: DefectLocationDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, defectLocationDomain: DefectLocationDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, defectLocationDomain: DefectLocationDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, defectLocationDomain, tipSharedService);
 
         this.domain = defectLocationDomain;
@@ -34,14 +34,14 @@ export class DefectLocationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.defectlocation.defectlocationlist');
+        this.router.navigate(['app.codemaintenance.defectlocation.defectlocationlist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.defectlocation.defectlocationquery');
+        this.router.navigate(['app.codemaintenance.defectlocation.defectlocationquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.defectlocation.defectlocationformview');
+        this.router.navigate(['app.codemaintenance.defectlocation.defectlocationformview']);
     }
 }

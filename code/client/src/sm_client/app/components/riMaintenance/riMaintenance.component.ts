@@ -256,9 +256,9 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.riMaintenanceService.getSIConfig(params)
             .subscribe(result => {
                 if (result.message) {
-                    this.navigationService.goToState('error', {
+                    this.router.navigate(['error'], { queryParams: {
                         "data": result.message
-                    });
+                    } });
                 } else {
                     this.domain.setRiSetup(result.riSetup);
                 }
@@ -275,9 +275,9 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', {
+                    this.router.navigate(['error'], { queryParams: {
                         "data": data.message
-                    });
+                    } });
                 } else {
                     this.domain.setRiPwAdmin(data.riPwAdmin);
                     this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
@@ -354,7 +354,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                 "createNewRecord": true,
                 "createInspOrigin": this.createInspOrigin
             };
-            this.navigationService.goToState('app.rimaintenance.rimaintenanceidentification', params, { "reload": 'app.rimaintenance.rimaintenanceidentification' });
+            this.router.navigate(['app.rimaintenance.rimaintenanceidentification'], { queryParams: params, { "reload": 'app.rimaintenance.rimaintenanceidentification' } });
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
@@ -370,7 +370,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.findFormLoaded.tipsourcecreate = false;
         this.domain.currentSelectedRI = { "risn": data.risn };
         this.initializeRiRecord().then(() => {
-            this.navigationService.goToState('app.rimaintenance.rimaintenanceidentification', {});
+            this.router.navigate(['app.rimaintenance.rimaintenanceidentification']);
         });
     }
 

@@ -9,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { BusinessUnitSrMonthlyResultModule } from "./businessUnitSrMonthlyResult/businessUnitSrMonthlyResult.module";
 import { BusinessUnitAutoSamplingModule } from "./businessUnitAutoSampling/businessUnitAutoSampling.module";
 import { BusinessUnitCronSchedularComponent } from "./businessUnitCronSchedular.component";
 // MIGRATION: State files will be converted to Angular Router routes
@@ -35,7 +34,12 @@ import { BusinessUnitEmailIntegrationModule } from './businessUnitEmailIntegrati
         BusinessUnitEmailIntegrationModule,
         BusinessUnitLetterDistributionModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./businessUnitSrMonthlyResultModule').then(m => m.BusinessUnitAutoSamplingModule)
+  }
+])
         // BusinessUnitCronSchedularComponent removed - standalone components don't need wrapper modules
     ],
 })

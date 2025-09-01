@@ -18,8 +18,7 @@ export class CmProcessReportTypeCommonController extends BaseComponentController
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, cmProcessReportTypeDomain: CmProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(name, angularDataService: AngularDataService, cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, cmProcessReportTypeDomain, tipSharedService);
 
         this.domain = cmProcessReportTypeDomain;
@@ -47,19 +46,19 @@ export class CmProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.cmprocessreporttype.cmprocessreporttypelist');
+        this.router.navigate(['app.cmprocessreporttype.cmprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.navigationService.goToState('app.cmprocessreporttype.cmprocessreporttypegeneral');
+        this.router.navigate(['app.cmprocessreporttype.cmprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.navigationService.goToState('app.cmprocessreporttype.cmprocessreporttypeintroduction');
+        this.router.navigate(['app.cmprocessreporttype.cmprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.navigationService.goToState('app.cmprocessreporttype.cmprocessreporttypebodyandclosing');
+        this.router.navigate(['app.cmprocessreporttype.cmprocessreporttypebodyandclosing']);
     }
 
     loadCmProcessReportTypeMemoText(memoType, mtsn) {

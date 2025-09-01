@@ -22,6 +22,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'ac-work-day',
@@ -58,9 +59,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     fri: boolean = false;
     sat: boolean = false;
 
-    constructor(acWorkDayService: AcWorkDayService, angularDataService: AngularDataService,
-        acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(acWorkDayService: AcWorkDayService, angularDataService: AngularDataService, acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("acWorkDay", angularDataService, navigationService, acWorkDayDomain, tipSharedService);
 
         this.domain = acWorkDayDomain;
@@ -253,7 +252,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);
             this.domain.setCurrentSelectedRecord(null);
-            this.navigationService.goToState("app.accesscontrol.acworkday.acworkdaylist");
+            this.router.navigate(['app.accesscontrol.acworkday.acworkdaylist']);
         } else if (this.domain.getCurrentRecordIndex() == this.domain.getCurrentGridResults().length) {
             this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
         }

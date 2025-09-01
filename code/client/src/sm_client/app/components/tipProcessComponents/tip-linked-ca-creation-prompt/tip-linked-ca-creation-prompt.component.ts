@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -143,7 +144,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	parentModule: string | undefined;
 
-	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private navigationService: NavigationService, private stateInfoService: StateInfoService) {
+	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private navigationService: NavigationService, private stateInfoService: StateInfoService, private router: Router) {
   	}
 
 	ngOnInit(): void {
@@ -522,9 +523,8 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"letterFieldName": this.params.letterFieldName,
 			"parentRecord":    this.params.parentRecord
 		};
-		this.navigationService.goToState('app.correctiveaction.caidentification', 
-			{ 	"caType": caType, 
-				"caReturnState": this.stateInfoService.getCurrentState(), 
+		this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: { 	"caType": caType, 
+				"caReturnState": this.stateInfoService.getCurrentState( }), 
 				"fromModule": this.parentModule, 
 				"caDataInfo": caDataInfo, 
 				"isCreateFromOtherMod": true, 

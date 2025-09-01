@@ -14,7 +14,6 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
-import { NcListComponent } from "./ncList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -37,11 +36,12 @@ import { TipConditionFormatModule } from 'src/sm_client/app/components/tipBasicC
         CopyMultiNcFormModule,
         TipConditionFormatModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        NcListComponent
-    ],
-    exports: [
-        NcListComponent
-    ],
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ncList.component').then(m => m.NcListComponent)
+  }
+])],
+    exports: [],
 })
 export class NcListModule {}

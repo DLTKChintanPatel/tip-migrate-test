@@ -2,6 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
@@ -95,8 +96,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     @ViewChild("specInstDisplayForSfeInt") specInstDisplayComponent: SpecInstComponent;
 
-    constructor(public sfeInstructionsService: SfeInstructionsService, public domain: ShopFloorExecutionDomain, public shopFloorExecutionService: ShopFloorExecutionService,
-        public tipSharedService: TipSharedService) {
+    constructor(public sfeInstructionsService: SfeInstructionsService, public domain: ShopFloorExecutionDomain, public shopFloorExecutionService: ShopFloorExecutionService, public tipSharedService: TipSharedService, private router: Router) {
             super("sfeInstructions", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
     }
 
@@ -263,7 +263,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             this.sfeInstructionsService.getSFEInstructionData( request )
                 .subscribe( data => {
                     if ( data.message && data.messageType == 'ERROR' ) {
-                        // this.navigationService.goToState( 'error', { "data": data.message } );
+                        // this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                     }
                     this.instructionData = data;
                     if (this.instructionData.instructionData.length > 1) {

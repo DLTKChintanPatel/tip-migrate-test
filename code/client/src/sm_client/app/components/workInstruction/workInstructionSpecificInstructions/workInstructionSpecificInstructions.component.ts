@@ -74,8 +74,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         this.routeCodeFindForm.componentSetter(element);
     }
 
-    constructor ( public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService,
-        private elementRef: ElementRef) {
+    constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private elementRef: ElementRef, private router: Router) {
         super( 'workInstructionSpecificinstructions', domain, tipSharedService);
     }
 
@@ -107,7 +106,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     navToSpecificInstructions() {
-        this.tipSharedService.navigationService.goToState(this.detailsState);
+        this.router.navigate([this.navigationService.getRouteForState(this.detailsState)]);
     }
 
     //navigation
@@ -192,7 +191,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             this.domain.workInstructions.recordEdited = false;
             this.domain.workInstructions.textEdited = false;
             this.displaySpecInstDetail = false;
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.navigationService.getCurrentState().name, {}, { "reload": this.tipSharedService.navigationService.getCurrentState().name });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState()]).name, {}, { "reload": this.tipSharedService.navigationService.getCurrentState().name });
         });
     }
 

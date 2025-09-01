@@ -35,7 +35,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     angularDataService: AngularDataService;
     navigationService: NavigationService;
 
-    constructor(acSecurityGroupService : AcSecurityGroupService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(acSecurityGroupService : AcSecurityGroupService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private router: Router){
         super("acSecurityGroup", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupService = acSecurityGroupService;
@@ -389,11 +389,11 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview');
+        this.router.navigate(['app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.accesscontrol.acsecuritygroup.acsecuritygroupquery');
+        this.router.navigate(['app.accesscontrol.acsecuritygroup.acsecuritygroupquery']);
     }
 
     isLanguageEdited() {

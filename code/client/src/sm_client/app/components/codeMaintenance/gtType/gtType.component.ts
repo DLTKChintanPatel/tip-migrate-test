@@ -35,7 +35,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     useHistory: boolean;
 
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService) {
+    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService, private router: Router) {
         super("gtType", domain, tipSharedService, gtTypeService);
 
         this.angularDataService = tipSharedService.angularDataService;
@@ -234,7 +234,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.navigationService.goToState('app.gttype.gttypeactivation', { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' });
+        this.router.navigate(['app.gttype.gttypeactivation'], { queryParams: { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' } });
     }
 
     isDeleteDisable(){

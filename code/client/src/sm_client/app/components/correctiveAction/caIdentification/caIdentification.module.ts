@@ -8,7 +8,6 @@ import { FormsModule } from "@angular/forms";
 // 
 import { RouterModule } from "@angular/router";
 
-import { CaIdentificationComponent } from "./caIdentification.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
@@ -80,11 +79,15 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         ChangeManagementFindFormModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caIdentification.component').then(m => m., )
+  }
+]),
         CaIdentificationComponent
     ],
     exports: [
-        CaIdentificationComponent
-    ],
+        ],
 })
 export class CaIdentificationModule { }

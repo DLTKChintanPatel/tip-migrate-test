@@ -8,7 +8,6 @@ import { FormsModule } from "@angular/forms";
 // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { ChVoidRevisionReassignmentComponent } from "./chVoidRevisionReassignment.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -19,7 +18,12 @@ import { ChVoidRevisionReassignmentComponent } from "./chVoidRevisionReassignmen
         FormsModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./chVoidRevisionReassignment.component').then(m => m., )
+  }
+]),
         ChVoidRevisionReassignmentComponent
     ],
 })

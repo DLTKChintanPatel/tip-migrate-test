@@ -14,7 +14,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
-import { RskClosureComponent } from "./rskClosure.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -31,7 +30,12 @@ import { RskClosureComponent } from "./rskClosure.component";
         TipZoomMemoFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./rskClosure.component').then(m => m., )
+  }
+]),
         RskClosureComponent
     ],
     exports: [],

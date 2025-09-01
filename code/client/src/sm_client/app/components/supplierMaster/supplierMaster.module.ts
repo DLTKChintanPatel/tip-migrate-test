@@ -13,7 +13,6 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
-import { SmAddressModule } from "./smAddress/smAddress.module";
 import { SmCurrentRatingModule } from "./smCurrentRating/smCurrentRating.module";
 import { SmAssociatedDocumentsModule } from "./smAssociatedDocuments/smAssociatedDocuments.module";
 import { SmAssociatedSubtiersModule } from "./smAssociatedSubtiers/smAssociatedSubtiers.module";
@@ -64,7 +63,12 @@ import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/Suppl
         SmRatingHistoryModule,
         SupplierMasterAuditTrailModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./smAddressModule').then(m => m.SmCurrentRatingModule)
+  }
+]),
         SupplierMasterComponent
     ],
 })

@@ -7,7 +7,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { CaReports }  from './caReports.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -37,7 +36,13 @@ import { CaReportsListingModule } from "./caReportsListing/caReportsListing.modu
         CaResponsePendingModule,
         // CaReportsParetoModule removed - was an empty class, not a real NgModule
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caReports').then(m => m.CaReportsActionPendingModule),
+    children: []
+  }
+]),
         CaReports
     ],
 })

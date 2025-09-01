@@ -8,7 +8,6 @@ import { NgModule  } from "@angular/core";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { Criteria } from './criteria.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
@@ -22,7 +21,12 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
         TipAttributeDirectivesModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./criteria').then(m => m., )
+  }
+]),
         Criteria
     ],
 })

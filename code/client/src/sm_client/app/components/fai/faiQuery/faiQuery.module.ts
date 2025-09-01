@@ -12,7 +12,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { FaiQueryComponent } from "./faiQuery.component";
 import { FormsModule } from "@angular/forms";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -34,7 +33,12 @@ import { FactoryFindFormModule } from 'src/sm_client/app/components/common/findF
         OperationFindFormModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./faiQuery.component').then(m => m., )
+  }
+]),
         FaiQueryComponent
     ],
 })

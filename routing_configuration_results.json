@@ -1,0 +1,153 @@
+{
+  "total": 817,
+  "processed": 817,
+  "updated": 817,
+  "skipped": 0,
+  "errors": 0,
+  "routable": 0,
+  "abstract": 0,
+  "modal": 81,
+  "unmatched": 736,
+  "details": [
+    {
+      "file": "./code/client/src/sm_client/app/components/temperatureControlledMaterial/imSetup/comments/comments.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupUiConfig/ncTypeSetupUiConfigDiscrepancy/ncTypeSetupUiConfigDiscrepancy.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncReports/ncReports.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/dayOfWeek/dayOfWeek.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/nonconformance/ncList/ncList.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/nonconformance/ncDiscrepancy/ncDiscrepancy.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/nonconformance/ncDisposition/ncDisposition.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/nonconformance/ncApprovals/ncApprovals.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/nonconformance/ncClosure/ncClosure.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/nonconformance/ncTaskPlan/ncTaskPlan.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/nonconformance/ncActionHistory/ncActionHistory.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/partGroupToCommonRelation/partGroupToCommonList/partGroupToCommonList.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/partGroupToCommonRelation/partGroupToCommonQuery/partGroupToCommonQuery.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/partGroupToCommonRelation/partGroupToCommonCriteria/partGroupToCommonCriteria.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelType/tmPersonnelType.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/trainingManagement/tmAdministration/tmCodeMaintenance/tmJobType/tmJobType.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/trainingManagement/tmAdministration/tmCodeMaintenance/tmPersonnelClass/tmPersonnelClass.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/trainingManagement/tmAdministration/tmSetup/tmSetupList/tmSetupList.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    },
+    {
+      "file": "./code/client/src/sm_client/app/components/trainingManagement/tmAdministration/tmSetup/tmSetup.module.ts",
+      "component": null,
+      "mapping": "none",
+      "category": "unmatched",
+      "success": true
+    }
+  ]
+}

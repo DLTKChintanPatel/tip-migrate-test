@@ -12,7 +12,6 @@ import { OperationFindFormModule } from "src/sm_client/app/components/common/fin
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { SnParamsOperationRoutes } from './snParamsOperationRoutes.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
@@ -23,7 +22,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         OperationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./snParamsOperationRoutes').then(m => m., )
+  }
+]),
         SnParamsOperationRoutes
     ],
 })

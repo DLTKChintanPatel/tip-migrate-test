@@ -8,7 +8,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { SnParamsComments } from "./snParamsComments.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -21,7 +20,12 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./snParamsComments').then(m => m., )
+  }
+]),
         SnParamsComments
     ],
 })

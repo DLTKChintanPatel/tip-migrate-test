@@ -37,7 +37,12 @@ import {SfeTcManageIndentureTiModule} from './sfeTcManageIndentureTi/sfeTcManage
         SfeTcManageIndentureRoutingModule,
         SfeTcManageIndentureTiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([
+  {
+    path: '',
+    component: SfeTcManageIndentureConfigModule
+  }
+])
     ]
 })
 export class SfeTcManageIndentureModule {}

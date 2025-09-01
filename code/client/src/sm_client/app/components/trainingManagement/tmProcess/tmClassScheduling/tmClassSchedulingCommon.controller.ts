@@ -21,7 +21,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     prevClassPurposeAttachGrp: number;
     prevInstructorAttachGrp: number;
 
-    constructor(public name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService,  public tipSharedService: TipSharedService) {
+    constructor(public name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService, public tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
     }
@@ -44,15 +44,15 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     }
 
     navToListTab(): void {
-        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmclassscheduling.classschedulinglist');
+        this.router.navigate(['app.trainingmanagement.tmclassscheduling.classschedulinglist']);
     }
 
     navToQueryTab(): void {
-        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmclassscheduling.classschedulinglist');
+        this.router.navigate(['app.trainingmanagement.tmclassscheduling.classschedulinglist']);
     }
 
     navToFormViewTab(): void {
-        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmclassscheduling.tmclass');
+        this.router.navigate(['app.trainingmanagement.tmclassscheduling.tmclass']);
     }
 
     setRecord(record: TmTrainingClassRecord): void {

@@ -10,7 +10,7 @@ export class ApprRejectCommonController extends BaseComponentController {
 
     domain: ApprRejectDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, apprRejectDomain: ApprRejectDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, apprRejectDomain: ApprRejectDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, apprRejectDomain, tipSharedService);
         this.domain = apprRejectDomain;
     }
@@ -67,15 +67,15 @@ export class ApprRejectCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.apprreject.apprrejectlist');
+        this.router.navigate(['app.codemaintenance.apprreject.apprrejectlist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.apprreject.apprrejectquery');
+        this.router.navigate(['app.codemaintenance.apprreject.apprrejectquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.apprreject.apprrejectformview');
+        this.router.navigate(['app.codemaintenance.apprreject.apprrejectformview']);
     }
 
 }

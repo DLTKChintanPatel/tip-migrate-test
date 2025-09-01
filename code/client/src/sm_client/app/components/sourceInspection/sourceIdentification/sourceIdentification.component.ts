@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -68,7 +69,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(public sourceIdentificationService: SourceIdentificationService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
+    constructor(public sourceIdentificationService: SourceIdentificationService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService, private router: Router)  {
         super("sourceInspection", sourceInspectionService, domain, tipSharedService);
     }
 
@@ -77,7 +78,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, 'SI_RECORD_CHANGED', () => {
-            this.tipSharedService.navigationService.goToState( this.stateName, {}, { "reload": this.stateName } );
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
             this.activate();
         } );
     }
@@ -418,7 +419,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received Selected Row Data: ', data );
                 if ( data.message ) {
-                    this.tipSharedService.navigationService.goToState( 'error', { "data": data.message } );
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     this.domain.setDomainData( data );
                     this.siResultData = data;

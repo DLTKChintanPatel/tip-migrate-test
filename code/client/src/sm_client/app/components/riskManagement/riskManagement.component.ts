@@ -107,8 +107,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     @ViewChild(RskSubscriptionComponent) set cmSubscriptionComponentInit(element: RskSubscriptionComponent) {
         this.rskSubscriptionComponent.componentSetter(element);
     }
-    constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
+    constructor(public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public riskManagementService: RiskManagementService, private router: Router) {
             super('riskmanagement', domain, tipSharedService, notificationService, riskManagementService);
             this.domain.setUserData(this.userData);
             this.thisContext = this;
@@ -357,7 +356,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentRskRecordIndex]);
                 } else {
                     this.domain.currentRskRecordIndex = 0;
-                    this.navigationService.goToState("app.riskmanagement.rsklist");
+                    this.router.navigate(['app.riskmanagement.rsklist']);
                 }
             }
         });
@@ -376,7 +375,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setRskDataInScreen(this.getEmptyRskData());
-                this.navigationService.goToState('app.riskmanagement.rsklist');
+                this.router.navigate(['app.riskmanagement.rsklist']);
             }
         });
     }

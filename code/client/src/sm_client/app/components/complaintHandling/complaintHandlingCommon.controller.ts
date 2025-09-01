@@ -94,8 +94,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     fiveWhyPopUpTitle: string;
     recordLockIsProcessing: boolean = false;
 
-    constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
-        public complainthandlingservice: ComplaintHandlingService, public chTypeDomain: ChTypeDomain) {
+    constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public complainthandlingservice: ComplaintHandlingService, public chTypeDomain: ChTypeDomain, private router: Router) {
             super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
             this.stateInfoService = tipSharedService.stateInfoService;
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -704,9 +703,9 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             pagePath = 'app.shopfloorexecution.sfecomplainthandling.sfe' + pageName;
         }
         if (reloadPage) {
-            this.tipSharedService.navigationService.goToState(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params }).then(() => window.location.reload());
         } else {
-            this.tipSharedService.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
 
@@ -792,7 +791,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(params: any, reload?: boolean): void {
-        // this.navigationService.goToState('app.complainthandling.chidentification', params);
+        // this.router.navigate(['app.complainthandling.chidentification'], { queryParams: params });
         this.navigateToPage('chidentification', params, reload);
     }
 

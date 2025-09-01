@@ -28,8 +28,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 	isCritCreated: boolean;
 	displayToleranceWarning: boolean;
 	
-    constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
-		public riCommonCriteriaService: RiCommonCriteriaService) {
+    constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService, private router: Router) {
 		super("riCommonCriteria", domain, tipSharedService, riCommonCriteriaService);
     }
 	ngOnInit(): void {
@@ -152,7 +151,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
         this.domain.selectedListRow = {};
         this.domain.recordCreationInProcess = true;
         this.domain.isReactivatingRecord = false;
-        this.navigationService.goToState("app.ricommoncriteria.ricommoncriteriadetail", {}, { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' });
+        this.router.navigate(['app.ricommoncriteria.ricommoncriteriadetail'], { queryParams: {}, { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' } });
     }
 
     deleteWarning(): void {

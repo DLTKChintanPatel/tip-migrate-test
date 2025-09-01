@@ -2,6 +2,7 @@
 import { AfterViewInit, Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RevisionHistoryService } from './revisionHistory.service';
@@ -41,9 +42,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
     @ViewChild(GridComponent) dataGrid: GridComponent;
     receivingInspectionRowData: RiSetupHistDTO;
 
-    constructor(revisionHistoryService: RevisionHistoryService,
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
+    constructor(revisionHistoryService: RevisionHistoryService, riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService, riParametersService: RiParametersService, private router: Router) {
         super("revisionHistory", riParametersService, riParametersDomain, tipSharedService);
 
         this.revisionHistoryService = revisionHistoryService;
@@ -144,7 +143,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.riparameters.activation');
+                    this.router.navigate(['app.riparameters.activation']);
                 } else {
                     if (this.domain.currentSelectedRevision.risetupSn != e.data.risetupSn) {
                         this.domain.currentSelectedRevision = e.data;

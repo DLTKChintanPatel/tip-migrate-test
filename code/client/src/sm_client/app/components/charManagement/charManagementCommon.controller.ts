@@ -38,7 +38,7 @@ export class CharManagementCommonController extends BaseComponentController {
     stateParams: any;
     activeBubbleColor: string;
 
-    constructor(name: string,charManagementService: CharManagementService, navigationService : NavigationService, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, charManagementService: CharManagementService, navigationService : NavigationService, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, navigationService, null, tipSharedService);
         this.charManagementService = charManagementService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -179,16 +179,16 @@ export class CharManagementCommonController extends BaseComponentController {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.navigationService.goToState('app.charmanagement.charmanagementformview');
+            this.router.navigate(['app.charmanagement.charmanagementformview']);
         }
     }
 
     navigateToList () : void {
-        this.navigationService.goToState('app.charmanagement.charmanagementlist');
+        this.router.navigate(['app.charmanagement.charmanagementlist']);
     }
 
     navigateToQuery () : void {
-        this.navigationService.goToState('app.charmanagement.charmanagementquery');
+        this.router.navigate(['app.charmanagement.charmanagementquery']);
     }
 
     allowPrev() {

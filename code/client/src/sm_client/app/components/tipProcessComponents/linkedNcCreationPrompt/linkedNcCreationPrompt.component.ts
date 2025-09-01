@@ -1,6 +1,7 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import {TipGridColumn, TipGridConfig} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -187,7 +188,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     @ViewChild('letterDataGrid') letterDataGrid: GridComponent;
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
 
-	constructor(tipSharedService: TipSharedService) {
+	constructor(tipSharedService: TipSharedService, private router: Router) {
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -655,36 +656,31 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         if (this.parentModule == 'RI') {
             //For RI
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "RI", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
             //For GT REPAIR
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "GT_REPAIR", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_PROCESS") {
             //For GT REPAIR
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "GT_PROCESS", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'DM') {
             //For DM
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "DM", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncType": ncType });
             }, 0);
         } else if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             //For SN
             setTimeout(() => {
-                this.goToState('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.currentStateName, "fromModule": "SN", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncType": ncType });
             }, 0);
         } else  if (this.parentModule == 'CH') {
-            this.goToState('app.nonconformance.ncidentification', { 
-                ncType: ncType, 
-                stateToReturn: this.currentStateName, 
-                fromModule: "CH", 
-                ncDataInfo: ncDataInfo, 
-                isCreateFromOtherMod: true  
-            });
+            this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { 
+                ncType: ncType });
         } else {
             //TODO - Need to handle other module similar to RI
             this.angularDataService.saveNcIdentification(ncRecordParams).pipe(map(response => response.body)).subscribe(data => {
@@ -907,7 +903,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     goToState(url: string, params) : void {
         if (url) {
-            this.navigationService.goToState(url, params);
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: params });
         }
     }
 

@@ -10,7 +10,6 @@ import { FormsModule } from "@angular/forms";
 // // 
 import { RouterModule } from "@angular/router";
 import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
-import { DmTypeEscalation } from "./dmTypeEscalation.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -24,7 +23,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         NotificationTemplateFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./dmTypeEscalation').then(m => m., )
+  }
+]),
         DmTypeEscalation
     ],
 })

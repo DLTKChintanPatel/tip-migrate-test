@@ -13,7 +13,7 @@ export class DefectCodeCommonController extends BaseComponentController {
     domain: DefectCodeDomain;
     navigationService: NavigationService;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, defectCodeDomain: DefectCodeDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, defectCodeDomain: DefectCodeDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, defectCodeDomain, tipSharedService);
 
         this.domain = defectCodeDomain;
@@ -37,15 +37,15 @@ export class DefectCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.defectcode.defectcodelist');
+        this.router.navigate(['app.codemaintenance.defectcode.defectcodelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.defectcode.defectcodequery');
+        this.router.navigate(['app.codemaintenance.defectcode.defectcodequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.defectcode.defectcodeformview');
+        this.router.navigate(['app.codemaintenance.defectcode.defectcodeformview']);
     }
 
     setAccess() {

@@ -7,7 +7,6 @@ import { NgModule } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { TmJobTypeQueryModule } from './tmJobTypeQuery/tmJobTypeQuery.module';
 import { TmJobTypeListModule } from './tmJobTypeList/tmJobTypeList.module';
 import { TmJobTypeFormViewModule } from './tmJobTypeFormView/tmJobTypeFormView.module';
 import { TmJobType }  from './tmJobType.component';
@@ -18,7 +17,12 @@ import { TmJobType }  from './tmJobType.component';
     imports: [
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./tmJobTypeQueryModule').then(m => m.TmJobTypeListModule)
+  }
+]),
         TmJobTypeQueryModule,
         TmJobTypeListModule,
         TmJobTypeFormViewModule,

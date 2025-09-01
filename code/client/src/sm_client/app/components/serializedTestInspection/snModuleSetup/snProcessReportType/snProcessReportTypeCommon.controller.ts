@@ -18,8 +18,7 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, snProcessReportTypeDomain: SnProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(name, angularDataService: AngularDataService, snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, snProcessReportTypeDomain, tipSharedService);
 
         this.domain = snProcessReportTypeDomain;
@@ -47,15 +46,15 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.snprocreporttype.snprocreporttypelist');
+        this.router.navigate(['app.snprocreporttype.snprocreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.navigationService.goToState('app.snprocreporttype.snprocreporttypegeneral');
+        this.router.navigate(['app.snprocreporttype.snprocreporttypegeneral']);
     }
 
     navToBodyAndClosingTab() {
-        this.navigationService.goToState('app.snprocreporttype.snprocreporttypebody');
+        this.router.navigate(['app.snprocreporttype.snprocreporttypebody']);
     }
 
     loadSnProcessReportTypeMemoText(memoType, mtsn) {
