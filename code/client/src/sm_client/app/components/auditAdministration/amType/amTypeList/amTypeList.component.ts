@@ -161,7 +161,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]))
+                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]);
                 } else {
                     this.domain.currentRecordIndex = this.domain.amTypeGridResults.indexOf(e.data);
                     this.setRecord(e.data);
