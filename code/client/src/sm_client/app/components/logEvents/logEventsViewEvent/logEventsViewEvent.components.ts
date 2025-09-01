@@ -1,4 +1,3 @@
-// LINT_TAG E97E07D7DC3853843E7ED05C2B65112759FE82AEFF87BED7004BCE082590DD9C
 'use strict';
 
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -15,7 +14,6 @@ import {TipQaUiElement, TipQaUiElementId} from "src/sm_client/app/components/tip
 import { LogEventsDomain } from "../logEvents.domain";
 import { LogEventsViewEventService } from "./logEventsViewEvent.service";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { SerialAssignFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
 import {

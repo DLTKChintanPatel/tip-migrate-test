@@ -1,4 +1,3 @@
-// LINT_TAG 11935ED7D5A23A74AE56602660EBB6E8D5A0D2B75529F6D12660535CEE9BA6E5
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';

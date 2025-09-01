@@ -1,9 +1,7 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { NavigationService } from '../../services/navigation.service';
 import {DocumentViewerService} from './documentViewer.service';
 import {DocumentViewerDomain} from './documentViewer.domain';

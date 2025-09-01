@@ -5,7 +5,6 @@ import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

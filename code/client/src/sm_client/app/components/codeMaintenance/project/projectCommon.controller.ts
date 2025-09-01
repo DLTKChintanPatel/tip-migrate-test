@@ -8,7 +8,6 @@ import {ProjectDomain} from './Project.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-// TODO: Fix hlog import - import $log from "hlog";
 
 export class ProjectCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

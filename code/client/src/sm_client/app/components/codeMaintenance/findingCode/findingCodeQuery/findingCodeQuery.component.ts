@@ -1,4 +1,3 @@
-// LINT_TAG 405C2250167D7BC74ED7731E632558ABADA66AD416D7A61F46699253DBC8D916
 'use strict';
 import { FindingCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model';
 import { FindingCodeQueryService } from './findingCodeQuery.service';
@@ -16,7 +15,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { FindingCodeDomain } from '../findingCode.domain';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-// TODO: Fix hlog import - import $log from "hlog"; 
 
 @Component({
 	selector: 'finding-code-query',

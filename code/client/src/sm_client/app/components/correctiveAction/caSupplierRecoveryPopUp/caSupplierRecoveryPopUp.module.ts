@@ -9,5 +9,3 @@ import { CaSupplierRecoveryPopUpComponent } from "./caSupplierRecoveryPopUp.comp
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
-
-

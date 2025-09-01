@@ -1,8 +1,5 @@
-// LINT_TAG 9976562869D6C7B7C7058B171FB239376BE2262FE56149D560DE3656F4E9EC41
 'use strict';
-// // TODO: Fix hlog import - import $log from "hlog";
-// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+// import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';

@@ -1,4 +1,3 @@
-// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -18,7 +17,6 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';

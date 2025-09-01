@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Injectable } from '@angular/core';
 import { isNullOrUndefined, isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';

@@ -4,7 +4,6 @@ import { ExportLicenseFormViewService } from './exportLicenseFormView.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { StateTransitionInfo } from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';

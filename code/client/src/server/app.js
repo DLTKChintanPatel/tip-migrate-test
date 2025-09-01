@@ -11,7 +11,6 @@ var four0four = require('./utils/404')();
 
 var environment = process.env.NODE_ENV;
 
-
 app.use(favicon(__dirname + '/favicon.ico'));
 app.use(bodyParser.urlencoded({extended: true}));
 app.use(bodyParser.json());

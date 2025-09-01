@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

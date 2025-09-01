@@ -1,4 +1,3 @@
-// LINT_TAG 88A8292D9DCA1D822206E56BF2AC561C650AE41F62502813034F27DB55EEB5DD
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
@@ -11,7 +10,6 @@ import { SpecificInstructionApprovalsService } from './specificInstructionApprov
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { SpecificInstructionListService } from '../specificInstructionList/specificInstructionList.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';
 @Component({

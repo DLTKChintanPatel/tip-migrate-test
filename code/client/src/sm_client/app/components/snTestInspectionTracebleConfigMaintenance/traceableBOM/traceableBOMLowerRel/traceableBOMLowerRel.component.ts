@@ -8,7 +8,6 @@ import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
 import { TraceableBOMLowerRelService } from "./traceableBOMLowerRel.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import DataSource from "devextreme/data/data_source";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { getAllSortOptions, GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";

@@ -1,7 +1,5 @@
-// LINT_TAG 27607C7358757E7232398A77E740664DE70F7C892E2DB4E3DDECA56E56875BD0
 'use strict';
 import { Injectable } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model';

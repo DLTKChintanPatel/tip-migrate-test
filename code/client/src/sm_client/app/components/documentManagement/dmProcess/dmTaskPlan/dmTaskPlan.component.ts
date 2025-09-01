@@ -20,7 +20,6 @@ import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model
 import { GTaskCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model';
 import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-// TODO: Fix hlog import - import $log from "hlog";
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import * as lodash from 'lodash';
 import { ColumnEditCellTemplateData, SelectionChangedEvent } from 'devextreme/ui/data_grid';

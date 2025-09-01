@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG AB51A8D8DB2EE881FBE56BC6A06841FB293BB3933E90D39081887C70B901F5A5
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';

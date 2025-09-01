@@ -1,11 +1,9 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CharManagementFormViewService } from './charManagementFormView.service';
 import { CharManagementDomain } from '../charManagement.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
 import { CharManagementCommonController } from '../charManagementCommon.controller';

@@ -14,7 +14,6 @@ import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasic
 import * as lodash from 'lodash';
 import { DmTypeHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeHistoryRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-// TODO: Fix hlog import - import $log from "hlog";
 import { DmTypePageHeaderRequestDTO } from "src/sm_client/app/common/dataservice/domain/dmTypePageHeaderRequestDTO.model";
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";

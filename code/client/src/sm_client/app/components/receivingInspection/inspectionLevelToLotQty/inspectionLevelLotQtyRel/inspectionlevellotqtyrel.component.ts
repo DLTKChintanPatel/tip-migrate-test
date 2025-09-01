@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router w
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
 import { InspectionlevellotqtyrelService } from "./inspectionlevellotqtyrel.service";

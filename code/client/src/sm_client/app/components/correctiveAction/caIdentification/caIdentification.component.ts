@@ -5,7 +5,6 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";

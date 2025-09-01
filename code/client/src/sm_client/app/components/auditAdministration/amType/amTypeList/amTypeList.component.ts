@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AmTypeService } from './../amType.service';
 import { TipSharedService } from './../../../../sharedTools/tipSharedService.service';

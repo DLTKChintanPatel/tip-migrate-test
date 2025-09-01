@@ -1,6 +1,5 @@
 'use strict';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';

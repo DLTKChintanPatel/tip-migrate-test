@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
@@ -21,7 +20,6 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
 import { BusinessUnitDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitDTO.model';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';

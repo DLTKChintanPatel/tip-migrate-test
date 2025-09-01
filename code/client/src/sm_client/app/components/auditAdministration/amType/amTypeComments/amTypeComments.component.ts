@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { TipAttachmentSettings, TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

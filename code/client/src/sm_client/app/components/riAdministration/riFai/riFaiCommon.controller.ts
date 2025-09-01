@@ -6,7 +6,6 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { RiFaiDomain } from "./riFai.domain";
 import { RiFaiService } from "./riFai.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 

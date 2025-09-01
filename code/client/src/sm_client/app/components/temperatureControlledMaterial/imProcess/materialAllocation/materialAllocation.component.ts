@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../baseComponent.controller';
 import { MaterialAllocationService } from './materialAllocation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

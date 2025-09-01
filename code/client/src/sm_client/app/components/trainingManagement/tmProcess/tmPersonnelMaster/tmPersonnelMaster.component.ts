@@ -1,6 +1,4 @@
-// LINT_TAG B421DBEF774B3DE45C1A0952355D97617E16953F9B6B83491EC316FB26CB2AEE
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';

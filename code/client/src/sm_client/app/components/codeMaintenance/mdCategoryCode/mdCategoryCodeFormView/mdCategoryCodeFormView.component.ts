@@ -1,4 +1,3 @@
-// LINT_TAG CECA877B25E79F03EF198806853CF7ED2EAA73D89A42716D46F41AFE3F6C924E
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +9,6 @@ import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 

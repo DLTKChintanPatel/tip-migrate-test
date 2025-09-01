@@ -10,7 +10,6 @@ import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { ExportLicenseListService } from "./exportLicenseList.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { LoginIdExportLicenseDTO } from "src/sm_client/app/common/dataservice/dto/loginIdExportLicenseDTO.model";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";

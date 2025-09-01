@@ -10,7 +10,6 @@ import { RiCommonCriteriaService } from './riCommonCriteria.service';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import * as lodash from 'lodash';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'ri-common-criteria',

@@ -2,7 +2,6 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import * as lodash from 'lodash';

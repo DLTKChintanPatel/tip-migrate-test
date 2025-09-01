@@ -1,7 +1,5 @@
-// LINT_TAG 2844025D343F88751054342CA5AB4DCB37D43CCDDE6205D91F1E64F55D901B79
 'use strict';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';

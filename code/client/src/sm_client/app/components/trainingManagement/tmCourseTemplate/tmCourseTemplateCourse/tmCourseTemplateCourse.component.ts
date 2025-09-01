@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog"; 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';

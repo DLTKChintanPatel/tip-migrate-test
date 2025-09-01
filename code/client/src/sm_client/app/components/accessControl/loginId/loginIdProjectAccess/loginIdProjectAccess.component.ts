@@ -10,7 +10,6 @@ import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdProjectAccessService } from "./loginIdProjectAccess.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import {  ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";

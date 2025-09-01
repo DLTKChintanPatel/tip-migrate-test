@@ -13,7 +13,6 @@ import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.co
 import { BusinessUnitIntegrationService } from "./businessUnitIntegration.service";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
     selector: 'business-unit-integration',

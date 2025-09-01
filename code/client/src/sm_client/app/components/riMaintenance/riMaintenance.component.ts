@@ -1,6 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG B59D9DF2C958A68AAFA16B94032678EDA318FA645115A2426681938C9997B8E0
-'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';'use strict';
 import { RiMaintenanceCommonController } from './riMaintenanceCommon.controller';
 import { ReceivingMaintenanceService } from './riMaintenance.service';
 import { RiMaintenanceDomain } from './riMaintenance.domain';

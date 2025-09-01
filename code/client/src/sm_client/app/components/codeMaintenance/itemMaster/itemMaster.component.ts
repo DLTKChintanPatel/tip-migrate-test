@@ -21,7 +21,6 @@ import {
     dateToFrmtDateDetailedWithoutAmPm,
     frmtDateToDate
 } from "../../../utils/dateUtils";
-// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {SaveItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveItemMasterRequestDTO.model";
 import * as lodash from 'lodash';

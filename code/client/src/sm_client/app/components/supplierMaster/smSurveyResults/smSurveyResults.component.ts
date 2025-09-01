@@ -22,7 +22,6 @@ import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmSurveyResultsService } from "./smSurveyResults.svc";
-// TODO: Fix hlog import - import $log from "hlog";
 import { VendorSurveyCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyCreateOrUpdateRequestDTO.model";
 import { VendorSurveyRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyRequestDTO.model";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";

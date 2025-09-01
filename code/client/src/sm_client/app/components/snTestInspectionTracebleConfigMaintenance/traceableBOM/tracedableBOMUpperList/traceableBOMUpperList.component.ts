@@ -12,7 +12,6 @@ import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
 import { TraceableBOMUpperListService } from "./traceableBOMUpperList.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpper.model";
 

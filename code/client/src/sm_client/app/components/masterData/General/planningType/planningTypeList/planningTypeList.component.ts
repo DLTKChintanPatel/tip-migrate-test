@@ -1,4 +1,3 @@
-// LINT_TAG 8F75FFA31AC940BF2AD9B8256FEB6EFA5A503DEA0A99EFDBE83090B2922E5E39
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
@@ -14,7 +13,6 @@ import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/g
 import { NavigationService } from '../../../../../services/navigation.service';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../components/common/enums-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 

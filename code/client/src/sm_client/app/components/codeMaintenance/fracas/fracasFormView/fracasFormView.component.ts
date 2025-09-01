@@ -1,6 +1,4 @@
-// LINT_TAG 7326AED60CF52C95723C44088C52430E5F804E1F82E78B9265237BF69FF51F5A
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {FracasCommonController} from "../fracasCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';

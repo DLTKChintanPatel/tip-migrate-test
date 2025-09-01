@@ -9,7 +9,6 @@ import { ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupService } from "../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupFormViewService } from "./approvalGroupFormView.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 

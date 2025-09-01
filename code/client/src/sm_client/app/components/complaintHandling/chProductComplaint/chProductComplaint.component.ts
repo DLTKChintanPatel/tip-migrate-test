@@ -49,7 +49,6 @@ import { ChProductGroup } from "src/sm_client/app/common/dataservice/domain/chPr
 import { ChProductSubgroup } from "src/sm_client/app/common/dataservice/domain/chProductSubgroup.model";
 import { ChEventLocation } from "src/sm_client/app/common/dataservice/domain/chEventLocation.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChBaseDTO } from "src/sm_client/app/common/dataservice/dto/chBaseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";

@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// TODO: Fix hlog import - import $log from "hlog";
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { RouterModule } from '@angular/router';import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { FaiDomain } from './fai.domain';
 import { FaiService } from './fai.service';

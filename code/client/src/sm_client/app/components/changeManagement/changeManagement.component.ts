@@ -12,7 +12,6 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { ChangeManagementDomain, ExtendedCmRecord } from "./changeManagement.domain";
 import { ChangeManagementService } from "./changeManagement.svc";
 import { ChangemanagementCommonController } from "./changeManagementCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";

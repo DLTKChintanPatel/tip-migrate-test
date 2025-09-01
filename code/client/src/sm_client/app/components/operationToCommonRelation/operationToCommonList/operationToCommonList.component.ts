@@ -1,6 +1,4 @@
-// LINT_TAG B1857D4B5884A095754A5AF52E562D577E0E0B7308FBB457A4106F4124950527
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "../../baseComponent.controller";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {Component, AfterViewInit, OnDestroy, OnInit, ViewChild} from "@angular/core";

@@ -11,6 +11,3 @@ import { RouterModule } from "@angular/router";
 import { MassDocReassignmentList } from './massDocReassignmentList.component';
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
-
-
-

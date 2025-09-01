@@ -1,5 +1,4 @@
-// // LINT_TAG 8E2130CBBEDB3DC67CACC8B57E3EA24AE64F1B8855F9AD5880A9B741186C5C4D
-import { NgModule } from "@angular/core";
+// import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
 
 import { CommonModule } from "@angular/common";

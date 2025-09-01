@@ -1,9 +1,7 @@
-// LINT_TAG F83BE773515CD96B8B669ABC72FACDBBB5C17636F013ABE3EEB3F2D5C2752CC5
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupLoginIdService } from './acSecurityGroupLoginId.service';

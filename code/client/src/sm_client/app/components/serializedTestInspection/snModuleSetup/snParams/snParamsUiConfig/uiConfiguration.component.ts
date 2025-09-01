@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 92A972EA90054F9746B956A6C331AF2028CC21ED48E7EB3E8D634AC576096310
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 
 import { Component, OnDestroy, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';

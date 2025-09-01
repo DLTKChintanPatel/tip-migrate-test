@@ -1,5 +1,3 @@
-// LINT_TAG 12E89B73F11B86D8092A80C93BEC4A4A42C98F94E52B82DC2FAC8C838790B3C8
-
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
 

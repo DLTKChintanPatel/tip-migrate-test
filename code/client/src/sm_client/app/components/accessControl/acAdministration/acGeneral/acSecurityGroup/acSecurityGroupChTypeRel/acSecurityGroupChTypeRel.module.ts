@@ -1,5 +1,4 @@
-// // LINT_TAG D386202747965082601F05C1FA144649EDF8F7983A99607B1B8D106C1EBE9B9B
-// 'use strict';
+// // 'use strict';
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
 

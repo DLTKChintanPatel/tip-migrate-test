@@ -7,7 +7,6 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitAutoSamplingDomain } from "./businessUnitAutoSampling.domain";
 import { BusinessUnitAutoSamplingService } from "./businessUnitAutoSampling.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 

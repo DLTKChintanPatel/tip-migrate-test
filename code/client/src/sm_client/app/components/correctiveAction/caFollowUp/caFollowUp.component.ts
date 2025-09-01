@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Ca6mPopUpComponent } from './../ca6mPopUp/ca6mPopUp.component';
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";

@@ -1,6 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 6C705CFD5B3FE5C0ECB272D53A77C37B7F0546EB86DFB9E3D71E2CC5E687BB32
-'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';

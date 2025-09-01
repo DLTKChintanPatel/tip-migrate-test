@@ -1,4 +1,3 @@
-// LINT_TAG 4D6DE08051AA5FA85E0429FCB1E00E312141ADC01B49589449B60429DE7DA383
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
@@ -13,7 +12,6 @@ import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular'
 import { MachineCodeDomain } from '../machineCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

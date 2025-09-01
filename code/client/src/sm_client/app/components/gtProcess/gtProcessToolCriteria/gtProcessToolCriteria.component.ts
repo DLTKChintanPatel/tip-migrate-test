@@ -9,7 +9,6 @@ import { GtProcessToolCriteriaService } from './gtProcessToolCriteria.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
 import { GtProcessService } from '../gtProcess.service';
@@ -1181,8 +1180,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.domain.setToolCriteria(data.toolCriteria);
                         //this.domain.toolCriteria = data.toolCriteria;
                         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                        if (!this.selectedRowIndex || this.selectedRowIndex < 0) { //TODO: 
-                            this.selectedRowIndex = 0;
+                        if (!this.selectedRowIndex || this.selectedRowIndex < 0) {                             this.selectedRowIndex = 0;
                         }
                         this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
                         this.domain.recordEdited = false;

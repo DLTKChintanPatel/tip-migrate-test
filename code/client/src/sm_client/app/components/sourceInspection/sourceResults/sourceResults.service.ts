@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-// TODO: Fix hlog import - import $log from "hlog";
 import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import * as lodash from 'lodash';

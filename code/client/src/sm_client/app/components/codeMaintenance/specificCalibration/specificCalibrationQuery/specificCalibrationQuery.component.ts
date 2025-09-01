@@ -1,4 +1,3 @@
-// LINT_TAG EE7646194F424878835FA77D9C4F5FE7D2D5354ED66272C5576903E6006AE2EF
 'use strict';
 import { SpecificCalibrationCommonController } from '../specificCalibrationCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';

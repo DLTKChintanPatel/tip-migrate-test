@@ -15,7 +15,6 @@ import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmCurrentRatingService } from "./smCurrentRating.svc";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";

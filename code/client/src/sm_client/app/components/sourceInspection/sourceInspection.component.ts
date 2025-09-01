@@ -8,7 +8,6 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/
 import { SourceInspectionDomain } from "./sourceInspection.domain";
 import { SourceInspectionService } from "./sourceInspection.service";
 import { SourceInspectionCommonController } from "./sourceInspectionCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import { SupplierFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";

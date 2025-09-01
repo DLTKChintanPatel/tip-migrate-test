@@ -6,7 +6,6 @@ import {TmPersonnelClassDomain} from './tmPersonnelClass.domain';
 import BaseComponentController from '../../../../baseComponent.controller';
 import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 export class TmPersonnelClassCommonController extends BaseComponentController {

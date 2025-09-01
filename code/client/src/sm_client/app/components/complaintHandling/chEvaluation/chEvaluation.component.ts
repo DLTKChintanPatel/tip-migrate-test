@@ -36,7 +36,6 @@ import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChEvaluationService } from "./chEvaluation.service";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { ChCostWorkType } from "src/sm_client/app/common/dataservice/domain/chCostWorkType.model";

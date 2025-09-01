@@ -1,6 +1,4 @@
-// LINT_TAG D02E6EECE23824741B63F553A59B8E7D3F3BD68BACB242B56CC7014B881CB2FF
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";

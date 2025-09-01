@@ -1,6 +1,4 @@
-// LINT_TAG B5B73407169CE6E79349190E9C40EF16D1B5D8C90D32744C773C469928DF4C50
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from './acSecurityGroup.domain';

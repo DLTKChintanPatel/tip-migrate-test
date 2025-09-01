@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
@@ -311,8 +310,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 return super.loadUILayout(params).then(result => {
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
-                        // this.domain.uiLayout = result; // TODO:
-                        if (uiLayoutObj) {
+                        // this.domain.uiLayout = result;                         if (uiLayoutObj) {
                             // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }

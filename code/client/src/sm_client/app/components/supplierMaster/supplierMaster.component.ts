@@ -9,7 +9,6 @@ import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierMasterCommonController } from "./supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "./supplierMasterNew.domain";
-// TODO: Fix hlog import - import $log from "hlog";
 import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { SupplierMasterAuditTrailComponent } from "./supplierMasterAuditTrail/supplierMasterAuditTrail.component";

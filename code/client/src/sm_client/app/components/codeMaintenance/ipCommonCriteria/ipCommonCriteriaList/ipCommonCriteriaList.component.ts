@@ -11,7 +11,6 @@ import { IpCommonCriteriaListService } from "./ipCommonCriterialist.service";
 import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import { IpCommonCriteriaService } from "../ipCommonCriteria.service";
 import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domain";

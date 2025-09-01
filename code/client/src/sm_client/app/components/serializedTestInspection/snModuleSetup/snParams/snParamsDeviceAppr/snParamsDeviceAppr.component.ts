@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';

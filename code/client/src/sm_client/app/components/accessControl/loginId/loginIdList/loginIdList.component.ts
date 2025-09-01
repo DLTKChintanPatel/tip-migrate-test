@@ -6,7 +6,6 @@ import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_cli
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import { LoginIdListService } from "./loginIdList.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";

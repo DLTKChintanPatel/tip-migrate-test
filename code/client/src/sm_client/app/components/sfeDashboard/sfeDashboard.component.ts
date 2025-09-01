@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { SfeDashboardDomain } from "./sfeDashboard.domain";
 import { SfeDashboardService } from "./sfeDashboard.service";
 import BaseComponentController from "../baseComponent.controller";

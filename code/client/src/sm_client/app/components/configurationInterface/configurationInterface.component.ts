@@ -7,7 +7,6 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "./configurationInterfaceCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 
 @Component({

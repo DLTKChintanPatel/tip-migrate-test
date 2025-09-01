@@ -1,4 +1,3 @@
-// LINT_TAG F2C5CEE489BCF77FA65AEB2484F4860C64EFF99EF9147371CC4033B0C23C48B9
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +9,6 @@ import { FindingCodeDomain } from '../findingCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
 import { FindingCodeCommonController } from '../findingCodeCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({

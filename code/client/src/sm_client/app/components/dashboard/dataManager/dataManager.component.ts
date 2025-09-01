@@ -9,7 +9,6 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import BaseComponentController from "../../baseComponent.controller";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { DataManagerService } from "./dataManager.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";

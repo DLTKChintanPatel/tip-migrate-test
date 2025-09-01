@@ -1,6 +1,5 @@
 import { RouterModule } from '@angular/router';'use strict';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { FmeTypeDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeDeleteRequestDTO.model';
 import { FmeTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeRequestDTO.model';
 import { Component, OnDestroy, OnInit } from "@angular/core";

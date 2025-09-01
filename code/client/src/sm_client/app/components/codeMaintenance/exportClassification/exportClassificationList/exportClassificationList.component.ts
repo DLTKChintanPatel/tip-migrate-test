@@ -1,6 +1,4 @@
-// LINT_TAG A7CF50B98C5B10E6E46FAA4FA725D644D466DF1D4AE54FCBDE7BA01331EC7189
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';

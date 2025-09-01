@@ -1,14 +1,29 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
 // Original UI-Router state:
 /*
 import { ChTypePopup } from './chTypePopup.component';
 
-export const chTypePopupState: Ng2StateDeclaration = { 
   name: "app.chtype.chtypepopup",
   url: "/chtypepopup",
   component: ChTypePopup
 };*/
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'chtypepopup',
+//   loadComponent: () => import('./chtypepopup.component').then(m => m.ChTypePopup),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/chtypepopup'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.navigationService.getRouteForState('chTypePopup')])

@@ -1,7 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 15C8645F86F4333C76F9DB457D23284AF9C25D735EF3F846A4F40C7B536ABDF7
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";

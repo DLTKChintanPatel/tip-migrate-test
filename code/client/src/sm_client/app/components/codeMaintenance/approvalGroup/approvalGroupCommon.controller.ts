@@ -2,7 +2,6 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import BaseComponentController from "../../baseComponent.controller";
 import { ApprovalGroupDomain } from "./approvalGroup.domain";
 import { ApprovalGroupService } from "./approvalGroup.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";

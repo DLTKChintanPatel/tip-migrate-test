@@ -1,4 +1,3 @@
-// LINT_TAG F8917B8E3DD47AE78B35FD09E61B6F916B0A372A20C68228703EDA3D88803232
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';

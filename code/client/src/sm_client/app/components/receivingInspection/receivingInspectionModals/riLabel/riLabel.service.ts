@@ -1,4 +1,3 @@
-// LINT_TAG 39D48271D19169C1A5EC479E12E3ED788C4AC8FCF5774CB72850D49321C35498
 'use strict';
 
 import { map } from "rxjs/operators";

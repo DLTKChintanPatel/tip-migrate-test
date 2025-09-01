@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";

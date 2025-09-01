@@ -1,8 +1,6 @@
-// LINT_TAG 990BE70522005F41B0DFEDE6CDD7FA793446B617DAAEBCEF5533486FFECC3DC4
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-// TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GtTransRecordDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model';
 import { DomainInterface } from "../../../interfaces/domain.interface";

@@ -1,12 +1,11 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
 // Original UI-Router state:
 /*
-// // LINT_TAG 98BE09A28819DA66918BE30B99D711C3E125929EACBDB822ABC04BB855A616C4
-import { ItemMasterPartNumber } from "src/sm_client/app/components/codeMaintenance/itemMaster/itemMasterPartNumber/itemMasterPartNumber.component";
+// import { ItemMasterPartNumber } from "src/sm_client/app/components/codeMaintenance/itemMaster/itemMasterPartNumber/itemMasterPartNumber.component";
 
-export const itemMasterUiConfigPartNumberState: Ng2StateDeclaration = { 
   name: "app.accesscontrol.acsecuritygroup.itemmasteruiconfig.partnumber",
   url: "/partnumber",
   component: ItemMasterPartNumber,
@@ -14,4 +13,19 @@ export const itemMasterUiConfigPartNumberState: Ng2StateDeclaration = {
 
 */
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'partnumber',
+//   loadComponent: () => import('./itemmasteruiconfigpartnumber.component').then(m => m.ItemMasterPartNumber),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/partnumber'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.navigationService.getRouteForState('itemMasterUiConfigPartNumber')])

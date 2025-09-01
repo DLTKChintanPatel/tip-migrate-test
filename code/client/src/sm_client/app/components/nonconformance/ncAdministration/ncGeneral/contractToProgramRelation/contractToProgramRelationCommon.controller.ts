@@ -9,7 +9,6 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import BaseComponentController from '../../../../baseComponent.controller';
 import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ContractToProgramRelationDomain } from './contractToProgramRelation.domain';
 import { ContractToProgramRelationService } from './contractToProgramRelation.service';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';

@@ -1,6 +1,4 @@
-// LINT_TAG B6156555CEF9797D7F16E9125A2BD9B208C5DF60A538EE9BFCC541E3252EC5F1
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';

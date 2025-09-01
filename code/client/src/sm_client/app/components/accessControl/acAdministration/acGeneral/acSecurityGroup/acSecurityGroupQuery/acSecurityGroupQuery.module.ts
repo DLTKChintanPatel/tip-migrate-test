@@ -6,8 +6,6 @@ import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
-// LINT_TAG 1196AF6BF82B72FBC7F414E6CA185110C913B3C0BE65472144ADED9FD2BD4083
-
 // MIGRATION: UI-Router removed
 
 // MIGRATION: Replacing UI-Router with Angular Router

@@ -1,6 +1,4 @@
-// LINT_TAG C94DCF172FC4D893FADA6552EA38C94545234B0C71B9B51095D8BE703A8F4C72
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {map} from "rxjs/operators";

@@ -4,7 +4,6 @@ import * as lodash from 'lodash';
 import { NavigationService } from '../../services/navigation.service';
 
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
 import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';

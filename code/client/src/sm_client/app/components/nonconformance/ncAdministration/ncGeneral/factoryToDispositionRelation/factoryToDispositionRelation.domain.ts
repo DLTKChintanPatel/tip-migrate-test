@@ -1,6 +1,4 @@
-// LINT_TAG C057D7B6C3272FBA53DC58C71D98544A467E3A27E3859C360E70F5A5D663DBE3
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';

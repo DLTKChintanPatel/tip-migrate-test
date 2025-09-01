@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 18829A3F24880065444294F6A17E4201A29215FB7765BBEF6524FB99DDD5B3D5
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';

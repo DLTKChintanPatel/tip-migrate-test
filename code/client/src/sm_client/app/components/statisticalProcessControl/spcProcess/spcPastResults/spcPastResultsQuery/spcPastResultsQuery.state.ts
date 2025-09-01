@@ -1,14 +1,13 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
 // Original UI-Router state:
 /*
-// LINT_TAG 4AE26BA588300B8B55F7A02C7E866ECB80BFEEAF353F577051D65F3C5A0B624B
 'use strict';
 
 import { SpcPastResultsQueryComponent } from "./spcPastResultsQuery.component";
 
-export const spcPastResultsQueryState: Ng2StateDeclaration = { 
   name: "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
   url: "/spcpastresultsquery",
   component: SpcPastResultsQueryComponent,
@@ -18,4 +17,19 @@ export const spcPastResultsQueryState: Ng2StateDeclaration = {
 };
 */
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'spcpastresultsquery',
+//   loadComponent: () => import('./spcpastresultsquery.component').then(m => m.SpcPastResultsQueryComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/spcpastresultsquery'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.navigationService.getRouteForState('spcPastResultsQuery')])

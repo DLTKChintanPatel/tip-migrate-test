@@ -1,15 +1,13 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
 // Original UI-Router state:
 /*
-// // // LINT_TAG F23A6AC7CD72B7664CA2AEE4064443B3DE9337439FA087EFC6AE1B3180FD0002
-
-'use strict';
+// // 'use strict';
 
 import { SpecificInstructionApprovalsComponent } from "./specificInstructionApprovals.component";
 
-export const specificInstructionApprovalsState: Ng2StateDeclaration = { 
   name: "app.codemaintenance.specificinstructionapprovals",
   url: "/specificinstructionapprovals",
   component: SpecificInstructionApprovalsComponent
@@ -17,4 +15,19 @@ export const specificInstructionApprovalsState: Ng2StateDeclaration = {
 
 */
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'specificinstructionapprovals',
+//   loadComponent: () => import('./specificinstructionapprovals.component').then(m => m.SpecificInstructionApprovalsComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/specificinstructionapprovals'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.navigationService.getRouteForState('specificInstructionApprovals')])

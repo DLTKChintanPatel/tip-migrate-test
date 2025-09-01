@@ -4430,8 +4430,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return firstValueFrom(this.shopFloorExecutionService.saveMaterialAllocationListForDataSegment(params))
             .then(data => {
                 if (data.message) {
-                    // TODO:
-                } else {
+                                    } else {
                     this.deletedMaterialAllocation.set(element.id as number, []);
                 }
             });

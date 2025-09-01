@@ -1,4 +1,3 @@
-// LINT_TAG 7E6AD2B4F77B7B7FEC32A1CC54A6E2B97B6E087A8C870FF8AD2F4B912C7CB9AF
 'use strict';
 import { RouterModule } from '@angular/router';
 import * as lodash from 'lodash';

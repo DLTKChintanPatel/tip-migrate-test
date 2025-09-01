@@ -1,6 +1,4 @@
-// LINT_TAG E86475DB7895DB0BC9247FB07E682521977EFE4E315285B0830036E02696F839
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';

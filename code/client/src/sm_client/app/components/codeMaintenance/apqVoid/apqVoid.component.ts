@@ -1,4 +1,3 @@
-// LINT_TAG 506CDD127BD4BF0E4A97BA82EBC0B025210DDCE37D0F39933AEEB28306A17058
 'use strict';
 
 import { RouterModule } from '@angular/router';
@@ -14,7 +13,6 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { ApqVoidDomain } from './apqVoid.domain';
 import {ApqVoidService} from './apqVoid.service';
 import { ApqVoidCommonController } from './apqVoidCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../utils/dateUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 

@@ -1,4 +1,3 @@
-// LINT_TAG 95607DA97819BB11415EE4B6C3F11D8DDCC73E55AC0042933AEC8A536441CCAF
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { LoggedInUsersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model';

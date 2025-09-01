@@ -7,7 +7,6 @@ import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterQueryService} from "./itemMasterQuery.service";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import {dateToFrmtDate, frmtDateToDate} from "../../../../utils/dateUtils";
 import {GetItemMasterQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryRequestDTO.model";

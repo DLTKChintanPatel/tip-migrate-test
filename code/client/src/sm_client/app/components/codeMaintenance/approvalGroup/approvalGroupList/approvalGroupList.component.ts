@@ -12,7 +12,6 @@ import { ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupService } from "../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupListService } from "./approvalGroupList.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import * as lodash from 'lodash';
 import { GApprGroups } from "src/sm_client/app/common/dataservice/domain/gApprGroup.model";

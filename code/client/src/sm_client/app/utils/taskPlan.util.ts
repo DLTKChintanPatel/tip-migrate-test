@@ -1,5 +1,4 @@
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";

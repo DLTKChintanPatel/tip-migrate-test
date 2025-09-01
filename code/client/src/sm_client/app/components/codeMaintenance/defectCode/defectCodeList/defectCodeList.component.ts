@@ -1,6 +1,4 @@
-// LINT_TAG 12A9AE175BF5F1A0DA728B43145739FE847A09B419CF8136B31D9BD5FB9C0398
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import DataSource from 'devextreme/data/data_source';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';

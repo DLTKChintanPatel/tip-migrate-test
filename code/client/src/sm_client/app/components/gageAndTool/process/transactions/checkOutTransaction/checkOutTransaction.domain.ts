@@ -1,6 +1,4 @@
-// LINT_TAG EB7A5908ED0383C5A525416392C41B276891A3C17F3DD4B9AC2C0F2E93C141E9
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from "@angular/core";
 import { GtPwadmin } from "src/sm_client/app/common/dataservice/domain/gtPwadmin.model";
 import { GtType } from "src/sm_client/app/common/dataservice/domain/gtType.model";

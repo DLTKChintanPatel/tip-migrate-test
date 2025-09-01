@@ -14,6 +14,3 @@ import { GenericCodeMaintenanceFormViewModule } from "src/sm_client/app/componen
 import { CommonModule } from '@angular/common';
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
-
-
-

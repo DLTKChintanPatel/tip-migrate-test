@@ -1,4 +1,3 @@
-// LINT_TAG 55D64DD3012C4C04D007548D159EFE616909F9B52120E3866C086F0425C66629
 'use strict';
 import { GetContractRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getContractRequestDTO.model';
 import { ProjectQueryService } from './projectQuery.service';
@@ -16,7 +15,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ProjectDomain } from '../project.domain';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-// TODO: Fix hlog import - import $log from "hlog";
 import { showModal } from '../../../../utils/htmlComponentUtils';
 
 @Component({

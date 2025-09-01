@@ -9,7 +9,6 @@ import BaseComponentController from '../../../../baseComponent.controller';
 
 import { DefectToFactoryRelationService } from './defectToFactoryRelation.service';
 import { DefectToFactoryRelationDomain } from './defectToFactoryRelation.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
  
 export class DefectToFactoryRelationCommonController extends BaseComponentController {

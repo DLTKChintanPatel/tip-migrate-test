@@ -5,7 +5,6 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitDpmResultsDomain } from "./businessUnitDpmResults.domain";
 import { BusinessUnitDpmResultsService } from "./businessUnitDpmResults.service";
-// TODO: Fix hlog import - import $log from "hlog";
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'DPM';

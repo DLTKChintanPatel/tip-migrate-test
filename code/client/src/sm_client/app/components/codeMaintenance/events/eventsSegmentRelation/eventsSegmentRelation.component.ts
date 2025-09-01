@@ -5,7 +5,6 @@ import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/g
 import {TipGridColumn, TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import {EventsDomain} from "../events.domain";
 import {EventsCommonController} from "../eventsCommon.controller";
 import {EventsSegmentRelationService} from "./eventsSegmentRelation.service";

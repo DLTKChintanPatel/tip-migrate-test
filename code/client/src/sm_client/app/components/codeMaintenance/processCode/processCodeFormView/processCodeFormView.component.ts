@@ -1,6 +1,4 @@
-// LINT_TAG 4B7CA6ECBB758DEBDF600AC5C81B544D52EE0A150F48DEC9CB0B486BE738D3B0
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService

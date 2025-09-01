@@ -14,6 +14,3 @@ import { SecurityGroupList }  from './securityGroupList.component';
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
-
-
-

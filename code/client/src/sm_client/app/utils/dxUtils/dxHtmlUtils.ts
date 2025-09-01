@@ -1,5 +1,4 @@
-import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";// TODO: Fix hlog import - import $log from "hlog";
-import { Properties } from "devextreme/ui/html_editor";
+import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";import { Properties } from "devextreme/ui/html_editor";
 // TODO: Replace with proper logging service
 // TODO: Fix hlog declaration removed
 import * as lodash from 'lodash'; // TODO: Fix esModuleInterop
@@ -484,9 +483,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                     setTimeout(() => {
                         const dialog = document.querySelector('.tox-dialog');
                         if (dialog) {
-                            console.log('TIP Debug: TinyMCE image dialog detected');
-
-                            // Find the Update/OK button and hook into its click
+                                                        // Find the Update/OK button and hook into its click
                             let updateButton = dialog.querySelector('.tox-button--primary') as HTMLButtonElement;
 
                             // Fallback: find button by text content (OK, Update, etc.)
@@ -502,28 +499,17 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                                 }
                             }
                             if (updateButton) {
-                                console.log('TIP Debug: Found Update button');
-
-                                // Store original click handler
+                                                                // Store original click handler
                                 const originalClick = updateButton.onclick;
 
                                 updateButton.onclick = (event) => {
-                                    console.log('TIP Debug: Update button clicked');
-
-                                    // Get current dialog values
+                                                                        // Get current dialog values
                                     const urlInput = dialog.querySelector('input[type="url"]') as HTMLInputElement;
                                     const widthInput = dialog.querySelector('input[placeholder*="Width" i], input[aria-label*="Width" i]') as HTMLInputElement;
                                     const heightInput = dialog.querySelector('input[placeholder*="Height" i], input[aria-label*="Height" i]') as HTMLInputElement;
                                     const altInput = dialog.querySelector('input[placeholder*="Alternate" i], input[aria-label*="Alternate" i], textarea[placeholder*="Alternate" i]') as HTMLInputElement;
 
-                                    console.log('TIP Debug: Dialog values:', {
-                                        url: urlInput?.value,
-                                        width: widthInput?.value,
-                                        height: heightInput?.value,
-                                        alt: altInput?.value
-                                    });
-
-                                    // Let the original handler run first
+                                                                        // Let the original handler run first
                                     if (originalClick) {
                                         originalClick.call(updateButton, event);
                                     }
@@ -532,30 +518,23 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                                     setTimeout(() => {
                                         if (urlInput?.value) {
                                             const images = editor.dom.select(`img[src="${urlInput.value}"]`);
-                                            console.log('TIP Debug: Found images to update:', images.length);
-
-                                            images.forEach((img) => {
-                                                console.log('TIP Debug: Updating image attributes');
-
-                                                // Apply alt text if provided
+                                                                                        images.forEach((img) => {
+                                                                                                // Apply alt text if provided
                                                 if (altInput?.value) {
                                                     img.setAttribute('alt', altInput.value);
                                                     img.setAttribute('title', altInput.value);
-                                                    console.log('TIP Debug: Applied alt text:', altInput.value);
-                                                }
+                                                                                                    }
 
                                                 // Apply dimensions if provided
                                                 if (widthInput?.value) {
                                                     img.setAttribute('width', widthInput.value);
                                                     img.style.width = widthInput.value + 'px';
-                                                    console.log('TIP Debug: Applied width:', widthInput.value);
-                                                }
+                                                                                                    }
 
                                                 if (heightInput?.value) {
                                                     img.setAttribute('height', heightInput.value);
                                                     img.style.height = heightInput.value + 'px';
-                                                    console.log('TIP Debug: Applied height:', heightInput.value);
-                                                }
+                                                                                                    }
                                             });
                                         }
                                     }, 100);

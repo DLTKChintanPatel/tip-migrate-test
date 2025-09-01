@@ -3,7 +3,6 @@ import {TipSharedService} from "../../../../../sharedTools/tipSharedService.serv
 import {GlobalProductParametersDomain} from "./globalProductParameters.domain";
 import * as lodash from 'lodash';
 import {map} from "rxjs/operators";
-// TODO: Fix hlog import - import $log from "hlog";
 import {
     TipAttachmentBarComponent
 } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";

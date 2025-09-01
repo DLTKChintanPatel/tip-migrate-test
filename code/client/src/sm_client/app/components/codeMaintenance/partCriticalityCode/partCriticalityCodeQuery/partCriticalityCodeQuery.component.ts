@@ -1,4 +1,3 @@
-// LINT_TAG CAC9C353995C0435AD5F41A06B7C73987C8253F63305581C424C2A236C2AD2D6
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';

@@ -18,7 +18,6 @@ import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegrat
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationSmtpConfigurationService } from "./emailntegrationSmtpConfiguration.service";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
     selector: 'email-integration-smtp-configuration',

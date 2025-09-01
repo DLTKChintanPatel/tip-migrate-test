@@ -4,7 +4,6 @@ import BaseComponentController from "../../baseComponent.controller";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpGlobalParamsDomain } from "./ipGlobalParams.domain";
 import { IpGlobalParamsService } from "./ipGlobalParams.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";

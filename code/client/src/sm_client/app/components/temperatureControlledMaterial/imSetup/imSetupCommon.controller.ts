@@ -4,7 +4,6 @@ import {
     TabInfo
 } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {ImSetupDomain} from "./imSetup.domain";
-// TODO: Fix hlog import - import $log from "hlog";
 import {
     TcmExcludedLocationCodeRequestDTO
 } from "src/sm_client/app/common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";

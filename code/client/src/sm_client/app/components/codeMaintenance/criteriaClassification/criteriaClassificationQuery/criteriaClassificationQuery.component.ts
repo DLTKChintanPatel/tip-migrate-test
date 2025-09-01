@@ -1,6 +1,4 @@
-// LINT_TAG 8D843CF539F8FF08D9921FBF1671631C0C7F2153DEFE0E482A4AFCCD2955A644
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';

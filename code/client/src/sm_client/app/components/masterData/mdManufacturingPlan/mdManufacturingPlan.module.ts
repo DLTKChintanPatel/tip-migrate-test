@@ -1,4 +1,3 @@
-// LINT_TAG C5240C85E25906A903F22A5DF3F2C4336BBAFBD958999896ACDDC8D090AEF602
 'use strict';
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed

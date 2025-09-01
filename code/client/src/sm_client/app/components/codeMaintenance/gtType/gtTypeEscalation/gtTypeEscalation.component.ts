@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeEscalationService } from './gtTypeEscalation.service';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';

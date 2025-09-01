@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';

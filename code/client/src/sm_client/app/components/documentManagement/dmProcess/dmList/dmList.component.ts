@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';

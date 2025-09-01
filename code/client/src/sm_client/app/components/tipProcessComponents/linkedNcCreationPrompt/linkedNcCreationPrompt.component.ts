@@ -30,7 +30,6 @@ import {RiCustomData} from "src/sm_client/app/common/dataservice/domain/riCustom
 import {DmCustomData} from "src/sm_client/app/common/dataservice/domain/dmCustomData.model";
 import {Ncline} from "src/sm_client/app/common/dataservice/domain/ncline.model";
 import {AttachmentCopyRequestDTO} from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import {Nonconform} from "src/sm_client/app/common/dataservice/domain/nonconform.model";
 import {ChSerialEvaluation} from "src/sm_client/app/common/dataservice/domain/chSerialEvaluation.model";
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
@@ -897,7 +896,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         secondLetter = String.fromCharCode((currentNumber % 26) + 65);
         return firstLetter + secondLetter;
     }
-
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), new Enums().MESSAGE_DIALOG_BOX.OK)
