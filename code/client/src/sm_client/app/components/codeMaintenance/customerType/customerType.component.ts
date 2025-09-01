@@ -187,7 +187,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('CUSTOMER_TYPE_RECORD_CHANGED');
-        this.router.navigate(['app.codemaintenance.customertype.customertypeformview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypeformview')]));
     }
 
     cancelChanges() {

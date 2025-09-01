@@ -342,7 +342,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     navToListTab() {
-        this.router.navigate(['app.gtmaster.gtmasteridentification']);
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmasteridentification')]));
     }
 
     queryData(queryParams: QueryParamsType) {

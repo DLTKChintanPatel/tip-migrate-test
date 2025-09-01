@@ -211,7 +211,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
             self.domain.resetToolCriteria();
-            this.router.navigate(['app.gtprocess.gtprocesstoolcriteria'], { queryParams: {},{"reload": "app.gtprocess.gtprocesstoolcriteria"} });
+            this.router.navigate([this.navigationService.getRouteForState('app.gtprocess.gtprocesstoolcriteria')]), { queryParams: {},{"reload": "app.gtprocess.gtprocesstoolcriteria"} });
         } );
     }
 

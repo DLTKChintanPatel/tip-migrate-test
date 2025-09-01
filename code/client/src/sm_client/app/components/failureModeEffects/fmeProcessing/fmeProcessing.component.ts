@@ -746,7 +746,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     openTaskPlanning() {
-        this.router.navigate(['app.failuremodeeffects.fmetaskplan']);
+        this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmetaskplan')]));
     }
 
     disableAllValidationIcons() {

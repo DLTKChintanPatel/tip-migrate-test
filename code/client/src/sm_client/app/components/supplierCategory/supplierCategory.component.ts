@@ -1256,7 +1256,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
         this.emptyCategoryInfo();
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('suppliercategoryuiconfig')) {
-            this.router.navigate(['app.suppliercategory']);
+            this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
         }
         setTimeout(()=> {
             $('#generalTab').trigger('click');
@@ -1498,7 +1498,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         if (data.messageType == "INFO") {
                             // Redirect to List screen and refresh the controller
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
-                                this.router.navigate(['app.suppliercategory'], { queryParams: {}, { "reload": 'app.suppliercategory' } });
+                                this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]), { queryParams: {}, { "reload": 'app.suppliercategory' } });
                             });
                         } else {
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1807,7 +1807,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 if(this.domain.saveDataDisable) {
                     this.uiConfigTabActive = true;
                     $('#generalUiConfig').trigger('click');
-                    this.router.navigate(['app.suppliercategory.suppliercategoryuiconfig.general']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory.suppliercategoryuiconfig.general')]));
                     setTimeout(()=> {
                         this.openTab(event, tabId);
                     }, 300);
@@ -1822,7 +1822,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         this.openTab(event, tabId);
                     }, 300);
                 }
-                this.router.navigate(['app.suppliercategory']);
+                this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
                 break;
         }
     }
@@ -1845,7 +1845,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             showModal('#SrCatUpdateWarningMess');
         } else {
             this.uiConfigTabActive = false;
-            this.router.navigate(['app.suppliercategory']);
+            this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
             setTimeout(()=> {
                 this.openTab(event, 'list');
             }, 300);
@@ -1879,7 +1879,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 this.openTab(event, 'history');
             }, 300);
         }
-        this.router.navigate(['app.suppliercategory']);
+        this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
     }
 
     openTab(event: Event, tabId: string): void {

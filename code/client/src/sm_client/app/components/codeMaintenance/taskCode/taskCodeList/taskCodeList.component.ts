@@ -141,7 +141,7 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.codemaintenance.taskcode.taskcodeformview']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.taskcode.taskcodeformview')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

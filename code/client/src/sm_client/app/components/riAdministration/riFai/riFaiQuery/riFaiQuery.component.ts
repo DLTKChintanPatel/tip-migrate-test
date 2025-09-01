@@ -148,7 +148,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
                     this.domain.currentRecord = {};
                     this.domain.setSelectedListRow({});
                 }
-                this.router.navigate(['app.rifai.rifailist']);
+                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifailist')]));
             }
         } );
     }

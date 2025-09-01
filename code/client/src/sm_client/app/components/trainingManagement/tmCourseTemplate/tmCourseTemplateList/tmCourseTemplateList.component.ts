@@ -192,7 +192,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.tmcoursetemplate.tmcoursetemplatecourse']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.tmcoursetemplate.tmcoursetemplatecourse')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.tmCourseTemplateListData.indexOf(e.data);

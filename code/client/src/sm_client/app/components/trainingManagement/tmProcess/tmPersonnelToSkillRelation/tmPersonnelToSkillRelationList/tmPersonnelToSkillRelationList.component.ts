@@ -274,6 +274,6 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     }
 
     navigateToDetailPage() {
-        this.router.navigate(['app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist']);
+        this.router.navigate([this.navigationService.getRouteForState('app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist')]));
     }
 }

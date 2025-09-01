@@ -393,7 +393,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                     //               this.angularDataService.setCaData(data);
                     // this.angularDataService.setCaReturnState(this.$state.current.name);
                     this.angularDataService.saveCaDiscrepancy(params_).pipe(map(response => response.body )).subscribe(() => {
-                        this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: { "caParams": data, "caReturnState": this.navigationService.getCurrentState( }).name});
+                        this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { "caParams": data, "caReturnState": this.navigationService.getCurrentState( }).name});
                     });
                 });
             }
@@ -432,7 +432,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.router.navigate(['app.ipinspect.ipinspectident'], { queryParams: { 
+                this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectident')]), { queryParams: { 
                         "ipsn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
@@ -440,7 +440,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                  });
                 break;
             case "RI":
-                this.router.navigate(['app.receivinginspection.receivinginspectionidentification'], { queryParams: { 
+                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]), { queryParams: { 
                         "risn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,

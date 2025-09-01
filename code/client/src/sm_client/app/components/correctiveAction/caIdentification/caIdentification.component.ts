@@ -431,7 +431,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					if (data.message && data.message == 'ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME') {
 						this.warningMessage = this.vari[0][data.message];
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-						this.router.navigate(['app.correctiveaction.calist']);
+						this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.calist')]));
 					} else if (data.message && data.messageType === 'ERROR') {
 						this.router.navigate(['error'], { queryParams: { "data": data.message } });
 					} else {
@@ -447,7 +447,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							this.domain.setCaRecord(this.caRecord);
 							// this.domain.currentGridResults = [];
 							if (this.goToApprovals) {
-								this.router.navigate(['app.correctiveaction.caapprovals']);
+								this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')]));
 							} else {
 								this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
 								this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
@@ -1293,7 +1293,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									//     this.domain.isCAFromAM = false;
 									//     this.domain.setIsCaCreating(false);
 									//     this.domain.setIsCaUpdating(false);
-									//     this.router.navigate(['app.auditprocess.auditresult'], { queryParams: this.stateParams });
+									//     this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditresult')]), { queryParams: this.stateParams });
 									// }
 
 									this.domain.setIsCaCreating(false);
@@ -1377,7 +1377,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 												this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState.name)]).then(() => window.location.reload());
 											} else {
 												this.domain.firstLetterAdded = true;
-												this.router.navigate(['app.correctiveaction.cadiscrepancy']);
+												this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
 											}
 										}
 									}
@@ -1677,7 +1677,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.caData.calineCaCo = data.calineCaCo;
 				let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
 				params.autoDisplayPopup82 = isautoDisplayPopup82;
-                this.router.navigate(['app.correctiveaction.cacausecorrectiveaction'], { queryParams: params });
+                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')]), { queryParams: params });
             }
         });
     }
@@ -4380,22 +4380,22 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
            row.modLinkFrom) {
             if (row.modLinkFrom == 'CA') {
                 let casn = row.modLinkSn;
-				this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: { "casn": casn, "caReturnState": this.tipSharedService.navigationService.getCurrentState( }).name, "caReturnStateCasn": this.caRecord.casn }, { "reload": 'app.correctiveaction.caidentification' });
+				this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { "casn": casn, "caReturnState": this.tipSharedService.navigationService.getCurrentState( }).name, "caReturnStateCasn": this.caRecord.casn }, { "reload": 'app.correctiveaction.caidentification' });
             } else if (row.modLinkFrom == 'NC') {
                 let ncsn = row.modLinkSn;
-                this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": ncsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
             } else if (row.modLinkFrom == 'CH') {
                 let chsn = row.modLinkSn;
-                this.router.navigate(['app.complainthandling.chidentification'], { queryParams: { "chsn": chsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
+                this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]), { queryParams: { "chsn": chsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
             } else if (row.modLinkFrom == 'AM') {
                 let amsn = row.modLinkSn;
-                this.router.navigate(['app.auditprocess.auditidentification'], { queryParams: { "amsn": amsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
+                this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditidentification')]), { queryParams: { "amsn": amsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
             } else if (row.modLinkFrom == 'CM') {
                 let cmsn = row.modLinkSn;
-                this.router.navigate(['app.changemanagement.cmidentification'], { queryParams: { "cmsn": cmsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
+                this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmidentification')]), { queryParams: { "cmsn": cmsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
             } else if (row.modLinkFrom == 'RSK') {
                 let rsksn = row.modLinkSn;
-                this.router.navigate(['app.riskmanagement.rskidentification'], { queryParams: { "rsksn": rsksn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
+                this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rskidentification')]), { queryParams: { "rsksn": rsksn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState( }).name });
             }
         }
     }
@@ -4451,7 +4451,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     }
                     this.getCaRecordInfoAfterDescrpCreation().then(() => {
                         if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
-                            this.router.navigate(['app.correctiveaction.cadiscrepancy']);
+                            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
                         }
                     });
                 }
@@ -4484,10 +4484,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         this.chData.chProductComplaint = data2.chProductComplaint;
                         this.getCaRecordInfoAfterDescrpCreation().then(() => {
                             if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
-                                this.router.navigate(['app.correctiveaction.cadiscrepancy']);
+                                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
                             }
                         });
-                        // this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: { "casn": caRecord.casn, "caReturnState": this.$state.current.name } });
+                        // this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { "casn": caRecord.casn, "caReturnState": this.$state.current.name } });
                     }
                 });
         }
@@ -4513,7 +4513,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             } else {
                 this.getCaRecordInfoAfterDescrpCreation().then(() => {
                     if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
-                        this.router.navigate(['app.correctiveaction.cadiscrepancy']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
                     }
                 });
             }
@@ -4540,7 +4540,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             } else {
                 this.getCaRecordInfoAfterDescrpCreation().then(() => {
                     if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
-                        this.router.navigate(['app.correctiveaction.cadiscrepancy']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
                     }
                 });
             }
@@ -4571,7 +4571,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 }
                 this.getCaRecordInfoAfterDescrpCreation().then(() => {
                     if (this.getMenuAccessMatch('CAtsDiscrepancy336') != 'N') {
-						this.router.navigate(['app.correctiveaction.cadiscrepancy']);
+						this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cadiscrepancy')]));
                     }
                 });
             }

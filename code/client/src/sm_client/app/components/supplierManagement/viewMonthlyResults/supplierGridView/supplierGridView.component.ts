@@ -155,7 +155,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
                 this.viewMonthlyResultsService.supplierIndex = e.rowIndex;
                 this.selectPOLine(e.data);
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.suppliermanagement.viewmonthlyresults.bysupplier']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.suppliermanagement.viewmonthlyresults.bysupplier')]));
                 }
             }
         };

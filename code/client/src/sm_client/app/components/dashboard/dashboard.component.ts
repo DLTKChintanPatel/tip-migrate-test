@@ -425,7 +425,7 @@ export class DashboardComponent
     onWorkOrderClick(data) {
         // if(this.mdSetup.alwEditWorkOrder == 'T'){
         // pwadmin param is not needed, screen should decide if needed based on access params
-        this.router.navigate(['app.workinstruction.workinstructionquery'], { queryParams: { data: data }
+        this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workinstructionquery')]), { queryParams: { data: data }
          });
     }
     getDashBoardMappingValue() {
@@ -804,7 +804,7 @@ export class DashboardComponent
             ncsn: ncsn,
             ncType: null,
         };
-        this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: params
+        this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: params
          });
     }
 
@@ -1722,12 +1722,12 @@ export class DashboardComponent
 
     navToDataManager() {
         let params = {};
-        this.router.navigate(['app.dashboarddataManager'], { queryParams: params });
+        this.router.navigate([this.navigationService.getRouteForState('app.dashboarddataManager')]), { queryParams: params });
     }
 
     navToChartWizard() {
         let params = {};
-        this.router.navigate(['app.dashboardchartWizard'], { queryParams: params });
+        this.router.navigate([this.navigationService.getRouteForState('app.dashboardchartWizard')]), { queryParams: params });
     }
 
     showDataForCurrentUser() {

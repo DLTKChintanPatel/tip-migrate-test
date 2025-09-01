@@ -73,7 +73,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 					this.domain.originalGridData = data.gCategoryList ? data.gCategoryList : [];
 					this.domain.firstLoad = true;
 					this.domain.currentSelectedRecord = null;
-					this.router.navigate(['app.codemaintenance.mdcategorycode.mdcategorycodelist']);
+					this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.mdcategorycode.mdcategorycodelist')]));
                 }
             });
     }

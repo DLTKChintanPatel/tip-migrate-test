@@ -1670,7 +1670,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 						} else {
 							let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
 							params.autoDisplayPopup82 = isautoDisplayPopup82;
-							this.router.navigate(['app.correctiveaction.cacausecorrectiveaction'], { queryParams: params });
+							this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')]), { queryParams: params });
 						}
 					}
 				});
@@ -1819,7 +1819,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 											this.domain.setSelectedListRow(this.caRecord);
 											this.domain.caData.caResults = this.caRecord;
 											this.domain.setIsCaUpdating(false);
-											this.router.navigate(['app.correctiveaction.caidentification']);
+											this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]));
 										}
 									}
 									this.caDataCopy = lodash.cloneDeep(this.caData);

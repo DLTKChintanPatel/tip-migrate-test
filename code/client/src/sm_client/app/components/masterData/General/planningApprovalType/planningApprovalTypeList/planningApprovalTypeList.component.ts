@@ -104,7 +104,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
                 this.updateFocusedRow(e.data);
 
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.planningapprovaltype.planningapprovaltypeformview']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.planningapprovaltype.planningapprovaltypeformview')]));
                 }
             }
         };

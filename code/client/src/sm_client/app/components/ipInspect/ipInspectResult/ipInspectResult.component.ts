@@ -542,9 +542,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                             "stateToReturn": this.stateInfoService.getCurrentState()
                         };
                         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
-                            this.router.navigate(['app.shopfloorexecution.sfenonconformance.sfencidentification'], { queryParams: params });
+                            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencidentification')]), { queryParams: params });
                         } else {
-                            this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: params });
+                            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: params });
                         }
                     }
                 } else {
@@ -573,7 +573,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.ncsn) {
-                    this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": rowData.ncsn, "stateToReturn": this.stateInfoService.getCurrentState( }) });
+                    this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": rowData.ncsn, "stateToReturn": this.stateInfoService.getCurrentState( }) });
                 }
             }
         };
@@ -3429,9 +3429,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "accessType": "E"
                     };
                     if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-                        this.router.navigate(['app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail'], { queryParams: params  });
+                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]), { queryParams: params  });
                     } else {
-                        this.router.navigate(['app.traceableconfiguration.tcdetail'], { queryParams: params  });
+                        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]), { queryParams: params  });
                     }
                 } else {
                     this.createTcForNonTraceableIp();
@@ -3517,9 +3517,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "accessType": "E"
         };
         if ( this.fromState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-            this.router.navigate(['app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail'], { queryParams: params  });
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]), { queryParams: params  });
         } else {
-            this.router.navigate(['app.traceableconfiguration.tcdetail'], { queryParams: params  });
+            this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]), { queryParams: params  });
         }
     }
 

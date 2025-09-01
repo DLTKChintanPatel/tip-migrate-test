@@ -120,7 +120,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.router.navigate(['app.codemaintenance.machinecode.machinecodelist'], { queryParams: {}, {'reload': 'app.codemaintenance.machinecode.machinecodelist'} });
+                this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodelist')]), { queryParams: {}, {'reload': 'app.codemaintenance.machinecode.machinecodelist'} });
             }
         });
     }
@@ -145,7 +145,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('MACHINE_CODE_RECORD_CHANGED');
-        this.router.navigate(['app.codemaintenance.machinecode.machinecodeformview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodeformview')]));
     }
 
     cancelChanges() {

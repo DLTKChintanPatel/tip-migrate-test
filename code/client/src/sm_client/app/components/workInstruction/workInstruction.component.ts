@@ -254,12 +254,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     navigateToListTab () {
-        this.router.navigate(['app.workinstruction.workinstructionlist']);
+        this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workinstructionlist')]));
     }
 
     navigateToOpStepTab () {
-        // this.router.navigate(['app.workinstruction.workinstructionsteprelation']);
-        this.router.navigate(['app.workinstruction.workinstructionsteprelation'], { queryParams: {}, { "reload": 'app.workinstruction.workinstructionsteprelation' } });
+        // this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workinstructionsteprelation')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workinstructionsteprelation')]), { queryParams: {}, { "reload": 'app.workinstruction.workinstructionsteprelation' } });
     }
 
     openWorkOrderFindForm () {
@@ -559,7 +559,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     this.setHeader();
                     this.domain.screenIsViewOnly = false;
                     if (this.tipSharedService.navigationService.getCurrentState().name.includes("workorderstepspecificinstructionsdata")) {
-                        this.router.navigate(['app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist')]));
                     } else {
                         this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState()]).name, {}, { "reload": this.tipSharedService.navigationService.getCurrentState().name });
                     }

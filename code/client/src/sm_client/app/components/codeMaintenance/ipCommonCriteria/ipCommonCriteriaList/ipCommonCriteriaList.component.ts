@@ -156,7 +156,7 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.ipcommoncriteria.ipcommoncriteriadetail']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.ipcommoncriteria.ipcommoncriteriadetail')]));
                 } else {
                     this.ipCommonCriteriaDomain.currentCritRecordIndex = this.ipCommonCriteriaDomain.currentGridResults.findIndex((obj) => {
                         return obj.ipCommCritPk === e.data.ipCommCritPk;

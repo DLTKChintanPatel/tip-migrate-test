@@ -5663,7 +5663,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "snSetup":    this.snSetup,
             "snPwadmin":  this.snPwadmin
         };
-        this.router.navigate(['app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail'], { queryParams: params });
+        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]), { queryParams: params });
     }
 
     clickConfiguration(): void {
@@ -9670,7 +9670,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             hideModal('#sfeGroupManagement');
             this.clearGroupManagementInfo();
-            this.router.navigate(['app.shopfloorexecution.sfelist']);
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfelist')]));
             this.domain.dispatchEvent('GROUP_MANAGEMENT_MODAL_CLOSED');
         }
     }
@@ -9678,7 +9678,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     groupManagementCancelClicked(): void {
         this.clearGroupManagementInfo();
         //Need to refresh data to reflect changes made in group management
-        this.router.navigate(['app.shopfloorexecution.sfelist']);
+        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfelist')]));
         this.domain.dispatchEvent('GROUP_MANAGEMENT_MODAL_CLOSED');
     }
 

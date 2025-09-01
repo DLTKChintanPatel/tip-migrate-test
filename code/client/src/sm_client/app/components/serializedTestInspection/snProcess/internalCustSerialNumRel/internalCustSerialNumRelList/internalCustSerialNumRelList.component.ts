@@ -146,7 +146,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     }
 
     navigateToDetailPage() {
-        this.router.navigate(['app.internalcustserialnumrel.internalcustserialnumrelformview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrelformview')]));
     }
 
 }

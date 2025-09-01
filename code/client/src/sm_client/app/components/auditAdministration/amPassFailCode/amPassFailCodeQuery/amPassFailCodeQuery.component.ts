@@ -79,7 +79,7 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
                     let warningMessage = this.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
-                this.router.navigate(['app.ampassfailcode.ampassfailcodelist']);
+                this.router.navigate([this.navigationService.getRouteForState('app.ampassfailcode.ampassfailcodelist')]));
             }
         });
     }

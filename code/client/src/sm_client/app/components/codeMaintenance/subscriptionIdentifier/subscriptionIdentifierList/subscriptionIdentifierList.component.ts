@@ -134,7 +134,7 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

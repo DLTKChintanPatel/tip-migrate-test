@@ -389,7 +389,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     self.domain.currentRIIndex = 0;
                     if (self.domain.receivingInspectionListData.length == 1 && !this.domain.isRecordRefreshing && this.domain.queryBuilderUsed) {
                         self.domain.modifiedRiIdentRec = {};
-                        this.router.navigate(['app.receivinginspection.receivinginspectionidentification']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]));
                     } else {
                         self.changeSelectedRow();
                     }
@@ -601,7 +601,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                     if (self.tipSharedService.stateInfoService.getPreviousState().includes("app.dashboard") && self.domain.receivingInspectionListData.length == 1) {
                         self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0] ?? {};
                         self.domain.modifiedRiIdentRec = {};
-                        this.router.navigate(['app.receivinginspection.receivinginspectionidentification']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]));
                     }
 
                     let keys = e.component.getSelectedRowKeys();

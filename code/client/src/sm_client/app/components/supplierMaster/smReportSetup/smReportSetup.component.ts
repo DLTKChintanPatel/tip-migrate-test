@@ -642,7 +642,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     navigateToReportSetup(params: any) {
-        this.router.navigate(['app.suppliermaster.smreportsetup'], { queryParams: params });
+        this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.smreportsetup')]), { queryParams: params });
     }
 
     saveData(): void {

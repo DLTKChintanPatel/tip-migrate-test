@@ -124,7 +124,7 @@ import * as lodash from 'lodash'
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('CRITERIA_CLASSIFICATION_RECORD_CHANGED');
-        this.router.navigate(['app.codemaintenance.criteriaclassification.criteriaclassificationformview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.criteriaclassification.criteriaclassificationformview')]));
     }
 
     cancelChanges() {

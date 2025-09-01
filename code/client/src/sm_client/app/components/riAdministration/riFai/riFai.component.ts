@@ -174,7 +174,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                 this.domain.currentModified = false;
                 this.domain.isNewRecord = false;
                 this.domain.currentRecord = {};
-                this.router.navigate(['app.rifai.rifaiquery']);
+                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiquery')]));
             } else {
                 this.domain.currentRecord = lodash.cloneDeep(this.domain.selectedRow);
                 this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
@@ -196,7 +196,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         } else {
             this.domain.isNewRecord = true;
             this.domain.siteCodeList = [];
-            this.router.navigate(['app.rifai.rifaiinspect']);
+            this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiinspect')]));
         }
     }
 
@@ -230,9 +230,9 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                             this.domain.riFaiListIdx = -1;
                             this.domain.selectedRow = null;
                             if ( this.domain.riFaiListData.length > 0 ) {
-                                this.router.navigate(['app.rifai.rifailist']);
+                                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifailist')]));
                             } else {
-                                this.router.navigate(['app.rifai.rifaiquery']);
+                                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiquery')]));
                             }
                         }
                     } else {

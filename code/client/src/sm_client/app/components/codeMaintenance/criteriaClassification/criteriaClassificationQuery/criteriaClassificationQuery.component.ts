@@ -79,7 +79,7 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.router.navigate(['app.codemaintenance.criteriaclassification.criteriaclassificationlist']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.criteriaclassification.criteriaclassificationlist')]));
                 }
             } );
     }

@@ -201,10 +201,10 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     }
 
     navToListTab() {
-        this.router.navigate(['app.codemaintenance.designauthority.designauthoritylist']);
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.designauthority.designauthoritylist')]));
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.designauthority.designauthorityquery']);
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.designauthority.designauthorityquery')]));
     }
 }// Missing CommonModule export

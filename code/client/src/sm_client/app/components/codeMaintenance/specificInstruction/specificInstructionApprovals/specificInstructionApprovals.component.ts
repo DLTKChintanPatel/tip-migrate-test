@@ -56,7 +56,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
             if (self.domain.showCurrentOperationSelected == false) {
-                this.router.navigate(['app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist']);
+                this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]));
             }
         });
         

@@ -172,7 +172,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
     }
 
     navigateToDetailPage() {
-        this.router.navigate(['app.serialnumassignments.serialnumassignmentsformview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.serialnumassignments.serialnumassignmentsformview')]));
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {

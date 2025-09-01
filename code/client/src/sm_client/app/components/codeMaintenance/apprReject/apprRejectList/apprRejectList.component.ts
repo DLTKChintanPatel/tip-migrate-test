@@ -140,7 +140,7 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.codemaintenance.apprreject.apprrejectformview']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.apprreject.apprrejectformview')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

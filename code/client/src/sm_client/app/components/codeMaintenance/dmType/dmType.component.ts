@@ -237,7 +237,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         message = message.replace("%1%", this.getVariMessage("AUTO_FILL_OWNER"));
         this.showWarningMessage(message).then(() => {
             if (!this.navigationService.getCurrentState().name.includes('app.dmtype.dmtypeactivation')) {
-                this.router.navigate(['app.dmtype.dmtypeactivation']).then(() => {
+                this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')])).then(() => {
                     setTimeout(() => {
                         $("#autoAssignDocOwner").trigger("focus");
                     }, 0);
@@ -269,7 +269,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     createNewDMType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.router.navigate(['app.dmtype.dmtypeactivation'], { queryParams: { "focus": "dmTypeCode" }, { "reload": 'app.dmtype.dmtypeactivation' } });
+        this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]), { queryParams: { "focus": "dmTypeCode" }, { "reload": 'app.dmtype.dmtypeactivation' } });
     }
 
     isDeleteDisabled(){

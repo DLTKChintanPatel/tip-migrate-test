@@ -283,7 +283,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.domain.isGtMasterUpdating = false;
         this.domain.newRecord = false;
         this.updateViews();
-        // this.router.navigate(['app.nonconformance.chlist']);
+        // this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.chlist')]));
         // super.navigateToPage('chlist');
     }
 

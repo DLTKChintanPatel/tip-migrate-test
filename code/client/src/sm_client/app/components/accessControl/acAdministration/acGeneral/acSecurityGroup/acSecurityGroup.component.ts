@@ -389,11 +389,11 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview')]));
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.accesscontrol.acsecuritygroup.acsecuritygroupquery']);
+        this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.acsecuritygroup.acsecuritygroupquery')]));
     }
 
     isLanguageEdited() {

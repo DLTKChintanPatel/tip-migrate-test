@@ -121,7 +121,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         this.domain.selectedRow.gMotdExt = this.getDefaultValuesForExtension(this.domain.selectedRow);
         this.domain.hideCheckAllBtn = false;
         this.recordIsEdited();
-        this.router.navigate(['app.motd.motddetail'], { queryParams: {},{"reload": "app.motd.motddetail"} });
+        this.router.navigate([this.navigationService.getRouteForState('app.motd.motddetail')]), { queryParams: {},{"reload": "app.motd.motddetail"} });
     }
 
     canSaveOrCancel() {

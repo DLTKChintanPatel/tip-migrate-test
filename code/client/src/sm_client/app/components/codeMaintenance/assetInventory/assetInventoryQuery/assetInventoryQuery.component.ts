@@ -135,7 +135,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
                     }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
-                    this.router.navigate(['app.assetinventory.assetinventorylist']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.assetinventory.assetinventorylist')]));
                 }
             } );
     }

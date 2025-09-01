@@ -195,6 +195,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.codemaintenance.workcenter.workcenterquery']);
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workcenter.workcenterquery')]));
     }
 }// Missing CommonModule export

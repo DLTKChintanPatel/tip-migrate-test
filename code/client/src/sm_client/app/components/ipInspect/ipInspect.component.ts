@@ -1340,18 +1340,18 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     navigateToListTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.router.navigate(['app.shopfloorexecution.sfeipinspect.sfeipinspectlist'], { queryParams: params  });
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectlist')]), { queryParams: params  });
         } else {
-            this.router.navigate(['app.ipinspect.ipinspectlist'], { queryParams: params  });
+            this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectlist')]), { queryParams: params  });
         }
     }
 
     navigateToInspTab () {
         let params = {};
         if ( this.domain.locus === 'SFE' ) {
-            this.router.navigate(['app.shopfloorexecution.sfeipinspect.sfeipinspectinspect'], { queryParams: params  });
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect')]), { queryParams: params  });
         } else {
-            this.router.navigate(['app.ipinspect.ipinspectinspect'], { queryParams: params  });
+            this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectinspect')]), { queryParams: params  });
         }
     }
 
@@ -1478,10 +1478,10 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 } else {
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution.sfeipinspect")) {
                         this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
-                        this.router.navigate(['app.shopfloorexecution.sfeipinspect.sfeipinspectident'], { queryParams: {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' }  });
+                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectident')]), { queryParams: {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' }  });
                     } else if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("app.ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
-                        this.router.navigate(['app.ipinspect.ipinspectident'], { queryParams: {},  { "reload": 'app.ipinspect.ipinspectident' }  });
+                        this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectident')]), { queryParams: {},  { "reload": 'app.ipinspect.ipinspectident' }  });
                     }
                 }
             });
@@ -2541,7 +2541,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (ncsn) {
             hideModal(this.historyModal.nativeElement);
             setTimeout(() => {
-                this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn }), "isHistoryModalOpen": true });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": ncsn }), "isHistoryModalOpen": true });
             }, 0);
         }
     }

@@ -754,7 +754,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "fromState": 'app.testinspect.testinspectcreate',
             "serials":   this.dataObject.selectedSerials
         };
-        this.router.navigate(['app.traceableconfiguration.tclist'], { queryParams: { "data": params } });
+        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tclist')]), { queryParams: { "data": params } });
     }
 
     navToTCDetail(): void {
@@ -785,7 +785,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "ipStateData": ipStateData, fromState };
         //save current state
         this.saveCurrentState();
-        this.router.navigate(['app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate'], { queryParams: { "data": params } });
+        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate')]), { queryParams: { "data": params } });
     }
 
     saveCurrentState(): void {
@@ -1337,7 +1337,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     navBack(): void {
         this.domain.clearData(); //Going back to the test inspect list, clear any saved domain data.
-        this.router.navigate(['app.shopfloorexecution.sfetestinspect.sfetestinspectlist']);
+        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectlist')]));
     }
     
     selectDefectCode(): void {

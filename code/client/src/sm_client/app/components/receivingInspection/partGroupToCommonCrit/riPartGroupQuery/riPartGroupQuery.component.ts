@@ -62,7 +62,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
             } else {
                 this.domain.clearPartGroupToCommCritDomain();
                 this.domain.setPartGroupListForUI(data.partGroupList);
-                this.router.navigate(['app.ripartgrouptocommonrelation.ripartgrouplist']);
+                this.router.navigate([this.navigationService.getRouteForState('app.ripartgrouptocommonrelation.ripartgrouplist')]));
             }
         });
     }

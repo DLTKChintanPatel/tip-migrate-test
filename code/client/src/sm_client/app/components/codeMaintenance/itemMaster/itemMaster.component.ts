@@ -229,7 +229,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 } else {
 					this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.partNumber);
                     this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
-                    this.router.navigate(['app.itemmaster.itemmasterlist']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.itemmaster.itemmasterlist')]));
                 }
             });
         }

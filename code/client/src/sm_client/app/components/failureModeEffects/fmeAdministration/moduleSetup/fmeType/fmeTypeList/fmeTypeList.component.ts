@@ -188,7 +188,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.fmetype.fmetypeactivation'])
+                    this.router.navigate([this.navigationService.getRouteForState('app.fmetype.fmetypeactivation')]))
                 } else {
                     this.setRecord(e.data);
                     this.domain.currentRecordIndex = this.domain.fmeTypeGridResults.indexOf(e.data);

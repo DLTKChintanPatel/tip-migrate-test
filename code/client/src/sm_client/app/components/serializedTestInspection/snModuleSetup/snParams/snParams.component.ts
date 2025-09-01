@@ -116,14 +116,14 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
             } else {
                 this.dataChanged();
                 if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                    this.router.navigate(["app.snparams.snparamsvalidation"]);
+                    this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]));
                 }
             }
         } else {
             this.domain.selectedListRow = this.domain.getDefaults();
             this.dataChanged();
             if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                this.router.navigate(["app.snparams.snparamsvalidation"]);
+                this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]));
             }
         }
     }
