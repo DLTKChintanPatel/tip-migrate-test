@@ -1,5 +1,4 @@
 import { NgModule  } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";

@@ -1,6 +1,5 @@
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { NgModule  } from "@angular/core";

@@ -1,7 +1,6 @@
 // // LINT_TAG 84BD42B6142ED455D2EDFD034D10FC813357415F7949E68D467FB987ED0A273E
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
