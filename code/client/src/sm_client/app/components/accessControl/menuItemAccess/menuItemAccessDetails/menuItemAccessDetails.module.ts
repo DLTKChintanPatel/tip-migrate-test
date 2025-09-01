@@ -32,6 +32,3 @@ import { SerialNumberModuleModule } from "src/sm_client/app/components/common/mo
 import { ReceivingInspectionModuleModule } from "src/sm_client/app/components/common/moduleSetupAngular/receivingInspectionModule/receivingInspectionModule.module";
 import { ShopFloorExecutionModuleModule } from 'src/sm_client/app/components/common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.module';
 
-
-
-

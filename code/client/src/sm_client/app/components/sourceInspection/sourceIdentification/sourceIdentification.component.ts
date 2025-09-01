@@ -8,7 +8,6 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { SourceIdentificationService } from "./sourceIdentification.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";

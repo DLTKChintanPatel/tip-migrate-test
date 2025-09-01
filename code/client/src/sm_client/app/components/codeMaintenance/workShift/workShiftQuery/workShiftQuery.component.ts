@@ -1,6 +1,4 @@
-// LINT_TAG 35070666654FB5217F20B7E93FE4E0CA7885FC24754104D527A51B256BA2EBE3
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { WorkShiftCommonController} from "../workShiftCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";

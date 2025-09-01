@@ -1,4 +1,3 @@
-// LINT_TAG C1D05A045AAD425550D3F5CCEF2CC8A3188A3976EAA18B0866588DED684E33B1
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -10,7 +9,6 @@ import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tip
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { WorkInstructionDomain, WorkOrderQueryResultMod } from "../workInstruction.domain";
 import { SfeWorkInstructionListService } from "./workInstructionList.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { RoutingListDTO } from "src/sm_client/app/common/dataservice/dto/routingListDTO.model";
 import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model"
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";

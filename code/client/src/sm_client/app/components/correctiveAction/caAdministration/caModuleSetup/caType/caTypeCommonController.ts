@@ -1,6 +1,4 @@
-// LINT_TAG B5E0E943829B9DBF3403CC4ED7BD433448F86F3D2B69C7F79277A073A79D22CC
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 

@@ -1,6 +1,4 @@
-// LINT_TAG A115B87E2FE1B6C8945C12202E2B718AF5E912C43E33BB1C3EB0E609C8EB10C1
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { SaveOrUpdateSrLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model';

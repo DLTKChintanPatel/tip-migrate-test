@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
@@ -12,7 +11,6 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { MdDefectLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mdDefectLocationListRequestDTO.model';
 import { DefectLocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
 import { DefectLocationToDefectRelationCommonController } from '../defectLocationToDefectRelationCommon.controller';

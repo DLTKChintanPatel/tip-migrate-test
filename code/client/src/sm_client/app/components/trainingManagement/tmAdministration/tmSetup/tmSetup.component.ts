@@ -8,7 +8,6 @@ import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";

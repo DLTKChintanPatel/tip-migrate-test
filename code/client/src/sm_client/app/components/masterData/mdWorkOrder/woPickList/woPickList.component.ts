@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { GWorkOrdersPickList } from "src/sm_client/app/common/dataservice/domain/gWorkOrdersPickList.model";
 import { WoPickListRequestDTO } from "src/sm_client/app/common/dataservice/dto/woPickListRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";

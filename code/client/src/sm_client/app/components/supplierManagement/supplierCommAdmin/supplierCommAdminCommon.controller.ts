@@ -2,7 +2,6 @@ import BaseComponentController from "src/sm_client/app/components/baseComponent.
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {SupplierCommAdminDomain} from "./supplierCommAdmin.domain";
-// TODO: Fix hlog import - import $log from "hlog";
 
 export class SupplierCommAdminCommonController extends BaseComponentController {
     domain: SupplierCommAdminDomain;

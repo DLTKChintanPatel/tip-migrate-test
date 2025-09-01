@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

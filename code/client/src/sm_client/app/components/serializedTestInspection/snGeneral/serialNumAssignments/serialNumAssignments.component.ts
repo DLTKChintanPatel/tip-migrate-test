@@ -8,7 +8,6 @@ import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';
 import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";

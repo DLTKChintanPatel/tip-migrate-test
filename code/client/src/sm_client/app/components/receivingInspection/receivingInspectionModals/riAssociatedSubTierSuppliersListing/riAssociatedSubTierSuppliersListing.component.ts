@@ -1,6 +1,4 @@
-// LINT_TAG 20EFD5D8DD493A7C400E5C1C2632D8D925916880A3B964B3DEDE8024DA1DB5D6
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';

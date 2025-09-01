@@ -1,4 +1,3 @@
-// LINT_TAG 6C1C8C25D54D0118574C2DF1CF0ADE8597FF4323E64598396A1D61A5F9DE5F9F
 'use strict';
 import BaseComponentController from "../../baseComponent.controller";
 // MIGRATION: UI-Router removed

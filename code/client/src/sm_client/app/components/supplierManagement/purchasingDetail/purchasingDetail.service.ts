@@ -1,5 +1,4 @@
 import { map } from 'rxjs/operators';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from "@angular/core";
 
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';

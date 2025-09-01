@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';

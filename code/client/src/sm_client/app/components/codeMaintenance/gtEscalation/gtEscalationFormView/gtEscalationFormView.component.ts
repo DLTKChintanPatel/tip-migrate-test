@@ -2,7 +2,6 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtEscalationFormViewService } from './gtEscalationFormView.service';
 import { GtEscalationDomain } from '../gtEscalation.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';

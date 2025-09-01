@@ -1,6 +1,4 @@
-// LINT_TAG 22962819B112037E0575157B985C7314D86457E418CF82DBD82D8C562605123E
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";

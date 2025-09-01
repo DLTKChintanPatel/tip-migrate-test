@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG F9B2A055E96A8FB3BA25669921C9FEB40EB4BF04D4FA7FB96E7C83F74EF5D63D
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -11,7 +10,6 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { ProjectDomain } from './project.domain';
 import {ProjectService} from './project.service';
 import { ProjectCommonController } from './projectCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

@@ -1,4 +1,3 @@
-// LINT_TAG AFEF6EA79B712213F829A71FB31CF95236E6AE5EF9A7CD456EA5730D283E69A5
 'use strict';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';

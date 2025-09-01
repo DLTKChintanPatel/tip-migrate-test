@@ -1,6 +1,4 @@
-// LINT_TAG DC4A1C92386755AA0F99340C626359EFB4CC26F9B9276AE65040335A375A0363
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import moment from 'moment';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';

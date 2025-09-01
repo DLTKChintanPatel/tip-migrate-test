@@ -1,5 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";// LINT_TAG B5B73407169CE6E79349190E9C40EF16D1B5D8C90D32744C773C469928DF4C50
-'use strict';
 // TODO: Migration - Replace hlog with Angular console logging
 // TODO: Fix hlog declaration removed
 import * as lodash from 'lodash'; // TODO: Fix esModuleInterop

@@ -1,5 +1,3 @@
-// LINT_TAG 90D67FF72FE2A910CE16027EEED93D4C4101AB38C36B7CFA633E82BA7D4566C6
-// LINT_TAG A84462B9AE645824D9279361D5DEFF11482A9C268053A6738CCE40298FBC36E2
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from '../checkInTransactionCommon.controller';

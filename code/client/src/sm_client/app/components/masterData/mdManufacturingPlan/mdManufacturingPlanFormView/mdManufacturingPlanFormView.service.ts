@@ -1,7 +1,5 @@
-// LINT_TAG C2C4E77C212D46BEBDB0FE8B320679AD5E8D1E908806ACA706A68E2EE47F22BA
 'use strict';
 import { Injectable } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';

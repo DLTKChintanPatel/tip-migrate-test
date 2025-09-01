@@ -1,7 +1,5 @@
-// LINT_TAG 1E1E8157CBC08689FB6C0366F10DADA8E512C723D3317364B4685A4DB4F302F
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";

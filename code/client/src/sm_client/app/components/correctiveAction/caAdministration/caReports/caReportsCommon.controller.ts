@@ -5,7 +5,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import {CaReportsService} from "./caReports.service";
 import {CaReportsDomain} from "./caReports.domain";

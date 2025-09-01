@@ -6,7 +6,6 @@ import { NgModule } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-
 import { CaProcessReportTypeListModule } from './caProcessReportTypeList/caProcessReportTypeList.module';
 import { CaProcessReportTypeGeneralModule } from './caProcessReportTypeGeneral/caProcessReportTypeGeneral.module';
 import { CaProcessReportType }  from './caProcessReportType.component';

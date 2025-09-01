@@ -9,7 +9,6 @@ import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitActivationService } from "./businessUnitActivation.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";

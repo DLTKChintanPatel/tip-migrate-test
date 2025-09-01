@@ -11,7 +11,6 @@ import { DmSecondaryDocumentService } from "./dmSecondaryDocument.service";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmNotificationListRequestDTO } from "src/sm_client/app/common/dataservice/service/dmNotificationListRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";

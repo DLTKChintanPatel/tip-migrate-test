@@ -4,7 +4,6 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import {IpInspectDomain} from "./ipInspect.domain";
 import { IpInspectService } from "./ipInspect.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import {TipQaUiElement} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
     dateToFrmtDateDetailed,

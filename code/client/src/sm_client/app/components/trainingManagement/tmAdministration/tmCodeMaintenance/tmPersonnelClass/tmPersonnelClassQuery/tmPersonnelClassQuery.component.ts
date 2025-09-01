@@ -1,4 +1,3 @@
-// LINT_TAG 605CF3051D172D1AA351E4C8D090330032BEEB6D4C363CA2AB8FF7F2A489A31F
 'use strict';
 import { TmPersonnelClassQueryService } from './tmPersonnelClassQuery.service';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
@@ -11,7 +10,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'tm-personnel-class-query',

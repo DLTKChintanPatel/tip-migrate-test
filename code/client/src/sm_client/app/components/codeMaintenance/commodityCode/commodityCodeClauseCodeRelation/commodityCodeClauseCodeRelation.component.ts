@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -9,7 +8,6 @@ import { CommodityCodeClauseCodeRelationService } from './commodityCodeClauseCod
 import { CommodityCodeDomain } from '../commodityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import * as lodash from 'lodash';

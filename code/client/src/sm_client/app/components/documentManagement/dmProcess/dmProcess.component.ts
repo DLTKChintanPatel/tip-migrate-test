@@ -20,7 +20,6 @@ import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBa
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { copyProperties, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import { DmTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";

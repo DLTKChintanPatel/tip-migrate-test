@@ -1,7 +1,5 @@
-// LINT_TAG C64DAFD216DCEC47A8C2E92EB91732C6BAE4494C24E503281668A24E4ADB60B3
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtProcessCommonController } from "../gtProcessCommon.controller";

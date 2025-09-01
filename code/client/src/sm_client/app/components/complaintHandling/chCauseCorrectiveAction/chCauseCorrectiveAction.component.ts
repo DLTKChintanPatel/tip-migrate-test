@@ -33,7 +33,6 @@ import { GCauseCodes } from "src/sm_client/app/common/dataservice/domain/gCauseC
 import { GCaCode } from "src/sm_client/app/common/dataservice/domain/gCaCode.model";
 import { ChCcaListDTO } from "src/sm_client/app/common/dataservice/dto/chCcaListDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-// TODO: Fix hlog import - import $log from "hlog";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { ChProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/chProcessToNextStatusRequestDTO.model";

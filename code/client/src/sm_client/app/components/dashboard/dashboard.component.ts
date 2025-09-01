@@ -1,4 +1,3 @@
-// LINT_TAG 35E96FEA13C4152125E802E6467576D3926CD29B973F018B8316C02607E565DE
 "use strict";
 
 import * as Globalize from "jquery/globalize";
@@ -6,7 +5,6 @@ import * as Globalize from "jquery/globalize";
 import Chart from "devextreme/viz/chart";
 import CircularGauge from "devextreme/viz/circular_gauge";
 
-// TODO: Fix hlog import - import $log from "hlog";
 import lodash, { isNull } from "lodash";
 import moment from "moment";
 import BaseComponentController from "../baseComponent.controller";

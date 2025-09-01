@@ -9,7 +9,6 @@ import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLoc
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
-// TODO: Fix hlog import - import $log from "hlog";
 import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
 import { DocumentFamilyNodeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model';
 import { CellClickEvent } from 'devextreme/ui/tree_list';

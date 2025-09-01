@@ -17,6 +17,3 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
-
-
-

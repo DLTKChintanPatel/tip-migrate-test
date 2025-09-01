@@ -1,4 +1,3 @@
-// LINT_TAG 3B0AB3091FC899C66E76BC1A9D8B72FA658D950FD03B55FC564F4371074FD864
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";

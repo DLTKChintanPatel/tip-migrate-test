@@ -21,7 +21,6 @@ import { DmNotifications } from 'src/sm_client/app/common/dataservice/domain/dmN
 import { DmNotificationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmNotificationsRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';

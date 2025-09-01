@@ -1,5 +1,4 @@
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditListService } from "./auditList.service";

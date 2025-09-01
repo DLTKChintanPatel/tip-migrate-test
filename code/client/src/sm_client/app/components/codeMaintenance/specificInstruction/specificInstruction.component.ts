@@ -1,9 +1,7 @@
-import { RouterModule } from '@angular/router';// // LINT_TAG 3C05D5990F6B809C50D01F3D78A873F86ABEBA7716418E9D9EB80AA929253886
-'use strict';
+import { RouterModule } from '@angular/router';// 'use strict';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';

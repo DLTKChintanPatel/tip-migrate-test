@@ -9,7 +9,6 @@ import BaseComponentController from "../../baseComponent.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { ChartWizardService } from "./ChartWizard.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
 import { CellClickEvent } from "devextreme/ui/data_grid";

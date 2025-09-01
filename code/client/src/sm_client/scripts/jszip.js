@@ -17,7 +17,6 @@ var support = require('./support');
 // private property
 var _keyStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
 
-
 // public method for encoding
 exports.encode = function(input) {
     var output = [];
@@ -217,7 +216,6 @@ function makeTable() {
 
 // Create table on load. Just 255 signed longs. Not a problem.
 var crcTable = makeTable();
-
 
 function crc32(crc, buf, len, pos) {
     var t = crcTable, end = pos + len;
@@ -465,7 +463,6 @@ var generateZipParts = function(streamInfo, streamedContent, streamingEnded, off
     dir = file.dir,
     date = file.date;
 
-
     var dataInfo = {
         crc32 : 0,
         compressedSize : 0,
@@ -487,7 +484,6 @@ var generateZipParts = function(streamInfo, streamedContent, streamingEnded, off
     if (!useCustomEncoding && (useUTF8ForFileName || useUTF8ForComment)) {
         bitflag |= 0x0800;
     }
-
 
     var extFileAttr = 0;
     var versionMadeBy = 0;
@@ -590,7 +586,6 @@ var generateZipParts = function(streamInfo, streamedContent, streamingEnded, off
     // extra field length
     header += decToHex(extraFields.length, 2);
 
-
     var fileRecord = signature.LOCAL_FILE_HEADER + header + encodedFileName + extraFields;
 
     var dirRecord = signature.CENTRAL_FILE_HEADER +
@@ -675,7 +670,6 @@ var generateDataDescriptors = function (streamInfo) {
     return descriptor;
 };
 
-
 /**
  * A worker to concatenate other workers to create a zip file.
  * @param {Boolean} streamFiles `true` to stream the content of the files,
@@ -712,8 +706,6 @@ function ZipFileWorker(streamFiles, comment, platform, encodeFileName) {
     // the name of the file currently being added, null when handling the end of the zip file.
     // Used for the emited metadata.
     this.currentFile = null;
-
-
 
     this._sources = [];
 }
@@ -1145,7 +1137,6 @@ var generate = require("./generate");
 var nodejsUtils = require("./nodejsUtils");
 var NodejsStreamInputAdapter = require("./nodejs/NodejsStreamInputAdapter");
 
-
 /**
  * Add a file in the current folder.
  * @private
@@ -1158,7 +1149,6 @@ var fileAdd = function(name, data, o) {
     // be sure sub folders exist
     var dataType = utils.getTypeOf(data),
         parent;
-
 
     /*
      * Correct options.
@@ -1192,7 +1182,6 @@ var fileAdd = function(name, data, o) {
 
     var isUnicodeString = dataType === "string" && o.binary === false && o.base64 === false;
     o.binary = !isUnicodeString;
-
 
     var isCompressedEmpty = (data instanceof CompressedObject) && data.uncompressedSize === 0;
 
@@ -1302,7 +1291,6 @@ var out = {
     load: function() {
         throw new Error("This method has been removed in JSZip 3.0, please check the upgrade guide.");
     },
-
 
     /**
      * Call a callback function for each entry at this folder level.
@@ -1907,7 +1895,6 @@ DataLengthProbe.prototype.processChunk = function (chunk) {
 };
 module.exports = DataLengthProbe;
 
-
 },{"../utils":29,"./GenericWorker":25}],24:[function(require,module,exports){
 'use strict';
 
@@ -2496,7 +2483,6 @@ StreamHelper.prototype = {
     }
 };
 
-
 module.exports = StreamHelper;
 
 }).call(this,(typeof Buffer !== "undefined" ? Buffer : undefined))
@@ -2697,9 +2683,7 @@ var buf2string = function (buf) {
     return utils.applyFromCharCode(utf16buf);
 };
 
-
 // That's all for the pako functions.
-
 
 /**
  * Transform a javascript string into an array (typed if possible) of bytes,
@@ -2714,7 +2698,6 @@ exports.utf8encode = function utf8encode(str) {
 
     return string2buf(str);
 };
-
 
 /**
  * Transform a bytes array (or a representation) representing an UTF-8 encoded
@@ -2824,7 +2807,6 @@ var nodejsUtils = require('./nodejsUtils');
 var asap = require('asap');
 var external = require("./external");
 
-
 /**
  * Convert a string that pass as a "binary string": it should represent a byte
  * array but may have > 255 char codes. Be sure to take only the first byte
@@ -2874,7 +2856,6 @@ exports.newBlob = function(part, type) {
             throw new Error("Bug : can't construct the Blob.");
         }
     }
-
 
 };
 /**
@@ -3010,7 +2991,6 @@ function arrayLikeToString(array) {
 }
 
 exports.applyFromCharCode = arrayLikeToString;
-
 
 /**
  * Copy the data from an array-like to an other array-like.
@@ -3461,7 +3441,6 @@ ZipEntries.prototype = {
         var endOfCentralDirOffset = offset;
         this.checkSignature(sig.CENTRAL_DIRECTORY_END);
         this.readBlockEndOfCentral();
-
 
         /* extract from the zip spec :
             4)  If one of the fields in the end of central directory
@@ -4928,7 +4907,6 @@ process.umask = function() { return 0; };
       itself reject, and a promise that *resolves* a promise that fulfills will
       itself fulfill.
 
-
       Basic Usage:
       ------------
 
@@ -5322,7 +5300,6 @@ process.umask = function() { return 0; };
     lib$es6$promise$polyfill$$default();
 }).call(this);
 
-
 }).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
 },{"_process":36}],38:[function(require,module,exports){
 // Top level file is just a mixin of submodules & constants
@@ -5342,7 +5319,6 @@ module.exports = pako;
 
 },{"./lib/deflate":39,"./lib/inflate":40,"./lib/utils/common":41,"./lib/zlib/constants":44}],39:[function(require,module,exports){
 'use strict';
-
 
 var zlib_deflate = require('./zlib/deflate');
 var utils        = require('./utils/common');
@@ -5369,7 +5345,6 @@ var Z_DEFAULT_STRATEGY    = 0;
 var Z_DEFLATED  = 8;
 
 /* ===========================================================================*/
-
 
 /**
  * class Deflate
@@ -5409,7 +5384,6 @@ var Z_DEFLATED  = 8;
  *
  * Error message, if [[Deflate.err]] != 0
  **/
-
 
 /**
  * new Deflate(options)
@@ -5621,7 +5595,6 @@ Deflate.prototype.push = function (data, mode) {
   return true;
 };
 
-
 /**
  * Deflate#onData(chunk) -> Void
  * - chunk (Uint8Array|Array|String): ouput data. Type of array depends
@@ -5634,7 +5607,6 @@ Deflate.prototype.push = function (data, mode) {
 Deflate.prototype.onData = function (chunk) {
   this.chunks.push(chunk);
 };
-
 
 /**
  * Deflate#onEnd(status) -> Void
@@ -5659,7 +5631,6 @@ Deflate.prototype.onEnd = function (status) {
   this.err = status;
   this.msg = this.strm.msg;
 };
-
 
 /**
  * deflate(data[, options]) -> Uint8Array|Array|String
@@ -5706,7 +5677,6 @@ function deflate(input, options) {
   return deflator.result;
 }
 
-
 /**
  * deflateRaw(data[, options]) -> Uint8Array|Array|String
  * - data (Uint8Array|Array|String): input data to compress.
@@ -5720,7 +5690,6 @@ function deflateRaw(input, options) {
   options.raw = true;
   return deflate(input, options);
 }
-
 
 /**
  * gzip(data[, options]) -> Uint8Array|Array|String
@@ -5736,7 +5705,6 @@ function gzip(input, options) {
   return deflate(input, options);
 }
 
-
 exports.Deflate = Deflate;
 exports.deflate = deflate;
 exports.deflateRaw = deflateRaw;
@@ -5744,7 +5712,6 @@ exports.gzip = gzip;
 
 },{"./utils/common":41,"./utils/strings":42,"./zlib/deflate":46,"./zlib/messages":51,"./zlib/zstream":53}],40:[function(require,module,exports){
 'use strict';
-
 
 var zlib_inflate = require('./zlib/inflate');
 var utils        = require('./utils/common');
@@ -5792,7 +5759,6 @@ var toString = Object.prototype.toString;
  *
  * Error message, if [[Inflate.err]] != 0
  **/
-
 
 /**
  * new Inflate(options)
@@ -6039,7 +6005,6 @@ Inflate.prototype.push = function (data, mode) {
   return true;
 };
 
-
 /**
  * Inflate#onData(chunk) -> Void
  * - chunk (Uint8Array|Array|String): ouput data. Type of array depends
@@ -6052,7 +6017,6 @@ Inflate.prototype.push = function (data, mode) {
 Inflate.prototype.onData = function (chunk) {
   this.chunks.push(chunk);
 };
-
 
 /**
  * Inflate#onEnd(status) -> Void
@@ -6079,7 +6043,6 @@ Inflate.prototype.onEnd = function (status) {
   this.err = status;
   this.msg = this.strm.msg;
 };
-
 
 /**
  * inflate(data[, options]) -> Uint8Array|Array|String
@@ -6131,7 +6094,6 @@ function inflate(input, options) {
   return inflator.result;
 }
 
-
 /**
  * inflateRaw(data[, options]) -> Uint8Array|Array|String
  * - data (Uint8Array|Array|String): input data to decompress.
@@ -6146,7 +6108,6 @@ function inflateRaw(input, options) {
   return inflate(input, options);
 }
 
-
 /**
  * ungzip(data[, options]) -> Uint8Array|Array|String
  * - data (Uint8Array|Array|String): input data to decompress.
@@ -6156,7 +6117,6 @@ function inflateRaw(input, options) {
  * by header.content. Done for convenience.
  **/
 
-
 exports.Inflate = Inflate;
 exports.inflate = inflate;
 exports.inflateRaw = inflateRaw;
@@ -6165,11 +6125,9 @@ exports.ungzip  = inflate;
 },{"./utils/common":41,"./utils/strings":42,"./zlib/constants":44,"./zlib/gzheader":47,"./zlib/inflate":49,"./zlib/messages":51,"./zlib/zstream":53}],41:[function(require,module,exports){
 'use strict';
 
-
 var TYPED_OK =  (typeof Uint8Array !== 'undefined') &&
                 (typeof Uint16Array !== 'undefined') &&
                 (typeof Int32Array !== 'undefined');
-
 
 exports.assign = function (obj /*from1, from2, from3, ...*/) {
   var sources = Array.prototype.slice.call(arguments, 1);
@@ -6191,7 +6149,6 @@ exports.assign = function (obj /*from1, from2, from3, ...*/) {
   return obj;
 };
 
-
 // reduce buffer size, avoiding mem copy
 exports.shrinkBuf = function (buf, size) {
   if (buf.length === size) { return buf; }
@@ -6199,7 +6156,6 @@ exports.shrinkBuf = function (buf, size) {
   buf.length = size;
   return buf;
 };
-
 
 var fnTyped = {
   arraySet: function (dest, src, src_offs, len, dest_offs) {
@@ -6247,7 +6203,6 @@ var fnUntyped = {
   }
 };
 
-
 // Enable/Disable typed arrays use, for testing
 //
 exports.setTyped = function (on) {
@@ -6270,9 +6225,7 @@ exports.setTyped(TYPED_OK);
 // String encode/decode helpers
 'use strict';
 
-
 var utils = require('./common');
-
 
 // Quick check if we can use fast array to bin string conversion
 //
@@ -6285,7 +6238,6 @@ var STR_APPLY_UIA_OK = true;
 try { String.fromCharCode.apply(null, [ 0 ]); } catch (__) { STR_APPLY_OK = false; }
 try { String.fromCharCode.apply(null, new Uint8Array(1)); } catch (__) { STR_APPLY_UIA_OK = false; }
 
-
 // Table with utf8 lengths (calculated by first byte of sequence)
 // Note, that 5 & 6-byte values and some 4-byte values can not be represented in JS,
 // because max possible codepoint is 0x10ffff
@@ -6294,7 +6246,6 @@ for (var q = 0; q < 256; q++) {
   _utf8len[q] = (q >= 252 ? 6 : q >= 248 ? 5 : q >= 240 ? 4 : q >= 224 ? 3 : q >= 192 ? 2 : 1);
 }
 _utf8len[254] = _utf8len[254] = 1; // Invalid sequence start
-
 
 // convert string to array (typed, when possible)
 exports.string2buf = function (str) {
@@ -6366,12 +6317,10 @@ function buf2binstring(buf, len) {
   return result;
 }
 
-
 // Convert byte array to binary string
 exports.buf2binstring = function (buf) {
   return buf2binstring(buf, buf.length);
 };
-
 
 // Convert binary string (typed, when possible)
 exports.binstring2buf = function (str) {
@@ -6381,7 +6330,6 @@ exports.binstring2buf = function (str) {
   }
   return buf;
 };
-
 
 // convert array to string
 exports.buf2string = function (buf, max) {
@@ -6424,7 +6372,6 @@ exports.buf2string = function (buf, max) {
 
   return buf2binstring(utf16buf, out);
 };
-
 
 // Calculate max possible position in utf8 buffer,
 // that will not break sequence. If that's not possible
@@ -6484,12 +6431,10 @@ function adler32(adler, buf, len, pos) {
   return (s1 | (s2 << 16)) |0;
 }
 
-
 module.exports = adler32;
 
 },{}],44:[function(require,module,exports){
 'use strict';
-
 
 module.exports = {
 
@@ -6521,7 +6466,6 @@ module.exports = {
   Z_BEST_COMPRESSION:       9,
   Z_DEFAULT_COMPRESSION:   -1,
 
-
   Z_FILTERED:               1,
   Z_HUFFMAN_ONLY:           2,
   Z_RLE:                    3,
@@ -6546,7 +6490,6 @@ module.exports = {
 // So write code to minimize size - no pregenerated tables
 // and array tools dependencies.
 
-
 // Use ordinary array, since untyped makes no boost here
 function makeTable() {
   var c, table = [];
@@ -6565,7 +6508,6 @@ function makeTable() {
 // Create table on load. Just 255 signed longs. Not a problem.
 var crcTable = makeTable();
 
-
 function crc32(crc, buf, len, pos) {
   var t = crcTable,
       end = pos + len;
@@ -6578,7 +6520,6 @@ function crc32(crc, buf, len, pos) {
 
   return (crc ^ (-1)); // >>> 0;
 }
-
 
 module.exports = crc32;
 
@@ -6594,7 +6535,6 @@ var msg     = require('./messages');
 /* Public constants ==========================================================*/
 /* ===========================================================================*/
 
-
 /* Allowed flush values; see deflate() and inflate() below for details */
 var Z_NO_FLUSH      = 0;
 var Z_PARTIAL_FLUSH = 1;
@@ -6603,7 +6543,6 @@ var Z_FULL_FLUSH    = 3;
 var Z_FINISH        = 4;
 var Z_BLOCK         = 5;
 //var Z_TREES         = 6;
-
 
 /* Return codes for the compression/decompression functions. Negative values
  * are errors, positive values are used for special but normal events.
@@ -6618,13 +6557,11 @@ var Z_DATA_ERROR    = -3;
 var Z_BUF_ERROR     = -5;
 //var Z_VERSION_ERROR = -6;
 
-
 /* compression levels */
 //var Z_NO_COMPRESSION      = 0;
 //var Z_BEST_SPEED          = 1;
 //var Z_BEST_COMPRESSION    = 9;
 var Z_DEFAULT_COMPRESSION = -1;
-
 
 var Z_FILTERED            = 1;
 var Z_HUFFMAN_ONLY        = 2;
@@ -6638,19 +6575,16 @@ var Z_DEFAULT_STRATEGY    = 0;
 //var Z_ASCII               = 1; // = Z_TEXT
 var Z_UNKNOWN             = 2;
 
-
 /* The deflate compression method */
 var Z_DEFLATED  = 8;
 
 /*============================================================================*/
-
 
 var MAX_MEM_LEVEL = 9;
 /* Maximum value for memLevel in deflateInit2 */
 var MAX_WBITS = 15;
 /* 32K LZ77 window */
 var DEF_MEM_LEVEL = 8;
-
 
 var LENGTH_CODES  = 29;
 /* number of length codes, not counting the special END_BLOCK code */
@@ -6699,7 +6633,6 @@ function rank(f) {
 
 function zero(buf) { var len = buf.length; while (--len >= 0) { buf[len] = 0; } }
 
-
 /* =========================================================================
  * Flush as much pending output as possible. All deflate() output goes
  * through this function so some applications may wish to modify it
@@ -6727,18 +6660,15 @@ function flush_pending(strm) {
   }
 }
 
-
 function flush_block_only(s, last) {
   trees._tr_flush_block(s, (s.block_start >= 0 ? s.block_start : -1), s.strstart - s.block_start, last);
   s.block_start = s.strstart;
   flush_pending(s.strm);
 }
 
-
 function put_byte(s, b) {
   s.pending_buf[s.pending++] = b;
 }
-
 
 /* =========================================================================
  * Put a short in the pending buffer. The 16-bit value is put in MSB order.
@@ -6751,7 +6681,6 @@ function putShortMSB(s, b) {
   s.pending_buf[s.pending++] = (b >>> 8) & 0xff;
   s.pending_buf[s.pending++] = b & 0xff;
 }
-
 
 /* ===========================================================================
  * Read a new buffer from the current input stream, update the adler32
@@ -6783,7 +6712,6 @@ function read_buf(strm, buf, start, size) {
 
   return len;
 }
-
 
 /* ===========================================================================
  * Set match_start to the longest match starting at the given string and
@@ -6896,7 +6824,6 @@ function longest_match(s, cur_match) {
   return s.lookahead;
 }
 
-
 /* ===========================================================================
  * Fill the window when the lookahead becomes insufficient.
  * Updates strstart and lookahead.
@@ -6929,7 +6856,6 @@ function fill_window(s) {
     //        more--;
     //    }
     //}
-
 
     /* If the window is almost full and there is insufficient lookahead,
      * move the upper half to the lower one to make room in the upper half.
@@ -7114,7 +7040,6 @@ function deflate_stored(s, flush) {
         return BS_NEED_MORE;
       }
       /***/
-
 
     }
     /* Flush if we may have to slide, otherwise block_start may become
@@ -7445,7 +7370,6 @@ function deflate_slow(s, flush) {
   return BS_BLOCK_DONE;
 }
 
-
 /* ===========================================================================
  * For Z_RLE, simply look for runs of bytes, generate matches only of distance
  * one.  Do not maintain a hash table.  (It will be regenerated if this run of
@@ -7628,7 +7552,6 @@ configuration_table = [
   new Config(32, 258, 258, 4096, deflate_slow)     /* 9 max compression */
 ];
 
-
 /* ===========================================================================
  * Initialize the "longest match" routines for a new zlib stream
  */
@@ -7653,7 +7576,6 @@ function lm_init(s) {
   s.match_available = 0;
   s.ins_h = 0;
 }
-
 
 function DeflateState() {
   this.strm = null;            /* pointer back to this zlib stream */
@@ -7823,7 +7745,6 @@ function DeflateState() {
   this.matches = 0;       /* number of string matches in current block */
   this.insert = 0;        /* bytes at end of window left to insert */
 
-
   this.bi_buf = 0;
   /* Output buffer. bits are inserted starting at the bottom (least
    * significant bits).
@@ -7842,7 +7763,6 @@ function DeflateState() {
    * updated to the new high water mark.
    */
 }
-
 
 function deflateResetKeep(strm) {
   var s;
@@ -7872,7 +7792,6 @@ function deflateResetKeep(strm) {
   return Z_OK;
 }
 
-
 function deflateReset(strm) {
   var ret = deflateResetKeep(strm);
   if (ret === Z_OK) {
@@ -7881,14 +7800,12 @@ function deflateReset(strm) {
   return ret;
 }
 
-
 function deflateSetHeader(strm, head) {
   if (!strm || !strm.state) { return Z_STREAM_ERROR; }
   if (strm.state.wrap !== 2) { return Z_STREAM_ERROR; }
   strm.state.gzhead = head;
   return Z_OK;
 }
-
 
 function deflateInit2(strm, level, method, windowBits, memLevel, strategy) {
   if (!strm) { // === Z_NULL
@@ -7910,13 +7827,11 @@ function deflateInit2(strm, level, method, windowBits, memLevel, strategy) {
     windowBits -= 16;
   }
 
-
   if (memLevel < 1 || memLevel > MAX_MEM_LEVEL || method !== Z_DEFLATED ||
     windowBits < 8 || windowBits > 15 || level < 0 || level > 9 ||
     strategy < 0 || strategy > Z_FIXED) {
     return err(strm, Z_STREAM_ERROR);
   }
-
 
   if (windowBits === 8) {
     windowBits = 9;
@@ -7964,7 +7879,6 @@ function deflateInit2(strm, level, method, windowBits, memLevel, strategy) {
 function deflateInit(strm, level) {
   return deflateInit2(strm, level, Z_DEFLATED, MAX_WBITS, DEF_MEM_LEVEL, Z_DEFAULT_STRATEGY);
 }
-
 
 function deflate(strm, flush) {
   var old_flush, s;
@@ -8324,7 +8238,6 @@ function deflateEnd(strm) {
   return status === BUSY_STATE ? err(strm, Z_DATA_ERROR) : Z_OK;
 }
 
-
 /* =========================================================================
  * Initializes the compression dictionary from the given byte
  * sequence without producing any compressed output.
@@ -8412,7 +8325,6 @@ function deflateSetDictionary(strm, dictionary) {
   return Z_OK;
 }
 
-
 exports.deflateInit = deflateInit;
 exports.deflateInit2 = deflateInit2;
 exports.deflateReset = deflateReset;
@@ -8434,7 +8346,6 @@ exports.deflateTune = deflateTune;
 
 },{"../utils/common":41,"./adler32":43,"./crc32":45,"./messages":51,"./trees":52}],47:[function(require,module,exports){
 'use strict';
-
 
 function GZheader() {
   /* true if compressed data believed to be text */
@@ -8545,7 +8456,6 @@ module.exports = function inflate_fast(strm, start) {
   var from;                   /* where to copy match from */
   var from_source;
 
-
   var input, output; // JS specific, because we have no pointers
 
   /* copy state to local variables */
@@ -8571,7 +8481,6 @@ module.exports = function inflate_fast(strm, start) {
   dcode = state.distcode;
   lmask = (1 << state.lenbits) - 1;
   dmask = (1 << state.distbits) - 1;
-
 
   /* decode literals and length/distances until end-of-block or not enough
      input data or output space */
@@ -8805,7 +8714,6 @@ module.exports = function inflate_fast(strm, start) {
 },{}],49:[function(require,module,exports){
 'use strict';
 
-
 var utils         = require('../utils/common');
 var adler32       = require('./adler32');
 var crc32         = require('./crc32');
@@ -8819,7 +8727,6 @@ var DISTS = 2;
 /* Public constants ==========================================================*/
 /* ===========================================================================*/
 
-
 /* Allowed flush values; see deflate() and inflate() below for details */
 //var Z_NO_FLUSH      = 0;
 //var Z_PARTIAL_FLUSH = 1;
@@ -8828,7 +8735,6 @@ var DISTS = 2;
 var Z_FINISH        = 4;
 var Z_BLOCK         = 5;
 var Z_TREES         = 6;
-
 
 /* Return codes for the compression/decompression functions. Negative values
  * are errors, positive values are used for special but normal events.
@@ -8846,10 +8752,8 @@ var Z_BUF_ERROR     = -5;
 /* The deflate compression method */
 var Z_DEFLATED  = 8;
 
-
 /* STATES ====================================================================*/
 /* ===========================================================================*/
-
 
 var    HEAD = 1;       /* i: waiting for magic header */
 var    FLAGS = 2;      /* i: waiting for method and flags (gzip) */
@@ -8886,8 +8790,6 @@ var    SYNC = 32;      /* looking for synchronization bytes to restart inflate()
 
 /* ===========================================================================*/
 
-
-
 var ENOUGH_LENS = 852;
 var ENOUGH_DISTS = 592;
 //var ENOUGH =  (ENOUGH_LENS+ENOUGH_DISTS);
@@ -8896,14 +8798,12 @@ var MAX_WBITS = 15;
 /* 32K LZ77 window */
 var DEF_WBITS = MAX_WBITS;
 
-
 function zswap32(q) {
   return  (((q >>> 24) & 0xff) +
           ((q >>> 8) & 0xff00) +
           ((q & 0xff00) << 8) +
           ((q & 0xff) << 24));
 }
-
 
 function InflateState() {
   this.mode = 0;             /* current inflate mode */
@@ -9060,7 +8960,6 @@ function inflateInit(strm) {
   return inflateInit2(strm, DEF_WBITS);
 }
 
-
 /*
  Return state with length and distance decoding tables and index sizes set to
  fixed code decoding.  Normally this returns fixed tables from inffixed.h.
@@ -9107,7 +9006,6 @@ function fixedtables(state) {
   state.distcode = distfix;
   state.distbits = 5;
 }
-
 
 /*
  Update the window with the last wsize (normally 32K) bytes written before
@@ -9191,7 +9089,6 @@ function inflate(strm, flush) {
   var order = /* permutation of code lengths */
     [ 16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15 ];
 
-
   if (!strm || !strm.state || !strm.output ||
       (!strm.input && strm.avail_in !== 0)) {
     return Z_STREAM_ERROR;
@@ -9199,7 +9096,6 @@ function inflate(strm, flush) {
 
   state = strm.state;
   if (state.mode === TYPE) { state.mode = TYPEDO; }    /* skip check */
-
 
   //--- LOAD() ---
   put = strm.next_out;
@@ -10345,7 +10241,6 @@ exports.inflateUndermine = inflateUndermine;
 },{"../utils/common":41,"./adler32":43,"./crc32":45,"./inffast":48,"./inftrees":50}],50:[function(require,module,exports){
 'use strict';
 
-
 var utils = require('../utils/common');
 
 var MAXBITS = 15;
@@ -10461,7 +10356,6 @@ module.exports = function inflate_table(type, lens, lens_index, codes, table, ta
     //table.bits[opts.table_index] = 1;   //here.bits = (var char)1;
     //table.val[opts.table_index++] = 0;   //here.val = (var short)0;
     table[table_index++] = (1 << 24) | (64 << 16) | 0;
-
 
     //table.op[opts.table_index] = 64;
     //table.bits[opts.table_index] = 1;
@@ -10689,12 +10583,10 @@ module.exports = {
 },{}],52:[function(require,module,exports){
 'use strict';
 
-
 var utils = require('../utils/common');
 
 /* Public constants ==========================================================*/
 /* ===========================================================================*/
-
 
 //var Z_FILTERED          = 1;
 //var Z_HUFFMAN_ONLY      = 2;
@@ -10709,7 +10601,6 @@ var Z_TEXT                = 1;
 var Z_UNKNOWN             = 2;
 
 /*============================================================================*/
-
 
 function zero(buf) { var len = buf.length; while (--len >= 0) { buf[len] = 0; } }
 
@@ -10752,7 +10643,6 @@ var MAX_BITS      = 15;
 
 var Buf_size      = 16;
 /* size of bit buffer in bi_buf */
-
 
 /* ===========================================================================
  * Constants
@@ -10833,7 +10723,6 @@ var base_dist     = new Array(D_CODES);
 zero(base_dist);
 /* First normalized distance for each code (0 = distance of 1) */
 
-
 function StaticTreeDesc(static_tree, extra_bits, extra_base, elems, max_length) {
 
   this.static_tree  = static_tree;  /* static tree or NULL */
@@ -10846,11 +10735,9 @@ function StaticTreeDesc(static_tree, extra_bits, extra_base, elems, max_length) 
   this.has_stree    = static_tree && static_tree.length;
 }
 
-
 var static_l_desc;
 var static_d_desc;
 var static_bl_desc;
-
 
 function TreeDesc(dyn_tree, stat_desc) {
   this.dyn_tree = dyn_tree;     /* the dynamic tree */
@@ -10858,12 +10745,9 @@ function TreeDesc(dyn_tree, stat_desc) {
   this.stat_desc = stat_desc;   /* the corresponding static tree */
 }
 
-
-
 function d_code(dist) {
   return dist < 256 ? _dist_code[dist] : _dist_code[256 + (dist >>> 7)];
 }
-
 
 /* ===========================================================================
  * Output a short LSB first on the stream.
@@ -10875,7 +10759,6 @@ function put_short(s, w) {
   s.pending_buf[s.pending++] = (w) & 0xff;
   s.pending_buf[s.pending++] = (w >>> 8) & 0xff;
 }
-
 
 /* ===========================================================================
  * Send a value on a given number of bits.
@@ -10893,11 +10776,9 @@ function send_bits(s, value, length) {
   }
 }
 
-
 function send_code(s, c, tree) {
   send_bits(s, tree[c * 2]/*.Code*/, tree[c * 2 + 1]/*.Len*/);
 }
-
 
 /* ===========================================================================
  * Reverse the first len bits of a code, using straightforward code (a faster
@@ -10914,7 +10795,6 @@ function bi_reverse(code, len) {
   return res >>> 1;
 }
 
-
 /* ===========================================================================
  * Flush the bit buffer, keeping at most 7 bits in it.
  */
@@ -10930,7 +10810,6 @@ function bi_flush(s) {
     s.bi_valid -= 8;
   }
 }
-
 
 /* ===========================================================================
  * Compute the optimal bit lengths for a tree and update the total bit length
@@ -11030,7 +10909,6 @@ function gen_bitlen(s, desc)
   }
 }
 
-
 /* ===========================================================================
  * Generate the codes for a given tree and bit counts (which need not be
  * optimal).
@@ -11072,7 +10950,6 @@ function gen_codes(tree, max_code, bl_count)
     //     n, (isgraph(n) ? n : ' '), len, tree[n].Code, next_code[len]-1));
   }
 }
-
 
 /* ===========================================================================
  * Initialize the various 'constant' tables.
@@ -11177,7 +11054,6 @@ function tr_static_init() {
   //static_init_done = true;
 }
 
-
 /* ===========================================================================
  * Initialize a new block.
  */
@@ -11193,7 +11069,6 @@ function init_block(s) {
   s.opt_len = s.static_len = 0;
   s.last_lit = s.matches = 0;
 }
-
 
 /* ===========================================================================
  * Flush the bit buffer and align the output on a byte boundary
@@ -11276,7 +11151,6 @@ function pqdownheap(s, tree, k)
   s.heap[k] = v;
 }
 
-
 // inlined manually
 // var SMALLEST = 1;
 
@@ -11333,7 +11207,6 @@ function compress_block(s, ltree, dtree)
 
   send_code(s, END_BLOCK, ltree);
 }
-
 
 /* ===========================================================================
  * Construct one Huffman tree and assigns the code bit strings and lengths.
@@ -11434,7 +11307,6 @@ function build_tree(s, desc)
   gen_codes(tree, max_code, s.bl_count);
 }
 
-
 /* ===========================================================================
  * Scan a literal or distance tree to determine the frequencies of the codes
  * in the bit length tree.
@@ -11499,7 +11371,6 @@ function scan_tree(s, tree, max_code)
     }
   }
 }
-
 
 /* ===========================================================================
  * Send a literal or distance tree in compressed form, using the codes in
@@ -11571,7 +11442,6 @@ function send_tree(s, tree, max_code)
   }
 }
 
-
 /* ===========================================================================
  * Construct the Huffman tree for the bit lengths and return the index in
  * bl_order of the last bit length code to send.
@@ -11606,7 +11476,6 @@ function build_bl_tree(s) {
   return max_blindex;
 }
 
-
 /* ===========================================================================
  * Send the header for a block using dynamic Huffman trees: the counts, the
  * lengths of the bit length codes, the literal tree and the distance tree.
@@ -11637,7 +11506,6 @@ function send_all_trees(s, lcodes, dcodes, blcodes)
   send_tree(s, s.dyn_dtree, dcodes - 1); /* distance tree */
   //Tracev((stderr, "\ndist tree: sent %ld", s->bits_sent));
 }
-
 
 /* ===========================================================================
  * Check if the data type is TEXT or BINARY, using the following algorithm:
@@ -11684,7 +11552,6 @@ function detect_data_type(s) {
   return Z_BINARY;
 }
 
-
 var static_init_done = false;
 
 /* ===========================================================================
@@ -11709,7 +11576,6 @@ function _tr_init(s)
   init_block(s);
 }
 
-
 /* ===========================================================================
  * Send a stored block
  */
@@ -11723,7 +11589,6 @@ function _tr_stored_block(s, buf, stored_len, last)
   copy_block(s, buf, stored_len, true); /* with header */
 }
 
-
 /* ===========================================================================
  * Send one empty static block to give enough lookahead for inflate.
  * This takes 10 bits, of which 7 may remain in the bit buffer.
@@ -11733,7 +11598,6 @@ function _tr_align(s) {
   send_code(s, END_BLOCK, static_ltree);
   bi_flush(s);
 }
-
 
 /* ===========================================================================
  * Determine the best encoding for the current block: dynamic trees, static
@@ -11892,7 +11756,6 @@ exports._tr_align = _tr_align;
 
 },{"../utils/common":41}],53:[function(require,module,exports){
 'use strict';
-
 
 function ZStream() {
   /* next input byte */

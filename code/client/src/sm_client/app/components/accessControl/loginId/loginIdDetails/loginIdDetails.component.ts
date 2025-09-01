@@ -8,7 +8,6 @@ import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdDetailsService } from "./loginIdDetails.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";

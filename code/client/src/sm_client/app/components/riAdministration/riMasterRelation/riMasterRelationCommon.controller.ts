@@ -3,7 +3,6 @@ import BaseComponentController, { StateTransitionInfo } from '../../baseComponen
 import { RiMasterRelationDomain } from './riMasterRelation.domain';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';

@@ -1,4 +1,3 @@
-// LINT_TAG 7D3A0766FB98020A49EE36FED2969B89F93F4DD7E47142BC6DBD1E4380FF41DD
 'use strict';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';

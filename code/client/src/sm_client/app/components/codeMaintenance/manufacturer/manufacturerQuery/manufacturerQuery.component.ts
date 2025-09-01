@@ -1,10 +1,8 @@
-// LINT_TAG B16734025D5901F0414D152F4D5841DF07ABA09F835A0D1D2CCA422FFB59071B
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { ManufacturerCommonController } from '../manufacturerCommon.controller';
+import { FormsModule } from '@angular/forms';import { ManufacturerCommonController } from '../manufacturerCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ManufacturerQueryService } from './manufacturerQuery.service';

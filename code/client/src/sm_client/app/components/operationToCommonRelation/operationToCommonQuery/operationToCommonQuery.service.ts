@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {OperationCodeQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/operationCodeQueryRequestDTO.model";
 import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { map } from 'rxjs/operators';

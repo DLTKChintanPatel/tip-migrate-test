@@ -1,4 +1,3 @@
-// LINT_TAG 216F6CB1C1B47C7C8EE59CBF80557490509B51B9FB04AAE51E0659F68CE791E5
 'use strict';
 import { RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy } from "@angular/core";

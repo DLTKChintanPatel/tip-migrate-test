@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { RiFaiCommonController } from '../riFaiCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';

@@ -8,7 +8,6 @@ import { FactoryToDefectRelationDefectCodeService } from './factoryToDefectRelat
 import { FactoryToDefectRelationDomain } from '../factoryToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { FactoryToDefectRelationCommonController } from '../factoryToDefectRelationCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';

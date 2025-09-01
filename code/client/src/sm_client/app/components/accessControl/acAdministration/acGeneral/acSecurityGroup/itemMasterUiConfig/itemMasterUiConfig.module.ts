@@ -1,4 +1,3 @@
-// LINT_TAG 564582B7AD0E6E0142F6409570E67C59877A1383F9A0DF3E6E195A9BD9C6E2A6
 'use strict';
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
@@ -11,7 +10,6 @@ import { CommonModule } from '@angular/common';
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
-
 
 // MIGRATION: State files will be converted to Angular Router routes
 // 

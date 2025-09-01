@@ -17,6 +17,3 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
-
-
-

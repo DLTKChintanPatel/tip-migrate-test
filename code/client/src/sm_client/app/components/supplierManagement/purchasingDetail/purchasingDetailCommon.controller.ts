@@ -2,7 +2,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { PurchasingDetailDomain } from "./purchasingDetail.domain";

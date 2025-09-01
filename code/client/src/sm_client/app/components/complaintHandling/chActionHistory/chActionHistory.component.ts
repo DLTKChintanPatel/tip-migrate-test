@@ -1,6 +1,4 @@
-// LINT_TAG 2E09543D8DEBBD111778F51C68DC793330C0478F92B073B5A96ABC373845EE04
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChActionHistoryService } from './chActionHistory.service';
 import { ComplaintHandlingDomain } from '../complaintHandling.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

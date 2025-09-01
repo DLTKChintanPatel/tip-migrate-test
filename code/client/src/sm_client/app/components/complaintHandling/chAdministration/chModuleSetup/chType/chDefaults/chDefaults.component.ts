@@ -1,4 +1,3 @@
-// LINT_TAG 25D8A7BEFA108EDC532B1137C2E157A1D6242E84BDDBB2298AE688DE33CD0A1A
 'use strict';
 import { ChDefaultsService } from './chDefaults.service';
 import { ChTypeDomain } from '../chType.domain';

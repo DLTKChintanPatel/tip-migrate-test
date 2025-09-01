@@ -3,7 +3,6 @@ import { WorkInstructionCommonController } from '../workInstructionCommon.contro
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { WorkInstructionQueryService } from "./workInstructionQuery.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";

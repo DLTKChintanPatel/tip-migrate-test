@@ -3,7 +3,6 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitRiRoutingsDomain } from "./businessUnitRiRoutings.domain";
 import { BusinessUnitRiRoutingsService } from "./businessUnitRiRoutings.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 

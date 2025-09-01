@@ -1,6 +1,4 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';// LINT_TAG 237507E3E5211BCC9F4F334FAE2871C35FB6165A3BE4F6D8BF9EA156B4FC480F
-'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';'use strict';
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';

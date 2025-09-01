@@ -1,4 +1,3 @@
-// LINT_TAG 30BBF2EA770AC6A162DF118F91508ABD90C381F4412FB93AED6ADF207AA1EC8
 'use strict';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';

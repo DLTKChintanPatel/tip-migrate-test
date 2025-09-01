@@ -1,4 +1,3 @@
-// LINT_TAG 552FCC53B32DCA7A6310B0E435ED10A1145DE48B317086B539FF113C38076C07
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

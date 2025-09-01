@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../../../../../app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -7,7 +6,6 @@ import { DefectToFactoryRelationFactoryCodeService } from './defectToFactoryRela
 import { DefectToFactoryRelationDomain } from '../defectToFactoryRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from '../../../../../../../app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../../../../app/components/common/enums-angular';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';

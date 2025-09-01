@@ -1,4 +1,3 @@
-// LINT_TAG 5B42A465FBD4507A1D069E9D94563482330B49C3F17ADD1CBF0F532ACB76E7DE
 /* eslint-disable */
 'use strict';
 
@@ -72,7 +71,6 @@ gulp.task("convert-html", () => {
     return gulp.src('src/sm_client/app/**/*.html')
         .on("data", ({path}) => convertHtmlAsync(path));
 })
-
 
 // /**
 //  *	This task builds the javascript files 
@@ -152,7 +150,6 @@ gulp.task("convert-html", () => {
 //     gulp.src('src/sm_client/app/sass/**/*.scss')
 //         .pipe(sass().on('error', sass.logError))
 //         .pipe(gulp.dest('src/sm_client/app'));
-    
 
 //     return $.nodemon(nodeOptions)
 //         /*.on('restart', ['vet'], function(ev) {           
@@ -276,7 +273,6 @@ gulp.task("convert-html", () => {
 //     .pipe(bs.reload({stream: true}));   
 // 	done();	
 // });
-
 
 // // gulp.task('watch', ['serve-dev'], function () {
 // //     gulp.watch("src/sm_client/app/sass/**/*.scss", ['sass']);

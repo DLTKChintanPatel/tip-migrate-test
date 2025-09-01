@@ -8,7 +8,6 @@ import { TmParametersRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { TmParametersResponseDTO } from "src/sm_client/app/common/dataservice/dto/tmParametersResponseDTO.model";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { removeHeadAndBodyTagsFromHTML } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { TmSkillLevelSaveUpdateDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmSkillLevelSaveUpdateDeleteRequestDTO.model";

@@ -1,5 +1,4 @@
 
-// LINT_TAG 7B78E7D085DAE8F753E19D010D1F514285E032FF3FFCFBEF4E0F8990DFCD4E2D
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { Component} from "@angular/core";

@@ -8,7 +8,6 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOSerialNumbersService } from "./woSerialNumbers.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SnTransCurr } from "src/sm_client/app/common/dataservice/domain/snTransCurr.model";
 import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";

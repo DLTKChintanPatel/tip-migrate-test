@@ -1,6 +1,4 @@
-// LINT_TAG D3DCC723BB9504D977114AEFECF0614FBEB925E2234EA497A68CAEF2933BEA77
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ProgramToNotificationRelationFormViewService } from './programToNotificationRelationFormView.svc';
 import { OnInit, OnDestroy, ViewChild, AfterViewInit, Component } from '@angular/core';

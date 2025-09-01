@@ -1,5 +1,4 @@
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
 import { UpdateCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateCriteriaRequestDTO.model';

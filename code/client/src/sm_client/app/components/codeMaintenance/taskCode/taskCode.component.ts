@@ -1,10 +1,8 @@
-import { RouterModule } from '@angular/router';// LINT_TAG F367C5F444C2840AC0C5419113D0AFF34711104A84C22355E1A5F4D459B1CE05
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { TaskCodeCommonController } from './taskCodeCommon.controller'
+import { FormsModule } from '@angular/forms';import { TaskCodeCommonController } from './taskCodeCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';

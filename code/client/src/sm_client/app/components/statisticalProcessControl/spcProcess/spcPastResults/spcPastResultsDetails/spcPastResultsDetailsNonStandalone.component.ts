@@ -1,9 +1,7 @@
-// LINT_TAG 810ED18D6F5877D09D3DF44889A751752C998FA5FE4D548C965C212BECC7C593
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { DxChartModule } from 'devextreme-angular/ui/chart';
+import { FormsModule } from '@angular/forms';import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { DxChartComponent } from 'devextreme-angular';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';

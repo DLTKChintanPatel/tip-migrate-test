@@ -1,10 +1,8 @@
-// LINT_TAG A8134E30DB1874ECF43728F23CECEB655F57572EEA27463765F02D76B778B257
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 // MIGRATION: UI-Router removed, using Angular Router
 import { ActivatedRoute } from '@angular/router';
 import DataSource from 'devextreme/data/data_source';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';

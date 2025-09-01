@@ -1,6 +1,4 @@
-// LINT_TAG D4D5D92C59649C07D59230F41BB52CFE339F6A49E3CB9A1E5CFE40136E785797
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";

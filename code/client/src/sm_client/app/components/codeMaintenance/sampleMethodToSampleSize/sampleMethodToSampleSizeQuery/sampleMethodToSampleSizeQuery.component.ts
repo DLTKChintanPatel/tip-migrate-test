@@ -1,4 +1,3 @@
-// LINT_TAG B6EFE20AA5E672EFF23F26586FF3B54F09187C67BA71E0A94198129CE6A7500F
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';

@@ -1,4 +1,3 @@
-// LINT_TAG A39563904C4E0A39FD877E2EEC693ABBACE7E3A33A2A3257C94BE91E2771F0A2
 'use strict';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';

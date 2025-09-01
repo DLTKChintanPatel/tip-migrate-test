@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";// TODO: Replace with proper logging service
 // TODO: Fix hlog declaration removed
 import { isNullOrUndefined } from '../objectUtils';
 import * as lodash from "lodash";

@@ -8,7 +8,6 @@ import * as lodash from 'lodash';
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
 import { ChIdentification } from "src/sm_client/app/common/dataservice/domain/chIdentification.model";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";

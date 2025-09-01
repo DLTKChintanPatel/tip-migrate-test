@@ -1,6 +1,4 @@
-// LINT_TAG 62BC6DB143CCDEDE3DB0E836C55DE44B4708509D5BE0A5ED1B7B703B020B159A
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {EventQueueService} from "../../appEvent/event.queue.service";
 import {GOperation} from "src/sm_client/app/common/dataservice/domain/gOperation.model";
 import {OperationCodeQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/operationCodeQueryRequestDTO.model";

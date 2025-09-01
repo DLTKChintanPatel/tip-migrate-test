@@ -1,9 +1,7 @@
-import { RouterModule } from '@angular/router';// LINT_TAG F6E1BCF5FD10823455AD0EB312B305D98BCFE1D58FA946061860B53BB7058E83
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';

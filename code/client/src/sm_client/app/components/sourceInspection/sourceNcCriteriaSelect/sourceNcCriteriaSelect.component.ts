@@ -9,7 +9,6 @@ import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceNcCriteriaSelectService } from "./sourceNcCriteriaSelect.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";

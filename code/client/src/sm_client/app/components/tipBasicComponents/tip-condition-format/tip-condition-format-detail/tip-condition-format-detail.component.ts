@@ -1,7 +1,6 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
+import { FormsModule } from '@angular/forms';import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumnSrcType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatParamType } from '../tip-condition-format.types';
 import * as lodash from 'lodash';
 import moment from 'moment';

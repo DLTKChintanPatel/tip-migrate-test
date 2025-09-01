@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";

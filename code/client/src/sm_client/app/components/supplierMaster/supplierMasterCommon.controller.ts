@@ -5,7 +5,6 @@ import BaseComponentController from "../baseComponent.controller";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "./supplierMasterNew.domain";
-// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { CustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/customElementDataDTO.model";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";

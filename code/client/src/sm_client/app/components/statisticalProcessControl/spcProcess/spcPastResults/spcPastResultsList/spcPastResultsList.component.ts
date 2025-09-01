@@ -1,9 +1,7 @@
-// LINT_TAG 73AED5CE19AF29954FAF417B3E4B1CE07AF4F800D0EC1C0965E56FA16C702808
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';

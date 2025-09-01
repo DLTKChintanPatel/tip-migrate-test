@@ -28,7 +28,6 @@ import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBa
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model";

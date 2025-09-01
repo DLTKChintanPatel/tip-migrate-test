@@ -28,7 +28,6 @@ import { IpMainDomain } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainIdentService } from "./ipMainIdent.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ProcessFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";

@@ -1,7 +1,6 @@
 import { OnDestroy, AfterViewInit, ViewChild, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedTmSetup, TmSetupDomain } from '../tmSetup.domain';
@@ -12,9 +11,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import * as lodash from 'lodash';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 // MIGRATION: UI-Router removed - StateParams functionality replaced by ActivatedRoute
-// import { StateParams } from '@uirouter/core/lib/params/stateParams';
-
-@Component({
+// @Component({
     selector: 'tm-setup-list',
     templateUrl: './tmSetupList.html',
     standalone: true,

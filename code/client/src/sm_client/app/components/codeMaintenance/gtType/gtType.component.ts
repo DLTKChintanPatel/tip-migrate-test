@@ -11,7 +11,6 @@ import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { StateTransitionInfo } from "../../baseComponent.controller";

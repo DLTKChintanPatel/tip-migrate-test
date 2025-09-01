@@ -1,5 +1,4 @@
 import { ExtendedGMotd } from './../motd.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';

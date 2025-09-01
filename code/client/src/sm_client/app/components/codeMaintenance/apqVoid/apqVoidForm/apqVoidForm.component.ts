@@ -1,4 +1,3 @@
-// LINT_TAG CD2777067CEFB39DED1683D78BCEFC281FE5329D57A10822AA05B520EAE4BB01
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -10,7 +9,6 @@ import { ApqVoidDomain } from '../apqVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipAttachmentBarComponent,TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';

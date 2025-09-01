@@ -1,4 +1,3 @@
-// LINT_TAG FA77B40B79E7720941C64EA1555AE236BDB5D3919458A03426E588F8000839E7
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";

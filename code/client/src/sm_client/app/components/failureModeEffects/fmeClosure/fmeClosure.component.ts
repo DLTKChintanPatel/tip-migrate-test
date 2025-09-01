@@ -1,5 +1,4 @@
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';

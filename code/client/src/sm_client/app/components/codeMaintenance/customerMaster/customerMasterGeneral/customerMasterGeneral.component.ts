@@ -12,7 +12,6 @@ import {CustomerMasterGeneralService} from "./customerMasterGeneral.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {CustomerFindFormComponent,} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
 import {DOMAIN_EVENT_TYPES} from "src/sm_client/app/components/common/enums-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import {CustomerMasterSaveGeneralRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 

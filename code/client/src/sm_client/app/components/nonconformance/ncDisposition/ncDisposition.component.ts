@@ -30,7 +30,6 @@ import { NcTypeTaskPlanTemplate } from "src/sm_client/app/common/dataservice/dom
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-// TODO: Fix hlog import - import $log from "hlog";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { NclineDListDTO } from "src/sm_client/app/common/dataservice/dto/nclineDListDTO.model";

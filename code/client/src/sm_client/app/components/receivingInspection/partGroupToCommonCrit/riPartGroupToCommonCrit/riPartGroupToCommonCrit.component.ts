@@ -1,6 +1,4 @@
-// LINT_TAG 42894159358D796C5654AF363D32C2B3030354B45B085DA116C8C025FE5A4400
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { RiPgrpToComCritDTO } from "src/sm_client/app/common/dataservice/dto/riPgrpToComCritDTO.model";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {RiPartGroupToCommonCritService} from "./riPartGroupToCommonCrit.service";

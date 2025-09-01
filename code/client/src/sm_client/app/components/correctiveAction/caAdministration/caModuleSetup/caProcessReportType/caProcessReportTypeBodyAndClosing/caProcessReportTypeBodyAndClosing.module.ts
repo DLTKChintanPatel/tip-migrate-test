@@ -15,5 +15,3 @@ import {CaProcessReportTypeBodyAndClosing} from "./caProcessReportTypeBodyAndClo
 import {DxHtmlEditorModule} from "devextreme-angular";
 import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
 
-
-

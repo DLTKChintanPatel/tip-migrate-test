@@ -1,6 +1,4 @@
-// LINT_TAG 1E62EE6FA274539B3CD53727C8A4A125D81A20714EF392D7D275E22ED6E9A36B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
 import { SampleMethodToSampleSizeListService } from './sampleMethodToSampleSizeList.service';
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';

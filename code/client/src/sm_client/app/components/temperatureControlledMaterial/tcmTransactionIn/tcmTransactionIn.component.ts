@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';

@@ -1,6 +1,4 @@
-// LINT_TAG 5122343D708422B20A2F8334287B7421EDEA00A5413B018F81E104891900B336
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TmPersonnelMasterCommonController } from '../tmPersonnelMasterCommon.controller';

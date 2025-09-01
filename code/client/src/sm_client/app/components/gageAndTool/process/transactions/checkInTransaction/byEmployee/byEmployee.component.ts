@@ -1,4 +1,3 @@
-// LINT_TAG 8CB86CD16A6B2B039358A1A905746F7A488F424E3E2591E15BC5531BF2586B78
 'use strict';
 import { CheckInTransactionService } from '../checkInTransaction.service';
 import { CheckInTransactionByEmployeeService } from './byEmployee.service';

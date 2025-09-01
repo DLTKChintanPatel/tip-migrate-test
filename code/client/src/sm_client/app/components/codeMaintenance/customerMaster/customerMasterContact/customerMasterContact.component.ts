@@ -16,7 +16,6 @@ import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/gri
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 

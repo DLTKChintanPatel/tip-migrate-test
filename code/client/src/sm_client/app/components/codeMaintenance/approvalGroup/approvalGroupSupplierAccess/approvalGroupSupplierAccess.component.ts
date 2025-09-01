@@ -9,7 +9,6 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupSupplierAccessService } from "./approvalGroupSupplierAccess.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ApprovalGroupSuppRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupSuppRelRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import * as lodash from 'lodash';

@@ -1,6 +1,4 @@
-// LINT_TAG AD71D4C785453DD6572D712D65E0624597B5B2876D78C9849029F918E6C5A368
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';

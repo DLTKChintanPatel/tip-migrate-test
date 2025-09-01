@@ -1,7 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 23745852F837E28BCEAC3717C361377DE9047885ACAFAB4FF1D6878A47C02F4A
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';

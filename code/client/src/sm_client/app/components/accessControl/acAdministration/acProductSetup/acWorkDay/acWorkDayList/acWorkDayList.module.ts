@@ -14,6 +14,3 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
-
-
-

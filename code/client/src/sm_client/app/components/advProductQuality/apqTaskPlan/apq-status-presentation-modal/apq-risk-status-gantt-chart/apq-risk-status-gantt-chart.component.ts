@@ -1,8 +1,7 @@
 import { Component, Input, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import * as lodash from 'lodash';
 import moment from 'moment';
 import { ApqTaskPlan } from 'src/sm_client/app/common/dataservice/domain/apqTaskPlan.model';
 import { LabelValuePairDTO } from 'src/sm_client/app/common/dataservice/dto/labelValuePairDTO.model';

@@ -1,6 +1,4 @@
-// LINT_TAG 1DAC036F2D0ABA5CD9071FE22AB8432644C2E033EE2B9AE1DD22B6C94099B0CF
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';

@@ -1,4 +1,3 @@
-// LINT_TAG AA971EF3F28F8ABC703F667767E88605895F2C004E01FE12E5F2856FB6A36106
 'use strict';
 import { RouterModule } from '@angular/router';
 import {WorkShiftCommonController} from "./workShiftCommon.controller";

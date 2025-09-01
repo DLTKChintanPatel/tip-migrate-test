@@ -170,8 +170,7 @@ class BaseComponentController {
         // this.deregisterTransitionOnStart = this.uiRouter.transitionService.onBefore({to: "**"}, (transition) => {
         //     return this.beforeTransitionStart(transition)
         // });
-        console.log('BaseComponentController: Transition handling temporarily disabled during migration');
-    }
+            }
 
     // MIGRATION: Modified for Angular Router compatibility
     beforeTransitionStart(stateTransitionInfo?: StateTransitionInfo) {

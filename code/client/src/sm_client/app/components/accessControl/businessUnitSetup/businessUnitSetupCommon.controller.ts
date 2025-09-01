@@ -1,6 +1,5 @@
 import BaseComponentController from "../../baseComponent.controller";
 import { BusinessUnitSetupService } from "./businessUnitSetup.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { BusinessUnitDTOExt, BusinessUnitSetupDomain } from "./businessUnitSetup.domain";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';

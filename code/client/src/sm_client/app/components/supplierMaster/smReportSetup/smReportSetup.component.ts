@@ -8,7 +8,6 @@ import { SupplierMasterService } from "..//supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmReportSetupService } from "./smReportSetup.svc";
-// TODO: Fix hlog import - import $log from "hlog";
 import { uiLayoutUtils } from "src/sm_client//app//utils/uiLayoutUtils";
 import { TipQaUiElement } from "../..//tipBasicComponents//tip-qa-ui//tip-qa-ui.types";
 import { TipUiSortableOptions } from "../..//tipBasicComponents//tip-ui-sortable/tip-ui-sortable.component";

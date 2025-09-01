@@ -5,7 +5,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { AuditScheduleCalendarReportCommonController } from "./auditScheduleCalendarReportCommon.controller";
 import { AuditScheduleCalendarReportDomain } from "./auditScheduleCalendarReport.domain";
 import { AuditScheduleCalendarReportService } from "./auditScheduleCalendarReport.service";

@@ -1,6 +1,4 @@
-// LINT_TAG 52B85ECF10C08D896CE0FDA6D6FA1ED1F7FE8B50A1A7510AEDDA05794553019D
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';

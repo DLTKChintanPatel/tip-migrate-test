@@ -1,5 +1,4 @@
 import { RouterModule } from '@angular/router';'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { ReceivingInspectionService } from './receivingInspection.service';
@@ -765,8 +764,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         } else {
                             this.skipUsingCertifiedSupPart = true;
                             // CRITICAL FIX: Save criteria before auto-completion by calling saveChanges directly
-                            console.log('🔧 [DEBUG] Auto-completion calling saveChanges() - certified part path');
-                            this.saveChanges();
+                                                        this.saveChanges();
                             // Use setTimeout to ensure save completes before auto-completion
                             setTimeout(() => {
                                 this.doSkipLot({}, false);
@@ -784,8 +782,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                             this.skipUsingSourceInspection = true;
                             this.sourceInspectionUsed = sourceInspection;
                             // CRITICAL FIX: Save criteria before auto-completion by calling saveChanges directly
-                            console.log('🔧 [DEBUG] Auto-completion calling saveChanges() - source inspection path');
-                            this.saveChanges();
+                                                        this.saveChanges();
                             // Use setTimeout to ensure save completes before auto-completion
                             setTimeout(() => {
                                 this.doSkipLot({}, false);

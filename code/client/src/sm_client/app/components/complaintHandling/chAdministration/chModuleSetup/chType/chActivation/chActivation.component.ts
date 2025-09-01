@@ -1,4 +1,3 @@
-// LINT_TAG F1DD6513FF2CCBF70B25DB7349713057EF8B3BDE088D69CCE839FC67C1F041A5
 'use strict';
 import { ChActivationService } from './chActivation.service';
 import { ChTypeDomain } from '../chType.domain';

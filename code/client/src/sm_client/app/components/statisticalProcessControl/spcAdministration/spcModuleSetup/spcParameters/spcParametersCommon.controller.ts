@@ -4,7 +4,6 @@ import {
     TabInfo
 } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {SpcParametersDomain} from "./spcParameters.domain";
-// TODO: Fix hlog import - import $log from "hlog";
 
 export class SpcParametersCommonController extends BaseComponentController {
     domain: SpcParametersDomain;

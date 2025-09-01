@@ -9,7 +9,6 @@ import { BusinessUnitLaborDataSyncDomain } from "../businessUnitLaborDataSync.do
 import { BusinessUnitLaborDataSyncService } from "../businessUnitLaborDataSync.service";
 import { BusinessUnitLaborDataSyncCommonController } from "../businessUnitLaborDataSyncCommon.controller";
 import { MaintainenceService } from "./maintainence.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";

@@ -1,6 +1,5 @@
 
 import { Injectable } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
 import { omit } from 'lodash';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';

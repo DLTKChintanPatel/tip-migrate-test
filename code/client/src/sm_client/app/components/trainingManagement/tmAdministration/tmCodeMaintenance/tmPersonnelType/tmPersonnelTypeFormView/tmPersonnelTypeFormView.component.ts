@@ -1,6 +1,4 @@
-// LINT_TAG 2256FB04A5B9FCB7FFD43786E2A206D94B850277021C8AB9FF458C5D16DF2191
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';

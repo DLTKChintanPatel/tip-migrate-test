@@ -7,7 +7,6 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
 import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";

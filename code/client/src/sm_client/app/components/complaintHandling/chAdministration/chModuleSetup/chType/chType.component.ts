@@ -1,6 +1,4 @@
-// LINT_TAG 4D7E8913259BAEA255C2680DF1CFB4462BE923761828769A17418E0C64B613E7
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChTypeCommonController } from './chTypeCommon.controller';
 import { ChTypeService } from './chType.service';
 import { ChTypeDomain } from './chType.domain';

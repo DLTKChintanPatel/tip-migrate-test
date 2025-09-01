@@ -8,7 +8,6 @@ import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmStatusUpdateService } from "./smStatusUpdate.svc";
-// TODO: Fix hlog import - import $log from "hlog";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";

@@ -1869,7 +1869,6 @@ export class NavigationService {
     console.log('NavigationService initialized - Angular Router utilities ready');
   }
 
-
   /**
    * Get current state information (compatibility method)
    * Replaces UI-Router's $state.current functionality
@@ -1897,7 +1896,6 @@ export class NavigationService {
       ...this.route.snapshot.queryParams
     };
   }
-
 
   /**
    * Navigate to a route using Angular Router (native method)
@@ -1931,7 +1929,6 @@ export class NavigationService {
       .then(() => this.router.navigate([currentUrl]));
   }
 
-
   /**
    * Convert Angular Router path to UI-Router state name
    * Used for backwards compatibility
@@ -1953,7 +1950,6 @@ export class NavigationService {
   getStateMappings(): { [key: string]: string } {
     return { ...this.stateToRouteMap };
   }
-
 
   /**
    * Get Angular Router path for a given UI-Router state name

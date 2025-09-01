@@ -1,5 +1,3 @@
-// LINT_TAG 99C446E56153FC02B24F05D5BEAFD5628AFF5AA39CC8EAA54D0A1FA4CAE709A
-
 import { TmJobTypeQueryService } from './tmJobTypeQuery.sevice';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
@@ -12,7 +10,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'tm-job-type-query',

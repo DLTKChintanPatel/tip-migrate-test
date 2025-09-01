@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router w
 import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ViewDpmResultsDomain } from "../viewDpmResults.domain";
 import { ViewDpmResultsIpRecordService } from "./viewDpmResultsIpRecord.service";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";

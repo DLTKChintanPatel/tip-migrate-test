@@ -1,11 +1,9 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FederalSupplyClassificationFormViewService } from './federalSupplyClassificationFormView.service';
 import { FederalSupplyClassificationDomain } from '../federalSupplyClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -36,7 +34,6 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-
     constructor(federalSupplyClassificationFormViewService: FederalSupplyClassificationFormViewService, angularDataService: AngularDataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService,  tipSharedService: TipSharedService) {
@@ -48,7 +45,6 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
     }
-
 
     saveData() {
 

@@ -1,4 +1,3 @@
-// LINT_TAG DF800967CCE6969464B16842CAA645738CC9AC0547279FD7924A1CFFDF1D97E7
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';

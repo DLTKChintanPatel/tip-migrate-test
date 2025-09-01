@@ -5,7 +5,6 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterAlternatePartsService} from "./itemMasterAlternateParts.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import {GetAlternatePartListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getAlternatePartListRequestDTO.model";
 import {GAltItem} from "src/sm_client/app/common/dataservice/domain/gAltItem.model";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";

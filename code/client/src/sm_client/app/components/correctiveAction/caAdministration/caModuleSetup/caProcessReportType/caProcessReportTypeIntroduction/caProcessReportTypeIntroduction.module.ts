@@ -15,6 +15,3 @@ import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttribut
 import {TipZoomMemoFormModule} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
-
-
-

@@ -8,7 +8,6 @@ import { AuditCompletionReportService } from "./auditCompletionReport.service";
 import { AuditCompletionReportDomain } from "./auditCompletionReport.domain";
 import { AuditCompletionReportCommonController } from "./auditCompletionReportCommon.controller";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 
 import { SupplierFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LocationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";

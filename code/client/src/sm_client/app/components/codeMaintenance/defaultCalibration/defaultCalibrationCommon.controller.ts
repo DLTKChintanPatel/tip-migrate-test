@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "../../baseComponent.controller";
 import { DefaultCalibrationDomain } from './defaultCalibration.domain';
 import { DefaultCalibrationService } from './defaultCalibration.service';

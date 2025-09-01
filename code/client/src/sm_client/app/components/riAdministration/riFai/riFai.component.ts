@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// TODO: Fix hlog import - import $log from "hlog";
-import { RiFaiCommonController } from './riFaiCommon.controller';
+import { RouterModule } from '@angular/router';import { RiFaiCommonController } from './riFaiCommon.controller';
 import { RiFaiDomain } from './riFai.domain';
 import { RiFaiService } from './riFai.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

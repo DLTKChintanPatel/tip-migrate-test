@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';

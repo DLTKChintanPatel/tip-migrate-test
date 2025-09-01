@@ -13,7 +13,6 @@ import {GCustomer} from "src/sm_client/app/common/dataservice/domain/gCustomer.m
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-// TODO: Fix hlog import - import $log from "hlog";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Component({

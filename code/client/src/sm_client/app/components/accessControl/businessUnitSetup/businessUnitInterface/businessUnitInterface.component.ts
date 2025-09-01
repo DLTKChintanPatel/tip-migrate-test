@@ -8,7 +8,6 @@ import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitInterfaceService } from "./businessUnitInterface.service";
 import { BusinessUnitInterfaceCommonController } from "./businessUnitInterfaceCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
     selector: 'business-unit-interface',

@@ -1,6 +1,4 @@
-// LINT_TAG F1A608C854B182A295F974E561C8073C385559DF8C3764258785368C5AA71FF0
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../baseComponent.controller';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';

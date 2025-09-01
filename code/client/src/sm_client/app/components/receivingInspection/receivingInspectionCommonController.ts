@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
@@ -1595,12 +1594,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     }
 
     saveChanges() {
-        console.log('🔧 [DEBUG] saveChanges() called', {
-            isInitiationCompleting: this.domain.isInitiationCompleting,
-            isIdentificationTabEdited: this.domain.isIdentificationTabEdited,
-            timestamp: new Date().toISOString()
-        });
-        let Promises = [];
+                let Promises = [];
         let preventCancelChanges = false;
         // this.domain.isResultsTabEdited removed. Saves on this tab will be processed by the dipatched event regardless.
         // Removed in response to TASK 1951501
@@ -1653,12 +1647,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             });
             Promises.push(promise);
         }
-        console.log('🔧 [DEBUG] About to call Promise.all', {
-            promisesCount: Promises.length,
-            preventCancelChanges: preventCancelChanges,
-            isInitiationCompleting: this.domain.isInitiationCompleting
-        });
-        Promise.all(Promises).then(results => {
+                Promise.all(Promises).then(results => {
             if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
                 setTimeout(()=>{
                     this.domain.cancelChanges();

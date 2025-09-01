@@ -1,4 +1,3 @@
-// LINT_TAG 880BFBC631969135FE0F499DF6CA7900185E598AE848B547912FF75C724DA69C
 'use strict';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';

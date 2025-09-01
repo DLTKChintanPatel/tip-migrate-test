@@ -1,4 +1,3 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
@@ -14,7 +13,6 @@ import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBa
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-// TODO: Fix hlog import - import $log from "hlog";
 import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {ImSetup} from "src/sm_client/app/common/dataservice/domain/imSetup.model";
 

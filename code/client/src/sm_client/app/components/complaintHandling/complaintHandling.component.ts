@@ -25,7 +25,6 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { ComplaintHandlingDomain } from "./complaintHandling.domain";
 import { ComplaintHandlingService } from "./complaintHandling.service";
 import { ComplaintHandlingCommonController } from "./complaintHandlingCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ChListDTO } from "src/sm_client/app/common/dataservice/dto/chListDTO.model";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
