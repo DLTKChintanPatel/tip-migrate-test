@@ -70,23 +70,23 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 })
 export class IpMainIdentComponent extends IpMainCommonController implements OnInit, OnDestroy {
 
-    inspectionIdentProcessCodeGridContainer: string;
-    criticalView: TipQaUiElement[];
-    adminDrawerView: any;
-    idSwitch: string;
-    myType: IpType;
-    disableProcessCodeDelete: boolean;
-    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>;
+    inspectionIdentProcessCodeGridContainer: string,
+    criticalView: TipQaUiElement[],
+    adminDrawerView: any,
+    idSwitch: string,
+    myType: IpType,
+    disableProcessCodeDelete: boolean,
+    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>,
     lookUpCreateElementById:  Map<string|number, TipQaUiElement>;
-    selectedProcessCodeIndex: number;
-    ynSelect: string;
-    ipInspectYesNoMessage: string;
-    workOrderModified: boolean;
-    validData: boolean;
-    element: any;
-    auditTrailWarningMessage: string;
-    processCodeEditing: boolean;
-    sortableOptionsCriticalView: TipUiSortableOptions;
+    selectedProcessCodeIndex: number,
+    ynSelect: string,
+    ipInspectYesNoMessage: string,
+    workOrderModified: boolean,
+    validData: boolean,
+    element: any,
+    auditTrailWarningMessage: string,
+    processCodeEditing: boolean,
+    sortableOptionsCriticalView: TipUiSortableOptions,
     lookUpParams: any = {};
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -284,7 +284,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     getIPType(findType: string) {
-        for (let i = 0; i < this.domain.ipTypes.length; i++) {
+        for (let i = 0, i < this.domain.ipTypes.length; i++) {
             if (this.domain.ipTypes[i].typeCode === findType) {
                 return this.domain.ipTypes[i];
             }
@@ -821,7 +821,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     processCodeFindFormGridClickOK(rowData) {
 
         let add = 0;
-        for (let i = 0; i < this.domain.inspectDetails.processCodeRel.length; i++) {
+        for (let i = 0, i < this.domain.inspectDetails.processCodeRel.length; i++) {
             if (this.domain.inspectDetails.processCodeRel[i].processCode == rowData[0].processCode) {
                 add++;
             }
@@ -869,7 +869,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 } else {
                     if (data.processCodeList) {
                         this.domain.inspectDetails.processCodeRel = data.processCodeList.map(pCode => {
-                            pCode.ipsn = 0;
+                            pCode.ipsn = 0,
                             pCode.ipRecordToProcPk = 0;
                             pCode.canDelete = ipType.lockProcessCode == "T" ? true : false;
                             return pCode;
@@ -2016,7 +2016,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             let dkey = "";
 
             Object.keys(errors).forEach(key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if (valType == 'V' || valType == 'N') {
                     this.validData = false;
                     this.getLookupObj().get(key).drawRedBorder = true;

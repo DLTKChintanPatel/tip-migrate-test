@@ -26,10 +26,10 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 })
 
 export class TmSetupComponent extends TmSetupCommonController implements OnInit, OnDestroy{
-    tmSetupService: TmSetupService;
-    domain: TmSetupDomain;
-    warningYesNoMessage: any;
-    softWarningMessageClickYes: Function;
+    tmSetupService: TmSetupService,
+    domain: TmSetupDomain,
+    warningYesNoMessage: any,
+    softWarningMessageClickYes: Function,
     softWarningMessageClickNo: Function;
     
     @ViewChild(DownloadModuleTypeSettingsComponent), downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -491,7 +491,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponent.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null ,null, "Parameters Comments", null);
         });

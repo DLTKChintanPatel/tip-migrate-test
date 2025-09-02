@@ -24,9 +24,9 @@ export class SpecInstComponent implements OnInit {
     instructionHtml: string; 
     @Input() screenName: string;
     @Input() parentScope: any;
-    specInstWithDsComponents: SpecInstWithDataSegmentsComponent[] = [];
-    customDataCaptureInstView: SfeTipQaUiElement[];
-    customDataCalInstDataGrids: GridComponent[] = [];
+    specInstWithDsComponents: SpecInstWithDataSegmentsComponent[] = [],
+    customDataCaptureInstView: SfeTipQaUiElement[],
+    customDataCalInstDataGrids: GridComponent[] = [],
     timeLapseInstDataGrids: GridComponent[] = [];
 
     @ViewChild("instDiv", {read: ViewContainerRef}) instDivViewContainerRef: ViewContainerRef;

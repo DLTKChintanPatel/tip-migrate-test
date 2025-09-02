@@ -35,33 +35,33 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     @Input() lang: any;
     @Output() saveEvent= new EventEmitter<any>();
     @Output() cancelTraceableModal= new EventEmitter<any>();
-    riTraceabilityGridContainer: string;
-    RIAddRemoveTraceabilityGridGenericNameNonSerialized: string;
-    RIAddRemoveTraceabilityGridGenericNameSerialized: string;
-    riTraceGridCanEdit: boolean;
-    RiTraceCount: number;
-    riDomain: ReceivingInspectionDomain;
-    isViewOnly: boolean;
-    disableInventoryItemNumberField: boolean;
-    riTraceGridData: RiTransact[];
-    inventoryItemNumber: string;
-    manufacturerDesc: string;
-    traceabilityTitle: string;
-    ipTraceGridConfig: TipGridConfig<RiTransact>;
-    hostLot: boolean;
-    hostDate: boolean;
-    hostHeat: boolean;
-    hostTrace: boolean;
-    hostSerial: boolean;
-    hostSystem: boolean;
-    dateCode: string;
-    lotCode: string;
-    heatCode: string;
-    traceCode: string;
-    shelfLifeExpire: string;
-    manufacturer: string;
-    currentSelectedTrace: RiTransact;
-    clickedRow: RiTransact;
+    riTraceabilityGridContainer: string,
+    RIAddRemoveTraceabilityGridGenericNameNonSerialized: string,
+    RIAddRemoveTraceabilityGridGenericNameSerialized: string,
+    riTraceGridCanEdit: boolean,
+    RiTraceCount: number,
+    riDomain: ReceivingInspectionDomain,
+    isViewOnly: boolean,
+    disableInventoryItemNumberField: boolean,
+    riTraceGridData: RiTransact[],
+    inventoryItemNumber: string,
+    manufacturerDesc: string,
+    traceabilityTitle: string,
+    ipTraceGridConfig: TipGridConfig<RiTransact>,
+    hostLot: boolean,
+    hostDate: boolean,
+    hostHeat: boolean,
+    hostTrace: boolean,
+    hostSerial: boolean,
+    hostSystem: boolean,
+    dateCode: string,
+    lotCode: string,
+    heatCode: string,
+    traceCode: string,
+    shelfLifeExpire: string,
+    manufacturer: string,
+    currentSelectedTrace: RiTransact,
+    clickedRow: RiTransact,
     hostInventoryItemNumber: boolean;
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(element: ManufacturerFindFormComponent) {
@@ -145,7 +145,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                         'businessUnit': this.domain.modifiedRiIdentRec.riRecord.businessUnit
                     };
                     promise = this.riTraceabilityService.getRiTransactList(params).subscribe(data => {
-                        this.domain.modifiedRiIdentRec.transactList = data.riTransactList;
+                        this.domain.modifiedRiIdentRec.transactList = data.riTransactList,
                         this.riTraceGridData = data.riTransactList;
                     });
                 } else {
@@ -290,7 +290,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         if (this.riTraceGridData) {
             //floating numbers causing total be round wrong
             let decimalPercision = 0;
-            for (let rowIndex = 0; rowIndex < this.riTraceGridData.length; rowIndex++) {
+            for (let rowIndex = 0, rowIndex < this.riTraceGridData.length; rowIndex++) {
                 if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -330,7 +330,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         if (this.riTraceGridData) {
             let dataGrid = this.dataGrid?.getGridInstance();
             let rows = dataGrid.getSelectedRowsData();
-            for (let i = 0; i < rows.length; i++) {
+            for (let i = 0, i < rows.length; i++) {
                 let row = rows[i];
                 if ( !this.hostDate) {
                     row.dateCode = this.dateCode ? this.dateCode.toUpperCase() : row.dateCode;

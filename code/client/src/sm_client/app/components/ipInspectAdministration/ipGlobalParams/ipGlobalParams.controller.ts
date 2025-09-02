@@ -17,12 +17,12 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 export class IpGlobalParamsController extends BaseComponentController {
 
-    domain: IpGlobalParamsDomain;
-    ipGlobalParamsService: IpGlobalParamsService;
-    hasSavedAttachmentBars: boolean;
+    domain: IpGlobalParamsDomain,
+    ipGlobalParamsService: IpGlobalParamsService,
+    hasSavedAttachmentBars: boolean,
     methodList: GSamplePlans[]
     levelList: GSampleLevels[]
-    classCodeList: GClassCode[];
+    classCodeList: GClassCode[],
     autoLevelList: GAutoLevel[];
 
     constructor(name: string, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService | null, private router: Router) {
@@ -124,7 +124,7 @@ export class IpGlobalParamsController extends BaseComponentController {
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
             resultElementArrayList.push( "" );
-            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+            for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
             resultElementArrayList.sort();
@@ -304,7 +304,7 @@ export class IpGlobalParamsController extends BaseComponentController {
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData("IP Global", null, null, "Global Comments", null);
         });

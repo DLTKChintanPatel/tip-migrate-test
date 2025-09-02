@@ -81,33 +81,33 @@ export interface SfeSpcDataEntryUpdateRequestDTOExtendedType extends Omit<SfeSpc
   providedIn: 'root',
 })
 export class DataSegmentDomain extends EventQueueService<DataSegmentDomainEventTypes, any> implements DomainInterface {
-    accessType                  : string;
-    active                      : boolean;
-    businessUnit                : string;
-    createNewDisable            : boolean;
-    currentRecordIndex          : number;
-    currentSelectedDataSegment  : CustomElementDTOExtendedType;
-    currentSelectedRecord       : TempEmptyModel;
-    customDataCalcGridData      : any[];
-    dataSegmentGridData         : CustomElementDTOExtendedType[];
-    dataGrid                    : GridComponent;
-    deleteDisable               : boolean;
-    disableNavigation           : boolean;
-    disableReactivate           : boolean;
-    elementType                 : string;
-    firstLoad                   : boolean;
-    gridSettings                : any;
-    label                       : string;
-    mapSource                   : any;
-    memoMap                     : any;
-    menuAccessKey               : string;
-    newRecord                   : boolean;
+    accessType                  : string,
+    active                      : boolean,
+    businessUnit                : string,
+    createNewDisable            : boolean,
+    currentRecordIndex          : number,
+    currentSelectedDataSegment  : CustomElementDTOExtendedType,
+    currentSelectedRecord       : TempEmptyModel,
+    customDataCalcGridData      : any[],
+    dataSegmentGridData         : CustomElementDTOExtendedType[],
+    dataGrid                    : GridComponent,
+    deleteDisable               : boolean,
+    disableNavigation           : boolean,
+    disableReactivate           : boolean,
+    elementType                 : string,
+    firstLoad                   : boolean,
+    gridSettings                : any,
+    label                       : string,
+    mapSource                   : any,
+    memoMap                     : any,
+    menuAccessKey               : string,
+    newRecord                   : boolean,
     originalGridData            : CustomElementDTOExtendedType[]; //TempEmptyModel[];
-    recordAssetGroupsGridData   : any[];
-    recordEdited                : boolean;
-    retrievalMethods            : any;
-    saveDataDisable             : boolean;
-    usingChildren               : boolean;
+    recordAssetGroupsGridData   : any[],
+    recordEdited                : boolean,
+    retrievalMethods            : any,
+    saveDataDisable             : boolean,
+    usingChildren               : boolean,
     viewOnly                    : boolean;
 
     constructor () {

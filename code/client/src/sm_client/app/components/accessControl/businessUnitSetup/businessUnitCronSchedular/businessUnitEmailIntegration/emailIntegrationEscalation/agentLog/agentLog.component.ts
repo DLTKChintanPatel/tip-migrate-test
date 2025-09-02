@@ -39,13 +39,13 @@ const AGENT_STATUS_OPTIONS = {
 })
 export class AgentLogComponent extends EmailIntegrationEscalationCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    agentLogList: AgentLogDTO[];
-    gridAgentLogContainer: string;
-    gridAgentLogGenericName: string;
-    customStore: CustomStore;
-    agentLogGridHelper: GridHelper;
-    gridAgentLogConfig: TipGridConfig<AgentLogDTO>;
-    daysList: string[];
+    agentLogList: AgentLogDTO[],
+    gridAgentLogContainer: string,
+    gridAgentLogGenericName: string,
+    customStore: CustomStore,
+    agentLogGridHelper: GridHelper,
+    gridAgentLogConfig: TipGridConfig<AgentLogDTO>,
+    daysList: string[],
     isExporting: boolean = false;
 
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;

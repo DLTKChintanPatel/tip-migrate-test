@@ -39,11 +39,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   ]
 })
 export class RepairOrderFormView extends RepairOrderCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: RepairOrderDomain;
-    navigationService: NavigationService;
-    vari: any[];
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: RepairOrderDomain,
+    navigationService: NavigationService,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
@@ -90,7 +90,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
                 } else {
                     let newWarning = data.results;
                     let emitMess = "";
-                    for ( var i = 0; i < newWarning.length; i++ ) {
+                    for ( var i = 0, i < newWarning.length; i++ ) {
                         emitMess = emitMess + newWarning[i] + "\n";
                     }
                     this.messageDialogBoxService.show(emitMess, this.enums.MESSAGE_DIALOG_BOX.OK);

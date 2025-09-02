@@ -45,24 +45,24 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         WorkOrderFindFormComponent
     ],  })
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
-    domain: MdManufacturingPlanDomain;
-    angularDataService: AngularDataService;
-    mdManufacturingPlanService: MdManufacturingPlanService;
-    routingAccessType: string;
-    hideRoutingTab: boolean;
-    planAccessType:  any;
-    tipSharedService: TipSharedService;
-    printPlanHeader: boolean;
-    printSumPlanApprovals: boolean;
-    defaultSelectAll: boolean;
-    printPlanApprovals: boolean;
-    printSumRoutingList: boolean;
-    printRoutingDetail: boolean;
-    printOpCodeDetail: boolean;
-    printSpecificInsDetail: boolean;
-    isWasReport: boolean;
-    routingData: RoutingStepRelationResponseDTO;
-    messageDialogBoxService: any;
+    domain: MdManufacturingPlanDomain,
+    angularDataService: AngularDataService,
+    mdManufacturingPlanService: MdManufacturingPlanService,
+    routingAccessType: string,
+    hideRoutingTab: boolean,
+    planAccessType:  any,
+    tipSharedService: TipSharedService,
+    printPlanHeader: boolean,
+    printSumPlanApprovals: boolean,
+    defaultSelectAll: boolean,
+    printPlanApprovals: boolean,
+    printSumRoutingList: boolean,
+    printRoutingDetail: boolean,
+    printOpCodeDetail: boolean,
+    printSpecificInsDetail: boolean,
+    isWasReport: boolean,
+    routingData: RoutingStepRelationResponseDTO,
+    messageDialogBoxService: any,
     mfgPlanGridHelper: GridHelper;
     @ViewChild('mfgPlanReportGrid') mfgPlanReportGrid: GridComponent;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
@@ -172,7 +172,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "businessUnit": this.userData.businessUnit,
         };
         return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body )).subscribe(data => {
-                this.domain.sfeSetup = data.sfePwAdmin;
+                this.domain.sfeSetup = data.sfePwAdmin,
             });
     }
 
@@ -612,7 +612,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         var params = this.prepParamsForReport();
         this.mdManufacturingPlanService.downloadMfgPlanReport(params).subscribe(result => {
             var contentDispositionHeader = result.headers.get('Content-Disposition');
-            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var fileName = contentDispositionHeader.split(',')[1].trim().split('=')[1].slice(1, -1);
             var file = new Blob([ result.body ], { "type": 'octet/stream' });
             let dllink = document.createElement('a');
             dllink.href = window.URL.createObjectURL(file);

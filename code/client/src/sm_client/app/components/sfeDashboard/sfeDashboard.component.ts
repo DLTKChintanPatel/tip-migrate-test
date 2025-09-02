@@ -39,43 +39,43 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 })
 
 export class SfeDashboard extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
-    sfeDashboardService: SfeDashboardService;
-    angularDataService: AngularDataService;
-    domain: SfeDashboardDomain;
+    sfeDashboardService: SfeDashboardService,
+    angularDataService: AngularDataService,
+    domain: SfeDashboardDomain,
     vari: any[];
 
-    isModified: boolean;
-    isWorkAssignmentDataEdited: boolean;
-    recentActivityGridContainer: string;
-    recentActivityGridGenericName: string;
-    recentActivityGridCanEdit: boolean;
-    recentActivityGridCanDelete: boolean;
-    sfeDashboardGridContainer: string;
-    sfeDashboardGridGenericName: string;
-    sfeDashboardGridCanEdit: boolean;
-    sfeDashboardGridCanDelete:boolean;
-    ncActivityGridContainer: string;
-    ncActivityGridGenericName: string;
-    ncActivityGridCanEdit: boolean;
-    ncActivityGridCanDelete: boolean;
-    operatorSkillsGridContainer: string;
-    operatorSkillsGridGenericName: string;
-    operatorSkillsGridCanEdit: boolean;
-    operatorSkillsGridCanDelete: boolean;
-    workAssignmentsGridContainer: string;
-    workAssignmentsGridGenericName: string;
-    workAssignmentsGridCanEdit: boolean;
-    workAssignmentsGridCanDelete: boolean;
-    reqLoginId: any;
-    viewSupervised: boolean;
-    currentSelectedOperatorFromOperatorGrid: string;
-    operatorData: any;
+    isModified: boolean,
+    isWorkAssignmentDataEdited: boolean,
+    recentActivityGridContainer: string,
+    recentActivityGridGenericName: string,
+    recentActivityGridCanEdit: boolean,
+    recentActivityGridCanDelete: boolean,
+    sfeDashboardGridContainer: string,
+    sfeDashboardGridGenericName: string,
+    sfeDashboardGridCanEdit: boolean,
+    sfeDashboardGridCanDelete:boolean,
+    ncActivityGridContainer: string,
+    ncActivityGridGenericName: string,
+    ncActivityGridCanEdit: boolean,
+    ncActivityGridCanDelete: boolean,
+    operatorSkillsGridContainer: string,
+    operatorSkillsGridGenericName: string,
+    operatorSkillsGridCanEdit: boolean,
+    operatorSkillsGridCanDelete: boolean,
+    workAssignmentsGridContainer: string,
+    workAssignmentsGridGenericName: string,
+    workAssignmentsGridCanEdit: boolean,
+    workAssignmentsGridCanDelete: boolean,
+    reqLoginId: any,
+    viewSupervised: boolean,
+    currentSelectedOperatorFromOperatorGrid: string,
+    operatorData: any,
     selectedInterval: string;
 
-    workAssignmentsGridConfig: TipGridConfig<SFEDashboardWorkAssignmentsDataDTO>;
-    operatorStatusGridConfig: TipGridConfig<SFEDashboardOperatorDataDTO>;
-    recentActivityGridConfig: TipGridConfig<SFEDashboardRecentActivityDataDTO>;
-    ncActivityGridConfig: TipGridConfig<SFEDashboardNcActivityDataDTO>;
+    workAssignmentsGridConfig: TipGridConfig<SFEDashboardWorkAssignmentsDataDTO>,
+    operatorStatusGridConfig: TipGridConfig<SFEDashboardOperatorDataDTO>,
+    recentActivityGridConfig: TipGridConfig<SFEDashboardRecentActivityDataDTO>,
+    ncActivityGridConfig: TipGridConfig<SFEDashboardNcActivityDataDTO>,
     operatorSkillsGridConfig: TipGridConfig<SFEDashboardSkillsDataDTO>;
 
     @ViewChild('sfeDashboardDataGrid') sfeDashboardDataGrid: GridComponent;
@@ -84,19 +84,19 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     @ViewChild('operatorSkillsDataGrid') operatorSkillsDataGrid: GridComponent;
     @ViewChild('workAssignmentsDataGrid') workAssignmentsDataGrid: GridComponent;
 
-    sfeDashboardGridHelper: GridHelper;
-    recentActivityGridHelper: GridHelper;
-    ncActivityGridHelper: GridHelper;
-    operatorSkillsGridHelper: GridHelper;
+    sfeDashboardGridHelper: GridHelper,
+    recentActivityGridHelper: GridHelper,
+    ncActivityGridHelper: GridHelper,
+    operatorSkillsGridHelper: GridHelper,
     workAssignmentsGridHelper: GridHelper;
 
-    workAssignmentsGridData: SFEDashboardWorkAssignmentsDataDTO[];
-    currentSelectedWorkAssignmentRecord: SFEDashboardWorkAssignmentsDataDTO;
-    operatorClicked: boolean;
-    operatorGridData: SFEDashboardOperatorDataDTO[];
-    recentActivityGridData: SFEDashboardRecentActivityDataDTO[];
-    operatorNCGridData: SFEDashboardNcActivityDataDTO[];
-    operatorSkillsGridData: SFEDashboardSkillsDataDTO[];
+    workAssignmentsGridData: SFEDashboardWorkAssignmentsDataDTO[],
+    currentSelectedWorkAssignmentRecord: SFEDashboardWorkAssignmentsDataDTO,
+    operatorClicked: boolean,
+    operatorGridData: SFEDashboardOperatorDataDTO[],
+    recentActivityGridData: SFEDashboardRecentActivityDataDTO[],
+    operatorNCGridData: SFEDashboardNcActivityDataDTO[],
+    operatorSkillsGridData: SFEDashboardSkillsDataDTO[],
     IsVisible: boolean;
 
     skillPersonnelFindForm = new LazyLoadedChildHelper<SkillPersonnelFindFormComponent>();
@@ -741,7 +741,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     showLoginFindFormModal() {
         let params = {
-            supplierSiteCodeMap: this.userData.supplierSiteCodeMap;
+            supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
             supervisor         : this.userData.loginId
         };
         this.operatorAssignLoginIdFindForm.loadComponent().then((element) => {

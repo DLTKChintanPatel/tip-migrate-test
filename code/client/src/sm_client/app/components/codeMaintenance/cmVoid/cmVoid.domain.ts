@@ -16,21 +16,21 @@ export type CmVoidDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class CmVoidDomain extends EventQueueService<CmVoidDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CmVoidDTO, CmVoidDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (CmVoidDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: CmVoidDTO;
-    originalGridData: (CmVoidDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (CmVoidDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: CmVoidDTO,
+    originalGridData: (CmVoidDTO) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean;};
     userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     query: any;
 
     constructor () {

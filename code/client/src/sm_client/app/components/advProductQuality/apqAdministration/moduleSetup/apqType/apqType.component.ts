@@ -30,12 +30,12 @@ import { NavigationService } from '../../../../../services/navigation.service';
     ],    
   })
 export class ApqType extends ApqTypeCommonController implements OnInit, OnDestroy {
-    apqTypeService: ApqTypeService;
-    apqTypeDomain: ApqTypeDomain;
-    navigationService: NavigationService;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    useHistory: boolean | null;
+    apqTypeService: ApqTypeService,
+    apqTypeDomain: ApqTypeDomain,
+    navigationService: NavigationService,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    useHistory: boolean | null,
     domain: ApqTypeDomain
 
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -453,7 +453,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null,
                 null, "Type Comments", null);

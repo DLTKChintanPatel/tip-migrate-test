@@ -60,34 +60,34 @@ export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     ]
 })
 export class RskTaskPlanComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskTaskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    rskTaskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    rskTaskPlanGridConfig: TipGridConfig<RskTaskPlanDTO>;
-    rskTaskPlanGridHelper: GridHelper;
-    rskTaskPlanGridData: RskTaskPlanDTO[];
-    originalRskTaskPlanGridData: RskTaskPlanDTO[];
-    rskTaskPlanForCaGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    rskTaskPlanForCaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    rskTaskPlanForCaGridConfig: TipGridConfig<RskTaskPlanDTO>;
-    rskTaskPlanForCaGridHelper: GridHelper;
-    rskTaskPlanForCaList: RskTaskPlanDTO[];
-    rskRecord: ExtendedRskRecord;
-    gridCanEdit: boolean;
-    isScreenViewOnly: boolean;
-    isModified: boolean;
-    isTaskPlanRestrictToClose: boolean;
-    forceLoadRskTaskRelatedMemo: boolean;
-    enableRskTaskPlanRecordsForCaOk: boolean;
-    selectedRskTaskPlanRowIndex: number;
-    loginIdFindFormClickIndex: number;
-    taskDescriptionComment: TipQaUiElement;
-    taskDescText: string;
-    assignToField: string;
+    rskTaskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    rskTaskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    rskTaskPlanGridConfig: TipGridConfig<RskTaskPlanDTO>,
+    rskTaskPlanGridHelper: GridHelper,
+    rskTaskPlanGridData: RskTaskPlanDTO[],
+    originalRskTaskPlanGridData: RskTaskPlanDTO[],
+    rskTaskPlanForCaGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    rskTaskPlanForCaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    rskTaskPlanForCaGridConfig: TipGridConfig<RskTaskPlanDTO>,
+    rskTaskPlanForCaGridHelper: GridHelper,
+    rskTaskPlanForCaList: RskTaskPlanDTO[],
+    rskRecord: ExtendedRskRecord,
+    gridCanEdit: boolean,
+    isScreenViewOnly: boolean,
+    isModified: boolean,
+    isTaskPlanRestrictToClose: boolean,
+    forceLoadRskTaskRelatedMemo: boolean,
+    enableRskTaskPlanRecordsForCaOk: boolean,
+    selectedRskTaskPlanRowIndex: number,
+    loginIdFindFormClickIndex: number,
+    taskDescriptionComment: TipQaUiElement,
+    taskDescText: string,
+    assignToField: string,
     thisContext: RskTaskPlanComponent = this;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
-    dateExtendedRecordIndex: number;
-    isRowFocusedAfterWarning: boolean;
+    dateExtendedRecordIndex: number,
+    isRowFocusedAfterWarning: boolean,
     editableColumns: string[] = [];
     
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -339,7 +339,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
 
         gridConfig.customizeColumns = (columns) => {
-            for (let i: number = 0; i < columns.length; i++) {
+            for (let i: number = 0, i < columns.length; i++) {
                 columns[i].visibleIndex = i;
             }
         };
@@ -646,7 +646,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 "nclineMtsn":           data.mtsn,
                 "businessUnit":         row.businessUnit,
                 "defaultAttachmentGrp": 0
-            };
+            },
         });
     }
 
@@ -918,7 +918,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     dateExtendedValidation(): Promise<boolean> {
         let isDateExtendedUpdated = false;
         let index = -1;
-        for (let i = 0; i < this.rskTaskPlanGridData.length; i++) {
+        for (let i = 0, i < this.rskTaskPlanGridData.length; i++) {
             if (this.rskTaskPlanGridData[i].dateExtended && this.rskTaskPlanGridData[i].dateActionDue) {
                 let dateExtended = frmtDateToDate(lodash.clone(this.rskTaskPlanGridData[i].dateExtended));
                 let dateActionDue = frmtDateToDate(lodash.clone(this.rskTaskPlanGridData[i].dateActionDue));
@@ -1077,7 +1077,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
 
         nullFields.forEach(field => {
-            taskObject[field] = null;
+            taskObject[field] = null,
         });
 
         if(this.rskTaskPlanGridData.length == 0 || this.selectedRskTaskPlanRowIndex < 0 || this.selectedRskTaskPlanRowIndex >= this.rskTaskPlanGridData.length) {
@@ -1275,7 +1275,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
         if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
             this.rskTaskPlanService.getMemoText(resultTextReqDto).subscribe(data => {
-                this.taskDescText = data?.text;
+                this.taskDescText = data?.text,
             });
         }
     }

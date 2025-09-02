@@ -27,8 +27,8 @@ import { CAToNCRelationRequestDTO } from 'src/sm_client/app/common/dataservice/d
     ],    
   })
 export class CaReportsToNcRelation extends CaReportsCommonController implements OnInit, OnDestroy{
-    domain: CaReportsDomain;
-    partNumberMRUValues: string[];
+    domain: CaReportsDomain,
+    partNumberMRUValues: string[],
     record: QueryValues = {};
     findFormLoaded: {
         partNumber?: boolean;

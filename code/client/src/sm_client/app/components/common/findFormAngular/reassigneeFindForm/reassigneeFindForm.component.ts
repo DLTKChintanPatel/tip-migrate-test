@@ -52,13 +52,13 @@ export class ReassigneeFindFormComponent implements OnInit {
     @Input() parentType: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     @Output() onReassign= new EventEmitter<ReassignParams>();
-    multiSelect: boolean = false;
-    assigneeFindForm: PersonApprGrpFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: UserData;
-    messageDialogBoxService: MessageDialogBoxService;
-    searchBy: string;
-    hideSearchOn: boolean;
+    multiSelect: boolean = false,
+    assigneeFindForm: PersonApprGrpFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: UserData,
+    messageDialogBoxService: MessageDialogBoxService,
+    searchBy: string,
+    hideSearchOn: boolean,
     gridInfo: FindFormGridInfo<AssigneeRecordDataDTO> = {};
     @ViewChild(FindFormComponent) PersonApprovalFindFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -68,31 +68,31 @@ export class ReassigneeFindFormComponent implements OnInit {
     
     @ViewChild(ModelNumberFindFormComponent) modelNumberFindFormComponent : ModelNumberFindFormComponent;
     @ViewChild('reassignModel', { static: false }) reassignModel: ElementRef;
-    loginIdMRUValues: string[];
-    approvalGroupMRUValues: string[];
-    commodityCodeMRUValues: string[];
-    endUsePartNumMRUValues: string[];
-    enums: Enums;
-    isFromCC: boolean;
-    isApproval: boolean;
-    isNewAssigneeValid: boolean;
-    errorShow: boolean;
-    showReassignCommentRequired: boolean;
-    newWhoResp: string;
-    appGroup: GApprGroups;
-    ccLoginId: string;
-    reassignComntText: string;
-    warningMessage: string;
-    moduleName: string;
-    funcModule: string;
-    reassignParams: ReassignParams;
-    errorShow2: boolean;
-    includeInternalContact: boolean;
-    disablePrimary: boolean;
-    contactList: SupplierContactDTO[];
-    disableSecondary: boolean;
-    vari: any;
-    openedReassignModal: boolean = false;
+    loginIdMRUValues: string[],
+    approvalGroupMRUValues: string[],
+    commodityCodeMRUValues: string[],
+    endUsePartNumMRUValues: string[],
+    enums: Enums,
+    isFromCC: boolean,
+    isApproval: boolean,
+    isNewAssigneeValid: boolean,
+    errorShow: boolean,
+    showReassignCommentRequired: boolean,
+    newWhoResp: string,
+    appGroup: GApprGroups,
+    ccLoginId: string,
+    reassignComntText: string,
+    warningMessage: string,
+    moduleName: string,
+    funcModule: string,
+    reassignParams: ReassignParams,
+    errorShow2: boolean,
+    includeInternalContact: boolean,
+    disablePrimary: boolean,
+    contactList: SupplierContactDTO[],
+    disableSecondary: boolean,
+    vari: any,
+    openedReassignModal: boolean = false,
     newWhoRespName: string;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -703,13 +703,13 @@ export class ReassigneeFindFormComponent implements OnInit {
         if (assigneeRowData) {
             this.PersonApprovalFindFormComponent.hideFindForm();
             if (this.searchBy == "apprGroup" && assigneeRowData.apprGrp ) {
-                for (let i = 0; i < rows.length; i++) {
+                for (let i = 0, i < rows.length; i++) {
                     let row = rows[i];
                     multiResults.push({ "approver": row.apprGrp, "businessUnit": row.businessUnit });
                 }
                 this.newWhoResp = assigneeRowData.apprGrp;
             } else {
-                for (let i = 0; i < rows.length; i++) {
+                for (let i = 0, i < rows.length; i++) {
                     let row = rows[i];
                     multiResults.push({ "approver": row.loginId, "businessUnit": row.businessUnit });
                 }
@@ -1194,7 +1194,7 @@ export type ReassignParams = {
 export type ReassignFindFormReassignEvent = ReassignParams
 
 export type ReassignFindFormPersonApprovalEvent = {
-    approver: string;
+    approver: string,
     businessUnit: string;
 }[]
 

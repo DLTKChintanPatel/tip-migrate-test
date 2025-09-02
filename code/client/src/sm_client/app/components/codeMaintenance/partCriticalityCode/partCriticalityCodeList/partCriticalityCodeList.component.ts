@@ -28,20 +28,20 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class PartCriticalityCodeList extends PartCriticalityCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    partCriticalityCodeListService: PartCriticalityCodeListService;
-    angularDataService: AngularDataService;
-    domain: PartCriticalityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    partCriticalityCodeListService: PartCriticalityCodeListService,
+    angularDataService: AngularDataService,
+    domain: PartCriticalityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[]
 
-    partCriticalityCodeRowData: any;
-    partCriticalityCodeGridData: any[];
-    partCriticalityCodeGridConfig: TipGridConfig<any>;
-    partCriticalityCodeGridContainer: string;
+    partCriticalityCodeRowData: any,
+    partCriticalityCodeGridData: any[],
+    partCriticalityCodeGridConfig: TipGridConfig<any>,
+    partCriticalityCodeGridContainer: string,
     partCriticalityCodeGridGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    partCriticalityGridHelper: GridHelper;
+    partCriticalityGridHelper: GridHelper,
     partCriticalityGridDataSource: TipGridDataSource<any>
 
     constructor(partCriticalityCodeListService: PartCriticalityCodeListService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

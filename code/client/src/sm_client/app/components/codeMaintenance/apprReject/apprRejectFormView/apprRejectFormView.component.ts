@@ -25,9 +25,9 @@ import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprRe
 
 export class ApprRejectFormView extends ApprRejectCommonController implements OnInit, OnDestroy {
 
-    apprRejectFormViewService: ApprRejectFormViewService;
-    domain: ApprRejectDomain;
-    record: GApprReject;
+    apprRejectFormViewService: ApprRejectFormViewService,
+    domain: ApprRejectDomain,
+    record: GApprReject,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(apprRejectFormViewService: ApprRejectFormViewService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

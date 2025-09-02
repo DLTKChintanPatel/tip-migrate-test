@@ -79,42 +79,42 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 })
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
     stateInfoService: StateInfoService;
 
-    chTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    chTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    chTypeListGridHelper: GridHelper;
-    chTypeListGridConfig: TipGridConfig<ChType>;
+    chTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    chTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    chTypeListGridHelper: GridHelper,
+    chTypeListGridConfig: TipGridConfig<ChType>,
     chTypeListGridData: ChType[];
 
-    chSubscriptionGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    chSubscriptionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    chSubscriptionGridConfig: TipGridConfig<ChSubscriptionInfoDTO>;
-    chSubscriptionGridHelper: GridHelper;
-    chSubscriptionGridData: ChSubscriptionInfoDTO[];
-    chSubscriptionModified: boolean;
-    chSubscriptionModifiedRow: ChSubscriptionInfoDTO;
-    chSubscriptionSavedRow: ChSubscriptionInfoDTO;
+    chSubscriptionGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    chSubscriptionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    chSubscriptionGridConfig: TipGridConfig<ChSubscriptionInfoDTO>,
+    chSubscriptionGridHelper: GridHelper,
+    chSubscriptionGridData: ChSubscriptionInfoDTO[],
+    chSubscriptionModified: boolean,
+    chSubscriptionModifiedRow: ChSubscriptionInfoDTO,
+    chSubscriptionSavedRow: ChSubscriptionInfoDTO,
     currentChSubIndex: number;
 
-    keyDataGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    keyDataGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    chKeyDataGridHelper: GridHelper;
-    keyDataGridConfig: TipGridConfig<any>;
-    keyDataGridData: any[];
-    keyDataCurrentData: any[];
-    keyDataOriginalData: any[];
-    keyDataModified: boolean;
-    keyDataModifiedRow: any;
-    keyDataSavedRow: any;
-    chTypeObject: ChType;
-    loginIdList: FindFormLoginIdDTO[];
+    keyDataGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    keyDataGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    chKeyDataGridHelper: GridHelper,
+    keyDataGridConfig: TipGridConfig<any>,
+    keyDataGridData: any[],
+    keyDataCurrentData: any[],
+    keyDataOriginalData: any[],
+    keyDataModified: boolean,
+    keyDataModifiedRow: any,
+    keyDataSavedRow: any,
+    chTypeObject: ChType,
+    loginIdList: FindFormLoginIdDTO[],
     thisContext: any;
 
-    documentReversalChStatus: string;
-    documentReversalCommentModel: string;
+    documentReversalChStatus: string,
+    documentReversalCommentModel: string,
     documentReversalAskComments: boolean;
 
     caIdentificationStateRedirectionParams: { 
@@ -122,12 +122,12 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         caReturnState?: string
     } = {}; 
 
-    warningMessage: string;
-    clockStatePromise: Promise<any>;
+    warningMessage: string,
+    clockStatePromise: Promise<any>,
     loginIdRowIndex: number;
 
-    subscriptionIdentifiers: GSubscriptionIdent[];
-    processParams: ChProcessReportRequestDTO;
+    subscriptionIdentifiers: GSubscriptionIdent[],
+    processParams: ChProcessReportRequestDTO,
     moduleName: string;
 
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {
@@ -886,7 +886,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
-                this.chSubscriptionModified = true;
+                this.chSubscriptionModified = true,
                 this.chSubscriptionModifiedRow = data;
             });
         };
@@ -1156,7 +1156,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                         return;
                     } else {
-                        for (let i = 0; i < this.chSubscriptionGridData.length; i++) {
+                        for (let i = 0, i < this.chSubscriptionGridData.length; i++) {
                             if (this.chSubscriptionGridData[i].loginId == row.loginId) {
                                 this.chSubscriptionGridData.splice(i, 1);
                                 return;
@@ -1219,7 +1219,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         } else if (this.chSubscriptionModified && !this.chSubscriptionModifiedRow.loginId) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_LOGIN_ID"), MESSAGE_DIALOG_BOX.OK).then(() => {
                 let rows: ChSubscriptionInfoDTO[] = this.getFilteredChSubscriptionData();
-                for (let i = 0; i < rows.length; i++) {
+                for (let i = 0, i < rows.length; i++) {
                     if (rows[i].chSubscriptionRelationPk === this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
                         this.chSubscriptionDataGrid.getGridInstance().editCell(i, 'loginId');
                         break;
@@ -1234,7 +1234,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             if (this.chSubscriptionModifiedRow.chSubscriptionRelationPk === 0) {
                 this.chSubscriptionGridData.splice(this.chSubscriptionGridData.length - 1, 1);
             } else if (!lodash.isEmpty(this.chSubscriptionSavedRow)) {
-                for (let i = 0; i < this.chSubscriptionGridData.length; i++) {
+                for (let i = 0, i < this.chSubscriptionGridData.length; i++) {
                     if (this.chSubscriptionGridData[i].chSubscriptionRelationPk === this.chSubscriptionSavedRow.chSubscriptionRelationPk) {
                         this.chSubscriptionGridData[i] = this.chSubscriptionSavedRow;
                     }
@@ -1257,7 +1257,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (lodash.size(data.subscriptions) > 0) {
-                    for (let i = 0; i < this.chSubscriptionGridData.length; i++) {
+                    for (let i = 0, i < this.chSubscriptionGridData.length; i++) {
                         if (this.chSubscriptionGridData[i].chsn === data.subscriptions[0].chsn &&
                             this.chSubscriptionGridData[i].loginId === data.subscriptions[0].loginId &&
                             this.chSubscriptionGridData[i].businessUnit === data.subscriptions[0].businessUnit) {
@@ -1288,7 +1288,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     //                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
     //                 angular.element('#warningMessCh').modal('show');
     //             } else {
-    //                 for (let i = 0; i < data.keyData.length; i++) {
+    //                 for (let i = 0, i < data.keyData.length; i++) {
     //                     data.keyData[i].index = i;
     //                 }
     //                 this.keyDataOriginalData = angular.copy(data.keyData);
@@ -1367,7 +1367,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
-                this.keyDataModified = true;
+                this.keyDataModified = true,
                 this.keyDataModifiedRow = data;
             });
         };
@@ -1483,7 +1483,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
 
     saveKeyData(): void {
         if (this.canSaveKeyData()) {
-            for (let i = 0; i < this.keyDataCurrentData.length; i++) {
+            for (let i = 0, i < this.keyDataCurrentData.length; i++) {
                 if (this.keyDataCurrentData[i].index === this.keyDataModifiedRow.index) {
                     this.keyDataCurrentData[i] = lodash.cloneDeep(this.keyDataModifiedRow);
                 }
@@ -1499,7 +1499,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             if (this.keyDataModifiedRow.chSubscriptionRelationPk === 0) {
                 this.keyDataGridData.splice(this.keyDataGridData.length - 1, 1);
             } else if (this.keyDataSavedRow) {
-                for (let i = 0; i < this.keyDataGridData.length; i++) {
+                for (let i = 0, i < this.keyDataGridData.length; i++) {
                     if (this.keyDataGridData[i].index === this.keyDataSavedRow.index) {
                         this.keyDataGridData[i] = this.keyDataSavedRow;
                     }
@@ -1589,7 +1589,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         if (rows.length > 0) {
             let dataGrid = this.chSubscriptionDataGrid.getGridInstance();
             dataGrid.byKey(dataGrid.getKeyByRowIndex(this.loginIdRowIndex)).then(data => {
-                for (let i = 0; i < this.chSubscriptionGridData.length; i++) {
+                for (let i = 0, i < this.chSubscriptionGridData.length; i++) {
                     if (this.chSubscriptionGridData[i].chSubscriptionRelationPk === data.chSubscriptionRelationPk) {
                         this.keepOrigSubscriptionRowBeforeModify(this.chSubscriptionGridData[i]);
                         if (!this.chSubscriptionModifiedRow) {
@@ -1614,8 +1614,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     createLinkedCaCallback(caRecord: any , selectedLetters: any): Promise<void> {
-        for (let j = 0; j < this.domain.chData.chProductComplaint.length; j++) {
-            for (let i = 0; i < selectedLetters.length; i++) {
+        for (let j = 0, j < this.domain.chData.chProductComplaint.length; j++) {
+            for (let i = 0, i < selectedLetters.length; i++) {
                 if (this.domain.chData.chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter) {
                     this.domain.chData.chProductComplaint[j].product.casn = caRecord.casn;
                 }

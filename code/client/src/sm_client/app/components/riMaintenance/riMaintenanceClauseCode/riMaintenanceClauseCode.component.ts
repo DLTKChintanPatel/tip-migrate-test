@@ -29,24 +29,24 @@ import { RiMaintenanceClauseCodeService } from './riMaintenanceClauseCode.servic
         TipAttachmentBarComponent
     ],  })
 export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    firstLoad: boolean;
-    queryButton:boolean;
-    riMaintenanceClauseCodeListGridContainer: string;
-    riMaintenanceClauseCodeListGenericName: string;
-    new:boolean;
-    selectedKey:any;
-    clauseCode:any;
-    gcommCodeToClauseRelPk:number;
-    clickOkAction:any;
-    clauseCodeAttachmentSettings:TipAttachmentSettings;
-    riMaintenanceClauseCodeData:any;
-    clauseCodeCommentsModel:string;
-    originalClauseCodeData:any;
+    firstLoad: boolean,
+    queryButton:boolean,
+    riMaintenanceClauseCodeListGridContainer: string,
+    riMaintenanceClauseCodeListGenericName: string,
+    new:boolean,
+    selectedKey:any,
+    clauseCode:any,
+    gcommCodeToClauseRelPk:number,
+    clickOkAction:any,
+    clauseCodeAttachmentSettings:TipAttachmentSettings,
+    riMaintenanceClauseCodeData:any,
+    clauseCodeCommentsModel:string,
+    originalClauseCodeData:any,
     mapSource: DataSource;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("clauseCodeToolbar") clauseCodeAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("clauseCodeNotes") clauseCodeHtmlEditor: DxHtmlEditorComponent;
-    gridHelper: GridHelper;
+    gridHelper: GridHelper,
     riMaintenanceClauseCodeListGridConfig: TipGridConfig<any>;
     
     constructor(public riMaintenanceClauseCodeService: RiMaintenanceClauseCodeService, public receivingInspectionService: ReceivingMaintenanceService,public riMaintenanceDomain:RiMaintenanceDomain,public  tipSharedService:TipSharedService) {
@@ -253,7 +253,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.riMaintenanceClauseCodeService.getMemo(memoRequestDto).subscribe(data => {
-                    this.clauseCodeCommentsModel = data.memoHtml;
+                    this.clauseCodeCommentsModel = data.memoHtml,
                 });
         } else {
             this.clauseCodeCommentsModel = "";

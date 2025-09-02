@@ -15,22 +15,22 @@ export type CmEscalationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class CmEscalationDomain extends EventQueueService<CmEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CmRecord, CmEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (CmRecord) [];
-    recordEdited: boolean;
-    currentSelectedRecord: CmRecord;
-    originalGridData: (CmRecord) [];
-    newRecord: boolean;
-    queryData: CmEscalationQueryData;
-    userData: CmEscalationQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    cmTypeList: CmType[];
+    currentRecordIndex: number,
+    currentGridResults: (CmRecord) [],
+    recordEdited: boolean,
+    currentSelectedRecord: CmRecord,
+    originalGridData: (CmRecord) [],
+    newRecord: boolean,
+    queryData: CmEscalationQueryData,
+    userData: CmEscalationQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    cmTypeList: CmType[],
     allOpenStatusSelected: boolean;
 
     constructor () {

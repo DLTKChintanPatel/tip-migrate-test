@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class IntervalTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    intervalTypeListService: IntervalTypeListService;
-    domain: IntervalTypeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    intervalTypeListService: IntervalTypeListService,
+    domain: IntervalTypeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GtIntervalResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

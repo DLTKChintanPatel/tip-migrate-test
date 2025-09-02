@@ -54,25 +54,25 @@ interface ApqApprovalData extends ApqData{
     ]
 })
 export class ApqApprovalsComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqApprovalsGridContainer: string;
-    apqApprovalsGridGenericName: string;
-    apqData: ApqApprovalData;
-    apqRecord: ExtendedApqRecord;
-    apqPwadmin: ApqPwadmin;
-    currentRevision: string;
-    addApprovalGrp: boolean;
-    apqApprovalsGridData: ApqAppr[];
-    apqType: ApqTypeHist;
-    isStatusViewOnly: boolean;
-    apqApprovalsGridHelper: GridHelper;
-    apqApprovalsGridConfig: TipGridConfig<ApqAppr>;
-    commentsAttachSettings: TipAttachmentSettings;
-    updateCommentsAttachSettings: TipAttachmentSettings;
-    previousDescriptionText: string;
-    previousAttachmentGrp: number;
-    selectedRowData: ApqAppr;
-    ApprPassword: string;
-    ApprUserName: string;
+    apqApprovalsGridContainer: string,
+    apqApprovalsGridGenericName: string,
+    apqData: ApqApprovalData,
+    apqRecord: ExtendedApqRecord,
+    apqPwadmin: ApqPwadmin,
+    currentRevision: string,
+    addApprovalGrp: boolean,
+    apqApprovalsGridData: ApqAppr[],
+    apqType: ApqTypeHist,
+    isStatusViewOnly: boolean,
+    apqApprovalsGridHelper: GridHelper,
+    apqApprovalsGridConfig: TipGridConfig<ApqAppr>,
+    commentsAttachSettings: TipAttachmentSettings,
+    updateCommentsAttachSettings: TipAttachmentSettings,
+    previousDescriptionText: string,
+    previousAttachmentGrp: number,
+    selectedRowData: ApqAppr,
+    ApprPassword: string,
+    ApprUserName: string,
     thisContext: ApqApprovalsComponent;
 
     @ViewChild('instructionsMemo') instructionsMemo: DxHtmlEditorComponent;
@@ -261,7 +261,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     addRequirement() {
         this.lockApq(this.apqRecord.apqsn);
         this.reassignFindForm.loadComponent().then(element => {
-                this.addApprovalGrp = true;
+                this.addApprovalGrp = true,
                 element.showPersonApprovalFindForm(false);
             });
     }

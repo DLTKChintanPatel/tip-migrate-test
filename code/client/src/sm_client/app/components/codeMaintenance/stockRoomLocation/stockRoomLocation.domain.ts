@@ -15,20 +15,20 @@ export type StockRoomLocationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class StockRoomLocationDomain extends EventQueueService<StockRoomLocationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtLocationResponseDTO, StockRoomLocationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtLocationResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtLocationResponseDTO;
-    originalGridData: (GtLocationResponseDTO) [];
-    newRecord: boolean;
-    queryData: queryDataType;
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GtLocationResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtLocationResponseDTO,
+    originalGridData: (GtLocationResponseDTO) [],
+    newRecord: boolean,
+    queryData: queryDataType,
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

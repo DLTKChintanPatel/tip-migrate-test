@@ -22,10 +22,10 @@ import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGro
     imports: [GenericCodeMaintenanceListComponent]
   })
 export class AmPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    amPartGroupListService: AmPartGroupListService;
-    domain: PartGroupToCommonCritDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    amPartGroupListService: AmPartGroupListService,
+    domain: PartGroupToCommonCritDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GPartGroup> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

@@ -26,16 +26,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    riskAssessmentLevelListService: RiskAssessmentLevelListService;
-    dataSerice: AngularDataService;
-    domain: RiskAssessmentLevelDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riskAssessmentLevelListService: RiskAssessmentLevelListService,
+    dataSerice: AngularDataService,
+    domain: RiskAssessmentLevelDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riskAssessmentLevelGridHelper: GridHelper;
+    riskAssessmentLevelGridHelper: GridHelper,
     riskAssessmentLevelGridConfig: TipGridConfig<GRiskAssessmentLevel>
-    riskAssessmentLevelGridDataSource: TipGridDataSource<GRiskAssessmentLevel>;
-    mdRiskAssessmentLevelListGenericName: string;
+    riskAssessmentLevelGridDataSource: TipGridDataSource<GRiskAssessmentLevel>,
+    mdRiskAssessmentLevelListGenericName: string,
     mdRiskAssessmentLevelListGridContainer: string;
 
     constructor(riskAssessmentLevelListService: RiskAssessmentLevelListService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

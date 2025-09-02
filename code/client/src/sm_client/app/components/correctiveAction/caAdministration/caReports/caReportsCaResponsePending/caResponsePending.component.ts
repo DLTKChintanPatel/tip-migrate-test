@@ -60,21 +60,21 @@ export class CaResponsePending extends CaReportsCommonController implements OnIn
         workCenter?: boolean;
         reassignee?: boolean;
     } = {};
-    domain: CaReportsDomain;
-    caNumberMRUValues: string[];
-    partNumberMRUValues: string[];
-    commodityCodeMRUValues: string[];
-    poNumberMRUValues: string[];
-    locationMRUValues: string[];
-    supplierMRUValues: string[];
-    customerNumberMRUValues: string[];
-    contractMRUValues: string[];
-    factoryCodeMRUValues: string[];
-    assignedToMRUValues: string[];
-    projectMRUValues: string[];
-    programCodeMRUValues: string[];
-    workCenterMRUValues: string[];
-    caTypes: string[];
+    domain: CaReportsDomain,
+    caNumberMRUValues: string[],
+    partNumberMRUValues: string[],
+    commodityCodeMRUValues: string[],
+    poNumberMRUValues: string[],
+    locationMRUValues: string[],
+    supplierMRUValues: string[],
+    customerNumberMRUValues: string[],
+    contractMRUValues: string[],
+    factoryCodeMRUValues: string[],
+    assignedToMRUValues: string[],
+    projectMRUValues: string[],
+    programCodeMRUValues: string[],
+    workCenterMRUValues: string[],
+    caTypes: string[],
     record: QueryValues;
 
     locationFindFormComponent: LocationFindFormComponent;

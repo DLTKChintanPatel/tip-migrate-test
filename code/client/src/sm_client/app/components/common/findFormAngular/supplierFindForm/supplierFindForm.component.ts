@@ -35,11 +35,11 @@ export class SupplierFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<SupplierFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<FindSupplierRecordDataDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -47,9 +47,9 @@ export class SupplierFindFormComponent implements OnInit {
     mfgReadOnly: boolean;
     siteReturn?: boolean;
     parentScope?: any;
-    readOnlySupplierAndSite: boolean;
-    supplierMRUValues: string[];
-    gridContainer: string;
+    readOnlySupplierAndSite: boolean,
+    supplierMRUValues: string[],
+    gridContainer: string,
     gridGenericName: string;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {

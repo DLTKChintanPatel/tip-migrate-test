@@ -23,16 +23,16 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class PartGroupToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
-    partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: PartGroupToCommonCritDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: PartGroupToCommonCritDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    partGroupDesc: any;
-    partGroup: any;
+    partGroupDesc: any,
+    partGroup: any,
     amPartGroupQueryService: any;
 
     constructor(partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService, angularDataService: AngularDataService, 

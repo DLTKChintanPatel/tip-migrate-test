@@ -43,25 +43,25 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmItemDTO, DmProcessDomain, DmAssociatedPartNumbersService> {
 
-    domain: DmProcessDomain;
-    relationService: DmAssociatedPartNumbersService;
-    selectedRelationIndex: number;
-    selectedRelation: DmItemDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: DmItemDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<DmItemDTO>;
-    gridContainer: string = "dmAssociatedPartNumbers";
-    gridContainerGenericName: string;
-    modifiedList: DmItemDTO[] = [];
-    selectedRelationOriginalData: DmItemDTO;
-    todayDate: Date;
-    stateName: string;
-    supplierPartNumberGridContainer: string ;
-    supplierPartNumberGridData: SupplierPartNumberRelDTO[];
+    domain: DmProcessDomain,
+    relationService: DmAssociatedPartNumbersService,
+    selectedRelationIndex: number,
+    selectedRelation: DmItemDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: DmItemDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<DmItemDTO>,
+    gridContainer: string = "dmAssociatedPartNumbers",
+    gridContainerGenericName: string,
+    modifiedList: DmItemDTO[] = [],
+    selectedRelationOriginalData: DmItemDTO,
+    todayDate: Date,
+    stateName: string,
+    supplierPartNumberGridContainer: string ,
+    supplierPartNumberGridData: SupplierPartNumberRelDTO[],
     supplierPartNumberGridConfig: TipGridConfig<SupplierPartNumberRelDTO>;
     @ViewChild('supplierPartNumberGrid') supplierPartNumberGrid: GridComponent;
     @ViewChild("dmAssociatedPartNumbersGrid") dataGrid: GridComponent;
@@ -304,7 +304,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         if (!this.selectMultipleRelation) {
             this.showManualPartNumberChangeInGrid(res[0]);
         } else {
-            for (var i = 0;i < res.length;i++) {
+            for (var i = 0,i < res.length;i++) {
                 let rec: DmItemDTO = {
                     "partNumber":          res[i].partNumber,
                     "partDesc":            res[i].partDesc,
@@ -370,7 +370,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         if(this.isDeletingAssociatedPN) {
             records.push(this.gridData[this.selectedRelationIndex]);
         } else {
-            for (var i = 0; i < this.modifiedList.length; i++) {
+            for (var i = 0, i < this.modifiedList.length; i++) {
                 let rec: GDmItemMasterRel = {
                     "GDmItemMasterRelPk": this.modifiedList[i].GDmItemMasterRelPk ? this.modifiedList[i].GDmItemMasterRelPk : 0,
                     "dmsn":               this.modifiedList[i].dmsn,

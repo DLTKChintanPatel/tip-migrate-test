@@ -32,10 +32,10 @@ var inputElem = null;
 })
 export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    homeScreenCommentsAttachSettings: TipAttachmentSettings;
-    allowedFileTypes: string[];
-    agentServersToRemove: string[];
-    screenIsViewOnly: boolean;
+    homeScreenCommentsAttachSettings: TipAttachmentSettings,
+    allowedFileTypes: string[],
+    agentServersToRemove: string[],
+    screenIsViewOnly: boolean,
     commentsText: string;
 
     @ViewChild("commentsAttachment") homeScreenAttachmentmentComponent: TipAttachmentBarComponent;
@@ -143,7 +143,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.businessUnitSetupDetailsService.getMemo( memoRequestDto ).subscribe( data => {
-                        this.commentsText = data.memoHtml;
+                        this.commentsText = data.memoHtml,
                     } );
             } else {
                 this.commentsText = "";

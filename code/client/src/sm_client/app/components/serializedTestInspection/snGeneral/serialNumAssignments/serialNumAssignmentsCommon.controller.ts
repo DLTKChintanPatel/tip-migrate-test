@@ -11,7 +11,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
 
 export class SerialNumAssignmentsCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     domain: SerialNumAssignmentsDomain;
 
     constructor(public name: string, public serialNumAssignmentsService: SerialNumAssignmentsService, serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -137,7 +137,7 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);

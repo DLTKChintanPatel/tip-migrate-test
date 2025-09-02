@@ -28,14 +28,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class TmSkillClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    tmSkillClassificationFormViewService: TmSkillClassificationFormViewService;
-    angularDataService: AngularDataService;
-    domain: TmSkillClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newTmSkillClassificationRecord: any;
-    record: GInspSkillClass;
-    vari: any[];
+    tmSkillClassificationFormViewService: TmSkillClassificationFormViewService,
+    angularDataService: AngularDataService,
+    domain: TmSkillClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newTmSkillClassificationRecord: any,
+    record: GInspSkillClass,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

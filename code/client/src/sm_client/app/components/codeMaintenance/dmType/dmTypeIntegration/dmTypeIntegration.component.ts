@@ -17,7 +17,7 @@ import { DmTypeService } from '../dmType.service';
         FormsModule
     ],  })
 export class DmTypeIntegration extends DmTypeCommonController implements OnInit, OnDestroy  {
-    nmpOptions: string[];
+    nmpOptions: string[],
     screenIsViewOnly: boolean;
 
    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 

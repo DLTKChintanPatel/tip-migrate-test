@@ -31,16 +31,16 @@ import * as lodash from 'lodash';
         GridComponent,        FormsModule
     ],  })
 export class MDCategoryCodeList extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
-    mdCategoryCodeListService: MDCategoryCodeListService;
-    mdCategoryCodeListGridContainer: string;
-    mdCategoryCodeListGenericName: string;
-    originalGridData: any[];
-    originalGridDataSource: TipGridDataSource<any>;
-    domain: MDCategoryCodeDomain;
-    mdCategoryCodeListGridConfig: TipGridConfig<any>;
-    mdCategoryCodeGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    mdCategoryCodeListService: MDCategoryCodeListService,
+    mdCategoryCodeListGridContainer: string,
+    mdCategoryCodeListGenericName: string,
+    originalGridData: any[],
+    originalGridDataSource: TipGridDataSource<any>,
+    domain: MDCategoryCodeDomain,
+    mdCategoryCodeListGridConfig: TipGridConfig<any>,
+    mdCategoryCodeGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(mdCategoryCodeListService: MDCategoryCodeListService, angularDataService: AngularDataService, mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {

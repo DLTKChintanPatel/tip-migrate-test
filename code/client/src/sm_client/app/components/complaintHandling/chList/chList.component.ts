@@ -38,21 +38,21 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 
 export class ChListComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    messageDialogBoxService: MessageDialogBoxService;
-    passedQuery: any;
-    chListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    chListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    pivotGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    pivotGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    messageDialogBoxService: MessageDialogBoxService,
+    passedQuery: any,
+    chListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    chListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    pivotGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    pivotGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     pivotGridConfig: TipPivotGridConfig = {};
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    fromState: string;
-    chListGridCustomStore: CustomStore;
-    chListGridHelper: GridHelper;
-    chListGridConfig: TipGridConfig<ChListDTO>;
-    pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
+    queryArg: QueryBuilderConfig,
+    fromState: string,
+    chListGridCustomStore: CustomStore,
+    chListGridHelper: GridHelper,
+    chListGridConfig: TipGridConfig<ChListDTO>,
+    pivotGridHelper: TipPivotGridHelper,
+    pivotDataSource: PivotGridDataSource,
     shouldNavigateToIdentification: boolean;
     
     @ViewChild(GridComponent) chListDataGrid: GridComponent;

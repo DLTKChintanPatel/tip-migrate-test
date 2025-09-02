@@ -29,24 +29,24 @@ import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservic
     ],    
 })
 export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    acSecurityGroupCmTypeRelService: AcSecurityGroupCmTypeRelService;
-    secGrpToCmTypeRelationGridData: SecGrpToCmTypeRelDTO[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    domain: AcSecurityGroupDomain;
-    cmTypeList: any[];
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    continueModel: any[];
-    newRec: number;
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    acSecurityGroupCmTypeRelService: AcSecurityGroupCmTypeRelService,
+    secGrpToCmTypeRelationGridData: SecGrpToCmTypeRelDTO[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    domain: AcSecurityGroupDomain,
+    cmTypeList: any[],
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    continueModel: any[],
+    newRec: number,
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToCmTypeGridComponent') secGrpToCmTypeGridComponent: GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupCmTypeRelService : AcSecurityGroupCmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -358,7 +358,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
             "businessUnit":           this.userData.businessUnit
         };
         let exists = false;
-        for (let i = 0; i < data.length; i++) {
+        for (let i = 0, i < data.length; i++) {
             if (data[i].cmType) {
                 exists = this.gridDataCopyBeforeInserting.some(x => x.cmType && x.cmType == data[i].cmType && this.relationNewRecord);
                 if (!exists) {
@@ -425,7 +425,7 @@ export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController i
     changeAccessType() {
         if(this.domain.currentSelectedRecord.allowDenyCmType == 'D') {
             this.secGrpToCmTypeRelationGridData.forEach(row => {
-                row.allowCreate = 'F';
+                row.allowCreate = 'F',
                 row.allowClose = 'F';
                 row.allowView = 'F';   
                 row.allowEdit = 'F'; 

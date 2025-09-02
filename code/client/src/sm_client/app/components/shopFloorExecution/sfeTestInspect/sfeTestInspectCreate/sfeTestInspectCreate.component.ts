@@ -60,108 +60,108 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
 })
 export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    entryStateParams: any;
-    previousState: any;
-    multiDefectGridContainer: string;
-    standardTextGridContainer: string;
-    shopToolsGridContainer: string;
-    findFormLoaded: any;
-    multiDefectGridCanEdit: boolean;
+    entryStateParams: any,
+    previousState: any,
+    multiDefectGridContainer: string,
+    standardTextGridContainer: string,
+    shopToolsGridContainer: string,
+    findFormLoaded: any,
+    multiDefectGridCanEdit: boolean,
     validations: any = {};
-    disableStartingSN: boolean;
-    disOkButton: boolean;
-    hasCanceledAttachmentBars: boolean;
-    partNumberMRUValues: any;
-    showCustom: boolean;
-    showTestInspection: boolean;
-    showImgPlus: boolean;
-    showSingleMultiple: boolean;
-    hideSingle: boolean;
-    hideGetSupplierBtn: boolean;
-    hideSerialBtn: boolean;
-    hideWorkOrderPartRev: boolean;
-    hidePartRevision: boolean;
-    disallowDefectFreeComments: boolean;
-    disableRetestCheckbox: boolean;
-    disableStandardRemarkButton: boolean;
-    disabledNCCreate: boolean;
-    service: any;
-    resultAttachSettings: any;
-    standardRemarkAttachSettings: any;
-    allAttachmentBarSettings: any[];
-    dataObject: SfeTestInspCreateSetup;
-    allSelected: boolean;
-    allowSubmit: boolean;
-    isMultiple: boolean;
-    isSerialized: boolean;
-    standardRemarkModalValue: string;
-    tiToolUsageGridConfiguration: any;
-    parentSerialNumber: any;
-    isRetest: boolean;
-    inpsectImage: any;
-    uniqueId: number;
-    siteCodesList: string[];
-    lastSupplier: any;
-    focusId: any;
-    BOMRefDesList: any;
-    BOMPartRev: any;
-    BOMPartRevList: any;
-    tiRefDesRowSelected: boolean;
-    tiPartRevSelected: boolean;
-    fromGridRefDes: string;
-    fromGridPartRev: string;
-    needsFailChain: boolean;
-    dateCodeEntry: any;
-    currentDateCodeEntry: any;
-    componentDetails: any;
-    componentItem: any;
-    toolNumEntry: any;
-    sfeTestAccess: any;
-    inspectionViewOnly: boolean;
-    tiBOMRefDesGridConfiguration: any;
-    tiBOMPartRevGridConfiguration: any;
-    workOrderQty: any;
-    BOMulPartRev: any;
-    allowPrintLabel: boolean;
-    isOperationFail: boolean;
-    hideComponentdetail: boolean;
-    forceCompDetail: string;
-    hideDateCodeEntry: boolean;
-    readOnlyPasswordField: boolean;
-    ncCreationDone: boolean;
-    selectedRowPartNumber: any;
-    lastPartNumber: any;
-    standardTextGridData: any;
-    skipPartValidation: any;
-    skipSupplierValidation: any;
-    skipRetestValidation: boolean;
-    validRtn: TestInspectValidationResponseDTO;
-    isToolsValidationFail: any;
-    validationWarningMessage: any;
-    supplierNumberField: boolean;
-    gSerialAssignList: any;
-    gSerialUnassigned: any;
-    assignedSerialNumbers: any[];
-    serialNumbers: any;
+    disableStartingSN: boolean,
+    disOkButton: boolean,
+    hasCanceledAttachmentBars: boolean,
+    partNumberMRUValues: any,
+    showCustom: boolean,
+    showTestInspection: boolean,
+    showImgPlus: boolean,
+    showSingleMultiple: boolean,
+    hideSingle: boolean,
+    hideGetSupplierBtn: boolean,
+    hideSerialBtn: boolean,
+    hideWorkOrderPartRev: boolean,
+    hidePartRevision: boolean,
+    disallowDefectFreeComments: boolean,
+    disableRetestCheckbox: boolean,
+    disableStandardRemarkButton: boolean,
+    disabledNCCreate: boolean,
+    service: any,
+    resultAttachSettings: any,
+    standardRemarkAttachSettings: any,
+    allAttachmentBarSettings: any[],
+    dataObject: SfeTestInspCreateSetup,
+    allSelected: boolean,
+    allowSubmit: boolean,
+    isMultiple: boolean,
+    isSerialized: boolean,
+    standardRemarkModalValue: string,
+    tiToolUsageGridConfiguration: any,
+    parentSerialNumber: any,
+    isRetest: boolean,
+    inpsectImage: any,
+    uniqueId: number,
+    siteCodesList: string[],
+    lastSupplier: any,
+    focusId: any,
+    BOMRefDesList: any,
+    BOMPartRev: any,
+    BOMPartRevList: any,
+    tiRefDesRowSelected: boolean,
+    tiPartRevSelected: boolean,
+    fromGridRefDes: string,
+    fromGridPartRev: string,
+    needsFailChain: boolean,
+    dateCodeEntry: any,
+    currentDateCodeEntry: any,
+    componentDetails: any,
+    componentItem: any,
+    toolNumEntry: any,
+    sfeTestAccess: any,
+    inspectionViewOnly: boolean,
+    tiBOMRefDesGridConfiguration: any,
+    tiBOMPartRevGridConfiguration: any,
+    workOrderQty: any,
+    BOMulPartRev: any,
+    allowPrintLabel: boolean,
+    isOperationFail: boolean,
+    hideComponentdetail: boolean,
+    forceCompDetail: string,
+    hideDateCodeEntry: boolean,
+    readOnlyPasswordField: boolean,
+    ncCreationDone: boolean,
+    selectedRowPartNumber: any,
+    lastPartNumber: any,
+    standardTextGridData: any,
+    skipPartValidation: any,
+    skipSupplierValidation: any,
+    skipRetestValidation: boolean,
+    validRtn: TestInspectValidationResponseDTO,
+    isToolsValidationFail: any,
+    validationWarningMessage: any,
+    supplierNumberField: boolean,
+    gSerialAssignList: any,
+    gSerialUnassigned: any,
+    assignedSerialNumbers: any[],
+    serialNumbers: any,
     scrapStatusBySerial: {};
-    serialNumbersClickOK: any;
-    allocateSerialNumbersCompletions: any;
-    asnList: any[];
-    unList: any[];
-    openNcSnList: any[];
-    additionalDataMessage: string;
-    partNumberField: boolean;
-    gridInstanceTemp: any;
-    BOMPartNumber: any;
-    dataObjectselectedSerials: boolean;
-    snSetup: any;
-    multiDefectGridConfig: any;
-    standardTextGridConfig: any;
-    tiBOMPartRevGridContainer: string = "tiBOMPartRevGridContainer";
-    tiBOMGridContainer: string = "tiBOMGridContainer";
-    shopToolsAdded: SFEToolUsageDTO[];
-    shopToolsDeleted: SFEToolUsageDTO[];
-    isQueryParamsChanged: boolean;
+    serialNumbersClickOK: any,
+    allocateSerialNumbersCompletions: any,
+    asnList: any[],
+    unList: any[],
+    openNcSnList: any[],
+    additionalDataMessage: string,
+    partNumberField: boolean,
+    gridInstanceTemp: any,
+    BOMPartNumber: any,
+    dataObjectselectedSerials: boolean,
+    snSetup: any,
+    multiDefectGridConfig: any,
+    standardTextGridConfig: any,
+    tiBOMPartRevGridContainer: string = "tiBOMPartRevGridContainer",
+    tiBOMGridContainer: string = "tiBOMGridContainer",
+    shopToolsAdded: SFEToolUsageDTO[],
+    shopToolsDeleted: SFEToolUsageDTO[],
+    isQueryParamsChanged: boolean,
 	standardTextAttachTemplate: number;
     @ViewChild('multiDefectGrid') multiDefectDataGrid: GridComponent;
     @ViewChild('shopToolsGrid ') shopToolsDataGrid: GridComponent;
@@ -557,7 +557,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 let found = false;
                 let tooltip = "";
                 // first Item in the list is an empty object.
-                for (let i = 1; i < e.column.lookup.dataSource.length && !found; i++) {
+                for (let i = 1, i < e.column.lookup.dataSource.length && !found; i++) {
                     found = e.column.lookup.dataSource[i].defectCode === e.displayValue;
                     if (found) {
                         tooltip = e.column.lookup.dataSource[i].defLongDesc;
@@ -582,7 +582,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
             e.editorOptions.onValueChanged = (evt) => {
-                for (var i = 0; i < this.dataObject.defectCodeList.length; i++) {
+                for (var i = 0, i < this.dataObject.defectCodeList.length; i++) {
                     if (this.dataObject.defectCodeList[i].defectCode == evt.value) {
                         e.component.cellValue(e.row.rowIndex, "failChainRequired", this.dataObject.defectCodeList[i].forceFailChain === "T");
                         e.component.cellValue(e.row.rowIndex, "ncRequired", this.dataObject.defectCodeList[i].forceNcCreation === "T");
@@ -891,7 +891,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 this.warningMessage = validRtn.message;
                 if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
-                    for (let i = 1; i < validRtn.failedFields.length; i++) {
+                    for (let i = 1, i < validRtn.failedFields.length; i++) {
                         stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
                     }
                     this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
@@ -932,18 +932,18 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (!objectIsEmpty(this.dataObject.operationCustomPopup)) {
             if (this.dataObject.operationCustomPopup.numericFields) {
                 decimalFields = this.dataObject.operationCustomPopup.numericFields.map(item => {
-                    return item.value;
+                    return item.value,
                 });
                 decimalFieldsEnableStatus = this.dataObject.operationCustomPopup.numericFields.map(item => {
-                    return item.enableStatus;
+                    return item.enableStatus,
                 });
             }
             if (this.dataObject.operationCustomPopup.textFields) {
                 stringFields = this.dataObject.operationCustomPopup.textFields.map(item => {
-                    return item.value;
+                    return item.value,
                 });
                 stringFieldsEnableStatus = this.dataObject.operationCustomPopup.textFields.map(item => {
-                    return item.enableStatus;
+                    return item.enableStatus,
                 });
             }
         }
@@ -1123,11 +1123,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     preDoTestInspectComplete(): void {
         let params: TestInspectValidationRequestDTO = this.setBaseParams();
         this.sfeTestInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
-            this.validRtn = validRtn;
+            this.validRtn = validRtn,
             this.isToolsValidationFail = validRtn.toolsValidationFail ? validRtn.toolsValidationFail : false;
             if (!validRtn.validated && (validRtn.message == "SERIAL_NUM_CANNOT_BE_TRANSACTED")) {
                 let stringOfFailedSerials = "";
-                for (let i = 0; i < validRtn.failedSerialNumList.length; i++) {
+                for (let i = 0, i < validRtn.failedSerialNumList.length; i++) {
                     stringOfFailedSerials = stringOfFailedSerials + " " + validRtn.failedSerialNumList[i];
                 }
                 this.warningMessage = this.vari[0].SERIAL_NUM_CANNOT_BE_TRANSACTED;
@@ -1228,7 +1228,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "businessUnit": this.userData.businessUnit
             };
             this.sfeTestInspectCreateService.getSupplierFromReceiver(params).subscribe(results => {
-                this.componentDetails.supplier = results.supplier;
+                this.componentDetails.supplier = results.supplier,
                 this.setSiteCodes(results.siteCode);
             });
         } else {
@@ -1463,7 +1463,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     //
                 } else {
                     let operationList: WorkOrderOperationsResponseDTO[] = data.workOrderOperationsList;
-                    for (let i = 0; i < operationList.length; i++) {
+                    for (let i = 0, i < operationList.length; i++) {
                         if (operationList[i].stepSn == this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
                             let index: number = this.domain.originalOperationGridData.findIndex(step => step.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
                                 && step.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub);
@@ -1597,7 +1597,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     this.isSerialized = true;
                     this.domain.assignedSerialNumbers = [];
                     this.domain.serialNumbers = this.gSerialAssignList.map( item => {
-                        return item.serialnum;
+                        return item.serialnum,
                     });
                     this.domain.scrapStatusBySerial = new Map(); 
                     for (let rec of data.gSerialAssignList) {
@@ -1622,7 +1622,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                             if (this.dataObject.selectedSerials == undefined) {
                                 this.dataObject.selectedSerials = [];
                             }
-                            for (var i = 0; i < this.domain.assignedSerialNumbers.length; i++) {
+                            for (var i = 0, i < this.domain.assignedSerialNumbers.length; i++) {
                                 this.dataObject.selectedSerials.push(this.domain.assignedSerialNumbers[i]);
                             }
                         } else {
@@ -1646,7 +1646,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     manageAssignedUnassignedSerials([]From: string[], []To: string[], selectedOpts: JQuery<HTMLOptionElement>): void {
         if (selectedOpts) {
-            for (let i = 0; i < selectedOpts.length; i++) {
+            for (let i = 0, i < selectedOpts.length; i++) {
                 let elementIndex = []From.indexOf(selectedOpts[i].value);
                 if (elementIndex > -1) {
                     []To.push([]From[elementIndex]);
@@ -1691,7 +1691,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     inputSerial(): void {
         let found: boolean = false;
         let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerialForSfeTestInspect option');
-        for (var i = 0; i < selectedOpts.length; i++) {
+        for (var i = 0, i < selectedOpts.length; i++) {
             if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
                 this.manageAssignedUnassignedSerialsInput(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts[i]);
                 $('#inputAssignedSerial').val("");
@@ -1699,7 +1699,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         }
         if (found == false) {
             selectedOpts = $('#unassignedSerialForSfeTestInspect option');
-            for (let i = 0; i < selectedOpts.length; i++) {
+            for (let i = 0, i < selectedOpts.length; i++) {
                 if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
                     this.manageAssignedUnassignedSerialsInput(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts[i]);
                     $('#inputAssignedSerial').val("");
@@ -1711,7 +1711,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     setRetestReinspect(serials: any): void {
         if (this.dataObject.snSetup) {
             this.sfeTestInspectCreateService.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject, this.domain.currentOperationInfo.woOperationStepRecord).then(result => {
-                this.isRetest = result;
+                this.isRetest = result,
             });
         } else {
             this.isRetest = false;
@@ -1724,7 +1724,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.disableStartingSN = true;
         }
         this.dataObject.selectedSerials = [];
-        for (let i = 0; i < selectedSerialNumbers.length; i++) {
+        for (let i = 0, i < selectedSerialNumbers.length; i++) {
             this.dataObject.selectedSerials.push(selectedSerialNumbers[i]);
         }
 
@@ -1738,7 +1738,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.unList = [];
         for (let sn of this.domain.assignedSerialNumbers) {
             let idx = this.gSerialUnassigned.findIndex( item => {
-                return item == sn;
+                return item == sn,
             });
             if (idx > -1) {
                 this.unList.push(sn);
@@ -1760,7 +1760,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             "serialNumbers": this.dataObject.serialNumberList,
         };
         this.sfeTestInspectCreateService.getOpenNcSnList(params).subscribe(result => {
-            this.openNcSnList = result.openNcList;
+            this.openNcSnList = result.openNcList,
             if (this.openNcSnList && this.openNcSnList.length == 0) {
                 //if no openSn, just complete
                 if (!objectIsEmpty(this.dataObject.serialNumberList)) {
@@ -1808,17 +1808,17 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             };
 
             this.sfeTestInspectCreateService.getNotCompleteSnOperations(openParams).subscribe(result => {
-                this.warningMessage = "";
-                this.additionalDataMessage = "";
+                this.warningMessage = "",
+                this.additionalDataMessage = "",
                 if (result.snOperationList.length > 0) {
                     let snOpList: WorkOrderSnOperationsDTO[] = this.sortSerialNum(result.snOperationList);
-                    for (let i = 0; i < snOpList.length; i++) {//go through the list
+                    for (let i = 0, i < snOpList.length; i++) {//go through the list
                         let serialNum: string = snOpList[i].serialNum;
                         let serialNumOpList: SnOperationsDTO[] = snOpList[i].operationList.length > 0 ? snOpList[i].operationList : null;
                         let message: string = "";
                         if (serialNumOpList) {
                             message += this.vari[0].SERIAL_NUMBER + " " + serialNum + ":\n";
-                            for (let j = 0; j < serialNumOpList.length; j++) {
+                            for (let j = 0, j < serialNumOpList.length; j++) {
                                 let opMessage: string = this.vari[0].OPERATION + ": " + serialNumOpList[j].operationCode
                                     + this.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder
                                     + this.vari[0].SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
@@ -2155,7 +2155,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         //Check for duplicate entry for this operation.
         this.toolNumEntry.toolBeingValidated = true;
         this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.dataObject.snSetup.gageValidate).then(validation => {
-            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc,
             this.doFocus('txtToolNumber');
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
@@ -2212,7 +2212,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     deleteToolData(toolNum: string) {
         let index: number = -1;
-        for (let i = 0; (i < this.shopToolsGridData.length) && (index == -1); i++) {
+        for (let i = 0, (i < this.shopToolsGridData.length) && (index == -1); i++) {
             if (this.shopToolsGridData[i].toolNum === toolNum) {
                 index = i;
             }
@@ -2271,7 +2271,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "password": this.dataObject.password
             };
             this.shopFloorExecutionService.supervisorAuthenticate(params).subscribe(data => {
-                this.warningMessage = null;
+                this.warningMessage = null,
                 if (data.message == "INVALID_LOGIN_PASS") {
                     this.warningMessage = this.vari[0].INVALID_LOGIN_PASS;
                 } else if (data.message == "CONTACT_SYSTEM_ADMIN") {
@@ -2341,7 +2341,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
     setForceCompDetailParam(data: SfeTestInspCreateSetup) {
         if (this.dataObject.selectedDefectCode != "0") {
-            for (var i = 0; i < data.defectCodeList.length; i++) {
+            for (var i = 0, i < data.defectCodeList.length; i++) {
                 if (data.defectCodeList[i].defectCode == this.dataObject.selectedDefectCode) {
                     this.forceCompDetail = data.defectCodeList[i].forceCompDetails;
                 }

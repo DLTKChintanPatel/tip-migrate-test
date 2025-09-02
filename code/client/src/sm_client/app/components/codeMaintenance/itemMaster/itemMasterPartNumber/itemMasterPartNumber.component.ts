@@ -98,68 +98,68 @@ type keyValueType = {
     ]
 })
 export class ItemMasterPartNumber extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ItemMasterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: ItemMasterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     itemMasterPartNumberService: ItemMasterPartNumberService;
 
-    accessType: string;
-    selectedPartNumber: CustomerPartNumberRelDTO;
-    cancelling: boolean;
-    relationNewRecord: boolean;
-    stateInfoService: StateInfoService;
-    mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
+    accessType: string,
+    selectedPartNumber: CustomerPartNumberRelDTO,
+    cancelling: boolean,
+    relationNewRecord: boolean,
+    stateInfoService: StateInfoService,
+    mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray(),
     partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray();
 
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView: TipUiSortableOptions;
-    sortableOptionsRevisionView: TipUiSortableOptions;
-    sortableOptionsDurationView: TipUiSortableOptions;
-    sortableOptionsTraceView: TipUiSortableOptions;
-    sortableOptionsExtraView: TipUiSortableOptions;
-    sortableOptionsTemperatureControlView: TipUiSortableOptions;
-    sortableOptionsFleetManagementView: TipUiSortableOptions;
-    durationView: TipQaUiElement[] = [];
-    temperatureControlView: TipQaUiElement[] = [];
-    revisionView: TipQaUiElement[] = [];
-    traceView: TipQaUiElement[] = [];
-    extraView: TipQaUiElement[] = [];
-    softwareTypeView: TipQaUiElement[] = [];
-    riPlanningView: TipQaUiElement[] = [];
-    prvntWoCloseView: TipQaUiElement[] = [];
-    itemTypeView: TipQaUiElement[] = [];
-    exportView: TipQaUiElement[] = [];
-    snControlView: TipQaUiElement[] = [];
-    generalView: TipQaUiElement[] = [];
-    adminDrawerView: TipQaUiElement[] = [];
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsGeneralView: TipUiSortableOptions,
+    sortableOptionsRevisionView: TipUiSortableOptions,
+    sortableOptionsDurationView: TipUiSortableOptions,
+    sortableOptionsTraceView: TipUiSortableOptions,
+    sortableOptionsExtraView: TipUiSortableOptions,
+    sortableOptionsTemperatureControlView: TipUiSortableOptions,
+    sortableOptionsFleetManagementView: TipUiSortableOptions,
+    durationView: TipQaUiElement[] = [],
+    temperatureControlView: TipQaUiElement[] = [],
+    revisionView: TipQaUiElement[] = [],
+    traceView: TipQaUiElement[] = [],
+    extraView: TipQaUiElement[] = [],
+    softwareTypeView: TipQaUiElement[] = [],
+    riPlanningView: TipQaUiElement[] = [],
+    prvntWoCloseView: TipQaUiElement[] = [],
+    itemTypeView: TipQaUiElement[] = [],
+    exportView: TipQaUiElement[] = [],
+    snControlView: TipQaUiElement[] = [],
+    generalView: TipQaUiElement[] = [],
+    adminDrawerView: TipQaUiElement[] = [],
     fleetManagementView: TipQaUiElement[] = [];
 
-    isFromUIConfiguration: boolean;
-    isDataModified: boolean;
-    itemMasterRecord: GetItemMasterQueryResponseObject;
-    itemMasterRecordOrig: GetItemMasterQueryResponseObject;
-    customElementData: any;
-    isCustomElementUpdated: boolean;
-    hasCustomElement: boolean;
-    isScreenReadOnly: boolean;
-    syncFieldEnabled: boolean;
-    dateModified: Date;
+    isFromUIConfiguration: boolean,
+    isDataModified: boolean,
+    itemMasterRecord: GetItemMasterQueryResponseObject,
+    itemMasterRecordOrig: GetItemMasterQueryResponseObject,
+    customElementData: any,
+    isCustomElementUpdated: boolean,
+    hasCustomElement: boolean,
+    isScreenReadOnly: boolean,
+    syncFieldEnabled: boolean,
+    dateModified: Date,
     dataLoading: boolean;
 
-    intervalControlListGridResults: GItemMasterIntControl[];
-    intervalControlListGridConfig: TipGridConfig<GItemMasterIntControl>;
+    intervalControlListGridResults: GItemMasterIntControl[],
+    intervalControlListGridConfig: TipGridConfig<GItemMasterIntControl>,
     gridDataSource: TipGridDataSource<GItemMasterIntControl>
 
-    cureTypeArray: keyValueType[];
-    itemTypeArray: keyValueType[];
-    softwareTypeArray: keyValueType[];
-    shelfLifeCalcDateTypeArray: keyValueType[];
-    gridHelper: GridHelper;
-    gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>;
-    attachmentSetting: TipAttachmentSettings;
+    cureTypeArray: keyValueType[],
+    itemTypeArray: keyValueType[],
+    softwareTypeArray: keyValueType[],
+    shelfLifeCalcDateTypeArray: keyValueType[],
+    gridHelper: GridHelper,
+    gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>,
+    attachmentSetting: TipAttachmentSettings,
     zoomElement: TipQaUiElement;
 
-    focusId: string;
-    validData: boolean;
+    focusId: string,
+    validData: boolean,
     intervalControlGridSetting: any;
 
     itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group
@@ -904,7 +904,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
+            for (let i = 0, i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -962,7 +962,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
+            for (let i = 0, i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -2863,7 +2863,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     dataSegmentFindFormGridClickOK(selectedRow): void {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2897,7 +2897,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 } else if (data.elements && data.elements.length > 0) {
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = false;
-                    for (let i = 0; i < data.elements.length; i++) {
+                    for (let i = 0, i < data.elements.length; i++) {
                         let newElementToAdd: TipQaUiElement = {};
                         newElementToAdd = this.prepareElementToDisplay(data.elements[i]);
                         if (this.adminDrawerView) {
@@ -3025,7 +3025,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     assignCustomDataToElement(dataFromDb: ImCustomData[]): void {
         if (dataFromDb && dataFromDb.length > 0) {
-            for (let i = 0; i < dataFromDb.length; i++) {
+            for (let i = 0, i < dataFromDb.length; i++) {
                 for (let value of this.lookUpUIElementById.values()) {
                     if (value && dataFromDb[i].elementId == value.elementId) {
                         switch (value.elementType) {
@@ -3045,7 +3045,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                                         "mtsn": dataFromDb[i].textMtsn
                                     };
                                     this.itemMasterPartNumberService.getMemoText(params).subscribe(data => {
-                                        this.customElementData[dataFromDb[i].elementId] = data.text;
+                                        this.customElementData[dataFromDb[i].elementId] = data.text,
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
                                     });
                                 } else {
@@ -3240,7 +3240,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     saveIntervalControl(itemMasterRevision: number) : void {
         let intervalControlList = lodash.cloneDeep(this.domain.intervalControlListGridData);
         intervalControlList.forEach(intervalControl => {
-            intervalControl.lifeLimited = intervalControl.lifeLimited ? 'T' : 'F';
+            intervalControl.lifeLimited = intervalControl.lifeLimited ? 'T' : 'F',
             intervalControl.itemMasterRevision = itemMasterRevision;
         });
         let params: SaveUpdateIntervalControlRequestDTO = {
@@ -3293,7 +3293,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "lifeLimitWarnAt": null
             };
             let index = this.domain.intervalControlListGridData.findIndex(item => {
-                return item.controlType == 'Hours';
+                return item.controlType == 'Hours',
             });
             if (index != -1) {
                 item.controlType = 'Use';

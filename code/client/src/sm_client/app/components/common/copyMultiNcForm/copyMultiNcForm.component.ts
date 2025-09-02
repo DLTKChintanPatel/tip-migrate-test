@@ -86,67 +86,67 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() parentScope: any;
     @Output() onCancelClicked = new EventEmitter<any[]>();
-    name: string;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    userData: any;
-    vari: any;
-    thisScope: CopyMultiNcFormComponent;
-    fromModuleScreen: string;
-    enums: Enums;
-    cmnfMainGrid: any;
-    cmnfLineGrid: any;
-    copyMultiNcListGridContainer: string;
-    copyMultiNcListLineGridContainer: string;
-    copyMultiNcListGridConfig: TipGridConfig<any>;
-    copyMultiNcListLineGridConfig: TipGridConfig<any>;
-    readyToExit: boolean;
-    purchasingDetailGridContainer: string;
-    purchasingDetailGenericName: string;
-    purchasingDetailGridConfig: TipGridConfig<any>;
-    workOrderMRUValues: any[];
-    partNumberMRUValues: any[];
-    customerNumberMRUValues: any[];
-    receiverNumberMRUValues: any[];
-    workCenterMRUValues: any[];
+    name: string,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    userData: any,
+    vari: any,
+    thisScope: CopyMultiNcFormComponent,
+    fromModuleScreen: string,
+    enums: Enums,
+    cmnfMainGrid: any,
+    cmnfLineGrid: any,
+    copyMultiNcListGridContainer: string,
+    copyMultiNcListLineGridContainer: string,
+    copyMultiNcListGridConfig: TipGridConfig<any>,
+    copyMultiNcListLineGridConfig: TipGridConfig<any>,
+    readyToExit: boolean,
+    purchasingDetailGridContainer: string,
+    purchasingDetailGenericName: string,
+    purchasingDetailGridConfig: TipGridConfig<any>,
+    workOrderMRUValues: any[],
+    partNumberMRUValues: any[],
+    customerNumberMRUValues: any[],
+    receiverNumberMRUValues: any[],
+    workCenterMRUValues: any[],
     supplierMRUValues: any[];
     ncCounter = 1;
-    newNcList: any[];
-    typeCodeList: any[];
+    newNcList: any[],
+    typeCodeList: any[],
     newNcListLines: Map<any, any>;
-    cmnfListIdx: number;
-    newNc: any;
+    cmnfListIdx: number,
+    newNc: any,
     newNcLines: any[];
     redBorder = {};
-    cmnfSelectedRow: any;
-    changed: boolean;
-    userAcceptedAllWarnings: boolean;
-    pheight: any;
-    ncDateCreat: any;
-    dueDate: any;
+    cmnfSelectedRow: any,
+    changed: boolean,
+    userAcceptedAllWarnings: boolean,
+    pheight: any,
+    ncDateCreat: any,
+    dueDate: any,
     idDisplayMap: Map<string, string>;
-    wh: number;
-    domain: any;
-    processCodeList: any;
-    typeCode: NcTypeExtDTO;
-    lastType: string;
-    useDisToTypRel: string;
-    dispCodeList: DispositionCodeResponseDTO[];
-    useCcToTypeRel: string;
-    causeCodeList: GCauseCodes[];
-    defectUse: string;
-    lastDefectUse: string;
-    defRes: Observable<HttpResponse<GDefectCodesListDTO>>;
-    useDefToTypRel: string;
-    warningMessage: string;
-    defectCodeList: GDefectCodes[];
-    focusId: string;
-    validData: boolean;
-    savedDataWarningMsgs: string[];
-    yesnoChoice: string;
-    cmnfCurrentLines: any;
-    typeCodeValue: string;
-    purchasingDetailsData: PurchasingDetailReceipt[];
+    wh: number,
+    domain: any,
+    processCodeList: any,
+    typeCode: NcTypeExtDTO,
+    lastType: string,
+    useDisToTypRel: string,
+    dispCodeList: DispositionCodeResponseDTO[],
+    useCcToTypeRel: string,
+    causeCodeList: GCauseCodes[],
+    defectUse: string,
+    lastDefectUse: string,
+    defRes: Observable<HttpResponse<GDefectCodesListDTO>>,
+    useDefToTypRel: string,
+    warningMessage: string,
+    defectCodeList: GDefectCodes[],
+    focusId: string,
+    validData: boolean,
+    savedDataWarningMsgs: string[],
+    yesnoChoice: string,
+    cmnfCurrentLines: any,
+    typeCodeValue: string,
+    purchasingDetailsData: PurchasingDetailReceipt[],
     operationFindFormParams: any;
     @ViewChild('copyMultiNcModal') copyMultiNcModal: ElementRef;
     @ViewChild('copyMultiNcWarningMess') copyMultiNcWarningMess: ElementRef;
@@ -158,7 +158,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @ViewChild('purchasingDetailGrid') purchasingDetailGrid: GridComponent;
     @ViewChild("descriptionEditor") descriptionEditor: DxHtmlEditorComponent;
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    siteCodeList: string[];
+    siteCodeList: string[],
     partCriticalityList: { id: string; name: string; }[];
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormComponentInit(element: LoginIdFindFormComponent) {
         this.loginIdFindFormComponent.componentSetter(element);
@@ -301,7 +301,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                             showModal(this.copyMultiNcWarningMess.nativeElement);
                         } else {
                             data.ncTypeList = data.ncTypeList.filter(ncType => {
-                                return ncType.appliesToMultipleNc === "T";
+                                return ncType.appliesToMultipleNc === "T",
                             });
                             this.domain.typeCodeList = data.ncTypeList;
                             this.typeCodeList = data.ncTypeList;
@@ -346,7 +346,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                             let item = {
                                 "id":   code.partCriticalityCode,
                                 "name": `${code.partCriticalityCode} - ${code.partCriticalityDesc}`
-                            };
+                            },
                             this.partCriticalityList.push(item);
                         });
                         this.partCriticalityList.sort((a, b) => (a.name > b.name) ? 1 : -1);
@@ -441,7 +441,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.newNc.ncWhoResp = this.userData.loginId;
         }
         this.newNc.ncInspector = this.userData.loginId;
-        for (let i = 0; i < this.newNcLines.length; i++) {
+        for (let i = 0, i < this.newNcLines.length; i++) {
             this.newNcLines[i].ncsn = this.newNc.ncsn;
         }
         if (!this.newNcLines[0].ncLetter) {
@@ -590,7 +590,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             };
             let tempSiteCode = this.newNc.siteCode;
             this.angularDataService.getSupplierName(params).pipe(map(result => result.body)).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 this.newNc.siteCode = tempSiteCode;
                 if (this.siteCodeList && tempSiteCode && this.siteCodeList.indexOf(this.newNc.siteCode) < 0) {
                     this.newNc.siteCode = "";
@@ -812,7 +812,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         params.ncline = [];
         params.releaseNum = row.releaseNum;
         params.siteCode = row.siteCode;
-        for (let i = 0; i < lineArr.length; i++) {
+        for (let i = 0, i < lineArr.length; i++) {
             let line = lodash.cloneDeep(lineArr[i]);
             line.ncsn = 0;
             line.loginId = this.userData.loginId;
@@ -1070,7 +1070,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     newLinesFromOld(ncsn) {
         let oldLines = this.newNcListLines.get(ncsn);
-        for (let i = 0; i < oldLines.length; i++) {
+        for (let i = 0, i < oldLines.length; i++) {
             let newLine = lodash.cloneDeep(oldLines[i]);
             this.newNcLines.push(newLine);
         }
@@ -1113,7 +1113,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         } 
         
         requiredFields.forEach(key => {
-            this.redBorder[key] = true;
+            this.redBorder[key] = true,
         });
     }
 
@@ -1238,7 +1238,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.userAcceptedAllWarnings = true;
         let createArr: NonconformanceDTO[] = [];
         // build list
-        for (let i = 0; i < this.newNcList.length; i++) {
+        for (let i = 0, i < this.newNcList.length; i++) {
             let row = this.newNcList[i];
             let lineArr = this.newNcListLines.get(row.ncsn);
             createArr.push(this.buildNonconformanceDTO(row, lineArr));
@@ -1260,7 +1260,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 let ncList = data.ncList;
                 this.newNcList = [];
                 this.newNcListLines = new Map();
-                for (let i = 0; i < ncList.length; i++) {
+                for (let i = 0, i < ncList.length; i++) {
                     this.newNc = {};
                     this.loadNewNcFromDb(ncList[i]);
                     this.newNcLines = ncList[i].ncline;
@@ -2190,7 +2190,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         });
        
         requiredFields.forEach(key => {
-            this.redBorder[key] = true;
+            this.redBorder[key] = true,
         });
     }
 }

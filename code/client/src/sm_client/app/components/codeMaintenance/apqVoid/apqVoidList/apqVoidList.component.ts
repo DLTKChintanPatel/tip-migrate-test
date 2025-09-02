@@ -31,16 +31,16 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     ],  })
 
   export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {
-    apqVoidListService: ApqVoidListService;
-    apqVoidListGridContainer: string;
-    apqVoidListGenericName: string;
-    originalGridData: anyarray;
-    originalGridDataSource: TipGridDataSource<any>;
-    domain: ApqVoidDomain;
-    apqVoidListGridConfig: TipGridConfig<any>;
-    apqVoidGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    apqVoidListService: ApqVoidListService,
+    apqVoidListGridContainer: string,
+    apqVoidListGenericName: string,
+    originalGridData: anyarray,
+    originalGridDataSource: TipGridDataSource<any>,
+    domain: ApqVoidDomain,
+    apqVoidListGridConfig: TipGridConfig<any>,
+    apqVoidGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: anyarray;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(apqVoidListService: ApqVoidListService, angularDataService: AngularDataService,

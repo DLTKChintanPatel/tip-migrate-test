@@ -37,36 +37,36 @@ import { CommonModule } from '@angular/common';
     
 })
 export class IpMasterRelationSampling extends BaseComponentController implements OnInit, OnDestroy {
-    ipMasterRelationSamplingService: IpMasterRelationSamplingService;
-    angularDataService: AngularDataService;
-    domain: IpMasterRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newIpMasterRelationRecord: IpSampLevel;
-    record: ExtendedIpMaster;
-    vari: any[];
+    ipMasterRelationSamplingService: IpMasterRelationSamplingService,
+    angularDataService: AngularDataService,
+    domain: IpMasterRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newIpMasterRelationRecord: IpSampLevel,
+    record: ExtendedIpMaster,
+    vari: any[],
     readOnly: boolean;
     @ViewChild('ipSampLevel') dataGrid: GridComponent;
     @ViewChild('ipSampLevelHist') histDataGrid: GridComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    dataLoading: boolean;
-    ipMasterRelationSamplingListGridConfig: TipGridConfig<IpSampLevel>;
-    isScreenReadOnlyGrid: boolean;
-    gridCanEdit: boolean;
-    ipMasterRelationSamplingList: ExtendedIpSampLevel[];
-    orignalGridData: IpSampLevel[];
-    gAutoLevelList: GAutoLevel[];
-    newRecIndex: number;
-    isGridDataModified: boolean;
-    selectedRelationIndex: number;
-    userAcceptedAllWarnings: boolean;
-    ipMasterRelationSamplingHistListGridConfig: TipGridConfig<IpSampLevelHist>;
-    samplingHistoryList: IpSampLevelHist[];
-    ipMasterRelationSamplingListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    ipMasterRelationSamplingListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    samplingHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    samplingHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    ipMasterRelationSamplingListGridHelper: GridHelper;
+    dataLoading: boolean,
+    ipMasterRelationSamplingListGridConfig: TipGridConfig<IpSampLevel>,
+    isScreenReadOnlyGrid: boolean,
+    gridCanEdit: boolean,
+    ipMasterRelationSamplingList: ExtendedIpSampLevel[],
+    orignalGridData: IpSampLevel[],
+    gAutoLevelList: GAutoLevel[],
+    newRecIndex: number,
+    isGridDataModified: boolean,
+    selectedRelationIndex: number,
+    userAcceptedAllWarnings: boolean,
+    ipMasterRelationSamplingHistListGridConfig: TipGridConfig<IpSampLevelHist>,
+    samplingHistoryList: IpSampLevelHist[],
+    ipMasterRelationSamplingListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    ipMasterRelationSamplingListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    samplingHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    samplingHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    ipMasterRelationSamplingListGridHelper: GridHelper,
     samplingHistoryListGridHelper: GridHelper;
 
     constructor(ipMasterRelationSamplingService: IpMasterRelationSamplingService,
@@ -381,7 +381,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
             let validData = true;
             let str = "";
             let errorMsg = "";
-            for (let i = 0; i < errors.length; i++) {
+            for (let i = 0, i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
                     let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
@@ -440,7 +440,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     }
 
     validateSamplingData() {
-        for (let i = 0;i < this.ipMasterRelationSamplingList.length;i++) {
+        for (let i = 0,i < this.ipMasterRelationSamplingList.length;i++) {
             if (!this.ipMasterRelationSamplingList[i].planCode) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_PLAN_CODE;
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
@@ -459,8 +459,8 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     }
 
     checkForDuplicateSampling() {
-        for (let i = 0;i < this.ipMasterRelationSamplingList.length;i++) {
-            for (let j = 0;j < this.orignalGridData.length && this.ipMasterRelationSamplingList[i].ipMasterPk == 0;j++) {
+        for (let i = 0,i < this.ipMasterRelationSamplingList.length;i++) {
+            for (let j = 0,j < this.orignalGridData.length && this.ipMasterRelationSamplingList[i].ipMasterPk == 0;j++) {
                 if ( this.orignalGridData[j].planCode == this.ipMasterRelationSamplingList[i].planCode) {
                     this.warningMessage = this.vari[0].DUPLICATE_PLAN_CODE_EXIST;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);

@@ -16,28 +16,28 @@ export type PartGroupToCommonRelationDomainEventTypes = 'PART_GROUP_RECORD_CHANG
 })
 export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroupToCommonRelationDomainEventTypes, any> implements DomainInterface {
 
-    usingChildren: boolean;
-    isPartGroupRelationActive: boolean;
-    currentRecordIndex: number;
-    currentPartGroupRecordIndex: number;
-    partGroupList: GRiPartGroupList [];
-    currentPartGroupData: GRiPartGroupList;
-    partGroupListForUI: GRiPartGroupList [];
-    dataGrid: GridComponent;
-    partGroupGridState:any;
-    originalGridData: GRiPartGroupList[];
-    userData: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    accessType: string;
-    businessUnit: string;
-    riPartGroupToCommonCritListGridData: RiPgrpToComCritDTO[];
-    partGroupCritList: RiPgrpToComCritDTO[];
-    currentSelectedRecord: RiPgrpToComCritDTO;
-    currentPGCritIndex:number;
-    partGroupToCommonRelationGridState:any;
-    OriginalPartGroupList: GRiPartGroupList;
+    usingChildren: boolean,
+    isPartGroupRelationActive: boolean,
+    currentRecordIndex: number,
+    currentPartGroupRecordIndex: number,
+    partGroupList: GRiPartGroupList [],
+    currentPartGroupData: GRiPartGroupList,
+    partGroupListForUI: GRiPartGroupList [],
+    dataGrid: GridComponent,
+    partGroupGridState:any,
+    originalGridData: GRiPartGroupList[],
+    userData: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    accessType: string,
+    businessUnit: string,
+    riPartGroupToCommonCritListGridData: RiPgrpToComCritDTO[],
+    partGroupCritList: RiPgrpToComCritDTO[],
+    currentSelectedRecord: RiPgrpToComCritDTO,
+    currentPGCritIndex:number,
+    partGroupToCommonRelationGridState:any,
+    OriginalPartGroupList: GRiPartGroupList,
     riPartGroupListGridData: GRiPartGroupList[];
     constructor() {
         super();

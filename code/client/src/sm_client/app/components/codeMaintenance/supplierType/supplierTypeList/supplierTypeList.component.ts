@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class SupplierTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    supplierTypeListService: SupplierTypeListService;
-    domain: SupplierTypeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    supplierTypeListService: SupplierTypeListService,
+    domain: SupplierTypeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<SrVendorType> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

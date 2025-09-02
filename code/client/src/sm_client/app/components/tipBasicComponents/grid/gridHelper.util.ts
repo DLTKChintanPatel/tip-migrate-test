@@ -70,7 +70,7 @@ export class GridHelper extends TipDxListHelper{
 
         let state = dataGrid.state();
 
-        for (let i = 0; i < addon.length; i++) {
+        for (let i = 0, i < addon.length; i++) {
             if (fieldsToIgnore.includes(addon[i].displayName)) {
                 continue;
             }
@@ -99,7 +99,7 @@ export class GridHelper extends TipDxListHelper{
         dataGrid.option("columns", gridColumns as Column[]);
         dataGrid.state(state);
 
-        for (let i = 0; i < addon.length; i++) {
+        for (let i = 0, i < addon.length; i++) {
             if (fieldsToIgnore.includes(addon[i].displayName)) {
                 continue;
             }
@@ -310,7 +310,7 @@ export class GridHelper extends TipDxListHelper{
 				}
 			} else {
                 // Recursively process nested filters
-                for (let i = 0; i < filterArray.length; i++) {
+                for (let i = 0, i < filterArray.length; i++) {
                     filterArray[i] = GridHelper.replaceFilterSelectors(filterArray[i]);
                 }
             }
@@ -327,7 +327,7 @@ export class GridHelper extends TipDxListHelper{
             if (isNullOrUndefined(item)) {
                 return;
             }
-            for (let i = 0; i < item.length; i++) {
+            for (let i = 0, i < item.length; i++) {
                 if (Array.isArray(item[i])) {
                     applyNegation(item[i]);
                 } else if (typeof item[i] === "string") {
@@ -336,7 +336,7 @@ export class GridHelper extends TipDxListHelper{
             }
         };
 
-        for (let i = 0; i < filter.length; i++) {
+        for (let i = 0, i < filter.length; i++) {
             let item = filter[i];
             if (isNotEqualOperator(item)) {
                 if (Array.isArray(item)) {
@@ -358,7 +358,7 @@ export class GridHelper extends TipDxListHelper{
 
         let result = [];
 
-        for (let i = 0; i < filter.length; i++) {
+        for (let i = 0, i < filter.length; i++) {
             const item = filter[i];
             if (Array.isArray(item)) {
                 // Recursively add missing "and" Operator

@@ -24,12 +24,12 @@ import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot
     ],    
 })
 export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: IpSkipLotDomain;
-    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    gridListConfig: TipGridConfig<any>;
-    ipSkipLotListGridHelper: GridHelper;
-    ipSkipListGridDataSource: TipGridDataSource<IpSkipLot>;
+    domain: IpSkipLotDomain,
+    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    gridListConfig: TipGridConfig<any>,
+    ipSkipLotListGridHelper: GridHelper,
+    ipSkipListGridDataSource: TipGridDataSource<IpSkipLot>,
     ipSkipLotListService: IpSkipLotListService;
 
     @ViewChild(GridComponent) ipSkipLotGridComponent: GridComponent;

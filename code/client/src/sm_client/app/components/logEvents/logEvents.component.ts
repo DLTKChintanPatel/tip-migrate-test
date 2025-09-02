@@ -42,29 +42,29 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 
 export class LogEvents extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    logEventsService: LogEventsService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: LogEventsDomain;
+    logEventsService: LogEventsService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: LogEventsDomain,
     navigationService: NavigationService;
 
-    intervalControlListGridContainer: string;
-    intervalControlListGridGenericName: string;
-    intervalControlListGridData: GItemMasterIntControl[];
-    intervalControlListGridResults: GItemMasterIntControl[];
-    intervalControlListGridConfig: TipGridConfig<GItemMasterIntControl>;
-    intervalControlGridHelper: GridHelper;
-    intervalControlGridSetting: any;
+    intervalControlListGridContainer: string,
+    intervalControlListGridGenericName: string,
+    intervalControlListGridData: GItemMasterIntControl[],
+    intervalControlListGridResults: GItemMasterIntControl[],
+    intervalControlListGridConfig: TipGridConfig<GItemMasterIntControl>,
+    intervalControlGridHelper: GridHelper,
+    intervalControlGridSetting: any,
     recordViewOnly: boolean;
 
-    eventTypeListGridContainer: string;
-    eventTypeListGridGenericName: string;
-    eventTypeListGridData: SnEvent[];
-    eventTypeListGridResults: SnEvent[];
-    eventTypeOkDisabled: boolean;
-    eventTypeFirstLoad: boolean;
-    eventTypeListGridConfig: TipGridConfig<SnEvent>;
-    eventTypeGridHelper: GridHelper;
+    eventTypeListGridContainer: string,
+    eventTypeListGridGenericName: string,
+    eventTypeListGridData: SnEvent[],
+    eventTypeListGridResults: SnEvent[],
+    eventTypeOkDisabled: boolean,
+    eventTypeFirstLoad: boolean,
+    eventTypeListGridConfig: TipGridConfig<SnEvent>,
+    eventTypeGridHelper: GridHelper,
     eventTypeGridSetting: any;
 
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -416,7 +416,7 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
                     this.showWarningMessage(data.message);
                 } else {
                     // data.intervalControlList.forEach(intervalControl => {
-                    //     intervalControl.lifeLimited = intervalControl.lifeLimited == 'T';
+                    //     intervalControl.lifeLimited = intervalControl.lifeLimited == 'T',
                     // });
                     this.intervalControlListGridData.splice(0, this.intervalControlListGridData.length, ...data.intervalControlList);
                 }

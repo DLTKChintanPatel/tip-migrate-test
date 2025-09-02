@@ -16,23 +16,23 @@ export type ProgramToProjectRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToProjectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProgramToProjectRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TempEmptyModel) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TempEmptyModel,
+    originalGridData: (TempEmptyModel) [],
+    newRecord: boolean,
     queryData: ProgramToProjectRelationQuery; //Add properties, or create a separate type for queryData
-    userData: ProgramToProjectRelationQuery;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    programProjectData: ProgramProjectRelDTO[];
-    usingChildren: boolean;
+    userData: ProgramToProjectRelationQuery,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    programProjectData: ProgramProjectRelDTO[],
+    usingChildren: boolean,
     screenIsViewOnly: boolean;
 
     constructor () {

@@ -219,7 +219,7 @@ export class MaterialAllocationService {
                 "dataField":          'suppressMatAllocToHost',
                 "caption":            lang['SUPPRESS_MATERIAL_ALLOCATION_TO_HOST'],
                 "dataType":           'boolean',
-                "calculateCellValue": function ( data: { suppressMatAllocToHost: string | boolean; } ) {
+                "calculateCellValue": function ( data: { suppressMatAllocToHost: string | boolean, } ) {
                     let cellvalue = ( data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true ) ? true : false;
                     return cellvalue;
                 },

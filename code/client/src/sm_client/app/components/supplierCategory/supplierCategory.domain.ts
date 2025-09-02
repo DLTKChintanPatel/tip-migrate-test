@@ -12,26 +12,26 @@ export type SupplierCategoryDomainEventTypes = 'UI_CONFIG_LANGUAGE_CHANGED_BROAD
     providedIn: 'root',
 })
 export class SupplierCategoryDomain extends EventQueueService<SupplierCategoryDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    gridSettings: any;
-    categoryListGridData: SrCategoryDTO[];
-    originalCategoryListGridData: SrCategoryDTO[];
-    currentSelectedCategoryRecord: SrCategoryDTO;
-    currentRecordIndex: number;
-    lastCheckedSupplierCategory: string;
-    srCategorySpecificData: SrCategoryResponseDTO;
-    originalSrCategorySpecificData: SrCategoryResponseDTO;
-    isSrSetupReadOnly: boolean;
-    isCategoryCreating: boolean;
-    saveDataDisable: boolean;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    isHeaderDisabled: boolean;
-    dataEdited: boolean;
-    shouldUpdateCategoryList: boolean;
-    localizationService: LocalizationService;
-    generalUILayout: any;
-    generalUILayoutChanged: boolean;
+    businessUnit: string,
+    gridSettings: any,
+    categoryListGridData: SrCategoryDTO[],
+    originalCategoryListGridData: SrCategoryDTO[],
+    currentSelectedCategoryRecord: SrCategoryDTO,
+    currentRecordIndex: number,
+    lastCheckedSupplierCategory: string,
+    srCategorySpecificData: SrCategoryResponseDTO,
+    originalSrCategorySpecificData: SrCategoryResponseDTO,
+    isSrSetupReadOnly: boolean,
+    isCategoryCreating: boolean,
+    saveDataDisable: boolean,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    isHeaderDisabled: boolean,
+    dataEdited: boolean,
+    shouldUpdateCategoryList: boolean,
+    localizationService: LocalizationService,
+    generalUILayout: any,
+    generalUILayoutChanged: boolean,
     isFromSuppplierUiConfig: boolean;
     
     constructor() {

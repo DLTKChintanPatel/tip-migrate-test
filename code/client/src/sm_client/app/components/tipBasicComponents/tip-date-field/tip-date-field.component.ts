@@ -90,9 +90,9 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
 
   maskFormat: string = TipDateFieldComponent.getDefaultDisplayFormat("date", this.showSeconds);
   placeholder: string = TipDateFieldComponent.getDefaultPlaceHolder("date", this.showSeconds);
-  showingWarning: boolean = false;
-  vari: any;
-  enums: any;
+  showingWarning: boolean = false,
+  vari: any,
+  enums: any,
   toDeregister: any;
   constructor(private angularDataService: AngularDataService,
     private messageDialogBoxService: MessageDialogBoxService,

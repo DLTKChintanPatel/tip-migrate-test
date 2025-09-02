@@ -28,9 +28,9 @@ import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManu
 export class ManufacturerFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ManufacturerFindFormEvent>();
-    multiSelect: boolean = false;
-    findFormData: ManufacturerFindFormType;
-    userData: any;
+    multiSelect: boolean = false,
+    findFormData: ManufacturerFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<GManufacturer> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

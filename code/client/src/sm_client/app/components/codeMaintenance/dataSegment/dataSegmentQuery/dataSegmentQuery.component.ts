@@ -24,34 +24,34 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
         DxCheckBoxModule,        FormsModule
     ],})
 export class DataSegmentQuery extends DataSegmentCommonController implements OnInit, OnDestroy {
-    appliesToAM     : any;
-    appliesToAPQ    : any;
-    appliesToCA     : any;
-    appliesToCH     : any;
-    appliesToCM     : any;
-    appliesToDM     : any;
-    appliesToFleetManagement: any;
-    appliesToFME    : any;
-    appliesToGT     : any;
-    appliesToIP     : any;
-    appliesToNC     : any;
-    appliesToOperation: any;
-    appliesToRI     : any;
-    appliesToRSK    : any;
-    appliesToSN     : any;
-    appliesToSR     : any;
-    dataCaptureLevel        : string;
-    dataSegmentQueryService : DataSegmentQueryService;
-    dataSegmentService      : DataSegmentService;
-    domain                  : DataSegmentDomain;
+    appliesToAM     : any,
+    appliesToAPQ    : any,
+    appliesToCA     : any,
+    appliesToCH     : any,
+    appliesToCM     : any,
+    appliesToDM     : any,
+    appliesToFleetManagement: any,
+    appliesToFME    : any,
+    appliesToGT     : any,
+    appliesToIP     : any,
+    appliesToNC     : any,
+    appliesToOperation: any,
+    appliesToRI     : any,
+    appliesToRSK    : any,
+    appliesToSN     : any,
+    appliesToSR     : any,
+    dataCaptureLevel        : string,
+    dataSegmentQueryService : DataSegmentQueryService,
+    dataSegmentService      : DataSegmentService,
+    domain                  : DataSegmentDomain,
     pieceSegmentTypeList    : { id: string; name: string; }[];
-    screenIsViewOnly        : boolean;
-    segmentName             : string;
-    segmentRecord           : any;
-    segmentTypeId           : any;
+    screenIsViewOnly        : boolean,
+    segmentName             : string,
+    segmentRecord           : any,
+    segmentTypeId           : any,
     segmentTypeList         : { id: string; name: string; }[];
-    userData                : any;
-    vari                    : any;
+    userData                : any,
+    vari                    : any,
     warningMessage          : string;
 
     constructor(datasegmentdomain: DataSegmentDomain, dataSegmentQueryService: DataSegmentQueryService, datasegmentservice: DataSegmentService, tipSharedService: TipSharedService, private router: Router) {

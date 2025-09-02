@@ -43,14 +43,14 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     
 })
 export class ConsumableInventoryFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    consumableInventoryFormViewService: ConsumableInventoryFormViewService;
-    angularDataService: AngularDataService;
-    domain: ConsumableInventoryDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newConsumableInventoryRecord: any;
-    record: any;
-    vari: any[];
+    consumableInventoryFormViewService: ConsumableInventoryFormViewService,
+    angularDataService: AngularDataService,
+    domain: ConsumableInventoryDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newConsumableInventoryRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -58,11 +58,11 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     @ViewChild("consumableAttachments") consumableAttachmentsComponent: TipAttachmentBarComponent;
     @ViewChild(ConsumableItemFindFormComponent) consumableFindFormComponent: ConsumableItemFindFormComponent;
 
-    stockRoomLocationList: any[];
+    stockRoomLocationList: any[],
     memoLoading: boolean;
     commentsText?: string;
     prevCommentsText?: string;
-    commentChanged: boolean;
+    commentChanged: boolean,
     consumableAttachmentSettings: TipAttachmentSettings;
     constructor(consumableInventoryFormViewService: ConsumableInventoryFormViewService, angularDataService: AngularDataService,
         consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService,

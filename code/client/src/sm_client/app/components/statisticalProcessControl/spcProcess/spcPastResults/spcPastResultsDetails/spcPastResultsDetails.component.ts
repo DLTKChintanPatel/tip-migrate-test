@@ -31,83 +31,83 @@ let standaloneController:any = null;
     ],    
 })
 export class SpcPastResultsDetailsComponent extends BaseComponentController implements OnInit, OnDestroy{
-    spcPastResultsDetailsService: SpcPastResultsDetailsService;
-    domain: SpcPastResultsDomain;
-    xbarData: any[];
-    rangeData: any[];
-    runData: any[];
-    xbarBar: number;
-    rbar: number;
-    xucl: number;
-    xlcl: number;
-    rucl: number;
-    rlcl: number;
-    specMax: number;
-    target: number;
-    specMin: number;
-    cp: number;
-    cpk: number;
-    xbarGraphMax: number;
-    xbarGraphMin: number;
-    rangeGraphMax: number;
-    rangeGraphMin: number;
-    runGraphMax: number;
-    runGraphMin: number;
-    histogramYMax: number;
-    histogramXMin: number;
-    histogramXMax: number;
-    histogramBins: any[];
-    subgroupRange: number[];
-    runRange: number[];
-    subgroupData: any[];
-    pointData: any[];
-    showingXbarSigmaZones: boolean;
-    showingRangeSigmaZones: boolean;
-    xbarChartIsExpanded: boolean;
-    histogramChartIsExpanded: boolean;
-    rangeChartIsExpanded: boolean;
-    runChartIsExpanded: boolean;
-    selectedSubgroupData: any;
-    selectedPointData: any;
-    messageDialogBoxService: MessageDialogBoxService;
-    setup: any;
-    xbarChart: any;
-    xbarChartExpanded: any;
-    histogramChart: any;
-    histogramChartExpanded: any;
-    rangeChart: any;
-    rangeChartExpanded: any;
-    runChart: any;
-    runChartExpanded: any;
-    commonSeriesSettingsRunData : any;
-    seriesRunData: any[];
-    argumentAxisRunData: any;
-    valueAxisRunData: any;
-    customizePointRunData: any;
-    adaptiveLayoutRunData: any;
-    legendRunData: any;
-    commonSeriesSettingsRangeData: any;
-    legendRangeData: any;
-    seriesRangeData: any[];
-    argumentAxisRangeData: any;
-    valueAxisRangeData: any;
-    customizePointRangeData: any;
-    adaptiveLayoutRangeData : any;
-    commonSeriesSettingsHistogramBins: any;
-    legendHistogramBins: any;
-    seriesHistogramBins: any[];
-    argumentAxisHistogramBins: any;
-    valueAxisHistogramBins: any;
-    customizePointHistogramBins: any;
-    adaptiveLayoutHistogramBins: any;
-    commonSeriesSettingsXbarData: any;
-    legendXbarData: any;
-    seriesXbarData: any[];
-    argumentAxisXbarData: any;
-    valueAxisXbarData: any;
-    adaptiveLayoutXbarData: any;
-    customizePointXbarData: any;
-    adaptiveLayoutXbarDataExtended: any;
+    spcPastResultsDetailsService: SpcPastResultsDetailsService,
+    domain: SpcPastResultsDomain,
+    xbarData: any[],
+    rangeData: any[],
+    runData: any[],
+    xbarBar: number,
+    rbar: number,
+    xucl: number,
+    xlcl: number,
+    rucl: number,
+    rlcl: number,
+    specMax: number,
+    target: number,
+    specMin: number,
+    cp: number,
+    cpk: number,
+    xbarGraphMax: number,
+    xbarGraphMin: number,
+    rangeGraphMax: number,
+    rangeGraphMin: number,
+    runGraphMax: number,
+    runGraphMin: number,
+    histogramYMax: number,
+    histogramXMin: number,
+    histogramXMax: number,
+    histogramBins: any[],
+    subgroupRange: number[],
+    runRange: number[],
+    subgroupData: any[],
+    pointData: any[],
+    showingXbarSigmaZones: boolean,
+    showingRangeSigmaZones: boolean,
+    xbarChartIsExpanded: boolean,
+    histogramChartIsExpanded: boolean,
+    rangeChartIsExpanded: boolean,
+    runChartIsExpanded: boolean,
+    selectedSubgroupData: any,
+    selectedPointData: any,
+    messageDialogBoxService: MessageDialogBoxService,
+    setup: any,
+    xbarChart: any,
+    xbarChartExpanded: any,
+    histogramChart: any,
+    histogramChartExpanded: any,
+    rangeChart: any,
+    rangeChartExpanded: any,
+    runChart: any,
+    runChartExpanded: any,
+    commonSeriesSettingsRunData : any,
+    seriesRunData: any[],
+    argumentAxisRunData: any,
+    valueAxisRunData: any,
+    customizePointRunData: any,
+    adaptiveLayoutRunData: any,
+    legendRunData: any,
+    commonSeriesSettingsRangeData: any,
+    legendRangeData: any,
+    seriesRangeData: any[],
+    argumentAxisRangeData: any,
+    valueAxisRangeData: any,
+    customizePointRangeData: any,
+    adaptiveLayoutRangeData : any,
+    commonSeriesSettingsHistogramBins: any,
+    legendHistogramBins: any,
+    seriesHistogramBins: any[],
+    argumentAxisHistogramBins: any,
+    valueAxisHistogramBins: any,
+    customizePointHistogramBins: any,
+    adaptiveLayoutHistogramBins: any,
+    commonSeriesSettingsXbarData: any,
+    legendXbarData: any,
+    seriesXbarData: any[],
+    argumentAxisXbarData: any,
+    valueAxisXbarData: any,
+    adaptiveLayoutXbarData: any,
+    customizePointXbarData: any,
+    adaptiveLayoutXbarDataExtended: any,
     zoomAndPanXbar: any;
     @ViewChild('xbarChart', { static: false }) xbarChartComponent: DxChartComponent;
     @ViewChild('xbarChartExpanded', { static: false }) xbarChartExpandedComponent: DxChartComponent;
@@ -117,10 +117,10 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     @ViewChild('rangeChartExpanded', { static: false }) rangeChartExpandedComponent: DxChartComponent;
     @ViewChild('runChart', { static: false }) runChartComponent: DxChartComponent;
     @ViewChild('runChartExpanded', { static: false }) runChartExpandedComponent: DxChartComponent;
-    adaptiveLayoutHistogramBinsExpanded: any;
-    adaptiveLayoutRangeDataExpanded: any;
-    zoomAndPanRangeChart: any;
-    adaptiveLayoutRunDataExpanded: any;
+    adaptiveLayoutHistogramBinsExpanded: any,
+    adaptiveLayoutRangeDataExpanded: any,
+    zoomAndPanRangeChart: any,
+    adaptiveLayoutRunDataExpanded: any,
     zoomAndPanRunChart: any;
 
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
@@ -216,7 +216,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     populateSubgroupData() {
         // TWJ-9463 filter out subgroups by workcenter
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
-            for (let i = 0; i < this.domain.originalData.length; i++) {
+            for (let i = 0, i < this.domain.originalData.length; i++) {
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
                     if (this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn &&
                         this.domain.originalData[i].workCenter === this.domain.currentSelectedRecord.workCenter) {
@@ -227,7 +227,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                 }
             }
         } else {
-            for (let i = 0; i < this.domain.originalData.length; i++) {
+            for (let i = 0, i < this.domain.originalData.length; i++) {
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
                     if (this.domain.originalData[i].critSn === this.domain.currentSelectedRecord.critSn) {
                         this.subgroupData.push(this.domain.originalData[i]);
@@ -241,7 +241,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
 
     populatePointData() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.workCenter) {
-            for (let i = 0; i < this.domain.points.length; i++) {
+            for (let i = 0, i < this.domain.points.length; i++) {
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
                     if (this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn &&
                         this.domain.points[i].workCenter === this.domain.currentSelectedRecord.workCenter) {
@@ -252,7 +252,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                 }
             }
         } else {
-            for (let i = 0; i < this.domain.points.length; i++) {
+            for (let i = 0, i < this.domain.points.length; i++) {
                 if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.critSn) {
                     if (this.domain.points[i].critSn === this.domain.currentSelectedRecord.critSn) {
                         this.pointData.push(this.domain.points[i]);
@@ -267,7 +267,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     setupCharts() {
         this.xbarData = [];
         this.rangeData = [];
-        for (let i = 0; i < this.subgroupData.length; i++) {
+        for (let i = 0, i < this.subgroupData.length; i++) {
             let subgroup = this.subgroupData[i];
             let xbarViolation = false;
             let rangeViolation = false;
@@ -282,7 +282,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             this.rangeData.push({ "x": i, "y": subgroup.range, "extraData": extraData });
         }
         this.runData = [];
-        for (let i = 0; i < this.pointData.length; i++) {
+        for (let i = 0, i < this.pointData.length; i++) {
             this.runData.push({ "x": i, "y": this.pointData[i].measure, "extraData": lodash.cloneDeep(this.pointData[i]) });
         }
         let subgroupCount = this.setup.defaultSubgroups;
@@ -348,7 +348,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             this.runGraphMax = ((centerMaxRun - middleRun) * 1.2) + middleRun;
             this.runGraphMin = ((centerMinRun - middleRun) * 1.2) + middleRun;
             let centerCount = 0;
-            for (let i = 0; i < this.pointData.length; i++) {
+            for (let i = 0, i < this.pointData.length; i++) {
                 let y = this.pointData[i].measure;
                 if (centerMin <= y && y <= centerMax) {
                     centerCount++;
@@ -363,11 +363,11 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             this.histogramXMin = centerMin - (histogramBinSize / 2);
             this.histogramXMax = centerMax + (histogramBinSize / 2);
             this.histogramBins.push({ "x": this.histogramXMin, "y": 0 });
-            for (let i = 0; i < centerBinCount; i++) {
+            for (let i = 0, i < centerBinCount; i++) {
                 this.histogramBins.push({ "x": centerMin + (histogramBinSize * (i + 0.5)), "y": 0 });
             }
             this.histogramBins.push({ "x": this.histogramXMax, "y": 0 });
-            for (let i = 0; i < this.pointData.length; i++) {
+            for (let i = 0, i < this.pointData.length; i++) {
                 let y = this.pointData[i].measure;
                 if (y < centerMin) {
                     this.histogramBins[0].y++;
@@ -382,7 +382,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
                 }
             }
             this.histogramYMax = 0;
-            for (let i = 0; i < centerBinCount + 2; i++) {
+            for (let i = 0, i < centerBinCount + 2; i++) {
                 if (this.histogramBins[i].y > this.histogramYMax) {
                     this.histogramYMax = this.histogramBins[i].y;
                 }
@@ -393,7 +393,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
             let sigma2 = Math.pow(sigma, 2);
             let center = (centerMax + centerMin) / 2;
             let maxNormal = 1 / Math.sqrt(2 * Math.PI * sigma2);
-            for (let i = 0; i < centerBinCount + 2; i++) {
+            for (let i = 0, i < centerBinCount + 2; i++) {
                 this.histogramBins[i].normalY = Math.pow(Math.E, -1 * (Math.pow((this.histogramBins[i].x - center) / ((centerMax - centerMin) / 2), 2) / (2 * sigma2))) / Math.sqrt(2 * Math.PI * sigma2) * (this.histogramYMax / maxNormal);
             }
             this.runRange = [ 0, this.pointData.length - 1 ];

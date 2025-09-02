@@ -34,20 +34,20 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
   ]
 })
 export class RskVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
-    rskVoidFormViewService: RskVoidFormViewService;
-    angularDataService: AngularDataService;
-    domain: RskVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newRskVoidRecord: any;
-    vari: any[];
+    rskVoidFormViewService: RskVoidFormViewService,
+    angularDataService: AngularDataService,
+    domain: RskVoidDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newRskVoidRecord: any,
+    vari: any[],
     readOnly: boolean;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    query: any;
-    criticalView: TipQaUiElement[];
-    lookUpUIElementById: any;
+    query: any,
+    criticalView: TipQaUiElement[],
+    lookUpUIElementById: any,
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
 
     constructor(rskVoidFormViewService: RskVoidFormViewService, angularDataService: AngularDataService, rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

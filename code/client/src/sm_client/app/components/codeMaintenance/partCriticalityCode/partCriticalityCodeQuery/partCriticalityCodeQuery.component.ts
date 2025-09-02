@@ -26,11 +26,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
-    partCriticalityCodeQueryService: PartCriticalityCodeQueryService;
-    angularDataService: AngularDataService;
-    domain: PartCriticalityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    partCriticalityCodeQueryService: PartCriticalityCodeQueryService,
+    angularDataService: AngularDataService,
+    domain: PartCriticalityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(partCriticalityCodeQueryService: PartCriticalityCodeQueryService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("partCriticalityCodeQuery", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);

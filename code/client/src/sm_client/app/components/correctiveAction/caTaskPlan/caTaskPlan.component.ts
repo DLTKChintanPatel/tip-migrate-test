@@ -60,80 +60,80 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ],    
 })
 export class CaTaskPlanComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateName: string;
+	stateName: string,
 	fromState: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	caRecord: ExtendedCaRecord;
-	canEditWithoutReverse: boolean = false;
-	canEditThisStatus: boolean = false;
+	stateParams: any,
+	caRecord: ExtendedCaRecord,
+	canEditWithoutReverse: boolean = false,
+	canEditThisStatus: boolean = false,
 	mapSource: DataSource;
 
-	caTaskPlanGridContainer: string = 'caTaskPlanGridContainer';
-	caCodesGridContainer: string = 'caCodesGridContainer';
-	taskPlanTemplateUpperGridContainer: string = 'taskPlanTemplateUpperGridContainer';
-	taskPlanTemplateLowerGridContainer: string = 'taskPlanTemplateLowerGridContainer';
-	caTaskPlanGridGenericName: string = 'cataskplan';
-	gridCanEdit: boolean;
-	recordIsViewOnly: boolean;
-	screenReadOnly: boolean;
-	selectTask: boolean = false;
-	taskPlanTemplates: CaTaskPlanTemplateResponseDTO[];
-	taskPlanTemplateLower: CaTaskPlanTemplateLower[];
-	taskPlanTemplateUpperGridConfig: TipGridConfig<CaTaskPlanTemplateResponseDTO>;
-	taskPlanTemplateLowerGridConfig: TipGridConfig<CaTaskPlanTemplateLower>;
-	caTaskTemplateCodeText: string;
-	caTaskCodeText: string;
-	zoomElement: TipQaUiElement;
-	caCodesGridData: GCaCode[];
-	caTCodesGridConfig: TipGridConfig<GCaCode>;
-	gridKey: CaTaskPlanDTO;
-	caTaskPlanGridHelper: GridHelper;
-	capaAttachSettings: TipAttachmentSettings;
-	followUpAttachSettings: TipAttachmentSettings;
-	taskElement: TipQaUiElement;
-	followElement: TipQaUiElement;
-	currentLetter: string;
-	caTaskPlanGridConfig: TipGridConfig<CaTaskPlanDTO>;
-	caCodesGridConfig: TipGridConfig<GCaCode>;
-	taskPlanAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+	caTaskPlanGridContainer: string = 'caTaskPlanGridContainer',
+	caCodesGridContainer: string = 'caCodesGridContainer',
+	taskPlanTemplateUpperGridContainer: string = 'taskPlanTemplateUpperGridContainer',
+	taskPlanTemplateLowerGridContainer: string = 'taskPlanTemplateLowerGridContainer',
+	caTaskPlanGridGenericName: string = 'cataskplan',
+	gridCanEdit: boolean,
+	recordIsViewOnly: boolean,
+	screenReadOnly: boolean,
+	selectTask: boolean = false,
+	taskPlanTemplates: CaTaskPlanTemplateResponseDTO[],
+	taskPlanTemplateLower: CaTaskPlanTemplateLower[],
+	taskPlanTemplateUpperGridConfig: TipGridConfig<CaTaskPlanTemplateResponseDTO>,
+	taskPlanTemplateLowerGridConfig: TipGridConfig<CaTaskPlanTemplateLower>,
+	caTaskTemplateCodeText: string,
+	caTaskCodeText: string,
+	zoomElement: TipQaUiElement,
+	caCodesGridData: GCaCode[],
+	caTCodesGridConfig: TipGridConfig<GCaCode>,
+	gridKey: CaTaskPlanDTO,
+	caTaskPlanGridHelper: GridHelper,
+	capaAttachSettings: TipAttachmentSettings,
+	followUpAttachSettings: TipAttachmentSettings,
+	taskElement: TipQaUiElement,
+	followElement: TipQaUiElement,
+	currentLetter: string,
+	caTaskPlanGridConfig: TipGridConfig<CaTaskPlanDTO>,
+	caCodesGridConfig: TipGridConfig<GCaCode>,
+	taskPlanAttachmentBarComponents: TipAttachmentBarComponent[] = [],
 	letterList: { letter: string }[];
-	followupText: string;
-	taskPlanText: string;
-	caTaskPlanGridData: CaTaskPlanDTO[];
-	currentGridResults: CaTaskPlanDTO[];
+	followupText: string,
+	taskPlanText: string,
+	caTaskPlanGridData: CaTaskPlanDTO[],
+	currentGridResults: CaTaskPlanDTO[],
 	validFail: boolean;
 
-	canAddFollowupComments: boolean = true;
-	canCompleteReopen: boolean = true;
-	deleteTaskplanData: boolean = false;
+	canAddFollowupComments: boolean = true,
+	canCompleteReopen: boolean = true,
+	deleteTaskplanData: boolean = false,
 	isDataValid: boolean = false;
 	isModified?: boolean = false;
 	caTaskPlanSaved?: boolean = false;
-	savedDataWarningMsgs: any[];
-	thisContext: any;
+	savedDataWarningMsgs: any[],
+	thisContext: any,
 	lookUp: {};
-	caRecordOrig: ExtendedCaRecord;
-	standardTextModalValue: string;
-	changeDetectorRef: ChangeDetectorRef;
-	continueWithoutSaving: boolean;
-	caLineItemOrig: CaLineItem;
-	caData: CaData;
-	updateHeader: boolean = true;
-	targetRow: null;
-	caRowData: any;
-	selectedRowIndex: number;
-	taskPlanTextChanged: boolean = false;
-	followUpTextChanged: boolean = false;
-	canEditTextBox: boolean;
-    taskPlanGridDataCopy: CaTaskPlanDTO[];
-	reasonDateExtended: string;
-	dateExtendedRecordIndex: number;
-    hideLoadPanel: boolean;
-    cleanUp: boolean;
-    isSaveButtonClicked: boolean;
-	isSelectionForceChanged: boolean;
-	islastSelectedTypeOpen: boolean;
+	caRecordOrig: ExtendedCaRecord,
+	standardTextModalValue: string,
+	changeDetectorRef: ChangeDetectorRef,
+	continueWithoutSaving: boolean,
+	caLineItemOrig: CaLineItem,
+	caData: CaData,
+	updateHeader: boolean = true,
+	targetRow: null,
+	caRowData: any,
+	selectedRowIndex: number,
+	taskPlanTextChanged: boolean = false,
+	followUpTextChanged: boolean = false,
+	canEditTextBox: boolean,
+    taskPlanGridDataCopy: CaTaskPlanDTO[],
+	reasonDateExtended: string,
+	dateExtendedRecordIndex: number,
+    hideLoadPanel: boolean,
+    cleanUp: boolean,
+    isSaveButtonClicked: boolean,
+	isSelectionForceChanged: boolean,
+	islastSelectedTypeOpen: boolean,
 	editableColumns: string[] = [];
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
@@ -268,7 +268,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.caRecord = this.caData.caResults;
 		this.letterList = [];
 		if (this.caType.consolidateTaskPlan === 'T' && this.caRecord.caStatus === 'WCA') {
-			for (var i = 0; i < this.caData?.calineD?.length; i++) {
+			for (var i = 0, i < this.caData?.calineD?.length; i++) {
 				this.letterList.push({
 					"letter": this.caData?.calineD[i]?.caLetter
 				});
@@ -649,7 +649,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			};
 			if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
 				this.caTaskPlanService.getMemoText(taskPlanTextReqDto).then(data => {
-						this.taskPlanText = data?.text;
+						this.taskPlanText = data?.text,
 					});
 			} else {
 				this.taskPlanText = '';
@@ -663,7 +663,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			};
 			if (followupTextReqDto.mtsn != null && followupTextReqDto.mtsn != 0) {
 				this.caTaskPlanService.getMemoText(followupTextReqDto).then(data => {
-						this.followupText = data?.text;
+						this.followupText = data?.text,
 					});
 			} else {
 				this.followupText = '';
@@ -680,7 +680,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	validateTaskPlans () {
-		for (let i = 0; i < this.caTaskPlanGridData.length; i++) {
+		for (let i = 0, i < this.caTaskPlanGridData.length; i++) {
 			if (!isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && this.caData?.caTypes?.caTypeExt?.reqTaskActionDueDate == "T"
 				&& isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue)) {
 				let message = this.getVariMessage("AN_ACTION_DUE_DATE_IS_REQUIRED_FOR_TASK_CODE");
@@ -705,7 +705,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	dateExtendedValidation () {
         let isDateExtendedUpdated = false;
         let index = -1;
-        for (let i = 0;i < this.caTaskPlanGridData.length;i++) {
+        for (let i = 0,i < this.caTaskPlanGridData.length;i++) {
             if (isNullOrUndefined(this.caTaskPlanGridData[i].tpsn)) {
                 if (this.caTaskPlanGridData[i].dateExtended && !!this.caTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
@@ -849,7 +849,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	dateToString() {
 		/**Convert date object to string before saving */
-		for (var i = 0; i < this.caTaskPlanGridData.length; i++) {
+		for (var i = 0, i < this.caTaskPlanGridData.length; i++) {
 			/**Check if object is date type
 				 * If we modify date in grid, it change string into yyyy/mm/dd format instead of mm/dd/yyyy
 				 * So we need to convert date yyyy/mm/dd strig into date object then convert that date object into mm/dd/yyyy string.
@@ -959,7 +959,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.lockCaRecord(this.caRecord.casn);
         let dataGrid = this.caTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        for ( var dataIndex = 0; dataIndex < selectedRows.length; dataIndex++ ) {
+        for ( var dataIndex = 0, dataIndex < selectedRows.length; dataIndex++ ) {
             let selectedRowIndex = this.caTaskPlanGridData.indexOf( selectedRows[dataIndex] );
             this.caTaskPlanGridData.splice( selectedRowIndex, 1 );
         }
@@ -986,7 +986,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             return;
         }
 
-        for ( var i = 0; i < selectedRows.length; i++ ) {
+        for ( var i = 0, i < selectedRows.length; i++ ) {
             // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject = {
@@ -1044,7 +1044,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
     findLastSequenceNumber(): number {
         let sequences = [];
-        for ( var i = 0; i < this.caTaskPlanGridData.length; i++ ) {
+        for ( var i = 0, i < this.caTaskPlanGridData.length; i++ ) {
             sequences.push( this.caTaskPlanGridData[i].taskSequence );
         }
         if ( sequences.length > 0 ) {
@@ -1072,7 +1072,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
                 let promise = self.angularDataService.copyAttachments( copyAttachmentsDTO ).subscribe( result => {
-                        rowData.attachGrpTaskPlan = result;
+                        rowData.attachGrpTaskPlan = result,
                     } );
                 promiseList.push(promise);
             }
@@ -1087,7 +1087,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 };
                 if ( caTaskCodeTextReqDto.mtsn != null && caTaskCodeTextReqDto.mtsn != 0 ) {
                     let promise = self.caTaskPlanService.getMemoText( caTaskCodeTextReqDto ).then( data => {
-                            rowData.caTaskCodeText = data.text;
+                            rowData.caTaskCodeText = data.text,
                         } );
                     promiseList.push(promise);
                 } else {
@@ -1206,7 +1206,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	resetRevisionFlag() {
-		for (var i = 0; this.caTaskPlanGridData && i < this.caTaskPlanGridData.length; i++) {
+		for (var i = 0, this.caTaskPlanGridData && i < this.caTaskPlanGridData.length; i++) {
 			this.caTaskPlanGridData[i].isTaskPlanTextRevised = 'F';
 			this.caTaskPlanGridData[i].isFollowupTextRevised = 'F';
 		}
@@ -1312,7 +1312,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         if (selectedRow && selectedRow[0]) {
             this.isModified = true;
             datagrid.byKey(key).then(data => {
-                data.verifiedBy = selectedRow[0].loginId;
+                data.verifiedBy = selectedRow[0].loginId,
                 this.lockCaRecord(this.caRecord.casn);
             });
         }
@@ -1371,7 +1371,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
 					attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
 					moduleType:    this.taskInsAttachment.settings.moduleType,
-					businessUnit:  this.taskInsAttachment.settings.businessUnit;
+					businessUnit:  this.taskInsAttachment.settings.businessUnit,
 					...this.taskInsAttachment.settings.additionalDmWhereUsedData
                 });
             }

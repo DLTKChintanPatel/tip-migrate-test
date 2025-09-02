@@ -22,50 +22,50 @@ export type RiSpecificCriteriaDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiCriteria, RiSpecificCriteriaDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RiCriteria) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RiCriteria;
-    record: RiCriteria;
-    originalGridData: (RiCriteria) [];
-    newRecord: boolean;
-    queryData: RiSpecificCriteriaQueryData;
-    userData: RiSpecificCriteriaQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    partNumberMRUValues: string[];
-    customerNumberMRUValues: string[];
-    supplierMRUValues: string[];
-    siteCodeList: string[];
-    memoText: string;
-    memoTextEdited: boolean;
-    customTabSettings: CustomTabInfoListSettings;
-    segmentRecord: CustomElementDTO;
-    disableCopyHeader: boolean;
-    requiredToolsList: RiCritRequiredTools[];
-    copycurrentSelectedRecord: RiCriteria;
-    requiredToolChanged: boolean;
-    riSetup: RiSetup;
-    riPwadmin: RiPwadmin;
-    copyWizQuery: RiSpecificCriteriaCopyWizardData;
-    newHeaderObj: RiSpecificCriteriaCopyWizardData;
-    userAcceptedWarnings: string[];
-    customDataEdited: boolean;
-    charDimPropertiesChanged: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (RiCriteria) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RiCriteria,
+    record: RiCriteria,
+    originalGridData: (RiCriteria) [],
+    newRecord: boolean,
+    queryData: RiSpecificCriteriaQueryData,
+    userData: RiSpecificCriteriaQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    partNumberMRUValues: string[],
+    customerNumberMRUValues: string[],
+    supplierMRUValues: string[],
+    siteCodeList: string[],
+    memoText: string,
+    memoTextEdited: boolean,
+    customTabSettings: CustomTabInfoListSettings,
+    segmentRecord: CustomElementDTO,
+    disableCopyHeader: boolean,
+    requiredToolsList: RiCritRequiredTools[],
+    copycurrentSelectedRecord: RiCriteria,
+    requiredToolChanged: boolean,
+    riSetup: RiSetup,
+    riPwadmin: RiPwadmin,
+    copyWizQuery: RiSpecificCriteriaCopyWizardData,
+    newHeaderObj: RiSpecificCriteriaCopyWizardData,
+    userAcceptedWarnings: string[],
+    customDataEdited: boolean,
+    charDimPropertiesChanged: boolean,
     charDimProperties: { dimXMax?: string; dimXMin?: string; dimYMax?: string; dimYMin?: string; };
-    focusId: string;
-    savedDataWarningMsgs: string[][];
-    workInstructions: any;
-    isCritCreated: boolean;
-    newSpecCritList: RiCriteria[];
-    instructionAttachmentBarCommon: TipAttachmentBarComponent;
-    dmTemplateAttachmentBarCommon: TipAttachmentBarComponent;
-    visibleAttachmentBarCommon: TipAttachmentBarComponent;
+    focusId: string,
+    savedDataWarningMsgs: string[][],
+    workInstructions: any,
+    isCritCreated: boolean,
+    newSpecCritList: RiCriteria[],
+    instructionAttachmentBarCommon: TipAttachmentBarComponent,
+    dmTemplateAttachmentBarCommon: TipAttachmentBarComponent,
+    visibleAttachmentBarCommon: TipAttachmentBarComponent,
     allAttachmentBarComponents: TipAttachmentBarComponent[];
 
     constructor () {

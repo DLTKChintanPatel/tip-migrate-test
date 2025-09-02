@@ -53,9 +53,9 @@ type TcComponent = TcDetail | ShopFloorExecutionComponent;
     providedIn: 'root' 
 })
 export class TcDetailService {
-    nextId: number;
-    focusId: string;
-    rowUpdatingResolveFunc: (shouldContinue: boolean) => void;
+    nextId: number,
+    focusId: string,
+    rowUpdatingResolveFunc: (shouldContinue: boolean) => void,
     dataFieldMap: { [key: string]: string } = {
         LOT_CODE: "lotCode",
         DATE_CODE: "dateCode",
@@ -2712,7 +2712,7 @@ export class TcDetailService {
             thisScope.warningMessage += '    - ' + item + '\n';
         }
         thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            thisScope.tcLowerLevelGrid?.setFocusAndEditCell(cellToFocus.left; cellToFocus.right);
+            thisScope.tcLowerLevelGrid?.setFocusAndEditCell(cellToFocus.left, cellToFocus.right);
         });
         return false;
     }

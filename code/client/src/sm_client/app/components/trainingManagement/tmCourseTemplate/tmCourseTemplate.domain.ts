@@ -12,26 +12,26 @@ export type TmCourseTemplateDomainEventType = "RECORD_CHANGED";
     providedIn: 'root'
 })
 export class TmCourseTemplateDomain extends EventQueueService<TmCourseTemplateDomainEventType, any> implements DomainInterface {
-    userData: any;
-    recordEdited: boolean;
-    newRecord: boolean;
-    relationDataEdited: boolean;
-    saveDataDisable: boolean;
-    currentRecordIndex: number;
-    currentSelectedRecord: TmCourseTemplates;
-    tmCourseTemplateListData: TmCourseTemplates[];
-    originalGridData: TmCourseTemplates[];
-    durationTypeList: string[];
-    tmSetup: TmSetup;
-    allAttachmentBarComponent: TipAttachmentBarComponent[];
-    isScreenReadOnly: boolean;
-    currentTmCourseTemplateGridResults: TmCourseTemplates[];
-    originalRecord: TmCourseTemplates;
-    memoText: string;
-    queryArg: QueryBuilderConfig;
-    activeRecords: any;
-    qfQuery: QueryBuilderQueryType;
-    firstLoad: boolean;
+    userData: any,
+    recordEdited: boolean,
+    newRecord: boolean,
+    relationDataEdited: boolean,
+    saveDataDisable: boolean,
+    currentRecordIndex: number,
+    currentSelectedRecord: TmCourseTemplates,
+    tmCourseTemplateListData: TmCourseTemplates[],
+    originalGridData: TmCourseTemplates[],
+    durationTypeList: string[],
+    tmSetup: TmSetup,
+    allAttachmentBarComponent: TipAttachmentBarComponent[],
+    isScreenReadOnly: boolean,
+    currentTmCourseTemplateGridResults: TmCourseTemplates[],
+    originalRecord: TmCourseTemplates,
+    memoText: string,
+    queryArg: QueryBuilderConfig,
+    activeRecords: any,
+    qfQuery: QueryBuilderQueryType,
+    firstLoad: boolean,
     memoTextEdited: boolean;
     
     constructor() {

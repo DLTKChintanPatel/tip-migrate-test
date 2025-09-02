@@ -32,7 +32,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class GtInactiveTools extends BaseComponentController implements OnInit, OnDestroy {
-    vari: any[];
+    vari: any[],
     record: QueryValues = {};
     reportType: ReportType = {};
     assetTypeFindForm = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();

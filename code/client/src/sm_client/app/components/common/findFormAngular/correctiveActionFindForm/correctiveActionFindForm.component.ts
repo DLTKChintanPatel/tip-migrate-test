@@ -55,11 +55,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 export class CorrectiveActionFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CorrectiveActionFindFormEvent>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<Correct> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

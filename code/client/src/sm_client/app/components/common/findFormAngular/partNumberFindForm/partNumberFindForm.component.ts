@@ -36,22 +36,22 @@ export class PartNumberFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<PartNumberFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    multiSelect: boolean = false;
+    multiSelect: boolean = false,
     params: any = {};
-    partNumberMRUValues: string[] = [];
-    commodityCodeMRUValues: string[] = [];
-    disableTraceBySerialNumber: boolean;
-    disableIntervalControlledItem: boolean;
-    disableAvailableForMtbf: boolean;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: UserData;
-    messageDialogBoxService: MessageDialogBoxService;
+    partNumberMRUValues: string[] = [],
+    commodityCodeMRUValues: string[] = [],
+    disableTraceBySerialNumber: boolean,
+    disableIntervalControlledItem: boolean,
+    disableAvailableForMtbf: boolean,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: UserData,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GItemMaster> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     auxillaryDataLoaded = false;
-    pnFindFormCustomStore: CustomStore;
+    pnFindFormCustomStore: CustomStore,
 	isExporting: boolean = false;
     @Input() modalClass: string = "modal";
     private readonly FIND_FORM_GRID_ROW_KEY: string = "partNumber";
@@ -85,7 +85,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
     }
 
     getGridConfig (gridContainer: string): TipGridConfig<GItemMaster> {
-        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid;
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
             this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickPartNumberOkFunction.bind(this));
 
 		return gridConfig;

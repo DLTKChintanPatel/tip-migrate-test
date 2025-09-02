@@ -9,16 +9,16 @@ import { AngularDataService } from '../dataservice/angularDataService.service';
 const DEFAULT_LANGUAGE = 'en_US';
 
 export class LocalizationService {
-    userData: any;
-    languageList: any[];
-    enabledLanguageInApplication: string;
-    selectedLanguage: string;
-    lastSelectedLanguage: string;
-    lang: any[];
-    modifiedLang: any[];
-    modifications: any;
-    initialized: boolean;
-    edited: boolean;
+    userData: any,
+    languageList: any[],
+    enabledLanguageInApplication: string,
+    selectedLanguage: string,
+    lastSelectedLanguage: string,
+    lang: any[],
+    modifiedLang: any[],
+    modifications: any,
+    initialized: boolean,
+    edited: boolean,
     angularDataService: AngularDataService;
 
     constructor(private tipShareService: TipSharedService, private options: LocalizationServiceType = {}) {
@@ -41,7 +41,7 @@ export class LocalizationService {
         for (let key in this.modifications) {
             let label = lodash.trim(this.modifiedLang[key]);
             if (label && label != lodash.trim(this.lang[key])) {
-                changes.push({ key; label });
+                changes.push({ key, label });
             }
         }
         return changes;
@@ -66,7 +66,7 @@ export class LocalizationService {
             let loginIdObj = { "loginId": this.userData.loginId, "authenticated": !!this.angularDataService.getUser() };
             return this.angularDataService.getLanguagePreferanceFromDB(loginIdObj);
             .pipe(map(response => response.body)).subscribe(result => {
-                this.languageList = result.langList;
+                this.languageList = result.langList,
                 this.languageList.forEach(language => {
                     if (language.isEnabled == true) {
                         this.enabledLanguageInApplication = language.langLocale;
@@ -87,7 +87,7 @@ export class LocalizationService {
         };
         return firstValueFrom(this.angularDataService.getLanguagePropertiesOnly(langObj);)
             .pipe(map(response => response.body))).then(resultLang => {
-            return resultLang[0];
+            return resultLang[0],
         });
     }
 

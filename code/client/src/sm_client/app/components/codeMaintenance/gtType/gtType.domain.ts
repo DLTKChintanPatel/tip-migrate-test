@@ -31,27 +31,27 @@ export interface ExtendedGtType extends Omit<GtType, "revisionDate"> {
     providedIn: 'root',
   })
 export class GtTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
-    businessUnit: string;
-    userData: any;
-    screenIsViewOnly: boolean;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    saveDataDisable: boolean;
-    localizationService: LocalizationService;
-    gtType: ExtendedGtType;
-    editedGTType: ExtendedGtType;
-    edited: boolean;
-    originalGridData: ExtendedGtType[];
-    gtTypeListGridData: ExtendedGtType[];
-    validNotificationTemplate: boolean;
-    allAttachmentBarComponent: TipAttachmentBarComponent[];
-    saveDataWarningModalActive: boolean;
-    relationDataEdited: boolean;
-    gtTypeOriginal: ExtendedGtType;
-    currentRecordIndex: number;
-    accessType: string;
-    rptHeaderList: string[];
-    gridSettings: any;
+    businessUnit: string,
+    userData: any,
+    screenIsViewOnly: boolean,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    saveDataDisable: boolean,
+    localizationService: LocalizationService,
+    gtType: ExtendedGtType,
+    editedGTType: ExtendedGtType,
+    edited: boolean,
+    originalGridData: ExtendedGtType[],
+    gtTypeListGridData: ExtendedGtType[],
+    validNotificationTemplate: boolean,
+    allAttachmentBarComponent: TipAttachmentBarComponent[],
+    saveDataWarningModalActive: boolean,
+    relationDataEdited: boolean,
+    gtTypeOriginal: ExtendedGtType,
+    currentRecordIndex: number,
+    accessType: string,
+    rptHeaderList: string[],
+    gridSettings: any,
     toolFamilyList: string[];
     
     constructor() {

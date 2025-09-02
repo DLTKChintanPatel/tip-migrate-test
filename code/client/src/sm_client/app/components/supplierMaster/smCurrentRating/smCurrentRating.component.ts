@@ -41,24 +41,24 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     ]
 })
 export class SmCurrentRatingComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    criticalView: TipQaUiElement[] = [];
-    ratingSummary: TipQaUiElement[] = [];
-    ratingGoals: TipQaUiElement[] = [];
-    lookUp: any;
-    orignalSmRecord: GVendorResultDTO & SupplierListResultDTOExt;
-    userCanEdit: boolean;
-    smCurrentRatingViewOnly: boolean;
-    receiving: boolean;
-    updating: boolean;
-    sortableOptionsSMDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsRatingSummaryView: TipUiSortableOptions;
-    sortableOptionsRatingGoalsView: TipUiSortableOptions;
-    currentRating: any;
-    smRecord: any;
-    suppliermasterSelectedRow: SupplierListResultDTOExt;
-    performClickOk: any;
-    goingToStateWithoutSaving: string;
+    criticalView: TipQaUiElement[] = [],
+    ratingSummary: TipQaUiElement[] = [],
+    ratingGoals: TipQaUiElement[] = [],
+    lookUp: any,
+    orignalSmRecord: GVendorResultDTO & SupplierListResultDTOExt,
+    userCanEdit: boolean,
+    smCurrentRatingViewOnly: boolean,
+    receiving: boolean,
+    updating: boolean,
+    sortableOptionsSMDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsRatingSummaryView: TipUiSortableOptions,
+    sortableOptionsRatingGoalsView: TipUiSortableOptions,
+    currentRating: any,
+    smRecord: any,
+    suppliermasterSelectedRow: SupplierListResultDTOExt,
+    performClickOk: any,
+    goingToStateWithoutSaving: string,
     stateName: string;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
@@ -653,7 +653,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
 
     getSrSetupAndSaveConfiguration(categoryInfo): void {
         this.getSrSetupRecord(categoryInfo).then(data => {
-            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
+            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data,
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.saveConfiguration();
         });

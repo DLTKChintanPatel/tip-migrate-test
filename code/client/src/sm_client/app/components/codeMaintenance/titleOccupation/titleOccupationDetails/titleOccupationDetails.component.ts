@@ -26,18 +26,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class TitleOccupationDetails extends TitleOccupationCommonController implements OnInit, OnDestroy {
-    titleOccupationDetailsService: TitleOccupationDetailsService;
-    titleOccupationService: TitleOccupationService;
-    angularDataService: AngularDataService;
-    domain: TitleOccupationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newTitleOccupationRecord: any;
-    record: AcPersonnelTitle;
-    vari: any[];
-    readOnly: boolean;
-    titleOccupationRecord: any;
-    originalTitleOccupation: any;
+    titleOccupationDetailsService: TitleOccupationDetailsService,
+    titleOccupationService: TitleOccupationService,
+    angularDataService: AngularDataService,
+    domain: TitleOccupationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newTitleOccupationRecord: any,
+    record: AcPersonnelTitle,
+    vari: any[],
+    readOnly: boolean,
+    titleOccupationRecord: any,
+    originalTitleOccupation: any,
     originalrStatus: string;
 
     constructor(titleOccupationDetailsService: TitleOccupationDetailsService, angularDataService: AngularDataService,

@@ -17,15 +17,15 @@ import { SpSettings } from "src/sm_client/app/common/dataservice/domain/spSettin
 export class ProcessMonthlyResultsCommonController extends BaseComponentController {
     domain: ProcessMonthlyResultsDomain;
 
-    fromDateFormat: string;
-    toDateFormat: string;
-    printGroup: string;
-    siteCode: string;
-    ratingBySupplier: boolean;
-    ratingByPartNumber: boolean;
-    ratingByCommodity: boolean;
-    partNumberMRUValues: string[];
-    supplierMRUValues: string[];
+    fromDateFormat: string,
+    toDateFormat: string,
+    printGroup: string,
+    siteCode: string,
+    ratingBySupplier: boolean,
+    ratingByPartNumber: boolean,
+    ratingByCommodity: boolean,
+    partNumberMRUValues: string[],
+    supplierMRUValues: string[],
     commodityCodeMRUValues: string[];
 
     constructor(name: string, processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -133,7 +133,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
             }
 
             this.tipSharedService.angularDataService.getProcessMonthlyResultsData(params).pipe(map(response => response.body)).subscribe(data => {
-                    let message = data.message;
+                    let message = data.message,
                     this.domain.currentResultType = this.domain.resultType;
 
                     if (message && message.indexOf("exception") >= 0) {
@@ -329,7 +329,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         let ncElseConditionFormulaString = "Else \n \t" + formula;
         formulaStrings.calculation += formula;
 
-        for (let i = 1; i <= labels.length; i++) {
+        for (let i = 1, i <= labels.length; i++) {
             formulaStrings.formula = formulaStrings.formula.replaceAll("%" + i + "%", ncIfConditionLabel[i - 1]);
             ncElseConditionFormulaString = ncElseConditionFormulaString.replaceAll("%" + i + "%", ncElseConditionLabel[i - 1]);
             formulaStrings.value += labels[i - 1] + " = " + (values[i - 1] ? values[i - 1] : "0.00") + ", ";
@@ -347,7 +347,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
         formulaStrings.formula += formula;
         formulaStrings.calculation += formula;
 
-        for (let i = 1; i <= labels.length; i++) {
+        for (let i = 1, i <= labels.length; i++) {
             formulaStrings.formula = formulaStrings.formula.replaceAll("%" + i + "%", labels[i - 1]);
             formulaStrings.value += labels[i - 1] + " = " + (values[i - 1] ? values[i - 1] : "0.00") + ", ";
             formulaStrings.calculation = formulaStrings.calculation.replaceAll("%" + i + "%", values[i - 1] ? values[i - 1] : "0.00");

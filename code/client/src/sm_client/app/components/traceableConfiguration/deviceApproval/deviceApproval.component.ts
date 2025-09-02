@@ -26,29 +26,29 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
         ItemMasterControlFindFormComponent
     ],})
 export class DeviceApproval extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    selectedUpperLevel: any;
-    deviceApproved: boolean;
-    isSerialized: boolean;
-    approveDeviceHistoryButtonDisabled: boolean;
-    isCheckOpenNC: boolean;
-    isCheckClosedNonAcceptedDispoNC: boolean;
-    preventMessageDeviceAppr: string;
-    snSetupObj: any;
-    deviceApprHistGridContainer: string;
-    deviceApprHistGridData: any[];
-    upperLevelIndex: number;
-    exceptionTxt: any;
-    hasItemMasterWarningVisited: boolean;
-    hasOpenNcWarningVisited: boolean;
-    hasUnacceptedNcDispWarningVisited: boolean;
-    hasUnacceptedRecDispWarningVisited: boolean;
-    hasUnacceptedIpDispWarningVisited: boolean;
-    warningMessageDeviceAppr: string;
-    approveDeviceHistoryButtonLabel: string;
-    useDeviceHistoryRecordsOnly: boolean;
-    exceptionResponse: any;
-    ulPartNumber:string;
-    warningMessageYesNo: string;
+    selectedUpperLevel: any,
+    deviceApproved: boolean,
+    isSerialized: boolean,
+    approveDeviceHistoryButtonDisabled: boolean,
+    isCheckOpenNC: boolean,
+    isCheckClosedNonAcceptedDispoNC: boolean,
+    preventMessageDeviceAppr: string,
+    snSetupObj: any,
+    deviceApprHistGridContainer: string,
+    deviceApprHistGridData: any[],
+    upperLevelIndex: number,
+    exceptionTxt: any,
+    hasItemMasterWarningVisited: boolean,
+    hasOpenNcWarningVisited: boolean,
+    hasUnacceptedNcDispWarningVisited: boolean,
+    hasUnacceptedRecDispWarningVisited: boolean,
+    hasUnacceptedIpDispWarningVisited: boolean,
+    warningMessageDeviceAppr: string,
+    approveDeviceHistoryButtonLabel: string,
+    useDeviceHistoryRecordsOnly: boolean,
+    exceptionResponse: any,
+    ulPartNumber:string,
+    warningMessageYesNo: string,
     deviceApprHistGridConfig: TipGridConfig<any>;
 
      itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();
@@ -177,7 +177,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         };
         this.deviceapprovalservice.getCheckDeviceApproval(param).subscribe(response =>{
           
-            this.exceptionResponse = response.results;
+            this.exceptionResponse = response.results,
             this.exceptionTxt = response.results.join("\n");
             this.setWarningVisitedFlags();
             // $log.info('Exception Text:', this.exceptionTxt);
@@ -205,7 +205,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             "ulsn":                this.selectedUpperLevel.ulsn ? this.selectedUpperLevel.ulsn : 0
         };
         this.deviceapprovalservice.getapproveDeviceApproval(param).subscribe(response => {
-            this.deviceApproved = !this.deviceApproved;
+            this.deviceApproved = !this.deviceApproved,
             this.exceptionTxt = response.results.join("\n");
             this.selectedUpperLevel.deviceApproved = this.deviceApproved === true ? "T" : "F";
             this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
@@ -340,7 +340,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     removeMessageFromException(message) {
         if (this.exceptionResponse) {
-            for (let i = 0;i < this.exceptionResponse.length; i++) {
+            for (let i = 0,i < this.exceptionResponse.length; i++) {
                 if (this.exceptionResponse[i].includes(message)) {
                     this.exceptionResponse[i] = "";
                 }
@@ -350,7 +350,7 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
 
     checkIfNoExceptionsInTextArea() {
         if (this.exceptionResponse.length > 0) {
-            for (let i = 0;i < this.exceptionResponse.length; i++) {
+            for (let i = 0,i < this.exceptionResponse.length; i++) {
                 if (this.exceptionResponse[i] != "" && this.exceptionResponse[i].includes("**** EXCEPTION") ) { //!= "*** DEVICE HISTORY EXCEPTIONS WERE FOUND - CANNOT APPROVE ***" && this.exceptionResponse[i] != "*** DEVICE HISTORY FOUND ***"
                     return false;
                 }

@@ -141,75 +141,75 @@ type SplitLetterDataType = {
   })
 export class NonconformanceComponent extends NonconformanceCommonController  implements OnInit, OnDestroy, AfterViewInit {
 
-	purchasingDetailGridContainer: string;
-	purchasingDetailGenericName: string;
-    purchasingDetailGridConfig: TipGridConfig<PurchasingDetailReceipt>;
-    purchasingDetailGridHelper: GridHelper;
-	ncLetterListGridContainer: string;
-	ncLetterListGenericName: string;
-    ncLetterListGridConfig: TipGridConfig<NcLineDDTO>;
-    ncLetterListGridHelper: GridHelper;
-	ncCaTypeGridContainer: string;
-	ncSubscriptionGridContainer: string;
-	keyDataGridContainer: string;
-	forceReassignContainer: string;
-	splitGridContainer: string;
-	splitLetterContainer: string;
-	keyDataGridConfig: TipGridConfig<NcKeyDataDTO> = null;
-	keyDataGridData: NcKeyDataDTO[] = [];
-	keyDataCurrentData: NcKeyDataDTO[] = [];
-	keyDataOriginalData: NcKeyDataDTO[] = [];
-	keyDataModified: boolean = false;
-	keyDataModifiedRow: NcKeyDataDTO = null;
-	keyDataSavedRow: NcKeyDataDTO = null;
-	subscriptionIdentifiers: any = [];
-	includePopUpInfoDisable: boolean = false;
-	printRelAttachDisable: boolean = false;
-	useSupEmailDisable: boolean = true;
-	partNumberMRUValues: string[];
-	reportTypeList: string[] = [];
-	reportTypeDisable: boolean = false;
-	processReport: ProcessReportType;
-    ncProcessReport: NcProcessReport;
-    showSqlDisable: boolean;
-    doExtendChecks: boolean;
-    isWorkflowManaged: boolean;
-    documentReversalAskComments: boolean;
-    labelType: string;
+	purchasingDetailGridContainer: string,
+	purchasingDetailGenericName: string,
+    purchasingDetailGridConfig: TipGridConfig<PurchasingDetailReceipt>,
+    purchasingDetailGridHelper: GridHelper,
+	ncLetterListGridContainer: string,
+	ncLetterListGenericName: string,
+    ncLetterListGridConfig: TipGridConfig<NcLineDDTO>,
+    ncLetterListGridHelper: GridHelper,
+	ncCaTypeGridContainer: string,
+	ncSubscriptionGridContainer: string,
+	keyDataGridContainer: string,
+	forceReassignContainer: string,
+	splitGridContainer: string,
+	splitLetterContainer: string,
+	keyDataGridConfig: TipGridConfig<NcKeyDataDTO> = null,
+	keyDataGridData: NcKeyDataDTO[] = [],
+	keyDataCurrentData: NcKeyDataDTO[] = [],
+	keyDataOriginalData: NcKeyDataDTO[] = [],
+	keyDataModified: boolean = false,
+	keyDataModifiedRow: NcKeyDataDTO = null,
+	keyDataSavedRow: NcKeyDataDTO = null,
+	subscriptionIdentifiers: any = [],
+	includePopUpInfoDisable: boolean = false,
+	printRelAttachDisable: boolean = false,
+	useSupEmailDisable: boolean = true,
+	partNumberMRUValues: string[],
+	reportTypeList: string[] = [],
+	reportTypeDisable: boolean = false,
+	processReport: ProcessReportType,
+    ncProcessReport: NcProcessReport,
+    showSqlDisable: boolean,
+    doExtendChecks: boolean,
+    isWorkflowManaged: boolean,
+    documentReversalAskComments: boolean,
+    labelType: string,
     letterLists: Map<string, number[]>;
-    filterNcTypeProccessReportListBystatus: NcProcessReport[];
-    documentReversalNcStatus: string;
-    documentReversalCommentModel: string;
-    reassignComments: string;
-    forceReassignGridData: GApprGroupsToLoginRel[];
-    forceReassignGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    thisContext: any;
-    canSplitBySerial: boolean;
-    canSplitByLot: boolean;
-    canSplitByLetter: boolean;
-    splitBySerial: boolean;
-    splitByLot: boolean;
-    splitByLetter: boolean;
-    splitSelectCount: number;
-    splitLabel: string;
-    splitGridData: TraceableElementDTO[];
-    splitGridConfig: TipGridConfig<TraceableElementDTO>;
-    splitLetterConfig: TipGridConfig<SplitLetterDataType>;
-    splitLetterData: SplitLetterDataType[];
-    letterValues: string[];
-    disabledValues: string[];
-    deselecting: boolean;
-    splitToSingle: string;
-    isWorkflowReadOnly: boolean;
-    originalNCDrawerView: TipQaUiElement[] = [];
-    ncDiscDesc: string;
-    ncDispInst: string;
-    ncLetterListGridData: NcLineDDTO[];
-    currentSelectedNcLetter: NcLineDDTO;
-    ncDispInstAttachmentSettings: TipAttachmentSettings;
-    ncDiscDescAttachmentSettings: TipAttachmentSettings;
-    reassignmentSiteCode: string;
-    reassignmentSupplier: string;
+    filterNcTypeProccessReportListBystatus: NcProcessReport[],
+    documentReversalNcStatus: string,
+    documentReversalCommentModel: string,
+    reassignComments: string,
+    forceReassignGridData: GApprGroupsToLoginRel[],
+    forceReassignGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    thisContext: any,
+    canSplitBySerial: boolean,
+    canSplitByLot: boolean,
+    canSplitByLetter: boolean,
+    splitBySerial: boolean,
+    splitByLot: boolean,
+    splitByLetter: boolean,
+    splitSelectCount: number,
+    splitLabel: string,
+    splitGridData: TraceableElementDTO[],
+    splitGridConfig: TipGridConfig<TraceableElementDTO>,
+    splitLetterConfig: TipGridConfig<SplitLetterDataType>,
+    splitLetterData: SplitLetterDataType[],
+    letterValues: string[],
+    disabledValues: string[],
+    deselecting: boolean,
+    splitToSingle: string,
+    isWorkflowReadOnly: boolean,
+    originalNCDrawerView: TipQaUiElement[] = [],
+    ncDiscDesc: string,
+    ncDispInst: string,
+    ncLetterListGridData: NcLineDDTO[],
+    currentSelectedNcLetter: NcLineDDTO,
+    ncDispInstAttachmentSettings: TipAttachmentSettings,
+    ncDiscDescAttachmentSettings: TipAttachmentSettings,
+    reassignmentSiteCode: string,
+    reassignmentSupplier: string,
     ncTabUrlMap: Map<string, string> = new Map();
     isCreateApprovalGroup: boolean;
 
@@ -225,12 +225,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     @ViewChild('ncDiscDescHtmlEditor') ncDiscDescCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('ncDispInstHtmlEditor') ncDispInstContainer: DxHtmlEditorComponent;
     @ViewChild('refToMemoTextHtmlEditor') refToMemoTextContainer: DxHtmlEditorComponent;
-    isWorkflowEnabled: boolean;
-    workFlowStepFind: string;
-    purchasingDetailsData: PurchasingDetailReceipt[];
-    ncData: NonconformanceDTO;
-    ncTaskPlanGridData: any;
-    priorOpNotCompletedMsg: string;
+    isWorkflowEnabled: boolean,
+    workFlowStepFind: string,
+    purchasingDetailsData: PurchasingDetailReceipt[],
+    ncData: NonconformanceDTO,
+    ncTaskPlanGridData: any,
+    priorOpNotCompletedMsg: string,
     failedOpCodeList: any[];
     @ViewChild('incompleteOpModal') incompleteOpModal: ElementRef;
     incompleteOpCodeGridId: string;
@@ -717,7 +717,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
 
         this.filterNcTypeProccessReportListBystatus = this.domain.ncProcessTypeList;
-        for (let i = 0; i < allSelectedListRows.length; i++) {
+        for (let i = 0, i < allSelectedListRows.length; i++) {
             this.checkNcReportStyleAvailableAtStatus(allSelectedListRows[i].ncStatus);
         }
 
@@ -1488,7 +1488,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 datagrid.clearSelection();
             }
             this.letterValues = [];
-            for (let i = 0; i < this.splitLetterData.length; i++) {
+            for (let i = 0, i < this.splitLetterData.length; i++) {
                 let line = this.splitLetterData[i];
                 this.letterValues.push(line.ncLetter);
             }
@@ -1672,7 +1672,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     "defectCode":     letter.defectCode,
                     "defectLocation": letter.defectLocation,
                     "onlyLetter":     letter.ncLetter
-                };
+                },
             });
         }
         return response;
@@ -1825,7 +1825,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.letterLists = new Map();
         let nc = this.domain.getNcData();
         if ( nc && nc.serialCreate && nc.serialCreate.length) {
-            for (let i = 0; i < nc.serialCreate.length; i++) {
+            for (let i = 0, i < nc.serialCreate.length; i++) {
                 let item = nc.serialCreate[i];
                 if (this.letterLists.has(item.ncLetter)) {
                     this.letterLists.get(item.ncLetter).push(item.ncTransactSn);
@@ -1844,9 +1844,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let letter = null;
         let reduceLists = lodash.cloneDeep(this.letterLists);
         let keys = Object.keys(reduceLists).sort();
-        for (let i = 0; i < selected.length; i++) {
+        for (let i = 0, i < selected.length; i++) {
             let item = selected[i].transactSn;
-            for (let j = 0; j < keys.length; j++) {
+            for (let j = 0, j < keys.length; j++) {
                 let key = keys[j];
                 let arr = reduceLists.get(key);
                 let ai = arr.findIndex( (val) => {
@@ -1857,7 +1857,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             }
         }
-        for (let i = 0; i < keys.length - 1; i++) {
+        for (let i = 0, i < keys.length - 1; i++) {
             let key = keys[i];
             if (reduceLists[key].length < 1) {
                 tsn = this.letterLists.get(key)[this.letterLists.get(key).length - 1];
@@ -2125,7 +2125,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.unlockNc(this.domain.ncData.ncsn, false);
                         } else {
-                            for (let i = 0; i < data.keyData.length; i++) {
+                            for (let i = 0, i < data.keyData.length; i++) {
                                 data.keyData[i].index = i;
                             }
                             this.keyDataOriginalData = lodash.cloneDeep(data.keyData);
@@ -2216,7 +2216,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
-                this.keyDataModified = true;
+                this.keyDataModified = true,
                 this.keyDataModifiedRow = data;
             });
         };
@@ -2336,7 +2336,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             return false;
         }
         if (this.canSaveKeyData()) {
-            for (let i = 0; i < this.keyDataCurrentData.length; i++) {
+            for (let i = 0, i < this.keyDataCurrentData.length; i++) {
                 if (this.keyDataCurrentData[i].index === this.keyDataModifiedRow.index) {
                     this.keyDataCurrentData[i] = lodash.cloneDeep(this.keyDataModifiedRow);
                 }
@@ -2351,7 +2351,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     cancelKeyDataChanges(): void {
         if (this.canCancelKeyData()) {
             if (this.keyDataSavedRow) {
-                for (let i = 0; i < this.keyDataGridData.length; i++) {
+                for (let i = 0, i < this.keyDataGridData.length; i++) {
                     if (this.keyDataGridData[i].index === this.keyDataSavedRow.index) {
                         this.keyDataGridData[i] = lodash.cloneDeep(this.keyDataCurrentData[i]);
                     }
@@ -2497,8 +2497,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     createLinkedCaCallback(caRecord: any, selectedLetters: any): Promise<void> {
-        for (let j = 0; j < this.domain.ncData.nclines.length; j++) {
-            for (let i = 0; i < selectedLetters.length; i++) {
+        for (let j = 0, j < this.domain.ncData.nclines.length; j++) {
+            for (let i = 0, i < selectedLetters.length; i++) {
                 if (this.domain.ncData.nclines[j].ncLetter == selectedLetters[i].ncLetter) {
                     this.domain.ncData.nclines[j].canumber = caRecord.canumber;
                 }
@@ -2616,7 +2616,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     hideNcLineDFields(): void {
         if (this.domain.getPwAdmin().allowViewWdPriorToWcl === "F" && this.domain.ncData.ncStatus !== "WCL" && this.domain.ncData.ncStatus !== "CLS") {
             this.ncLetterListGridData = this.ncLetterListGridData.map(item => {
-                item.lineNumber = null;
+                item.lineNumber = null,
                 item.dispCauseCode = null;
                 item.dispDisposition = null;
                 item.dispLineQty = null;
@@ -3252,7 +3252,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
         
         this.angularDataService.nonconformanceTaskLoad(params).pipe(map(result => result.body)).subscribe(result => {
-            let message = result.message;
+            let message = result.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -3267,7 +3267,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let dateAndAssgnToList:any[] = [];
         let dateList:any[] = [];
         let assignToList: any[] = [];
-        for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
+        for (let i = 0,i < this.ncTaskPlanGridData.length;i++) {
             if(((this.ncRecord.ncStatus == 'WD' && this.domain.ncData.ncTypeObject.validateAssignedToDueDateWd == 'T') || (this.ncRecord.ncStatus == 'WCL' && this.domain.ncData.ncTypeObject.validateAssignedToDueDateWcl == 'T')) && (isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))){
                 if(isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))
                 {
@@ -3428,7 +3428,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             };
             
             this.angularDataService.nonconformanceTaskLoad(params).pipe(map(result => result.body)).subscribe(result => {
-                let message = result.message;
+                let message = result.message,
 
                 if (this.domain.ncData.ncTypeObject.splitNcWithTaskPlan === "P" && !message) {
                     // Will prompt with yes/no and all lines associated
@@ -3488,7 +3488,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     showMessageWithSelectedLineLetterAndTaskPlanForSplit(selected: any, selectedLineLetters: any, newNcQty: number, isLetterSplit: boolean, taskPlanData: TaskPlanDataDTO[]): void {
         // Build replacement string based on ncLinesD with required task planning
         var linesWithTaskPlan = "";
-        for (var i = 0; i < this.domain.ncData.nclinesD.length; i++) {
+        for (var i = 0, i < this.domain.ncData.nclinesD.length; i++) {
             let onlyLetterD: string = this.domain.ncData.nclinesD[i].ncLetter;
             let onlyLineD: number = this.domain.ncData.nclinesD[i].lineNumber;
             let lineAndLetterD: string = onlyLetterD + onlyLineD.toString();

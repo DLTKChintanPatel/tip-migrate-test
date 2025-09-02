@@ -28,11 +28,11 @@ import { BinLocationDTO } from 'src/sm_client/app/common/dataservice/domain/binL
 export class BinLocationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<BinLocationFindFormEvent>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<BinLocationDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

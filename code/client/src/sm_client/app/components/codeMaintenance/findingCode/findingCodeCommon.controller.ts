@@ -10,8 +10,8 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export class FindingCodeCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    findingCodeService: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    findingCodeService: any,
     domain: FindingCodeDomain;
  
     constructor(name: string, findingCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, findingCodeDomain: FindingCodeDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -106,13 +106,13 @@ export class FindingCodeCommonController extends BaseComponentController {
 
     removeFromGrid() {
         let index = this.domain.originalGridData.findIndex(item => {
-            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit,
         });
         if (index != -1) {
             this.domain.originalGridData.splice(index, 1);
         }
         index = this.domain.originalGridDataResults.findIndex(item => {
-            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+            return item.findingCode == this.domain.currentSelectedRecord.findingCode && item.businessUnit == this.domain.currentSelectedRecord.businessUnit,
         });
         if (index != -1) {
             this.domain.originalGridDataResults.splice(index, 1);

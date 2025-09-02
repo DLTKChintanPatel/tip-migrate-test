@@ -15,28 +15,28 @@ export type AmSpecificCriteriaDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmCriteria, AmSpecificCriteriaDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (AmCriteria) [];
-    recordEdited: boolean;
-    currentSelectedRecord: AmCriteria;
-    record: AmCriteria;
-    originalGridData: (AmCriteria) [];
-    newRecord: boolean;
-    queryData: AmSpecificCriteriaQueryData;
-    userData: AmSpecificCriteriaQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    partNumberMRUValues: string[];
-    supplierMRUValues: string[];
-     siteCodeMRUValues: string[];
-    siteCodeList: string[];
-    memoText: string;
-    memoTextEdited: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (AmCriteria) [],
+    recordEdited: boolean,
+    currentSelectedRecord: AmCriteria,
+    record: AmCriteria,
+    originalGridData: (AmCriteria) [],
+    newRecord: boolean,
+    queryData: AmSpecificCriteriaQueryData,
+    userData: AmSpecificCriteriaQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    partNumberMRUValues: string[],
+    supplierMRUValues: string[],
+     siteCodeMRUValues: string[],
+    siteCodeList: string[],
+    memoText: string,
+    memoTextEdited: boolean,
     processCodeMRUValues: string[];
 
     constructor () {

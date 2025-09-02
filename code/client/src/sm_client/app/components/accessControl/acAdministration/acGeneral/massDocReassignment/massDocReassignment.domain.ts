@@ -16,21 +16,21 @@ export type MassDocReassignmentDomainEventTypes = DomainEventTypes | 'CLEAR_BUTT
   providedIn: 'root',
 })
 export class MassDocReassignmentDomain extends EventQueueService<MassDocReassignmentDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, MassDocReassignmentDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TempEmptyModel) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TempEmptyModel,
+    originalGridData: (TempEmptyModel) [],
+    newRecord: boolean,
     queryData: queryDataType; //Add properties, or create a separate type for userData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     customTabSettings: CustomTabInfoListSettings;
 
     selectionValidationFail: boolean = false;
@@ -195,7 +195,7 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
 }
 
 type queryDataType = {
-    active: boolean;
+    active: boolean,
     usingChildren: boolean;
     [key: string]: any;
 }

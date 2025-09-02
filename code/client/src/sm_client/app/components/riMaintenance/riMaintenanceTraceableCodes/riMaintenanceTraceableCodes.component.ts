@@ -28,21 +28,21 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
         GridComponent,        FormsModule
     ],  })
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {
-    fromState:string;
-    riMaintenanceTraceableCodesListGridContainer: string;
-    riMaintenanceTraceableCodesListGenericName:string;
-    currentTraceableCodesIndex:number;
-    commentsSaved:boolean;
-    riMaintenanceTraceableCodesListGridConfig: TipGridConfig<any>;
-    origTraceableCode: any;
-    editAccessBasedOnModuleSetup: boolean;
-    firstLoad: boolean;
-    qyeryButton:boolean;
-    editedTraceableCode:any;
-    stateParams:any;
-    editableTraceableCode:any;
-    gridHelper: GridHelper;
-    gridDataSource: TipGridDataSource<any>;
+    fromState:string,
+    riMaintenanceTraceableCodesListGridContainer: string,
+    riMaintenanceTraceableCodesListGenericName:string,
+    currentTraceableCodesIndex:number,
+    commentsSaved:boolean,
+    riMaintenanceTraceableCodesListGridConfig: TipGridConfig<any>,
+    origTraceableCode: any,
+    editAccessBasedOnModuleSetup: boolean,
+    firstLoad: boolean,
+    qyeryButton:boolean,
+    editedTraceableCode:any,
+    stateParams:any,
+    editableTraceableCode:any,
+    gridHelper: GridHelper,
+    gridDataSource: TipGridDataSource<any>,
     findFormLoaded:any;
    
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
@@ -340,7 +340,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-							for (let i = 0; i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
+							for (let i = 0, i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                                 if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.domain.currentSelectedTraceableCode.riTransactSn) {
                                    this.domain.riMaintenanceTraceableCodesListData.splice(i, 1);
                                 }
@@ -401,13 +401,13 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] ? this.vari[0][data.message] : data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        for (let i = 0; i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
+                        for (let i = 0, i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                             if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == data.riTransactRecord.riTransactSn) {
                                this.domain.riMaintenanceTraceableCodesListData.splice(i, 1, data.riTransactRecord);
                             }
                         }
 
-                        for (let i = 0; i <this.domain.currentTraceableCodesGridResults.length; i++) {
+                        for (let i = 0, i <this.domain.currentTraceableCodesGridResults.length; i++) {
                             if (this.domain.currentTraceableCodesGridResults[i].riTransactSn == data.riTransactRecord.riTransactSn) {
                                 this.domain.currentTraceableCodesIndex = i;
                                this.domain.currentTraceableCodesGridResults.splice(i, 1, data.riTransactRecord);
@@ -462,13 +462,13 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     cancelTraceableCodeChanges() {
         if (this.canCancelTraceableCode()) {
             if (this.origTraceableCode) {
-                for (let i = 0; i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
+                for (let i = 0, i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                     if (this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn == this.origTraceableCode.riTransactSn) {
                        this.domain.riMaintenanceTraceableCodesListData.splice(i, 1, this.origTraceableCode);
                     }
                 }
             } else {
-                for (let i = 0; i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
+                for (let i = 0, i <this.domain.riMaintenanceTraceableCodesListData.length; i++) {
                     if (!this.domain.riMaintenanceTraceableCodesListData[i].riTransactSn) {
                        this.domain.riMaintenanceTraceableCodesListData.splice(i, 1);
                     }

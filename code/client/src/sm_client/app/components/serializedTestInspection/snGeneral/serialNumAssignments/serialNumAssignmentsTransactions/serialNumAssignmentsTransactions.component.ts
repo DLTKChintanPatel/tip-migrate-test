@@ -23,11 +23,11 @@ import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/
         GridComponent,        FormsModule
     ],    })
 export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    transGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    transGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    transGridData: TraceElemTransactionsQueryResponseObj[];
-    transGridConfig: TipGridConfig<TraceElemTransactionsQueryResponseObj>;
-    gridHelper: GridHelper;
+    transGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    transGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    transGridData: TraceElemTransactionsQueryResponseObj[],
+    transGridConfig: TipGridConfig<TraceElemTransactionsQueryResponseObj>,
+    gridHelper: GridHelper,
     selectedGridRow: TraceElemTransactionsQueryResponseObj;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

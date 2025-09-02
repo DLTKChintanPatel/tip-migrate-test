@@ -24,9 +24,9 @@ import { AssetTransactionService } from './assetTransaction.service';
     ]
 })
 export class AssetTransactionComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AssetTransactionDomain;
-    angularDataService: AngularDataService;
-    assetTransactionService: AssetTransactionService;
+    domain: AssetTransactionDomain,
+    angularDataService: AngularDataService,
+    assetTransactionService: AssetTransactionService,
     navigationService: NavigationService;
 
     constructor(assetTransactionService: AssetTransactionService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){

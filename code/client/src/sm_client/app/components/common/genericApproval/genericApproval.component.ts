@@ -60,32 +60,32 @@ export class GenericApprovalComponent extends BaseComponentController implements
     @Input() parentVm: any;
     @Input() moduleName: any;
 
-    gaApprovalsgridCanEdit: boolean;
-    screenName: string;
-    gaApprovalsGridContainer: string;
-    gaApprovalsGridGenericName: string;
+    gaApprovalsgridCanEdit: boolean,
+    screenName: string,
+    gaApprovalsGridContainer: string,
+    gaApprovalsGridGenericName: string,
     sfeSetup: SfePwadmin = {};
-    commentsAttachSettings: TipAttachmentSettings;
-    updatecommentsAttachSettings: TipAttachmentSettings;
-    memoText: string;
-    memoTextModal: string;
-    gaApprovalsGridConfig: TipGridConfig<GPlanAppr>; 
-    dateCompleted: string;
-    whoCompleted: string;
-    gaApprovalsGridData: GPlanAppr[] = [];
+    commentsAttachSettings: TipAttachmentSettings,
+    updatecommentsAttachSettings: TipAttachmentSettings,
+    memoText: string,
+    memoTextModal: string,
+    gaApprovalsGridConfig: TipGridConfig<GPlanAppr>,
+    dateCompleted: string,
+    whoCompleted: string,
+    gaApprovalsGridData: GPlanAppr[] = [],
     gaRowData: GPlanAppr = {};
     selectedRowData: GPlanAppr = {};
-    shouldValidateOperationSteps: boolean;
-    planningApprovalType: any;
-    stateName: string;
-    nextStatus: string;
-    validationFinish: boolean;
-    checkLoginId: boolean;
-    ApprUserName: string;
-    ApprPassword: string;
-    addApprovalGrp: boolean;
-    gaApprovalsGridHelper: GridHelper;
-    attachGrp: number;
+    shouldValidateOperationSteps: boolean,
+    planningApprovalType: any,
+    stateName: string,
+    nextStatus: string,
+    validationFinish: boolean,
+    checkLoginId: boolean,
+    ApprUserName: string,
+    ApprPassword: string,
+    addApprovalGrp: boolean,
+    gaApprovalsGridHelper: GridHelper,
+    attachGrp: number,
     previousMemoAttachement: number;
 
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -147,7 +147,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "businessUnit": this.userData.businessUnit,
         };
          this.gaApprovalsService.getSFEPwAdmin(params).subscribe(data => {
-                this.sfeSetup = data.sfePwAdmin;
+                this.sfeSetup = data.sfePwAdmin,
             });
     }
 
@@ -158,7 +158,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         ];
         for (let id of ids) {
             makeModalResizableAndDraggable(id);
-            ($ as any)(id).on('shown.bs.modal';  () => {
+            ($ as any)(id).on('shown.bs.modal',  () => {
                 ($ as any)(document).off('focusin.modal');
             });
         }
@@ -504,7 +504,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         };
        
         this.gaApprovalsService.createUpdatePlanApprovals(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.showWarningMessage(message);
             } else {
@@ -523,7 +523,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     //                 $clonedRow = ui.helper;
     //             var $originalRowCells = $originalRow.children(),
     //                 $clonedRowCells = $clonedRow.children();
-    //             for ( var i = 0; i < $originalRowCells.length; i++ ) {
+    //             for ( var i = 0, i < $originalRowCells.length; i++ ) {
     //                 $( $clonedRowCells.get( i ) ).width( $( $originalRowCells.get( i ) ).width() );
     //             }
     //             $clonedRow
@@ -545,7 +545,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     //             targetSequence = targetRowKey.asmntOrder;
     //             var draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
     //             var moveTo = lodash.cloneDeep( this.gaApprovalsGridData[targetIndex] );
-    //             for ( var dataIndex = 0; dataIndex < this.gaApprovalsGridData.length; dataIndex++ ) {
+    //             for ( var dataIndex = 0, dataIndex < this.gaApprovalsGridData.length; dataIndex++ ) {
     //                 if ( ( this.gaApprovalsGridData[dataIndex].asmntOrder > Math.min( targetSequence, draggingSequence ) ) && ( this.gaApprovalsGridData[dataIndex].asmntOrder < Math.max( targetSequence, draggingSequence ) ) ) {
     //                     this.gaApprovalsGridData[dataIndex].asmntOrder += draggingDirection;
     //                 }

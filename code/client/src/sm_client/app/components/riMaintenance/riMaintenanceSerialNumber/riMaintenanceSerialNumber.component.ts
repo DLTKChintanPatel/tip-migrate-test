@@ -31,17 +31,17 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
     @Output() confirmModalYesEvent = new EventEmitter<any>();
     @Output() confirmModalNoEvent = new EventEmitter<any>();
     @Output() warningModalOkEvent = new EventEmitter<any>();
-    serialNumberParams:any;
-    currentSelectedSNRecord:RiTransact;
-    RISerialGridContainer:string;
-    fromState:string;
-    stateParams:any;
-    RISerialData:RiTransact[];
-    serialGridConfig:TipGridConfig<any>;
-    invalidSerialRange:boolean;
-    invalidInput:boolean;
-    infoMessage:string;
-    invalidSerialRangeMessage:string;
+    serialNumberParams:any,
+    currentSelectedSNRecord:RiTransact,
+    RISerialGridContainer:string,
+    fromState:string,
+    stateParams:any,
+    RISerialData:RiTransact[],
+    serialGridConfig:TipGridConfig<any>,
+    invalidSerialRange:boolean,
+    invalidInput:boolean,
+    infoMessage:string,
+    invalidSerialRangeMessage:string,
     disOkRemoveSerialBtn: boolean;
     @ViewChild('confirmModalRiSerial', { static: false }) confirmModal: ElementRef;
     @ViewChild('rimaintenanceserialnumber', { static: false }) riMaintenanceSerialNumber: ElementRef;
@@ -172,7 +172,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
         };
 
         this.riMaintenanceSerialNumberService.getSerialNumberRange(params).subscribe(data => {
-            this.invalidSerialRange = false;
+            this.invalidSerialRange = false,
             this.invalidSerialRangeMessage = '';
 
             if (data.message) {
@@ -221,7 +221,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
                             "beginningSn":  row,
                             "endingSn":     this.serialNumberParams.endingSerial,
                             "businessUnit": this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.businessUnit : this.domain.currentSelectedRI.businessUnit
-                        };
+                        },
                     }));
                     this.serialNumberParams.numberOfSn = this.RISerialData.length;
                     this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;

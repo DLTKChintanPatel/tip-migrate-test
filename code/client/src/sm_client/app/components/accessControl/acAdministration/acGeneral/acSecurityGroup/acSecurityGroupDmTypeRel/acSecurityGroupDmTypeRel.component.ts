@@ -28,26 +28,26 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupDmTypeRelService: AcSecurityGroupDmTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToDmTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    dmTypeCodeList: any[];
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupDmTypeRelService: AcSecurityGroupDmTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToDmTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    dmTypeCodeList: any[],
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    messageDialogBoxService: MessageDialogBoxService,
     acSecurityGroupComponent: AcSecurityGroupComponent;
     @ViewChild('secGrpToDmTypeGridComponent') secGrpToDmTypeGridComponent: GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
     selectedRelationCopy: any;
     
     constructor(acSecurityGroupDmTypeRelService : AcSecurityGroupDmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -383,7 +383,7 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
     }
 
     updateDesc(row) {
-        for (var i = 0; i < this.dmTypeCodeList.length ; i++) {
+        for (var i = 0, i < this.dmTypeCodeList.length ; i++) {
             if (row.dmTypeCode == this.dmTypeCodeList[i].dmTypeCode) {
                 row.dmTypeDesc = this.dmTypeCodeList[i].typeDesc;
                 break;
@@ -402,10 +402,10 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
             "businessUnit":          this.userData.businessUnit
         };
         var exists; 
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].dmTypeCode) {
                 exists = false;
-                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].dmTypeCode && (this.gridDataCopyBeforeInserting[j].dmTypeCode == data[i].dmTypeCode) && this.relationNewRecord) {

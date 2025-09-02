@@ -23,16 +23,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ],  })
 export class MDCategoryCodeFormView extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
-    mdCategoryCodeFormViewService: MDCategoryCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: MDCategoryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
-    segmentRecord: any;
-    viewOnly: boolean;
+    mdCategoryCodeFormViewService: MDCategoryCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: MDCategoryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
+    segmentRecord: any,
+    viewOnly: boolean,
     dataChanged: boolean;
     
     constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, angularDataService: AngularDataService,

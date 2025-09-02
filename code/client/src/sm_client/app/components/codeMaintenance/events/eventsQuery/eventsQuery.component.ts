@@ -30,11 +30,11 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class EventsQueryComponent extends EventsCommonController {
-    eventsQueryService: EventsQueryService;
-    angularDataService: AngularDataService;
-    vari: anyarray;
-    domain: EventsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    eventsQueryService: EventsQueryService,
+    angularDataService: AngularDataService,
+    vari: anyarray,
+    domain: EventsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(eventsQueryService: EventsQueryService,

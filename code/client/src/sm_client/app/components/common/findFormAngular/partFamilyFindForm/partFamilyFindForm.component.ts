@@ -28,9 +28,9 @@ import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMa
 export class PartFamilyFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GItemMaster[]>();
-    multiSelect: boolean = false;
-    findFormData: PartFamilyFindFormType;
-    userData: any;
+    multiSelect: boolean = false,
+    findFormData: PartFamilyFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<GItemMaster> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

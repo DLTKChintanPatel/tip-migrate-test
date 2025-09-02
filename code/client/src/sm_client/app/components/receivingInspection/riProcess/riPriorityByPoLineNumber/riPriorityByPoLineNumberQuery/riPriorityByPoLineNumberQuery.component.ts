@@ -31,11 +31,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class RiPriorityByPoLineNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiPriorityByPoLineNumberDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiPriorityByPoLineNumberDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

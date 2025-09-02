@@ -29,9 +29,9 @@ export class IpTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ipTypeFindFormEvent[]>();
     @Output() onCancelClicked= new EventEmitter<void>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    userData: any;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    userData: any,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

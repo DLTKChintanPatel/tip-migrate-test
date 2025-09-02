@@ -33,7 +33,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 export class LoginIdQueryComponent extends LoginIdCommonController implements OnInit, OnDestroy {
       
-    customerNumberMRUValues: string[];
+    customerNumberMRUValues: string[],
     supplierMRUValues: string[];
 
     securityGroupsFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();

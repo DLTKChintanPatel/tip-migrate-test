@@ -27,10 +27,10 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class NcTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
-    ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: NcTaskPlanTemplateDomain;
+    ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: NcTaskPlanTemplateDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

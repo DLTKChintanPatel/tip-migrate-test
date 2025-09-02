@@ -27,17 +27,17 @@ import { Router } from '@angular/router';
     imports: [GenericCodeMaintenanceComponent, CommonModule, TipQaUiComponent, PartNumberFindFormComponent, GenericCodeMaintenanceQueryComponent]
   })
 export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
-    rskVoidQueryService: RskVoidQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RskVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    rskVoidQueryService: RskVoidQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RskVoidDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
-    query: any;
-    criticalView: TipQaUiElement[];
+    query: any,
+    criticalView: TipQaUiElement[],
     lookUpUIElementById: any;
 
     constructor(rskVoidQueryService: RskVoidQueryService, angularDataService: AngularDataService, rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {

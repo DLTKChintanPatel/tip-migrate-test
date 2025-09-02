@@ -51,33 +51,33 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_cli
     ],    
 })
 export class SmPartCertificationComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smPartCertificationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    smPartCertificationGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smPartCertificationGridConfig: TipGridConfig<SupplierPartCertificationDTO>;
-    smPartCertificationGridHelper: GridHelper;
-    smPartCertificationGridData: SupplierPartCertificationDTO[];
-    smPartCertificationGridDataCopy: SupplierPartCertificationDTO[];
-    buRecord: GBusinessUnit;
-    commentAttachSettings: TipAttachmentSettings;
-    commentText: string;
-    targetRow: SupplierPartCertificationDTO;
-    selectedRowIndex: number;
-    stateName: string;
-    gridCanEdit: boolean;
-    userCanEdit: boolean;
-    isSmPartCertiViewOnly: boolean;
-    multipleSelection: boolean;
-    hostOrganizationList: any[];
-    selectedHostOrganization: any;
-    certificationFlagOptions: string[];
-    selectedCertFlag: string;
-    certRevCode: string;
-    clearExistingCertRev: boolean;
-    suppliermasterSelectedRow: any;
-    pnCertParams: SrPnCertParamsResponseDTO;
-    isSkipLotEnabled: boolean;
-    gridSelectionMode: string;
-    isMassInsert: boolean;
+    smPartCertificationGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    smPartCertificationGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    smPartCertificationGridConfig: TipGridConfig<SupplierPartCertificationDTO>,
+    smPartCertificationGridHelper: GridHelper,
+    smPartCertificationGridData: SupplierPartCertificationDTO[],
+    smPartCertificationGridDataCopy: SupplierPartCertificationDTO[],
+    buRecord: GBusinessUnit,
+    commentAttachSettings: TipAttachmentSettings,
+    commentText: string,
+    targetRow: SupplierPartCertificationDTO,
+    selectedRowIndex: number,
+    stateName: string,
+    gridCanEdit: boolean,
+    userCanEdit: boolean,
+    isSmPartCertiViewOnly: boolean,
+    multipleSelection: boolean,
+    hostOrganizationList: any[],
+    selectedHostOrganization: any,
+    certificationFlagOptions: string[],
+    selectedCertFlag: string,
+    certRevCode: string,
+    clearExistingCertRev: boolean,
+    suppliermasterSelectedRow: any,
+    pnCertParams: SrPnCertParamsResponseDTO,
+    isSkipLotEnabled: boolean,
+    gridSelectionMode: string,
+    isMassInsert: boolean,
     selectedPartNumbers: GItemMaster[];
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
 
@@ -297,7 +297,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.hostOrganizationList.push({ "name": this.buRecord.hostOrganizationAslDefault });
             }
             if (this.buRecord.hostOrganizationAslEnabled == 'T' && this.buRecord.hostOrganizationAslList) {
-                let secondary: string[] = this.buRecord.hostOrganizationAslList.split(";");
+                let secondary: string[] = this.buRecord.hostOrganizationAslList.split(",");
                 let new_arr: any[] = [];
                 for (let name of secondary) {
                     let isExistInHostOrganizationList: any[] = this.hostOrganizationList.filter(obj => obj.name === name);
@@ -460,7 +460,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 "businessUnit":  this.userData.businessUnit
             };
             this.smPartCertificationService.validatePartNumber(params, true).subscribe(data => {
-                let message: string = data.message;
+                let message: string = data.message,
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
@@ -500,7 +500,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.smPartCertificationService.getMemoText(commentTextReqDto).subscribe(data => {
-                this.commentText = data.text;
+                this.commentText = data.text,
             });
         } else {
             this.commentText = '';
@@ -688,7 +688,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         // check for duplicate partNumber/MfgPartNumber/BU/Host organization combination
         let isAlreadyExist: boolean = this.smPartCertificationGridData.some(row => {
             //Based on comment in TWJ-9923 we are removing MfgPartNumber portion
-            return newRow.partNumber == row.partNumber && newRow.businessUnit == row.businessUnit && newRow.hostOrganization == row.hostOrganization;
+            return newRow.partNumber == row.partNumber && newRow.businessUnit == row.businessUnit && newRow.hostOrganization == row.hostOrganization,
         });
         if (isAlreadyExist) {
             this.showMessageBox('DUPLICATE_PART_CERTIFICATION', MESSAGE_DIALOG_BOX.OK);
@@ -746,7 +746,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     attachmentGrp: savedRow.pnCertAttachmentGrp,
                     moduleType:    this.commentAttachment.settings.moduleType,
                     businessUnit:  this.commentAttachment.settings.businessUnit,
-                    ...additionalDmWhereUsedData;
+                    ...additionalDmWhereUsedData,
                 });
             }
         }

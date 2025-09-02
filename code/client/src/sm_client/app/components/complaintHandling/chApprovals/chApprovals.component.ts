@@ -58,45 +58,45 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class ChApprovalsComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateParams: any;
-    fromState: string;
-    siState: string;
-    processClick: boolean;
-    chApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    chApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    chApprovalsGridData: ChAppr[];
-    currentRevision: string;
-    parentScope: ChApprovalsComponent;
-    internalUser: boolean;
-    chApprovalsGridCanEdit: boolean;
-    chApprovalsGridConfig: TipGridConfig<ChAppr>;
-    messageDialogBoxService: MessageDialogBoxService;
-    chApprovalsGridHelper: GridHelper;
+    stateParams: any,
+    fromState: string,
+    siState: string,
+    processClick: boolean,
+    chApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    chApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    chApprovalsGridData: ChAppr[],
+    currentRevision: string,
+    parentScope: ChApprovalsComponent,
+    internalUser: boolean,
+    chApprovalsGridCanEdit: boolean,
+    chApprovalsGridConfig: TipGridConfig<ChAppr>,
+    messageDialogBoxService: MessageDialogBoxService,
+    chApprovalsGridHelper: GridHelper,
     loginIdGridHelper: GridHelper;
     @ViewChild('approvalsGrid') chApprovalsDataGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
-    chPwAdmin: ChPwadmin;
-    chApprovalsDataSource: TipGridDataSource<ChAppr>;
-    apprUserName: string;
-    commentsAttachSettings: TipAttachmentSettings;
-    updatecommentsAttachSettings: TipAttachmentSettings;
-    addApprovalGrp: boolean;
-    isStatusViewOnly: boolean;
-    selectedRowData: ChAppr;
-    chRowData: ChAppr;
-    navigationService: NavigationService;
-    descriptionText: string;
-    nextStatusAssignee: string;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridConfig: TipGridConfig<any>;
-    loginIdGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    doProcessToNextStatus: boolean;
-    nextOrder: number;
-    infoMessage: string;
-    markAsApprovalMsg: string;
-    assignToTemp: string;
-    apprPassword: string;
+    chPwAdmin: ChPwadmin,
+    chApprovalsDataSource: TipGridDataSource<ChAppr>,
+    apprUserName: string,
+    commentsAttachSettings: TipAttachmentSettings,
+    updatecommentsAttachSettings: TipAttachmentSettings,
+    addApprovalGrp: boolean,
+    isStatusViewOnly: boolean,
+    selectedRowData: ChAppr,
+    chRowData: ChAppr,
+    navigationService: NavigationService,
+    descriptionText: string,
+    nextStatusAssignee: string,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridConfig: TipGridConfig<any>,
+    loginIdGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    doProcessToNextStatus: boolean,
+    nextOrder: number,
+    infoMessage: string,
+    markAsApprovalMsg: string,
+    assignToTemp: string,
+    apprPassword: string,
     previousAttachmentGrp: number;
     @ViewChild("instructionsMemo") instructionsMemoComponent: DxHtmlEditorComponent;
     @ViewChild("instructionsMemoForModal") instructionsMemoForModalComponent: DxHtmlEditorComponent;
@@ -413,7 +413,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     getCurruntRevision ( data: ChAppr[] ): void {
         let revisions: string[] = [];
-        for ( let i = 0; i < data.length; i++ ) {
+        for ( let i = 0, i < data.length; i++ ) {
             revisions.push( data[i].revision );
         }
         revisions.sort();
@@ -430,7 +430,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         };
         if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
             this.chApprovalsService.getMemoText( descriptionMemoReqDto ).subscribe( data => {
-                    this.descriptionText = data.text;
+                    this.descriptionText = data.text,
                 } );
         } else {
             this.descriptionText = '';
@@ -456,7 +456,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 "chRecord":            coRecordParams
             };
             this.chApprovalsService.updateApprovalComment( descriptionMemoReqDto ).subscribe( data => {
-                    this.chRecord = data.chRecord;
+                    this.chRecord = data.chRecord,
                     this.domain.chData.chRecord = this.chRecord;
                     hideModal('#approvalCommentsModel');
                     this.updateDmWhereUsedList();
@@ -608,7 +608,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             "markNoNaAppr":               this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T"
         };
         this.chApprovalsService.createOrUpdateChApproval(params).subscribe( data => {
-            let message: string = data.message;
+            let message: string = data.message,
             if ( message ) {
                 if ( message.indexOf( "exception" ) >= 0 ) {
                     this.warningMessage = message;
@@ -627,7 +627,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     incrementOrd (): void {
         let orders: number[] = [];
-        for ( var i = 0; i < this.chApprovalsGridData.length; i++ ) {
+        for ( var i = 0, i < this.chApprovalsGridData.length; i++ ) {
             orders.push( this.chApprovalsGridData[i].asmntOrder );
         }
         orders.sort();

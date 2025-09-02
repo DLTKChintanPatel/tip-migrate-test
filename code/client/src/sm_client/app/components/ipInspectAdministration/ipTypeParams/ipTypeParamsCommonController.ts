@@ -13,10 +13,10 @@ import { LocalizationServiceType } from 'src/sm_client/app/common/localizationSe
 
 //Place any required functionality for ipTypeParams state in IpTypeParamsController, not here.
 export class IpTypeParamsCommonController extends BaseComponentController {
-    domain: IpTypeParamsDomain;
-    angularDataService: AngularDataService;
-    stateInfoService: StateInfoService;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: IpTypeParamsDomain,
+    angularDataService: AngularDataService,
+    stateInfoService: StateInfoService,
+    messageDialogBoxService: MessageDialogBoxService,
     hasSavedAttachmentBars: boolean;
 
     constructor(name: string, public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, tipSharedService: TipSharedService, private router: Router) {

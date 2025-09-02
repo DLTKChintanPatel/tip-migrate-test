@@ -10,10 +10,10 @@ import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataser
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 export class TmPersonnelMasterCommonController extends BaseComponentController {
-    domain: TmPersonnelMasterDomain;
-    tmPersonnelMasterService: TmPersonnelMasterService;
-    messageDialogBoxService: MessageDialogBoxService;
-    userAcceptedAllWarnings: boolean;
+    domain: TmPersonnelMasterDomain,
+    tmPersonnelMasterService: TmPersonnelMasterService,
+    messageDialogBoxService: MessageDialogBoxService,
+    userAcceptedAllWarnings: boolean,
     isDeleteLoginIdRecords: boolean;
 
     constructor(name: string, tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService, private router: Router) {
@@ -195,7 +195,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
             let validData = true;
             let str = "";
             let errorMsg = "";
-            for (let i = 0; i < errors.length; i++) {
+            for (let i = 0, i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
                     let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);

@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class EnvironmentQuery extends BaseComponentController {
-    environmentQueryService: EnvironmentQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: EnvironmentDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    environmentQueryService: EnvironmentQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: EnvironmentDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(environmentQueryService: EnvironmentQueryService, angularDataService: AngularDataService, 

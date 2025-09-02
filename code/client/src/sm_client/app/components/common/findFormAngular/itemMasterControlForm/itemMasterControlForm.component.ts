@@ -36,13 +36,13 @@ export class ItemMasterControlFindFormComponent implements OnInit {
     @Input() loginId: string;
     @Input() businessUnit: string;
     @Output() onOkClicked= new EventEmitter<GItemMasterHold>();
-    itemMasterHoldData: GItemMasterHold;
-    itemMasterHoldTmpData: GItemMasterHold;
-    userData: any;
-    enums: Enums;
-    warningMessage: string;
-    attachmentSettings: TipAttachmentSettings;
-    editorConfig: Properties;
+    itemMasterHoldData: GItemMasterHold,
+    itemMasterHoldTmpData: GItemMasterHold,
+    userData: any,
+    enums: Enums,
+    warningMessage: string,
+    attachmentSettings: TipAttachmentSettings,
+    editorConfig: Properties,
     memoText: string;
 	@ViewChild('itemMasterControlModal', { static: false }) formElement: ElementRef;
 	@ViewChild('showControlMessage', { static: false }) controlMessageElement: ElementRef;
@@ -161,7 +161,7 @@ export class ItemMasterControlFindFormComponent implements OnInit {
             "partNumber":   passedPartNumber
         };
         return firstValueFrom(this.angularDataService.getItemMasterHold( params )).then( data => {
-                let result = [];
+                let result = [],
                 if ( data.message ) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);

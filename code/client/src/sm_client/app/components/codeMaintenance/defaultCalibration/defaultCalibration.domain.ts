@@ -16,19 +16,19 @@ export interface GtCalCriteriaExtendedType extends GtCalCriteria {
     providedIn: 'root',
 })
 export class DefaultCalibrationDomain extends EventQueueService<DefaultCalibrationDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    userData: any;
-    saveDataDisable: boolean;
-    currentCritRecordIndex: number;
-    currentGridResults: GtCalCriteria[];
-    selectedListRow: GtCalCriteriaExtendedType;
-    currentRecordIndex: number;
-    criteriaGridData: GtCalCriteria[];
-    modifiedCritRecord: GtCalCriteriaExtendedType;
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
-    focusId: string;
-    savedDataWarningMsgs: string[][];
-    accessType: string;
+    businessUnit: string,
+    userData: any,
+    saveDataDisable: boolean,
+    currentCritRecordIndex: number,
+    currentGridResults: GtCalCriteria[],
+    selectedListRow: GtCalCriteriaExtendedType,
+    currentRecordIndex: number,
+    criteriaGridData: GtCalCriteria[],
+    modifiedCritRecord: GtCalCriteriaExtendedType,
+    allAttachmentBarSettings: TipAttachmentBarComponent[],
+    focusId: string,
+    savedDataWarningMsgs: string[][],
+    accessType: string,
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
 
     constructor() {

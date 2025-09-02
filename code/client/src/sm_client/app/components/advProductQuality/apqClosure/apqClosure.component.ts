@@ -46,12 +46,12 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
     ],    
   })
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqRecord: ApqClosureApqRecord;
-    generalView: TipQaUiElement[] = [];
-    receiving: boolean;
-    updating: boolean;
-    closureAttachSettings: TipAttachmentSettings;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    apqRecord: ApqClosureApqRecord,
+    generalView: TipQaUiElement[] = [],
+    receiving: boolean,
+    updating: boolean,
+    closureAttachSettings: TipAttachmentSettings,
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
     sortableOptionsGeneralView: TipUiSortableOptions;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
@@ -198,7 +198,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     loadMemoTextOfClosureTab(): void {
         this.apqRecord.closureComment = null;
         this.getMemoTextByMtsn(this.apqRecord.closureMtsn).then(data => {
-            this.apqRecord.closureComment = data.text;
+            this.apqRecord.closureComment = data.text,
         });
     }
 
@@ -378,7 +378,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                         "drilldownValue2": fieldData2,
                         "businessUnit":    this.userData.businessUnit,
                         "drilldownType":   type
-                    };
+                    },
                     element.showInfoDrilldown(caption, params);
                 })
         }

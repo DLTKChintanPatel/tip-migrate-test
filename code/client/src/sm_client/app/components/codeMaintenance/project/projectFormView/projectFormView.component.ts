@@ -24,17 +24,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],  })
 
   export class ProjectFormView extends ProjectCommonController implements OnInit, OnDestroy {
-    projectFormViewService: ProjectFormViewService;
-    angularDataService: AngularDataService;
-    domain: ProjectDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
-    segmentRecord: any;
-    viewOnly: boolean;
-    dataChanged: boolean;
+    projectFormViewService: ProjectFormViewService,
+    angularDataService: AngularDataService,
+    domain: ProjectDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
+    segmentRecord: any,
+    viewOnly: boolean,
+    dataChanged: boolean,
     focusId: string;
     constructor(projectFormViewService: ProjectFormViewService, angularDataService: AngularDataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,

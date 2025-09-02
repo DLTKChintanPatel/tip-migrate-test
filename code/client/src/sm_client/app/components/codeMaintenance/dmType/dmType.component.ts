@@ -35,9 +35,9 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
         TipAttachmentBarComponent
     ],  })
 export class DmType extends DmTypeCommonController implements OnInit, OnDestroy {
-    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    dmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    useHistory: string = "";
+    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    dmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    useHistory: string = "",
     newDMType: boolean = false;
 
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService, private router: Router) {
@@ -421,7 +421,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponent.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.dmType.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.dmType.dmTypeCode, null,
                 null, "Type Comments", null);

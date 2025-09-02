@@ -19,7 +19,7 @@ export type DepartmentDomainEventTypes =
 })
 
 export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTypes, any> implements DomainInterface {
-    active: boolean;
+    active: boolean,
     queryData: {
         deptNumber: string,
         deptCode: string,
@@ -30,17 +30,17 @@ export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTyp
         deptCode: string,
         deptName: string
     };
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: GDepartments [];
-    gridDataResults: GDepartments [];
-    departmentGridState: any;
-    currentRecordIndex: number;
-    currentSelectedRecord: GDepartments;
-    businessUnit: string;
-    viewOnly: boolean;
-    includeChild: boolean;
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: GDepartments [],
+    gridDataResults: GDepartments [],
+    departmentGridState: any,
+    currentRecordIndex: number,
+    currentSelectedRecord: GDepartments,
+    businessUnit: string,
+    viewOnly: boolean,
+    includeChild: boolean,
     dataGrid: GridComponent;
     constructor () {
         super();

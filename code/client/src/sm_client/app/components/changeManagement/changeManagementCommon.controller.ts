@@ -45,23 +45,23 @@ type CmValidationError = {
     [key: string]: string
 }
 export class ChangemanagementCommonController extends BaseComponentController {
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    messageDialogBoxService: MessageDialogBoxService;
-    isFromUIConfig: boolean;
-    focusId: string;
-    customElementData: any;
-    zoomElement: TipQaUiElement;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    adminDrawerView: TipQaUiElement[];
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    messageDialogBoxService: MessageDialogBoxService,
+    isFromUIConfig: boolean,
+    focusId: string,
+    customElementData: any,
+    zoomElement: TipQaUiElement,
+    zoomMemoForm: TipZoomMemoFormComponent,
+    adminDrawerView: TipQaUiElement[],
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     goingToStateWithoutSaving: string;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    cmsn: number;
-    dmWhereUsedDataChanged: boolean;
+    cmsn: number,
+    dmWhereUsedDataChanged: boolean,
     recordLockIsProcessing: boolean;
 
     constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: ChangeManagementService, private router: Router) {
@@ -308,7 +308,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRows: DataSegmentFindFormEvent): void {
         let selectedElements = !listNullOrEmpty(selectedRows) ? selectedRows : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
@@ -443,14 +443,14 @@ export class ChangemanagementCommonController extends BaseComponentController {
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.changeManagementService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], false);
                             this.adminDrawerView.push(data.elements[i]);
@@ -483,7 +483,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 "businessUnit":  cmRecord.businessUnit
             };
             return firstValueFrom(this.changeManagementService.getSavedCustomElementData( params )).then( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     this.showWarningMessage(message);
                 } else {
@@ -498,7 +498,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement ( dataFromDb ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
+            for ( let i = 0, i < dataFromDb.length; i++ ) {
                 for ( let value of this.lookUpUIElementById.values() ) {
                     if ( dataFromDb[i].elementId == value.elementId ) {
                         switch ( value.elementType ) {
@@ -512,7 +512,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
@@ -569,7 +569,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 "screenName":         this.name
             };
             firstValueFrom(this.changeManagementService.saveCustomElementDataForCm(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 }
@@ -659,7 +659,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 "businessUnit":      this.userData.businessUnit
             };
             this.changeManagementService.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {

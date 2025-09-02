@@ -28,17 +28,17 @@ import * as lodash from 'lodash';
         FormsModule
     ]})
 export class SnProcessReportTypeList extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    snProcessReportTypeListService: SnProcessReportTypeListService;
-    domain: SnProcessReportTypeDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    snProcessReportTypeListService: SnProcessReportTypeListService,
+    domain: SnProcessReportTypeDomain,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[]
 
-    gridListConfig: TipGridConfig<any>;
-    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>,
+    gridListContainer: string,
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    snProcessReportTypeGridHelper: GridHelper;
+    snProcessReportTypeGridHelper: GridHelper,
     snProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(snProcessReportTypeListService: SnProcessReportTypeListService, angularDataService: AngularDataService,

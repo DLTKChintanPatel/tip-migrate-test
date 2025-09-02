@@ -20,7 +20,7 @@ export type WorkShiftDomainEventTypes =
 })
 
 export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes, any> implements DomainInterface {
-    active: boolean;
+    active: boolean,
     queryData: {
         usingChildren: boolean,
         [key: string]: any;
@@ -29,18 +29,18 @@ export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes
         usingChildren: boolean,
         [key: string]: any;
     };
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: TmWorkShift[];
-    gridDataResults: (TmWorkShift) [];
-    currentWorkShiftGridResults: any[];
-    businessUnit: any;
-	currentRecordIndex: number;
-	currentSelectedRecord: any;
-    currentRowIndex: any;
-    dataGrid: GridComponent;
-    viewOnly: boolean;
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: TmWorkShift[],
+    gridDataResults: (TmWorkShift) [],
+    currentWorkShiftGridResults: any[],
+    businessUnit: any,
+	currentRecordIndex: number,
+	currentSelectedRecord: any,
+    currentRowIndex: any,
+    dataGrid: GridComponent,
+    viewOnly: boolean,
     gridSettings: any;
 
     constructor () {

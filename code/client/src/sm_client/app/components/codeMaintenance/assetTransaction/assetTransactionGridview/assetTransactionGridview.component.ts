@@ -32,17 +32,17 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 export class AssetTransactionGridviewComponent extends BaseComponentController implements OnInit, OnDestroy {
     // MIGRATION: StateParams replaced with Angular Router params
-    fromState: any;
-    assetTransactionGridViewService: AssetTransactionGridviewService;
-    assetTransactionservice: AssetTransactionService;
-    domain: AssetTransactionDomain;
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListConfig: TipGridConfig<any>;
-    queryArg: any;
-    routingListGridData: any[];
-    angularDataService: AngularDataService;
-    assetTransactionComponent: AssetTransactionComponent;
+    fromState: any,
+    assetTransactionGridViewService: AssetTransactionGridviewService,
+    assetTransactionservice: AssetTransactionService,
+    domain: AssetTransactionDomain,
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridListConfig: TipGridConfig<any>,
+    queryArg: any,
+    routingListGridData: any[],
+    angularDataService: AngularDataService,
+    assetTransactionComponent: AssetTransactionComponent,
     routingListGridHelper: GridHelper;
     @ViewChild('routingListGridComponent') routingListGridComponent: GridComponent;
    
@@ -153,7 +153,7 @@ export class AssetTransactionGridviewComponent extends BaseComponentController i
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {
-                        self.domain.currentGridResults = items;
+                        self.domain.currentGridResults = items,
                         self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                     });
                 } else {

@@ -16,20 +16,20 @@ export type ViewConsumableTransactionsDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class ViewConsumableTransactionsDomain extends EventQueueService<ViewConsumableTransactionsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ViewConsumableTransactionsDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtInventoryTrans) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtInventoryTrans;
-    originalGridData: (GtInventoryTrans) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GtInventoryTrans) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtInventoryTrans,
+    originalGridData: (GtInventoryTrans) [],
+    newRecord: boolean,
     queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -168,7 +168,7 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
 }
 
 type queryDataType = {
-    active: boolean;
+    active: boolean,
     usingChildren: boolean;
     [key: string]: any;
 }

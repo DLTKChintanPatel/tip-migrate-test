@@ -30,14 +30,14 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     ],    
   })
 export class NcNcToChRelation extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncNcToChRelationService: NcNcToChRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: NcReportsDomain;
+    ncNcToChRelationService: NcNcToChRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: NcReportsDomain,
     findFormLoaded : {
         locateCode?: boolean,
     } = {};
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     // @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -47,7 +47,7 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
         this.locationFindFormComponent.componentSetter(element);
     }
 
-    record: NCToCHRelationRequestDTO;
+    record: NCToCHRelationRequestDTO,
     ncNumberMRUValues: string[];
     constructor(ncNcToChRelationService: NcNcToChRelationService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,

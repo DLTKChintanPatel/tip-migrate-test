@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class ManufacturerSite extends BaseComponentController implements OnInit, OnDestroy{
-    manufacturerSiteService: ManufacturerSiteService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ManufacturerSiteDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    manufacturerSiteService: ManufacturerSiteService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ManufacturerSiteDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

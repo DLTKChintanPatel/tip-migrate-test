@@ -25,11 +25,11 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
         DxCheckBoxModule,        FormsModule
     ],  })
 export class FindingCodeQuery extends FindingCodeCommonController implements OnInit, OnDestroy {
-    findingCodeQueryService: FindingCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FindingCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    findingCodeQueryService: FindingCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FindingCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     constructor(findingCodeQueryService: FindingCodeQueryService, angularDataService: AngularDataService, findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
             super("findingCodeQuery",findingCodeQueryService, angularDataService,messageDialogBoxService, navigationService, findingCodeDomain, tipSharedService);

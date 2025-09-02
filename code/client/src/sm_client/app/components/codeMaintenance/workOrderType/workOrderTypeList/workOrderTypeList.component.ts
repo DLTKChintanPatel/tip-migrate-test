@@ -26,18 +26,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class WorkOrderTypeList extends WorkOrderTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    workOrderTypeListService: WorkOrderTypeListService;
-    angularDataService: AngularDataService;
-    domain: WorkOrderTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    workOrderTypeListService: WorkOrderTypeListService,
+    angularDataService: AngularDataService,
+    domain: WorkOrderTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
-    gridContainerGenericName: string;
-    gridListContainer: string;
+    gridContainerGenericName: string,
+    gridListContainer: string,
     gridListConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    workOrderTypeGridHelper: GridHelper;
+    workOrderTypeGridHelper: GridHelper,
     workOrderTypeGridDataSource: TipGridDataSource<any>;
     constructor(workOrderTypeListService: WorkOrderTypeListService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {

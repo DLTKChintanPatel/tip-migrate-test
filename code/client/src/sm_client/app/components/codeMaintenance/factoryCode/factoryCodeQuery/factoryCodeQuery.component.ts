@@ -26,11 +26,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class FactoryCodeQuery extends FactoryCodeCommonController implements OnInit, OnDestroy {
-    factoryCodeQueryService: FactoryCodeQueryService;
-    angularDataService: AngularDataService;
-    domain: FactoryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    factoryCodeQueryService: FactoryCodeQueryService,
+    angularDataService: AngularDataService,
+    domain: FactoryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(factoryCodeQueryService: FactoryCodeQueryService, angularDataService: AngularDataService, factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('factoryCodeQuery', angularDataService, navigationService, factoryCodeDomain, tipSharedService);

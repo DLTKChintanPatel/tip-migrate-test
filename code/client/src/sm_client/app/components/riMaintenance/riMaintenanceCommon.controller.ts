@@ -16,34 +16,34 @@ import { RiTransactDTO } from 'src/sm_client/app/common/dataservice/dto/riTransa
 import { getCustomerName } from '../../utils/customerUtils';
 import { isNullOrEmptyString, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 export class RiMaintenanceCommonController extends BaseComponentController {
-    domain: RiMaintenanceDomain;
-    saveFunction:Function;
-    transactList:RiTransactDTO[];
-    userAcceptedWarnings:string[];
-    keyDataGridContainer:string;
-    riMaintenanceService: ReceivingMaintenanceService;
-    validData:boolean;
-    confirmMessage:string;
-    previewCriteriaFields:any;
-    keyDataGridData: any[];
-    keyDataModified: boolean;
-    keyDataModifiedRow:any;
-    keyDataSavedRow:any;
-    currentSelectedKeyData:any;
-    currentSelectedKeyDataIndex:number;
-    keyDataOriginalData:any;
-    keyDataCurrentData:any;
-    keyDataGridConfig:TipGridConfig<any>;
-    riMaintenanceModifyKeyResultRowData:any;
-    currentKeyDataResults:any[];
-    clauseIdNotesText:any;
-    riPoLineItem:RiPoLineItem;
-    poLineHeaderText:any;
-    poLineText:any;
-    disableAttachSettings:any;
-    clauseList:RiClauseDTO[];
-    fromKeyData:boolean;
-    purchasingDetailsConfig:TipGridConfig<any>;
+    domain: RiMaintenanceDomain,
+    saveFunction:Function,
+    transactList:RiTransactDTO[],
+    userAcceptedWarnings:string[],
+    keyDataGridContainer:string,
+    riMaintenanceService: ReceivingMaintenanceService,
+    validData:boolean,
+    confirmMessage:string,
+    previewCriteriaFields:any,
+    keyDataGridData: any[],
+    keyDataModified: boolean,
+    keyDataModifiedRow:any,
+    keyDataSavedRow:any,
+    currentSelectedKeyData:any,
+    currentSelectedKeyDataIndex:number,
+    keyDataOriginalData:any,
+    keyDataCurrentData:any,
+    keyDataGridConfig:TipGridConfig<any>,
+    riMaintenanceModifyKeyResultRowData:any,
+    currentKeyDataResults:any[],
+    clauseIdNotesText:any,
+    riPoLineItem:RiPoLineItem,
+    poLineHeaderText:any,
+    poLineText:any,
+    disableAttachSettings:any,
+    clauseList:RiClauseDTO[],
+    fromKeyData:boolean,
+    purchasingDetailsConfig:TipGridConfig<any>,
     RIPurchasingDetailsGridContainer:string;
    
     constructor(name, public receivingInspectionService: ReceivingMaintenanceService, public riMaintenanceDomain: RiMaintenanceDomain, public tipSharedService: TipSharedService, private router: Router) {
@@ -248,7 +248,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 let dkey = "";
 
                 Object.keys(errors).forEach(key => {
-                    let valType = errors[key][0];
+                    let valType = errors[key][0],
                     if (valType == 'V' || valType == 'N') {
                         this.validData = false;
                         ekey = errors[key][1];
@@ -547,7 +547,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             let dkey = "";
 
             Object.keys(errors).forEach(key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if (valType == 'V' || valType == 'N') {
                     self.validData = false;
                     self.domain.drawRedBorderRiIdent[key] = true;

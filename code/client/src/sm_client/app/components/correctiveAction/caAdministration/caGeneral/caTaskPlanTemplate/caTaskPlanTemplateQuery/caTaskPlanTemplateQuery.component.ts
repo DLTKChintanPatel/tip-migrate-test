@@ -23,10 +23,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]    
   })
 export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
-    caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CaTaskPlanTemplateDomain;
+    caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CaTaskPlanTemplateDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

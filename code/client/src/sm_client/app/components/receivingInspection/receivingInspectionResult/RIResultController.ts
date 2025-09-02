@@ -50,65 +50,65 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     template: ''
 })
 export class RIResultController extends ReceivingInspectionCommonController implements OnInit, OnDestroy {
-    messageDialogBoxService: MessageDialogBoxService;
-    isInspectionComplete: boolean;
-    resultAcceptedWarnings: string[];
-    failedCriteriaListGridContainer: string;
-    failedCriteriaGenericName: string;
-    failedCriteriaListGridConfig: TipGridConfig<any>;
-    failedCriteriaListGridData: any[];
-    riCritRequiredToolsList: any[];
-    riCriteriaRecordList: any[];
-    riToolUsageList: any[];
-    quantities: any;
-    previousQuantity: any;
-    inventoryGridContainer: string;
-    faiPartTypes: BasicDropdownElement[];
-    faiFaiTypes: BasicDropdownElement[];
+    messageDialogBoxService: MessageDialogBoxService,
+    isInspectionComplete: boolean,
+    resultAcceptedWarnings: string[],
+    failedCriteriaListGridContainer: string,
+    failedCriteriaGenericName: string,
+    failedCriteriaListGridConfig: TipGridConfig<any>,
+    failedCriteriaListGridData: any[],
+    riCritRequiredToolsList: any[],
+    riCriteriaRecordList: any[],
+    riToolUsageList: any[],
+    quantities: any,
+    previousQuantity: any,
+    inventoryGridContainer: string,
+    faiPartTypes: BasicDropdownElement[],
+    faiFaiTypes: BasicDropdownElement[],
     inspectorRemarksTextEdit: Function;
     // Should be assigned in the child (Needs test)
-    clearQuantities: Function;
-    updateGrid: Function;
-    loadGridData: Function;
-    defaultUiFields: Function;
-    getUILayoutView: Function;
-    initUISortingOptions: Function;
+    clearQuantities: Function,
+    updateGrid: Function,
+    loadGridData: Function,
+    defaultUiFields: Function,
+    getUILayoutView: Function,
+    initUISortingOptions: Function,
     setRIResultScreenViewOnly: Function; //setScreenViewOnly
     initializeFaiCompleteGrid: Function;
     @ViewChild("failedInventory") failedInventory: ElementRef;
     @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
-    scopeMemoTextEditor: DxHtmlEditorComponent;
-    inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>;
+    scopeMemoTextEditor: DxHtmlEditorComponent,
+    inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>,
     inventoryGridData: AssociatedInventoryRecordDTO[];
     @ViewChild('failedCriteriaModal') failedCriteriaModal: ElementRef;
-    selectedFailedCriteria: any;
+    selectedFailedCriteria: any,
     getSelectedMrbSerials: Function;
     @ViewChild("adjustQtysModal") adjustQtysModal: ElementRef;
-    editAccessBasedOnModuleSetup: boolean;
-    fieldReadOnly: boolean;
-    inspectedQuantityView: TipQaUiElement[] = [];
-    quantityView: TipQaUiElement[] = [];
-    RIDrawerView: TipQaUiElement[] = [];
-    criticalView: TipQaUiElement[] = [];
-    inspectorsRemarksSettings: TipAttachmentSettings;
-    faiScopeSettings: TipAttachmentSettings;
+    editAccessBasedOnModuleSetup: boolean,
+    fieldReadOnly: boolean,
+    inspectedQuantityView: TipQaUiElement[] = [],
+    quantityView: TipQaUiElement[] = [],
+    RIDrawerView: TipQaUiElement[] = [],
+    criticalView: TipQaUiElement[] = [],
+    inspectorsRemarksSettings: TipAttachmentSettings,
+    faiScopeSettings: TipAttachmentSettings,
     riFirstArticle: RiFirstArticle = {};
-    riFaTrans: RiFirstArticleTransact[];
-    spcSetup: SpcSetupDTO;
-    siteCodeList: string[];
-    scopeMemoText: string;
-    actualScopeMemoText: string;
-    faiSave: boolean;
+    riFaTrans: RiFirstArticleTransact[],
+    spcSetup: SpcSetupDTO,
+    siteCodeList: string[],
+    scopeMemoText: string,
+    actualScopeMemoText: string,
+    faiSave: boolean,
     failedCriteriaListGridHelper: GridHelper;
     @ViewChild('failedCriteriaListGrid') failedCriteriaListGrid: GridComponent;
-    failedCriteriaQtyInsp: number;
-    failedCriteriaQtyMrb: number;
-    memoTextModuleType: string;
-    prevInspectorsAttachGrp: number;
-    inspectorRemarkElement: ZoomElementDataType;
-    zoomElement: ZoomElementDataType;
-    acceptingRiTransactPkList: number[];
-    changedNonTraceableOpenQuantity: number;
+    failedCriteriaQtyInsp: number,
+    failedCriteriaQtyMrb: number,
+    memoTextModuleType: string,
+    prevInspectorsAttachGrp: number,
+    inspectorRemarkElement: ZoomElementDataType,
+    zoomElement: ZoomElementDataType,
+    acceptingRiTransactPkList: number[],
+    changedNonTraceableOpenQuantity: number,
     linkedNCExist: boolean;
     
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
@@ -282,7 +282,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 "inspOrigin":   this.domain.currentSelectedRI.inspOrigin
             };
             this.angularDataService.getRiCritRequiredToolsValidationData(params).pipe(map(response => response.body)).subscribe(result => {
-                let data = result;
+                let data = result,
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -711,7 +711,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     normalizeAllReqAsset(critRequiredToolsData) {
         if (critRequiredToolsData != null) {
             critRequiredToolsData.forEach(item => {
-                item.req_satisfied = false;
+                item.req_satisfied = false,
             });
         }
     }
@@ -763,7 +763,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                             if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                                 if (!spcCritSnMap.has(result.spcCritSn)) {
                                     promises.push(this.initializeSpcSession(result));
-                                    spcCritSnMap.set(result.spcCritSn; [ result.measure ]);
+                                    spcCritSnMap.set(result.spcCritSn, [ result.measure ]);
                                 } else {
                                     spcCritSnMap.get(result.spcCritSn).push(result.measure);
                                 }
@@ -804,7 +804,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
             };
             // this.receivingInspectionService.listSpcCriteria(spcCriteriaParams).subscribe(spcCriteriaData => {
-                // let operationCode = spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null;
+                // let operationCode = spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null,
                 // operationCode = operationCode ? operationCode : 'N/A';
                 let params = {
                     "spcSession": {
@@ -974,7 +974,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
         if (this.domain.RICriteriaListData) {
             let faiCompleteStatus = true;
-            for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+            for (let i = 0, i < this.domain.RICriteriaListData.length; i++) {
                 if (this.domain.RICriteriaListData[i].faiComplete == "F") {
                     faiCompleteStatus = false;
                     break;
@@ -1016,7 +1016,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 "supplier":     this.riFirstArticle.vnumber
             };
             this.receivingInspectionService.getSupplierName(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 this.initializeFaiCompletionContinue();
             });
         } else {
@@ -1245,7 +1245,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             let dkey = "";
 
             Object.keys(errors).forEach(key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if (valType == 'V' || valType == 'N') {
                     validData = false;
                     ekey = errors[key][1];
@@ -1374,7 +1374,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             "isBlankInstRevised":           false,
             "isSuppressedCriteriaClearing": false
         };
-        for (let i = 0; i < rowData.length; i++) {
+        for (let i = 0, i < rowData.length; i++) {
             if (rowData[i]) {
                 if (!rowData[i].isNewCriteriaRow) {
                     rowData[i].isNewCriteriaRow = false;
@@ -1393,7 +1393,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 }
             }
         }
-        for (let i = 0; i < rowData.length; i++) {
+        for (let i = 0, i < rowData.length; i++) {
             if (rowData[i]) {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
                 
@@ -1406,8 +1406,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             if (!result.message) {
                 if (rowData) {
                     if (lodash.isArray(result.riCriteriaRecords)) {
-                        for (let i = 0; i < result.riCriteriaRecords.length; i++) {
-                            for (let j = 0; j < RICriteriaListData.length; j++) {
+                        for (let i = 0, i < result.riCriteriaRecords.length; i++) {
+                            for (let j = 0, j < RICriteriaListData.length; j++) {
                                 if (result.riCriteriaRecords[i].numResultSn) {
                                     if (RICriteriaListData[j].numResultSn == result.riCriteriaRecords[i].numResultSn &&
                                         RICriteriaListData[j].businessUnit == result.riCriteriaRecords[i].businessUnit) {
@@ -1459,13 +1459,13 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             }
 
             if (this.failedCriteriaListGridData.length === 0) {
-                this.messageDialogBoxService.show(this.vari[0].UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA; this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.vari[0].UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
             for (let criterion of this.failedCriteriaListGridData) {
                 promiseList.push(new Promise((resolve, reject) => {
                     this.getInstructionMemoText(criterion.instMtsn, criterion.critCode, criterion.critRev, criterion.critType, criterion.critSn, criterion.originatingBusinessUnit).then(data => {
-                        criterion.instructionText = data;
+                        criterion.instructionText = data,
                         resolve([]);
                     }).catch(err => {
                         this.showWarningMessages(err);
@@ -1474,7 +1474,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 });
                 promiseList.push(new Promise((resolve, reject) => {
                     this.getMemoText(criterion.resultMtsn).then(data => {
-                        criterion.resultText = data;
+                        criterion.resultText = data,
                         resolve([]);
                     }).catch(err => {
                         this.showWarningMessages(err);
@@ -1600,7 +1600,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             for (let row in mrbSerials) {
                 ncQty += mrbSerials[row].qtySn;
             }
-            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty; ncQty);
+            this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, ncQty);
         } else {
             this.actuallyGenerateNc(this.domain.riIdentRec.riRecord.lotQty, this.domain.riIdentRec.riRecord.qtyMrb);
         }
@@ -1667,7 +1667,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.vari[0].MAX_FOR_CRITERIA_COLUMN + colon + criterion.specMax + "</p>\n";
 
             var sameCriteriaRows = this.selectedFailedCriteria.filter( c => {
-                return c.critCode === criterion.critCode && c.critSN === criterion.critSN && c.critType === criterion.critType;
+                return c.critCode === criterion.critCode && c.critSN === criterion.critSN && c.critType === criterion.critType,
             });
 
             sameCriteriaRows.forEach(row => {
@@ -1687,10 +1687,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
         let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
         criteriaList.forEach(criterion => {           
-            let attachListToCombine: AttachmentRequestDTO[] = [];
+            let attachListToCombine: AttachmentRequestDTO[] = [],
             if(this.domain.riSetup.critInstToNc == 'T') {
                 let attachment = {
-                    attachmentGrp:  criterion.instAttachmentGrp ? criterion.instAttachmentGrp : 0;
+                    attachmentGrp:  criterion.instAttachmentGrp ? criterion.instAttachmentGrp : 0,
                     businessUnit:   criterion.originatingBusinessUnit ? criterion.originatingBusinessUnit : "",
                     moduleType:     "RI"
                 };
@@ -1698,7 +1698,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             }
             if(this.domain.riSetup.critRmrkToNc == 'T') {
                 let attachment = {
-                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0;
+                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
                     businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
                     moduleType:     "RI"
                 }
@@ -1723,7 +1723,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 let combinedAttachGrpList = data.combinedAttachmentGrpList;
-                for ( let i = 0; i < criteriaList.length; i++) {
+                for ( let i = 0, i < criteriaList.length; i++) {
                     listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
                 }
             }
@@ -1742,7 +1742,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             return;
         }
 
-        for (let i = 0; i < uniqueCriterias.length; i++) {
+        for (let i = 0, i < uniqueCriterias.length; i++) {
             evaluations.push({
                 "letter":     this.getLetterFromNumber(i),
                 "defectCode": uniqueCriterias[i].defectCode,
@@ -1857,7 +1857,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     "critCode": row.critCode,
                     "critSN":   row.critSN,
                     "critType": row.critType
-                };
+                },
                 var diff = !lodash.isEqual( crit, prevCrit );
                 if ( diff ) {
                     prevCrit = crit;
@@ -1926,7 +1926,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 "rStatus":       "A",
                 "businessUnit":  this.inspectorsRemarksSettings.businessUnit,
                 "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
-            };
+            },
             element.showFindForm(false, true, copyToAttachmentDTO);
         });
     }
@@ -2063,7 +2063,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         let specificCriteriaList = this.riCriteriaRecordList;
         let failedcriteriaCodes = [];
 
-        for (var i = 0; i < specificCriteriaList.length; i++) {
+        for (var i = 0, i < specificCriteriaList.length; i++) {
             if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V" && specificCriteriaList[i].critIs100PctRequired == "T" && (specificCriteriaList[i].passQty + specificCriteriaList[i].failQty) < this.domain.riIdentRec.riRecord.lotQty) {
                 failedcriteriaCodes = specificCriteriaList[i].critCode;
             }

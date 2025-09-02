@@ -42,12 +42,12 @@ interface FmeClosureFmeRecord extends ExtendedFmeRecord {
     ]
 })
 export class FmeClosureComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeRecord: FmeClosureFmeRecord;
-    closureAttachSettings: TipAttachmentSettings;
-    generalView: TipQaUiElement[] = [];
-    receiving: boolean;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView: TipUiSortableOptions;
+    fmeRecord: FmeClosureFmeRecord,
+    closureAttachSettings: TipAttachmentSettings,
+    generalView: TipQaUiElement[] = [],
+    receiving: boolean,
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsGeneralView: TipUiSortableOptions,
     updating: boolean;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -327,7 +327,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     loadMemoTextOfClosureTab() {
         this.fmeRecord.closureComment = null;
         this.getMemoTextByMtsn(this.fmeRecord.closureMtsn).then(data => {
-            this.fmeRecord.closureComment = data.text;
+            this.fmeRecord.closureComment = data.text,
         });
     }
 
@@ -432,7 +432,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
                         "drilldownValue2": fieldData2,
                         "businessUnit":    this.userData.businessUnit,
                         "drilldownType":   type
-                    };
+                    },
                     element.showInfoDrilldown(caption, params);
                 })
         }
@@ -536,7 +536,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.fmeRecord.fmePn, 
                 null, "Closure Comments", this.fmeRecord.fmesn);
         });

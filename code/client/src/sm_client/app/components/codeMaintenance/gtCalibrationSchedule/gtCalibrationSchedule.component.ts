@@ -39,12 +39,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDownloadFileComponent
     ],  })
 export class GtCalibrationSchedule extends BaseComponentController implements OnInit, OnDestroy {
-    vari: any[];
-    siteCodeList: string[];
-    workCenterMRUValues: string[];
-    supplierMRUValues: string[];
+    vari: any[],
+    siteCodeList: string[],
+    workCenterMRUValues: string[],
+    supplierMRUValues: string[],
     record: QueryValues = {};
-    screenIsViewOnly: boolean;
+    screenIsViewOnly: boolean,
     reportType: ReportType = {};
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -193,7 +193,7 @@ export class GtCalibrationSchedule extends BaseComponentController implements On
             "supplier":     this.record.supplier
         };
         this.gtCalibrationScheduleService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
             this.siteCodeList.sort();
         });
     }

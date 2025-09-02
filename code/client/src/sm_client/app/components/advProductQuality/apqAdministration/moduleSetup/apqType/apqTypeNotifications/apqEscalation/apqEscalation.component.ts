@@ -22,10 +22,10 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
     ]    
   })
 export class ApqEscalation extends ApqTypeCommonController implements OnInit, OnDestroy {
-    apqEscalationService: ApqEscalationService;
-    apqTypeService: ApqTypeService;
-    domain: ApqTypeDomain;
-    moduleType: string;
+    apqEscalationService: ApqEscalationService,
+    apqTypeService: ApqTypeService,
+    domain: ApqTypeDomain,
+    moduleType: string,
     templateFindFormDataField: string;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 

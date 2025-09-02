@@ -19,13 +19,13 @@ import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.
 
 export class LoginIdCommonController extends BaseComponentController {
 
-    hasSavedAttachmentBars: boolean;
-    createPersonnelRecord: boolean;
-    isPersonnelIdRecordModified: boolean;
-    currentLoggedInUserAuthenticated: boolean;
+    hasSavedAttachmentBars: boolean,
+    createPersonnelRecord: boolean,
+    isPersonnelIdRecordModified: boolean,
+    currentLoggedInUserAuthenticated: boolean,
     modifyPassword: modifyPasswordType = {};
-    error: string;
-    personnelIdRecord: PersonnelIdResponseDTOMod;
+    error: string,
+    personnelIdRecord: PersonnelIdResponseDTOMod,
     modifyPassModalPassFieldChanged: boolean;
 
     constructor(name: string, public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -125,7 +125,7 @@ export class LoginIdCommonController extends BaseComponentController {
         this.loginIdService.getSecurityGroupListDataForLoginId(params).subscribe(data => {
             if (data.securityGroupList) {
                 data.securityGroupList = data.securityGroupList.map(row => {
-                    row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
+                    row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc,
                     // row.allowMaintainPublicGrids = (row.allowMaintainPublicGrids == 'T') ? true : false; // to do
                     return row;
                 });
@@ -456,7 +456,7 @@ export class LoginIdCommonController extends BaseComponentController {
         let emailAbsent = false;
         if (!this.domain.currentSelectedLoginIdDetail.email) {
             receiveEmailCheckboxes.forEach(item => {
-                emailAbsent = emailAbsent || this.domain.currentSelectedLoginIdDetail[item];
+                emailAbsent = emailAbsent || this.domain.currentSelectedLoginIdDetail[item],
             });
         }
 
@@ -492,7 +492,7 @@ export class LoginIdCommonController extends BaseComponentController {
                                                          ',' + item.association;
                         } else {
                             this.warningMessage = this.vari[0].MULTIPLE_DUPLICATE_ASSOCIATION;
-                            for (var i = 0; i < data.duplicateAssociations.length; i++) {
+                            for (var i = 0, i < data.duplicateAssociations.length; i++) {
                                 var currentItem = data.duplicateAssociations[i];
                                 duplicateAssociationsData += currentItem.loginid +
                                                              ',' + currentItem.associationType +
@@ -721,7 +721,7 @@ export class LoginIdCommonController extends BaseComponentController {
             };
 
             this.loginIdService.getMemoText( loginIdCommentTextParams ).subscribe( data => {
-                    this.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = false;
+                    this.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = false,
                     this.domain.currentSelectedLoginIdDetail.acIdsCommentText = data.text;
                     this.domain.preserveCurrentSelectedLoginIdDetail.acIdsCommentText = data.text;
                 } );
@@ -738,7 +738,7 @@ export class LoginIdCommonController extends BaseComponentController {
             };
 
             this.loginIdService.getMemoText(currentBusinessUnitCommentTextParams).subscribe( data => {
-                    this.domain.currentBusinessUnitDetail.commentTextUpdated = false;
+                    this.domain.currentBusinessUnitDetail.commentTextUpdated = false,
                     this.domain.currentBusinessUnitDetail.commentText = data.text;
                     this.domain.preserveCurrentBusinessUnitDetail.commentText = data.text;
                 } );
@@ -905,7 +905,7 @@ export class LoginIdCommonController extends BaseComponentController {
             } else {
                 this.modifyPassword.loginId = "";
                 this.angularDataService.changeOtherPassword(this.modifyPassword).subscribe(result => {
-                    let message = result.message;
+                    let message = result.message,
                     console.log(message);
                     if (message == "SUCCESS") {
                         hideModal("#modifyPassword");
@@ -1023,7 +1023,7 @@ export class LoginIdCommonController extends BaseComponentController {
         } else {
             // remove items that are deleted and then added again
             var nonAddableItems = [];
-            for (var i = 0; i < this.domain.deletedAssociationList.length; i++) {
+            for (var i = 0, i < this.domain.deletedAssociationList.length; i++) {
                 var currentDeletedAssociation = this.domain.deletedAssociationList[i];
                 var removableIndex = this.domain.addedAssociationList
                     .findIndex(x => x.association == currentDeletedAssociation.association
@@ -1068,7 +1068,7 @@ export class LoginIdCommonController extends BaseComponentController {
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);

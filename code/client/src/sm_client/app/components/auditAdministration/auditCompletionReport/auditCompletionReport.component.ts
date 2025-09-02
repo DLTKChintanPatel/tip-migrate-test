@@ -45,18 +45,18 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class AuditCompletionReport extends AuditCompletionReportCommonController implements OnInit, OnDestroy{
-    auditCompletionReportService: AuditCompletionReportService;
-    angularDataService: AngularDataService;
-    domain: AuditCompletionReportDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    auditCompletionReportService: AuditCompletionReportService,
+    angularDataService: AngularDataService,
+    domain: AuditCompletionReportDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
-    record: RecordType;
-    fromWhich: string;
-    siteCodeList: any[];
-    auditTypes: any[];
-    supplierMRUValues: string[];
+    record: RecordType,
+    fromWhich: string,
+    siteCodeList: any[],
+    auditTypes: any[],
+    supplierMRUValues: string[],
     partNumberMRUValues: string[];
 
     @ViewChild(SupplierFindFormComponent) supplierFindForm: SupplierFindFormComponent;
@@ -181,7 +181,7 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
         let status = [];
 
         let type = [];
-        for (var i = 0; i < this.record.auditType.length; i++) {
+        for (var i = 0, i < this.record.auditType.length; i++) {
             type.push(this.record.auditType[i].auditTypeCode);
         }
 

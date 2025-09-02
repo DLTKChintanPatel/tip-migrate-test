@@ -17,7 +17,7 @@ import { IpGlobalParamsValidationService } from "./ipGlobalParamsValidation.serv
 })
 export class IpGlobalParamsValidation extends IpGlobalParamsController implements OnInit, OnDestroy {
 
-    validationTypeArray: string[];
+    validationTypeArray: string[],
     messageValidationArray: validationType[];
 
     constructor(public ipGlobalParamsValidationService: IpGlobalParamsValidationService,public domain: IpGlobalParamsDomain, tipSharedService: TipSharedService) {

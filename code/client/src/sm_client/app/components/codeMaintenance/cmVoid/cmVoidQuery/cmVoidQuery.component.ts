@@ -37,18 +37,18 @@ import { Router } from '@angular/router';
   ]
   })
 export class CmVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
-    cmVoidQueryService: CmVoidQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CmVoidDomain;
+    cmVoidQueryService: CmVoidQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CmVoidDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ChangeManagementFindFormComponent) changeManagementFindFormComponent : ChangeManagementFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
     @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent : PoNumberFindFormComponent;
-    query: any;
-    lookUpUIElementById: any;
+    query: any,
+    lookUpUIElementById: any,
     criticalView: TipQaUiElement[];
 
     constructor(cmVoidQueryService: CmVoidQueryService, angularDataService: AngularDataService, cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {

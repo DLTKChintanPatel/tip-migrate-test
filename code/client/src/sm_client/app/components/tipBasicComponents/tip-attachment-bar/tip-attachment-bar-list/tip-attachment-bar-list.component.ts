@@ -31,11 +31,11 @@ export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
 
   @ViewChild('dmInfo') dmInfo: TemplateRef<any>;
 
-  selectedAttachment: any;
-  listVisible: boolean = false;
-  popOverPosition: PositionConfig;
-  dmModalData: NameValue[] = [];
-  modalRef: BsModalRef;
+  selectedAttachment: any,
+  listVisible: boolean = false,
+  popOverPosition: PositionConfig,
+  dmModalData: NameValue[] = [],
+  modalRef: BsModalRef,
   restoreTabIndex: Function;
 
   constructor(private bsModalService: BsModalService) {

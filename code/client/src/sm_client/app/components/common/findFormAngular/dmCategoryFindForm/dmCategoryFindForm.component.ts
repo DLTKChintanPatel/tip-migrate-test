@@ -29,11 +29,11 @@ export class DmCategoryFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() type: string;
     @Output() onOkClicked= new EventEmitter<DmCategoryFindFormEvent>();
-    multiSelect: boolean = false;
-    findFormData: DMCategoryFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: DMCategoryFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<DmCategory> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

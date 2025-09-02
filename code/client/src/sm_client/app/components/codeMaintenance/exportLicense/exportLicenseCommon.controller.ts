@@ -19,10 +19,10 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class ExportLicenseCommonController extends BaseComponentController {
-    exportLicenseService: any;
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: ExportLicenseDomain;
-    dateTypes: string[];
+    exportLicenseService: any,
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: ExportLicenseDomain,
+    dateTypes: string[],
     prevAttachGrp: number;
 
     constructor(name: string, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, exportLicenseService: any) {
@@ -50,7 +50,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
     }
 
     getDomainRelationRecordIndexByGivenField(fieldName: string, fieldValue: string | number, recordType: "C" | "L" | "U" | "P") {
-        for (let i = 0;i < this.domain.exportLicenseRelations.length;i++) {
+        for (let i = 0,i < this.domain.exportLicenseRelations.length;i++) {
             if (fieldValue == this.domain.exportLicenseRelations[i][fieldName] && this.domain.exportLicenseRelations[i].recordType == recordType) {
                 return i;
             }
@@ -77,7 +77,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             return firstValueFrom(this.exportLicenseService.getExportLicenseData(params)).then(resp => {
-                        let data = resp as ExportLicenseGetResponseDTO;
+                        let data = resp as ExportLicenseGetResponseDTO,
                         // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

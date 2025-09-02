@@ -45,22 +45,22 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();
     @Output() RIInitiationClickCancel= new EventEmitter<any>();
-    parentScope: RIInitiation;
-    modalHeader: string;
-    headerList:any;
-    inspectionTypeList: any;
-    savedManufacturer:string;
+    parentScope: RIInitiation,
+    modalHeader: string,
+    headerList:any,
+    inspectionTypeList: any,
+    savedManufacturer:string,
     inspectionParams: any = {};
-    okOrCancelClickedInInitiationModal: boolean;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
-    receiving: boolean;
-    transactList: RiTransactDTO[];
-    isFieldsReadOnly:boolean;
-    oldIitype:string;
-    oldIiType: string;
-    originalTransactList: RiTransactDTO[];
-    defaultInspectionTypeSet: boolean;
+    okOrCancelClickedInInitiationModal: boolean,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    criticalView: TipQaUiElement[],
+    receiving: boolean,
+    transactList: RiTransactDTO[],
+    isFieldsReadOnly:boolean,
+    oldIitype:string,
+    oldIiType: string,
+    originalTransactList: RiTransactDTO[],
+    defaultInspectionTypeSet: boolean,
     itemMasterData: ItemMasterDTO;
     @ViewChild('riinitiationmodal', { static: false }) riinitiationmodal: ElementRef;
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -389,7 +389,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             params.risn = this.domain.currentSelectedRI.risn;
             params.businessUnit = this.userData.businessUnit;
             promise = this.riInitiationService.getRIIdent(params).subscribe(result => {
-                let data: any = result;
+                let data: any = result,
                 // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -485,7 +485,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "filterWithFirstRcptKeyRel": true
         };
         let faiPromise = firstValueFrom(this.angularDataService.queryRiFai(params).pipe(map(response => response.body))).then( result => {
-            riFaiList = result.riFaiList;
+            riFaiList = result.riFaiList,
             let first = true;
             for (let fai of riFaiList) {
                 if (first) {
@@ -512,7 +512,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
             params.dateCompleted = dateToFrmtDateDetailed(refDate);
             regPromise = this.riInitiationService.riRecordsinRange(params).subscribe( result => {
-                hasReg = result.success;
+                hasReg = result.success,
             });
             proms.push(regPromise);
         }
@@ -580,7 +580,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "partNumber":   self.domain.currentSelectedRI.partNumber
         };
         firstValueFrom(self.riInitiationService.getItemMaster(params1)).then(result => result).then(data1 => {
-            this.itemMasterData = data1.itemMaster;
+            this.itemMasterData = data1.itemMaster,
             if (data1.message) {
                 self.tipSharedService.messageDialogBoxService.show(data1.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (self.domain.riSetup.deactivateFaiForCots == 'T' && data1.itemMaster.cotsItem == 'T' && !this.isSourceInspRecord()) {
@@ -588,7 +588,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             } else if (self.domain.riSetup.activateFirstArticle == 'T' && !this.isSourceInspRecord()) {
                 // We are using first article inspections
                 self.checkInspectType().then( chkData => {
-                    let dateCompleted = null;
+                    let dateCompleted = null,
                     if (chkData.completeFai?.dateCompleted) {
                         dateCompleted = new Date(chkData.completeFai.dateCompleted);
                     }
@@ -656,7 +656,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             "manufacturer": this.inspectionParams.manufacturer
         };
         return firstValueFrom(this.riInitiationService.getManufacturer(params, true)).then(result => result).then(data => {
-            let manufacturer = this.inspectionParams.manufacturer;
+            let manufacturer = this.inspectionParams.manufacturer,
             let manufacturerDesc = null;
             if (data.manufacturer) {
                 manufacturer = data.manufacturer.manufacturer;
@@ -866,7 +866,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "supplier":     this.inspectionParams.supplier
             };
             this.riInitiationService.getSupplierName(params).subscribe(data => {
-                this.inspectionParams.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.inspectionParams.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 if (this.inspectionParams.siteCodeList && this.inspectionParams.siteCode && this.inspectionParams.siteCodeList.indexOf(this.inspectionParams.siteCode) < 0) {
                     this.inspectionParams.siteCode = "";
                 }

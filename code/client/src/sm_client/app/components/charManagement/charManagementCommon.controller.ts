@@ -26,15 +26,15 @@ import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.mod
 import { GCharMngmntPartNumRel } from 'src/sm_client/app/common/dataservice/domain/gCharMngmntPartNumRel.model';
 
 export class CharManagementCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    charManagementService: CharManagementService;
-    domain: CharManagementDomain;
-    gridListContainer: string;
-    completedDrawingDeleteOrReactivate: boolean;
-    inputElem: HTMLElement;
+    messageDialogBoxService: MessageDialogBoxService,
+    charManagementService: CharManagementService,
+    domain: CharManagementDomain,
+    gridListContainer: string,
+    completedDrawingDeleteOrReactivate: boolean,
+    inputElem: HTMLElement,
     fromModule: string;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
+    stateParams: any,
     activeBubbleColor: string;
 
     constructor(name: string, charManagementService: CharManagementService, navigationService : NavigationService, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -448,7 +448,7 @@ export class CharManagementCommonController extends BaseComponentController {
     validateHeader(record, partNumberRelList) : boolean {
         let fields = [ "drawingNo", "drawingRev" ];
         let displayKey = [ "DRAWING_NO_NUMBER", "DRAWING_REV" ];
-        for (let i = 0; i < fields.length; i++) {
+        for (let i = 0, i < fields.length; i++) {
             if (isNullOrEmptyString(record[fields[i]])) {
                 let message = this.getVariMessage("CAN_NOT_BE_BLANK_WARNING");
                 message = message.replace("%1%", this.getVariMessage(displayKey[i]));

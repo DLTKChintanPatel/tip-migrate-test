@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiSkipLotGeneralList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    riSkipLotGeneralListService: RiSkipLotGeneralListService;
-    domain: RiSkipLotGeneralDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    riSkipLotGeneralListService: RiSkipLotGeneralListService,
+    domain: RiSkipLotGeneralDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<RiSkipLotTmpl> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

@@ -73,27 +73,27 @@ interface TcmInventoryExtenedType extends TcmInventory {
     ],    
 })
 export class InventoryComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    memoEdited: boolean;
-    memoText: string;
-    poNumChanged: boolean;
-    receiverNumberList: RiRecord[];
-    gtLocationList: GtLocationResponseDTO[];
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    storageLocMRUValues: string[];
-    initContainerQtyFromModal: number;
-    prevInitialContainerQty: number;
-    inventoryMasterAttachSettings: TipAttachmentSettings;
-    prevMemoText: string;
-    inventoryList: TcmInventoryExtenedType[];
-    locationList: string[];
-    locationCodeEdited: boolean;
-    previousLocation: string;
-    shelfLifeCalcDateType: string;
-    reasonForAdjustmentText: string;
-    adjustmentQty: number;
-    newRemainingContainerQty: number;
-    updateRemQtyFromAdjustModal: boolean = false;
+    memoEdited: boolean,
+    memoText: string,
+    poNumChanged: boolean,
+    receiverNumberList: RiRecord[],
+    gtLocationList: GtLocationResponseDTO[],
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    storageLocMRUValues: string[],
+    initContainerQtyFromModal: number,
+    prevInitialContainerQty: number,
+    inventoryMasterAttachSettings: TipAttachmentSettings,
+    prevMemoText: string,
+    inventoryList: TcmInventoryExtenedType[],
+    locationList: string[],
+    locationCodeEdited: boolean,
+    previousLocation: string,
+    shelfLifeCalcDateType: string,
+    reasonForAdjustmentText: string,
+    adjustmentQty: number,
+    newRemainingContainerQty: number,
+    updateRemQtyFromAdjustModal: boolean = false,
 	isCommentModified: boolean;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -341,7 +341,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             "supplier":     this.record.supplier
         };
         return firstValueFrom(this.inventoryService.getAdditionalPartData(params)).then(data => {
-                this.record.partBuyer = data.partBuyer;
+                this.record.partBuyer = data.partBuyer,
                 this.record.partPlanner = data.partPlanner;
                 this.record.partDesc = data.partDesc;
                 this.record.supplierName = data.supplierName;
@@ -1221,7 +1221,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
             attachmentPromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO )).then( result => {
-                    record.attachmentGrp = result;
+                    record.attachmentGrp = result,
                     this.inventoryMasterAttachSettings.attachmentGrp = record.attachmentGrp;
                 } );
         }
@@ -1493,7 +1493,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "supplier":     supplier
             };
             this.inventoryService.getSupplierName(params).subscribe(data =>{
-                this.record.supplierName = data.supplierName;
+                this.record.supplierName = data.supplierName,
             });
         }
     }
@@ -1633,7 +1633,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     getNextContainerValue() {
         super.getNextContainerVal(this.record.lotCode, this.record.partNumber).then(container => {
-            this.record.container = container;
+            this.record.container = container,
         });
     }
 

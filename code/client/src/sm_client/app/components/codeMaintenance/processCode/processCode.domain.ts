@@ -14,11 +14,11 @@ export type ProcessCodeDomainEventTypes = 'RECORD_CHANGED' | 'SAVE_DATA' |'CANCE
 })
 
 export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventTypes, any> implements DomainInterface {
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    mapSource: any[];
-    active: boolean;
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    mapSource: any[],
+    active: boolean,
     queryData: {
         processCode: string,
         processDesc: string,
@@ -55,13 +55,13 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
         specialProcess: string,
         usingChildren: boolean,
     };
-    originalGridData: (GProcessCode)[];
-    gridSettings: any;
-    gridDataResults: (GProcessCode)[];
-    currentRecordIndex: number;
-    currentSelectedRecord: GProcessCode;
-    businessUnit: string;
-    viewOnly: boolean;
+    originalGridData: (GProcessCode)[],
+    gridSettings: any,
+    gridDataResults: (GProcessCode)[],
+    currentRecordIndex: number,
+    currentSelectedRecord: GProcessCode,
+    businessUnit: string,
+    viewOnly: boolean,
     dataGrid: GridComponent;
     constructor () {
         super();

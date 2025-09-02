@@ -29,11 +29,11 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class RiClause extends BaseComponentController implements OnInit, OnDestroy{
-    riClauseService: RiClauseService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiClauseDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riClauseService: RiClauseService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiClauseDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

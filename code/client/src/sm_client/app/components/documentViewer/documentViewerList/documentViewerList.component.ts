@@ -52,23 +52,23 @@ type DmDocumentDownloadRequestDTO = {
     
   })
 export class DocumentViewerList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    documentViewerListService: DocumentViewerListService;
-    domain: DocumentViewerDomain;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
+    documentViewerListService: DocumentViewerListService,
+    domain: DocumentViewerDomain,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<DmDocumentResultDTO> = {};
-    chartWidth: string = "col-md-12";
-    pageWidth: string = "hide";
-    showChartView: string = "T";
-    treeView: boolean = true;
-    dmType: DmType;
-    dmDocumentDownloadRequestDTO: DmDocumentDownloadRequestDTO;
-    dmTreeGridList: DocumentFamilyTreeView[];
-    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
-    dmNodeView: DocumentFamilyNodeView;
-    treeViewListGridContainer: string = "treeViewListGridContainer";
-    isUnauthorizedDmViewer: boolean = false;
+    chartWidth: string = "col-md-12",
+    pageWidth: string = "hide",
+    showChartView: string = "T",
+    treeView: boolean = true,
+    dmType: DmType,
+    dmDocumentDownloadRequestDTO: DmDocumentDownloadRequestDTO,
+    dmTreeGridList: DocumentFamilyTreeView[],
+    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>,
+    dmNodeView: DocumentFamilyNodeView,
+    treeViewListGridContainer: string = "treeViewListGridContainer",
+    isUnauthorizedDmViewer: boolean = false,
     dmViewerGridConfigString: string;
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

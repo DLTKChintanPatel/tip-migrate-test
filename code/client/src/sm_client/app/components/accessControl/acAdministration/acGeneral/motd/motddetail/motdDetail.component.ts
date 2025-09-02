@@ -33,15 +33,15 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class MotdDetail extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit{
-    motdDetailService: MotdDetailService;
-    modulesToCheckModSpecificMotd: string[];
+    motdDetailService: MotdDetailService,
+    modulesToCheckModSpecificMotd: string[],
     appliesToModuleProperties: {[key: string]: { propertyName: string; enabled: boolean; }; };
     gtDataSource: { assetTypeStockRoomList: any[]; selectedAssetTypeStockRoomRel: any[]; appliesToGt: boolean; };
-    messageDialogBoxService: MessageDialogBoxService;
-    record: ExtendedGMotd;
-    recordIsReadOnly: boolean;
-    motdPopUpLoaded: boolean;
-    motdAttachmentSettings: TipAttachmentSettings;
+    messageDialogBoxService: MessageDialogBoxService,
+    record: ExtendedGMotd,
+    recordIsReadOnly: boolean,
+    motdPopUpLoaded: boolean,
+    motdAttachmentSettings: TipAttachmentSettings,
     selectionView: SelectionViewType[];
     motdPopUpComponent = new LazyLoadedChildHelper<MotdPopUp>();
     
@@ -287,7 +287,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         }
         let acGtsnList = appliesToGtStockRooms.split(',');
         acGtsnList.forEach(acGtsn => {
-            let acGtsnTemp = acGtsn as unknown as number;
+            let acGtsnTemp = acGtsn as unknown as number,
             let rowIndex = this.domain.gtAccessList.findIndex(item => item.acGtsn == acGtsnTemp);
             if (rowIndex > -1) {
                 let assetTypeStockRoomDesc = this.domain.getStockRoomDetailDescription(this.domain.gtAccessList[rowIndex]);
@@ -484,7 +484,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
             };
 
             this.motdDetailService.getMemoText( motdTextParams ).subscribe( data => {
-                    this.record.motdCommentText = data.text;
+                    this.record.motdCommentText = data.text,
                 } );
         }
     }

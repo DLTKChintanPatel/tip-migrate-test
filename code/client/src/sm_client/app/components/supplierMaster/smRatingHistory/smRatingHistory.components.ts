@@ -25,51 +25,51 @@ import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/
 })
 export class SmRatingHistoryComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     
-    currentRating: SupplierRatingDTO;
-    smListGridContainer: string;
-    smListGenericName: string;
-    smRatingHistoryGridContainer: string;
-    smRatingHistGenericName: string;
+    currentRating: SupplierRatingDTO,
+    smListGridContainer: string,
+    smListGenericName: string,
+    smRatingHistoryGridContainer: string,
+    smRatingHistGenericName: string,
     smRatingHistoryGridConfig: TipGridConfig<SupplierRatingDTO>;
     @ViewChild('smRatingHistoryGrid') smRatingHistoryGrid: GridComponent;
-    smRatingHistoryGridHelper: GridHelper;
-    poRatingPct: TipQaUiElement[] = [];
-    poRatingQty: TipQaUiElement[] = [];
-    caRating: TipQaUiElement[] = [];
-    ncRating: TipQaUiElement[] = [];
-    riQualityPieces: TipQaUiElement[] = [];
-    riDeliveryLots: TipQaUiElement[] = [];
-    riQualityLots: TipQaUiElement[] = [];
-    riDeliveryPieces: TipQaUiElement[] = [];
-    ratingQuality: TipQaUiElement[] = [];
-    ratingDelivery: TipQaUiElement[] = [];
-    ratingOverall: TipQaUiElement[] = [];
-    individualView: TipQaUiElement[] = [];
-    historyHeader: TipQaUiElement[] = [];
-    performClickOk: (warningMess?: string) => void;
-    smRatingHistoryGridData: SupplierRatingDTO[];
-    showRatingHistoryDetailView: boolean;
-    receiving: boolean;
-    updating: boolean;
-    sortableOptionsSMDrawer: TipUiSortableOptions;
-    sortableOptionsHistoryHeaderView: TipUiSortableOptions;
-    sortableOptionsIndividualView: TipUiSortableOptions;
-    sortableOptionsRatingOverallView: TipUiSortableOptions;
-    sortableOptionsRatingDeliveryView: TipUiSortableOptions;
-    sortableOptionsRatingQualityView: TipUiSortableOptions;
-    sortableOptionsRiDeliveryPiecesView: TipUiSortableOptions;
-    sortableOptionsRiDeliveryLotsView: TipUiSortableOptions;
-    sortableOptionsRiQualityPiecesView: TipUiSortableOptions;
-    sortableOptionsRiQualityLotsView: TipUiSortableOptions;
-    sortableOptionsNcRatingView: TipUiSortableOptions;
-    sortableOptionsCaRatingView: TipUiSortableOptions;
-    sortableOptionsPoQuantityView: TipUiSortableOptions;
-    sortableOptionsPoPercentageView: TipUiSortableOptions;
-    isSmRatingViewOnly: boolean;
-    gridCanEdit: boolean;
-    suppliermasterSelectedRow: SupplierListResultDTO;
-    lookUp: any;
-    userCanEdit: boolean;
+    smRatingHistoryGridHelper: GridHelper,
+    poRatingPct: TipQaUiElement[] = [],
+    poRatingQty: TipQaUiElement[] = [],
+    caRating: TipQaUiElement[] = [],
+    ncRating: TipQaUiElement[] = [],
+    riQualityPieces: TipQaUiElement[] = [],
+    riDeliveryLots: TipQaUiElement[] = [],
+    riQualityLots: TipQaUiElement[] = [],
+    riDeliveryPieces: TipQaUiElement[] = [],
+    ratingQuality: TipQaUiElement[] = [],
+    ratingDelivery: TipQaUiElement[] = [],
+    ratingOverall: TipQaUiElement[] = [],
+    individualView: TipQaUiElement[] = [],
+    historyHeader: TipQaUiElement[] = [],
+    performClickOk: (warningMess?: string) => void,
+    smRatingHistoryGridData: SupplierRatingDTO[],
+    showRatingHistoryDetailView: boolean,
+    receiving: boolean,
+    updating: boolean,
+    sortableOptionsSMDrawer: TipUiSortableOptions,
+    sortableOptionsHistoryHeaderView: TipUiSortableOptions,
+    sortableOptionsIndividualView: TipUiSortableOptions,
+    sortableOptionsRatingOverallView: TipUiSortableOptions,
+    sortableOptionsRatingDeliveryView: TipUiSortableOptions,
+    sortableOptionsRatingQualityView: TipUiSortableOptions,
+    sortableOptionsRiDeliveryPiecesView: TipUiSortableOptions,
+    sortableOptionsRiDeliveryLotsView: TipUiSortableOptions,
+    sortableOptionsRiQualityPiecesView: TipUiSortableOptions,
+    sortableOptionsRiQualityLotsView: TipUiSortableOptions,
+    sortableOptionsNcRatingView: TipUiSortableOptions,
+    sortableOptionsCaRatingView: TipUiSortableOptions,
+    sortableOptionsPoQuantityView: TipUiSortableOptions,
+    sortableOptionsPoPercentageView: TipUiSortableOptions,
+    isSmRatingViewOnly: boolean,
+    gridCanEdit: boolean,
+    suppliermasterSelectedRow: SupplierListResultDTO,
+    lookUp: any,
+    userCanEdit: boolean,
     stateName: string;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);

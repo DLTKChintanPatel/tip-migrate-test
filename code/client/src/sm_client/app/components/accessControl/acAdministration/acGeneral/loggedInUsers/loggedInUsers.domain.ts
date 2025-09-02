@@ -19,24 +19,24 @@ export type LoggedInUsersDomainEventTypes = DomainEventTypes | "LOGGED_IN_USERS_
 
 export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<LoggedInUsersList, LoggedInUsersDomainEventTypes> {
 
-    currentRecordIndex: number;
-    currentGridResults: (LoggedInUsersList) [];
-    recordEdited: boolean;
-    currentSelectedRecord: LoggedInUsersList;  
-    originalGridData: (LoggedInUsersList) [];
-    newRecord: boolean;
-    userData: queryDataType; 
-    queryData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    showAllBu: boolean;
-    customTabInfoListSettings: CustomTabInfoListSettings;
-    loggedInUsersListGridData : LoggedInUsersList[]; 
+    currentRecordIndex: number,
+    currentGridResults: (LoggedInUsersList) [],
+    recordEdited: boolean,
+    currentSelectedRecord: LoggedInUsersList,
+    originalGridData: (LoggedInUsersList) [],
+    newRecord: boolean,
+    userData: queryDataType,
+    queryData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    showAllBu: boolean,
+    customTabInfoListSettings: CustomTabInfoListSettings,
+    loggedInUsersListGridData : LoggedInUsersList[],
     accessType: string ;
     
     constructor(){

@@ -30,17 +30,17 @@ import { Column } from 'devextreme/ui/data_grid';
     ]
 })
 export class RiAuditTrail  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
-    modalParams: RiAuditTrailModalParams;
-    riIdentAuditGridContainer: string;
-    riIdentAuditGenericName: string;
-    riIdentAuditGridData: RiRecordAudit[];
-    riIdentAuditGridConfig: TipGridConfig<RiRecordAudit>;
-    riTransactAuditGridContainer: string;
-    riTransactAuditGenericName: string;
-    riTransactAuditGridConfig: TipGridConfig<RiTransactHist>;
-    riTransactAuditGridData: RiTransactHist[];
-    riIdentAuditGridHelper: GridHelper;
-    riTransactAuditGridHelper: GridHelper;
+    modalParams: RiAuditTrailModalParams,
+    riIdentAuditGridContainer: string,
+    riIdentAuditGenericName: string,
+    riIdentAuditGridData: RiRecordAudit[],
+    riIdentAuditGridConfig: TipGridConfig<RiRecordAudit>,
+    riTransactAuditGridContainer: string,
+    riTransactAuditGenericName: string,
+    riTransactAuditGridConfig: TipGridConfig<RiTransactHist>,
+    riTransactAuditGridData: RiTransactHist[],
+    riIdentAuditGridHelper: GridHelper,
+    riTransactAuditGridHelper: GridHelper,
     editReversalCommentMemoText: string;
     @ViewChild("riTransactAuditGrid") riTransactAuditGrid: GridComponent;
     @ViewChild("riIdentAuditGrid") riIdentAuditGrid: GridComponent;
@@ -224,7 +224,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
         };
 
         this.riAuditTrailService.getMemoText( params ).subscribe( data => {
-            this.editReversalCommentMemoText = data.text;
+            this.editReversalCommentMemoText = data.text,
         } );
     }
 }

@@ -16,21 +16,21 @@ export type ProgramToNotificationRelationDomainEventTypes = DomainEventTypes | '
     providedIn: 'root',
 })
 export class ProgramToNotificationRelationDomain extends EventQueueService<ProgramToNotificationRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GProgramCode, ProgramToNotificationRelationDomainEventTypes> {
-    businessUnit: string;
-    originalGridData: GProgramCode [];
-    currentGridResults: GProgramCode [];
-    currentSelectedRecord: GProgramCode;
-    currentRecordIndex: number;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    newRecord: boolean;
-    queryData: ProgramCodeListRequestDTO;
-    userData: ProgramCodeListRequestDTO;
-    dataGrid: GridComponent;
-    viewOnly: boolean;
-    recordEdited: boolean;
+    businessUnit: string,
+    originalGridData: GProgramCode [],
+    currentGridResults: GProgramCode [],
+    currentSelectedRecord: GProgramCode,
+    currentRecordIndex: number,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    newRecord: boolean,
+    queryData: ProgramCodeListRequestDTO,
+    userData: ProgramCodeListRequestDTO,
+    dataGrid: GridComponent,
+    viewOnly: boolean,
+    recordEdited: boolean,
     programToNotificationData: GtProgramToLoginResponseDTO[];
     
     constructor() {

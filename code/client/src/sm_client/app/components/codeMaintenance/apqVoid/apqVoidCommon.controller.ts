@@ -8,8 +8,8 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 export class ApqVoidCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    apqVoidService: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    apqVoidService: any,
     domain: ApqVoidDomain;
  
     constructor(name: string, apqVoidService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService, private router: Router) {

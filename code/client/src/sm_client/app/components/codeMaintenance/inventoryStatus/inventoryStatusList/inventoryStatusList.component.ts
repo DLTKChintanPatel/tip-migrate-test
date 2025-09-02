@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class InventoryStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    inventoryStatusListService: InventoryStatusListService;
-    domain: InventoryStatusDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    messageDialogBoxService: MessageDialogBoxService;
+    inventoryStatusListService: InventoryStatusListService,
+    domain: InventoryStatusDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

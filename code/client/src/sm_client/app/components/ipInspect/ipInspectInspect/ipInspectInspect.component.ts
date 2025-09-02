@@ -70,82 +70,82 @@ var inputElem = null;
         CritAssetUsageEntryComponent
     ],})
 export class IpInspectInspect extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
-    resultRemarksAttachSettings: TipAttachmentSettings;
-    instructionAttachSettings: TipAttachmentSettings;
-    faiAttachSettings: TipAttachmentSettings;
-    instructionEditAttachSettings: TipAttachmentSettings;
-    ipInspectInspectionGridContainer:string;
-    ipInspectInspectionGridGenericName:string;
-    ipFaiDetailGridContainer:string;
-    ipToolUsageGridContainer:string;
-    RIToolListingGridContainer:string;
-    RIToolUsageGridGenericName:string;
-    isReload: boolean;
-    sfeRO:boolean;
-    moduleType:string= "appliesToIpCriteria";
-    showInspectionText:boolean;
-    validatingSkillLevel:boolean;
-    validationData: any;
-    validatingSkillLevelValue:any;
-    validatingSkillLevelValueSn:any;
-    criteriaAccountabilityType:any;
-    reqToolListingData:any;
-    zoom:number;
-    inspectionImage:any;
-    transparentImage:any;
-    ipInspectInspectiongridCanEdit:boolean;
-    critRequiredTools:IpCritRequiredToolsExtended[];
-    ipToolUsageData:IpToolUsageDTO[];
-    toolNumEntry:any;
-    criteriaToolUsageData:any[];
+    resultRemarksAttachSettings: TipAttachmentSettings,
+    instructionAttachSettings: TipAttachmentSettings,
+    faiAttachSettings: TipAttachmentSettings,
+    instructionEditAttachSettings: TipAttachmentSettings,
+    ipInspectInspectionGridContainer:string,
+    ipInspectInspectionGridGenericName:string,
+    ipFaiDetailGridContainer:string,
+    ipToolUsageGridContainer:string,
+    RIToolListingGridContainer:string,
+    RIToolUsageGridGenericName:string,
+    isReload: boolean,
+    sfeRO:boolean,
+    moduleType:string= "appliesToIpCriteria",
+    showInspectionText:boolean,
+    validatingSkillLevel:boolean,
+    validationData: any,
+    validatingSkillLevelValue:any,
+    validatingSkillLevelValueSn:any,
+    criteriaAccountabilityType:any,
+    reqToolListingData:any,
+    zoom:number,
+    inspectionImage:any,
+    transparentImage:any,
+    ipInspectInspectiongridCanEdit:boolean,
+    critRequiredTools:IpCritRequiredToolsExtended[],
+    ipToolUsageData:IpToolUsageDTO[],
+    toolNumEntry:any,
+    criteriaToolUsageData:any[],
     isInAutoAcceptMode:boolean;
     //inspectionData:IPInspectionResponseDTOExtended;
-    inspectionData:any;
-    instructionsEditMemo:string;
-    customDataCalcGridContainer: string;
-    retrievalMethods:any;
-     actionList:GActionCodes[];
+    inspectionData:any,
+    instructionsEditMemo:string,
+    customDataCalcGridContainer: string,
+    retrievalMethods:any,
+     actionList:GActionCodes[],
      findingList:GFindingCodes[];
     // actionList:any;
     // findingList:any;
-    serialList: SerialDTO[];
-    isUpDownOrEnterKeyPressed:boolean;
-    isViewOnly: boolean;
-    validatedCriteria: boolean;
-    insertCriteriaObj:any;
-    updateBlankCriteria:boolean;
-    resultEditor:any;
-    ipFaiDetailGridData: IpFirstReceipt[];
-    faiTextArea: string;
-    customDataMachineFunctioning: boolean;
-    isInPollingMode: boolean;
-    currentCritCodeDeviceId:string;
-    currentCritCodeMachineDataRetrievalMethod:string;
-    machineVariableActual:string;
-    editCustomDataRow:boolean;
-    instructionsExpanded: boolean;
-    resultEditorHeight:number;
-    instructionEditorHeight: number;
-    resultRemarksExpanded:boolean;
-    autoAcceptMachineStartIndex: number;
-    currentIpNumCustomData: IpNumCustDataCalcHistDTO;
-    customDataCalcGridData: any;
-    currentCustomGrid: any;
-    critCodeDesc:string;
-    numOfCustomRows:number;
-    customDataCalcIndex: number;
-    restrictCriteriaOpForNotWaitingInsp: boolean;
-    ipInspectInspectWarningData: string[];
-    customDataCalcGridInstance: any;
-    image:any;
-    tmpSelectedCriteria: InspectionCriteriaDTO;
-    ipInspectInspectionGridDataCopy: InspectionSaveCritDTO[];
-    ipOperationToCommRelGridDataSource: TipGridDataSource<InspectionCriteriaDTO>;
-    ipInspectInspectionGridHelper: GridHelper;
-    ipInspectInspectionGridConfig: TipGridConfig<InspectionCriteriaDTO>;
-    customDataCalcGridConfig:TipGridConfig<any>;
-    ipFaiDetailGridConfig: TipGridConfig<IpFirstReceipt>;
-    isCriteriaChangesValidated: boolean;
+    serialList: SerialDTO[],
+    isUpDownOrEnterKeyPressed:boolean,
+    isViewOnly: boolean,
+    validatedCriteria: boolean,
+    insertCriteriaObj:any,
+    updateBlankCriteria:boolean,
+    resultEditor:any,
+    ipFaiDetailGridData: IpFirstReceipt[],
+    faiTextArea: string,
+    customDataMachineFunctioning: boolean,
+    isInPollingMode: boolean,
+    currentCritCodeDeviceId:string,
+    currentCritCodeMachineDataRetrievalMethod:string,
+    machineVariableActual:string,
+    editCustomDataRow:boolean,
+    instructionsExpanded: boolean,
+    resultEditorHeight:number,
+    instructionEditorHeight: number,
+    resultRemarksExpanded:boolean,
+    autoAcceptMachineStartIndex: number,
+    currentIpNumCustomData: IpNumCustDataCalcHistDTO,
+    customDataCalcGridData: any,
+    currentCustomGrid: any,
+    critCodeDesc:string,
+    numOfCustomRows:number,
+    customDataCalcIndex: number,
+    restrictCriteriaOpForNotWaitingInsp: boolean,
+    ipInspectInspectWarningData: string[],
+    customDataCalcGridInstance: any,
+    image:any,
+    tmpSelectedCriteria: InspectionCriteriaDTO,
+    ipInspectInspectionGridDataCopy: InspectionSaveCritDTO[],
+    ipOperationToCommRelGridDataSource: TipGridDataSource<InspectionCriteriaDTO>,
+    ipInspectInspectionGridHelper: GridHelper,
+    ipInspectInspectionGridConfig: TipGridConfig<InspectionCriteriaDTO>,
+    customDataCalcGridConfig:TipGridConfig<any>,
+    ipFaiDetailGridConfig: TipGridConfig<IpFirstReceipt>,
+    isCriteriaChangesValidated: boolean,
     gridConfigInitialized: boolean = false;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -249,13 +249,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
         this.subscribeToEventQueueService(this.domain, "IP_RECORD_SAVE", (event) => {
             let rows = [];
-            for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
+            for (var i = 0, i < this.domain.ipInspectInspectionGridData.length; i++) {
                 if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk 
                     || this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
                     rows.push(this.domain.ipInspectInspectionGridData[i]);
                 }
                 if (this.isInAutoAcceptMode) {
-                    for (var j = 0 ; j < this.domain.ipInspectInspectionGridData.length ; j++) {
+                    for (var j = 0 , j < this.domain.ipInspectInspectionGridData.length ; j++) {
                         if (this.domain.ipInspectInspectionGridData[j].machineDataChanged) {
                             if (!rows.includes(this.domain.ipInspectInspectionGridData[j])) {
                                 rows.push(this.domain.ipInspectInspectionGridData[j]);
@@ -425,7 +425,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
                         let rows = [];
-                        for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
+                        for (var i = 0, i < this.domain.ipInspectInspectionGridData.length; i++) {
                             if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk || 
                                 this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
                                 rows.push(this.domain.ipInspectInspectionGridData[i]);
@@ -503,7 +503,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     getData () {
         if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             this.getInspectionData().then( data => {
-                this.inspectionData = this.domain.inspectDetails;
+                this.inspectionData = this.domain.inspectDetails,
                 this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
                 this.critRequiredTools = lodash.cloneDeep(this.domain.inspectDetails.critRequiredTools);
                 this.activate();
@@ -623,7 +623,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             } else {
                                 e.row.data[e.dataField] = this.convertToProperDecimalValue(args.event.target.value, 4);
                                 this.dataModified(e.row.data);
-                                for (let c = 0; c < this.domain.ipInspectInspectionGridData.length; c++) {
+                                for (let c = 0, c < this.domain.ipInspectInspectionGridData.length; c++) {
                                     if (this.domain.ipInspectInspectionGridData[c].pk == e.row.data.pk) {
                                         this.criteriaStatusUpdate(this.domain.ipInspectInspectionGridData[c]);
                                         this.attributeUpdate(this.domain.ipInspectInspectionGridData[c]);
@@ -635,7 +635,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     };
                 } else if (e.dataField === 'actionCode') {
                     let selectedFinding = this.findingList.filter( item => {
-                        return item.findingCode === this.domain.selectedCriteria.findingCode;
+                        return item.findingCode === this.domain.selectedCriteria.findingCode,
                     });
                     e.editorOptions.dataSource = {
                         "store":  this.actionList,
@@ -734,7 +734,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             e.row.data.operationStatus = args.value;
                             this.dataModified(e.row.data);
                             this.setHasChanged();
-                            for ( let i = 0; i < this.domain.ipInspectInspectionGridData.length; i++ ) {
+                            for ( let i = 0, i < this.domain.ipInspectInspectionGridData.length; i++ ) {
                                 if ( this.domain.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
                                     this.domain.ipInspectInspectionGridData[i].operationStatus = args.value;
                                 }
@@ -744,7 +744,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             e.row.data.defectCode = args.value;
                             this.dataModified(e.row.data);
                             this.setHasChanged();
-                            for ( let i = 0; i < this.domain.ipInspectInspectionGridData.length; i++ ) {
+                            for ( let i = 0, i < this.domain.ipInspectInspectionGridData.length; i++ ) {
                                 if ( this.domain.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
                                     this.domain.ipInspectInspectionGridData[i].defectCode = args.value;
                                 }
@@ -754,7 +754,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             if (e.component.hasEditData()) {
                                 e.component.saveEditData();
                             }
-                            for (let c = 0; c < this.domain.ipInspectInspectionGridData.length; c++) {
+                            for (let c = 0, c < this.domain.ipInspectInspectionGridData.length; c++) {
                                 if (this.domain.ipInspectInspectionGridData[c].ipNumResultPk == e.row.data.ipNumResultPk) {
                                     this.domain.selectedCriteria = lodash.cloneDeep(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
                                     e.component.selectRowsByIndexes([c]);
@@ -763,7 +763,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                 }
                             }
                             e.row.data.faiComplete = args.value ? 'T' : 'F';
-                            for ( let i = 0; i < this.domain.ipInspectInspectionGridData.length; i++ ) {
+                            for ( let i = 0, i < this.domain.ipInspectInspectionGridData.length; i++ ) {
                                 if ( this.domain.ipInspectInspectionGridData[i].ipNumResultPk == e.row.data.ipNumResultPk ) {
                                     this.domain.ipInspectInspectionGridData[i].defectCode = args.value;
                                 }
@@ -825,7 +825,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 if (this.userData.consolidatedSecurityGroup.allowIpUseCriteriaStatus == 'T') {
                     let statusCode = e.data.operationStatus;
                     let opStatus = this.inspectionData.gOperationStatusList.find( item => {
-                        return item.statusCode == statusCode;
+                        return item.statusCode == statusCode,
                     });
                     if ( opStatus && opStatus.suppressCriteriaMeasureIp == 'T') {
                         overrideNoEdit = true;
@@ -896,7 +896,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     countResultRows(pk: number) {
         let count = 0;
         let self = this;
-        for (let i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
+        for (let i = 0, i < this.domain.ipInspectInspectionGridData.length; i++) {
             if (this.domain.ipInspectInspectionGridData[i].pk == pk) {
                 count++;
             }
@@ -939,14 +939,14 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     && !this.isCriteriaChangesValidated
                 ) {
                     let rows: InspectionSaveCritDTO[] = [];
-                    for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
+                    for (var i = 0, i < this.domain.ipInspectInspectionGridData.length; i++) {
                         if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk 
                             ||  this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
                             rows.push(this.domain.ipInspectInspectionGridData[i]);
                         }
                     }
                     this.validateCriteria(rows).then(data => {
-                        this.isCriteriaChangesValidated = true;
+                        this.isCriteriaChangesValidated = true,
                         this.saveMultiRow(rows, null).then(() => {
                             let currentRow = this.domain.ipInspectInspectionGridData.indexOf(selectedRowsData[0]);
                             this.domain.selectedCriteria = this.domain.ipInspectInspectionGridData[currentRow];
@@ -979,7 +979,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     });
                 } else {
                     this.validateSingleRow(this.domain.selectedCriteria).then(data => {
-                        this.isCriteriaChangesValidated = true;
+                        this.isCriteriaChangesValidated = true,
                         let currentRow = this.domain.ipInspectInspectionGridData.indexOf(selectedRowsData[0]);
                         this.domain.selectedCriteria = this.domain.ipInspectInspectionGridData[currentRow];
                         this.domain.selectedRowIndex = currentRow;
@@ -1024,7 +1024,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     checkPieceSerialCombo(serialNumber, piece, critCode, critType) {
         let result = true;
         if (this.inspectionData.ipRec.isSerialized === "T") {
-            for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
+            for (var i = 0, i < this.domain.ipInspectInspectionGridData.length; i++) {
                 if (this.domain.ipInspectInspectionGridData[i].piece == piece && this.domain.ipInspectInspectionGridData[i].piece != null
                     && this.domain.ipInspectInspectionGridData[i].piece != "" && this.domain.ipInspectInspectionGridData[i].critCode == critCode
                     && this.domain.ipInspectInspectionGridData[i].serialNumber == serialNumber && this.domain.ipInspectInspectionGridData[i].serialNumber != ""
@@ -1066,7 +1066,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.dataGrid?.getGridInstance().selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (e.whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if (this.validationData.hasBeenOverridden) {
-                for (let i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
+                for (let i = 0, i < this.domain.ipInspectInspectionGridData.length; i++) {
                     if (this.domain.ipInspectInspectionGridData[i].pk == this.validationData.pk) {
                         this.domain.ipInspectInspectionGridData[i].hasBeenOverridden = true;
                         this.domain.ipInspectInspectionGridData[i].overrideComments = e.overrideComments;
@@ -1242,7 +1242,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             if ( this.ipType.frcDefectCodeFailCrit == "M" || this.ipType.frcDefectCodeFailCrit == "P" ) {
                 this.ipInspectInspectWarningData = [];
 
-                for ( var i = 0; i < rows.length; i++) {
+                for ( var i = 0, i < rows.length; i++) {
                     if ( rows[i].operationStatus == 'FAIL' && rows[i].defectCode == null ) {
                         this.ipInspectInspectWarningData.push(rows[i].critCode);
                     }
@@ -1275,8 +1275,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.ipInspectInspectWarningData = [];
             if ( this.inspectionData.ipRec.isSerialized == 'T' ) {
                 if ( this.domain.ipInspectInspectionGridData.length > 2 ) {
-                    for ( let i = 0; i <= this.domain.ipInspectInspectionGridData.length - 1; i++ ) {
-                        for ( let a = 1; a <= this.domain.ipInspectInspectionGridData.length - 1; a++ ) {
+                    for ( let i = 0, i <= this.domain.ipInspectInspectionGridData.length - 1; i++ ) {
+                        for ( let a = 1, a <= this.domain.ipInspectInspectionGridData.length - 1; a++ ) {
                             if ( this.domain.ipInspectInspectionGridData[i].pk == this.domain.ipInspectInspectionGridData[a].pk && i != a) {
                                 if ( this.domain.ipInspectInspectionGridData[i].serialNumber && this.domain.ipInspectInspectionGridData[a].serialNumber && this.domain.ipInspectInspectionGridData[i].serialNumber == this.domain.ipInspectInspectionGridData[a].serialNumber && this.domain.ipInspectInspectionGridData[i].piece != this.domain.ipInspectInspectionGridData[a].piece ) {
                                     this.ipInspectInspectWarningData.push( this.domain.ipInspectInspectionGridData[i].serialNumber );
@@ -1499,7 +1499,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     }
                     this.critRequiredTools = lodash.cloneDeep(this.domain.inspectDetails.critRequiredTools);
                     data.ipCrit.forEach( row =>{
-                        row.passQty = 0;
+                        row.passQty = 0,
                         row.failQty = 0;
                         this.domain.ipInspectInspectionGridData.splice( this.domain.selectedRowIndex++, 0, row );
                     } );
@@ -1655,7 +1655,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             return ( c.pk === rowData.pk ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
-            e.resultAttachmentGrp = rowData.resultAttachmentGrp;
+            e.resultAttachmentGrp = rowData.resultAttachmentGrp,
         } );
     }
 
@@ -1770,7 +1770,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
         var rowList = [];
         var remainingRows = this.inspectionData.ipRec.lotQty - critList.length;
-        for ( var i = 0; i < remainingRows; i++ ) {
+        for ( var i = 0, i < remainingRows; i++ ) {
             newRow= lodash.merge( {}, this.domain.ipInspectInspectionGridData[rowIndex] );
             this.appendMeasurement( newRow );
             newRow.isNewMeasurement = true;
@@ -1954,7 +1954,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
             let findingPopulatedWithoutAction = false;
 
-            for ( let i = 0;i < rowData.length; i++ ) {
+            for ( let i = 0,i < rowData.length; i++ ) {
                 if (rowData[i].findingCode && rowData[i].findingCode !== "" && !rowData[i].actionCode) {
                     findingPopulatedWithoutAction = true;
                     break;
@@ -2008,7 +2008,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
                         if (gridAdd) {
                             if ( lodash.isArray( result.ipCrit ) ) {
-                                for (let i = 0; i < result.ipCrit.length; i++) {
+                                for (let i = 0, i < result.ipCrit.length; i++) {
                                     this.domain.ipInspectInspectionGridData.push(result.ipCrit[i]);
                                     lodash.merge( rowData, result.ipCrit[i] );
                                 }
@@ -2016,12 +2016,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         }
                         if (rowData) {
                             if (lodash.isArray(result.ipCrit)) {
-                                for (let i = 0; i < rowData.length; i++) {
+                                for (let i = 0, i < rowData.length; i++) {
                                     lodash.merge(rowData[i], result.ipCrit[i]);
                                     lodash.merge(rowData[i], saveChecks); //Reset criteria save state.
                                 }
-                                for (let i = 0; i < result.ipCrit.length; i++) {
-                                    for (let j = 0; j < this.inspectionData.specificCriteriaDTOList.length; j++) {
+                                for (let i = 0, i < result.ipCrit.length; i++) {
+                                    for (let j = 0, j < this.inspectionData.specificCriteriaDTOList.length; j++) {
                                         if (result.ipCrit[i].numResultSn) {
                                             if (this.inspectionData.specificCriteriaDTOList[j].numResultSn == result.ipCrit[i].numResultSn &&
                                                 this.inspectionData.specificCriteriaDTOList[j].businessUnit == result.ipCrit[i].businessUnit) {
@@ -2086,7 +2086,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     recalculateRowOrder () {
-        for ( let i = 0; i < this.domain.ipInspectInspectionGridData.length; i++ ) {
+        for ( let i = 0, i < this.domain.ipInspectInspectionGridData.length; i++ ) {
             this.domain.ipInspectInspectionGridData[i].rowOrder = i + 1;
         }
     }
@@ -2130,14 +2130,14 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             return ( c.pk === rowData.pk ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
-            e.result = rowData.result;
+            e.result = rowData.result,
         } );
     }
 
     resetSaveChecks () {
         this.domain.ipInspectInspectionGridData = this.inspectionData.specificCriteriaDTOList;
         this.ipInspectInspectionGridDataCopy = lodash.cloneDeep(this.domain.ipInspectInspectionGridData);
-        for ( var i = 0;i < this.domain.ipInspectInspectionGridData.length;i++ ) {
+        for ( var i = 0,i < this.domain.ipInspectInspectionGridData.length;i++ ) {
             var saveChecks = {
                 "isNewCriteriaRow":             false,
                 "isNewMeasurement":             false,
@@ -2219,7 +2219,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     isSerialPiecePairMember(array, pair) {
-        for (let i = 0; i < array.length; i++) {
+        for (let i = 0, i < array.length; i++) {
             if (array[i].serialNumber == pair.serialNumber && array[i].piece == pair.piece) {
                 return true;
             }
@@ -2228,7 +2228,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     removeSerialPiecePairFromArray(array, pair) {
-        for (let i = 0; i < array.length; i++) {
+        for (let i = 0, i < array.length; i++) {
             if (array[i].serialNumber == pair.serialNumber && array[i].piece == pair.piece) {
                 array.splice(i, 1);
                 break;
@@ -2260,7 +2260,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                             if (this.userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus == 'T') {
                                 let statusCode = e.row.data.operationStatus;
                                 let opStatus = this.inspectionData.gOperationStatusList.find(item => {
-                                    return item.statusCode == statusCode;
+                                    return item.statusCode == statusCode,
                                 });
                                 if (opStatus && opStatus.suppressCriteriaMeasureRi == 'T') {
                                     overrideNoEdit = true;
@@ -2295,7 +2295,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         } else if (data.measurementType == "V") {
             //Variable Actual
             let dupRows = [];
-            for (let i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
+            for (let i = 0, i < this.domain.ipInspectInspectionGridData.length; i++) {
                 if (this.domain.ipInspectInspectionGridData[i].pk == data.pk) {
                     dupRows.push(this.domain.ipInspectInspectionGridData[i]);
                 }
@@ -2310,7 +2310,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     } else if (data.measure != null || (data.validateAlphanumVal == 'T' && data.dataCollection)) {
                         data.isMeasurementFailed = true;
                     }
-                    for (let j = 0; j < dupRows.length; j++) {
+                    for (let j = 0, j < dupRows.length; j++) {
                         if ((dupRows[j].measure != null || dupRows[j].dataCollection || dupRows[j].dateCapture) && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].toleranceType, dupRows[j].validateAlphanumVal, dupRows[j].alphaNumericTarget, dupRows[j].dataCollection, dupRows[j].dateCapture)) {
                             multiComplete++;
                         } else if (dupRows[j].measure != null || (dupRows[j].validateAlphanumVal == 'T' && dupRows[j].dataCollection)) {
@@ -2322,7 +2322,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 } else { //multiple rows per piece
                     let passes = [];
                     let failures = [];
-                    for (let j = 0; j < dupRows.length; j++) {
+                    for (let j = 0, j < dupRows.length; j++) {
                         let pair = {
                             "serialNumber": dupRows[j].serialNumber,
                             "piece":        dupRows[j].piece
@@ -2365,7 +2365,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         } else if (data.measurementType == "A") {
             //Pass/Fail
             let dupRows = [];
-            for (let i = 0; i < this.domain.ipInspectInspectionGridData.length;i++) {
+            for (let i = 0, i < this.domain.ipInspectInspectionGridData.length;i++) {
                 if (this.domain.ipInspectInspectionGridData[i].pk == data.pk) {
                     dupRows.push(this.domain.ipInspectInspectionGridData[i]);
                 }
@@ -2375,7 +2375,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 if (dupRows.length == data.sampleSize) {
                     let multiComplete = 0;
                     let multiFailed = 0;
-                    for (let j = 0; j < dupRows.length; j++) {
+                    for (let j = 0, j < dupRows.length; j++) {
                         if (dupRows[j].attribute == "PASS") {
                             multiComplete++;
                         } else if (dupRows[j].attribute == "FAIL") {
@@ -2387,7 +2387,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 } else { //multiple rows per piece
                     let passes = [];
                     let failures = [];
-                    for (let j = 0; j < dupRows.length; j++) {
+                    for (let j = 0, j < dupRows.length; j++) {
                         let pair = {
                             "serialNumber": dupRows[j].serialNumber,
                             "piece":        dupRows[j].piece
@@ -2426,7 +2426,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }
         }
         let differ = false;
-        for (let c = 0; c < this.domain.ipInspectInspectionGridData.length; c++) {
+        for (let c = 0, c < this.domain.ipInspectInspectionGridData.length; c++) {
             if (this.domain.ipInspectInspectionGridData[c].pk == data.pk) {
                 if (this.domain.ipInspectInspectionGridData[c].passQty != data.passQty) {
                     differ = true;
@@ -2438,7 +2438,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.domain.ipInspectInspectionGridData[c].failQty = data.failQty;
             }
         }
-        for (let c = 0; c < this.domain.ipInspectInspectionGridData.length; c++) {
+        for (let c = 0, c < this.domain.ipInspectInspectionGridData.length; c++) {
             if (this.domain.ipInspectInspectionGridData[c].pk == data.pk) {
                 this.criteriaStatusUpdate(this.domain.ipInspectInspectionGridData[c]);
                 this.attributeUpdate(this.domain.ipInspectInspectionGridData[c]);
@@ -2454,7 +2454,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     //     //Variable Actual
     //     if (data.measurementType == "V") {
     //         let dupRows = [];
-    //         for (let i = 0; i < this.domain.ipInspectInspectionGridData.length;i++) {
+    //         for (let i = 0, i < this.domain.ipInspectInspectionGridData.length;i++) {
     //             if (this.domain.ipInspectInspectionGridData[i].critCode == data.critCode) {
     //                 dupRows.push(this.domain.ipInspectInspectionGridData[i]);
     //             }
@@ -2464,7 +2464,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     //             if (dupRows.length == data.sampleSize) {
     //                 let multiComplete = 0;
     //                 let multiFailed = 0;
-    //                 for (let i = 0;i < dupRows.length;i++) {
+    //                 for (let i = 0,i < dupRows.length;i++) {
     //                     if (dupRows[i].measure != null && this.isMeasurementPass(dupRows[i].measure, dupRows[i].specMin, dupRows[i].specMax, dupRows[i].toleranceType) ) {
     //                         multiComplete++;
     //                         data.isMesurementFailed = false;
@@ -2480,7 +2480,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     //             //multiple rows per piece
     //             else {
     //                 let totalDone = 0;
-    //                 for (let i = 0;i < dupRows.length;i++) {
+    //                 for (let i = 0,i < dupRows.length;i++) {
     //                     if (dupRows[i].serialNumber == data.serialNumber && dupRows[i].piece == data.piece && dupRows[i].measure != null) {
     //                         totalDone++;
     //                     }
@@ -2515,7 +2515,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     //     //Pass/Fail
     //     if (data.measurementType == "A") {
     //         let dupRows = [];
-    //         for (let i = 0; i < this.domain.ipInspectInspectionGridData.length;i++) {
+    //         for (let i = 0, i < this.domain.ipInspectInspectionGridData.length;i++) {
     //             if (this.domain.ipInspectInspectionGridData[i].critCode == data.critCode) {
     //                 dupRows.push(this.domain.ipInspectInspectionGridData[i]);
     //             }
@@ -2525,7 +2525,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     //             if (dupRows.length == data.sampleSize) {
     //                 let multiComplete = 0;
     //                 let multiFailed = 0;
-    //                 for (let i = 0;i < dupRows.length;i++) {
+    //                 for (let i = 0,i < dupRows.length;i++) {
     //                     if (dupRows[i].attribute == "PASS") {
     //                         multiComplete++;
     //                     } else if (dupRows[i].attribute == "FAIL") {
@@ -2538,7 +2538,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     //             //multiple rows per piece
     //             else {
     //                 let totalDone = 0;
-    //                 for (let i = 0;i < dupRows.length;i++) {
+    //                 for (let i = 0,i < dupRows.length;i++) {
     //                     if (dupRows[i].serialNumber == data.serialNumber && dupRows[i].piece == data.piece && dupRows[i].attribute != null) {
     //                         totalDone++;
     //                     }
@@ -2567,7 +2567,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     //         }
     //     }
 
-    //     for ( let c = 0; c < this.domain.ipInspectInspectionGridData.length; c++ ) {
+    //     for ( let c = 0, c < this.domain.ipInspectInspectionGridData.length; c++ ) {
     //         if ( this.domain.ipInspectInspectionGridData[c].critCode == data.critCode ) {
     //             this.domain.ipInspectInspectionGridData[c].passQty = data.passQty;
     //             this.domain.ipInspectInspectionGridData[c].failQty = data.failQty;
@@ -2866,7 +2866,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     showWarnForToleranceOutOfRange() {
         let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
 
-        for (let index = 0; index < this.customDataCalcGridData.length ; index++) {
+        for (let index = 0, index < this.customDataCalcGridData.length ; index++) {
             let row = this.customDataCalcGridData[index];
             if (row.measure && row.toleranceMin && row.toleranceMax) {
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
@@ -2924,7 +2924,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         return 0;
                     });
                 }
-                for (;i < gridData.length;i++) {
+                for (,i < gridData.length;i++) {
                     if (gridData[i].finalChekbox == "T") {
                         gridData[i].toleranceMin = rows[0].specMin;
                         gridData[i].toleranceMax = rows[0].specMax;
@@ -2984,7 +2984,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         return 0;
                     });
                 }
-                for (;i < gridData.length;i++) {
+                for (,i < gridData.length;i++) {
                     if (gridData[i].finalChekbox == "T") {
                         gridData[i].measure = rows[0].measure;
                         gridData[i].toleranceMin = rows[0].specMin;
@@ -3011,7 +3011,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
             let finalRow: any = {};
             var i = 0;
-            for (;i < this.customDataCalcGridData.length ; i++) {
+            for (,i < this.customDataCalcGridData.length ; i++) {
                 if (this.customDataCalcGridData[i].finalChekbox == "T") {
                     finalRow = this.customDataCalcGridData[i];
                 }
@@ -3467,7 +3467,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             "RStatus":      "A",
         };
         return this.ipInspectInspectService.listActionCodes(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -3485,7 +3485,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             "RStatus":      "A"
         };
         return this.ipInspectInspectService.listFindingCodes(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -3552,7 +3552,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         for (let savedRow of this.domain.ipInspectInspectionGridData) {
             let prevRow = this.ipInspectInspectionGridDataCopy?.find(row => row.ipNumResultPk == savedRow.ipNumResultPk);
             let tmpDmWhereUsedDTO = {
-                moduleType:     this.resultsCommentsAttachment.settings.moduleType;
+                moduleType:     this.resultsCommentsAttachment.settings.moduleType,
                 businessUnit:   this.resultsCommentsAttachment.settings.businessUnit,
                 partAssetNum:   this.domain.ipSelectRow.partNumber,
                 critTaskSerial: savedRow.critCode,
@@ -3584,7 +3584,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     validateSerialNumberforMeasurement(rows: InspectionSaveCritDTO[]) {
         let canContinue = true;
         if ( this.inspectionData.ipRec.isSerialized == 'T' && this.ipType.requireSerialMeasurements == 'T' ) {
-            for(let i=0; i < rows.length; i++) {
+            for(let i=0, i < rows.length; i++) {
                 if(rows[i].measure && isNullOrEmptyZeroAsNotNull(rows[i].serialNumber)) {
                     canContinue = false;
                     break;

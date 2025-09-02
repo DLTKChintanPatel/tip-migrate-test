@@ -51,36 +51,36 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     selector: 'ip-inspect-list'
 })
 export class IpInspectListComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    ipListService: ipInspectListService;
-    messageDialogBoxService: MessageDialogBoxService;
-    stateInfoService: StateInfoService;
-    partHoldChecks: any[];
-    ipInspectListgridCanEdit: boolean;
-    partOnHold: boolean;
-    selectedPartNumber: any;
-    selectedDescription: any;
-    userHasSkillLevel: boolean;
-    selectedPartOnHold: boolean;
-    results: any;
-    disabledMessage: any;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    passedQuery: any;
-    autoLoad: boolean;
+    angularDataService: AngularDataService,
+    ipListService: ipInspectListService,
+    messageDialogBoxService: MessageDialogBoxService,
+    stateInfoService: StateInfoService,
+    partHoldChecks: any[],
+    ipInspectListgridCanEdit: boolean,
+    partOnHold: boolean,
+    selectedPartNumber: any,
+    selectedDescription: any,
+    userHasSkillLevel: boolean,
+    selectedPartOnHold: boolean,
+    results: any,
+    disabledMessage: any,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
+    passedQuery: any,
+    autoLoad: boolean,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    sfedomain: any;
-    gridContainer: string;
-    ipListGenericName: string;
-    ipInspectListGridConfig: TipGridConfig<any>;
-    goingToStateWithoutSaving: any;
-    goingToStateParam: any;
-    standardAuditObjectiveAttachSettings: any;
+    queryArg: QueryBuilderConfig,
+    sfedomain: any,
+    gridContainer: string,
+    ipListGenericName: string,
+    ipInspectListGridConfig: TipGridConfig<any>,
+    goingToStateWithoutSaving: any,
+    goingToStateParam: any,
+    standardAuditObjectiveAttachSettings: any,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
-    ipListGridCustomStore: CustomStore;
+    pivotGridHelper: TipPivotGridHelper,
+    pivotDataSource: PivotGridDataSource,
+    ipListGridCustomStore: CustomStore,
     isGridContentReadyExecuted: boolean = false;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFormInit(element: ItemMasterControlFindFormComponent) {
@@ -222,7 +222,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             this.domain.itemMasterControlForm.loadComponent().then(element=>{
                 element.getItemMasterHold(this.domain.woInfo.partNumber, this.partHoldChecks, false ).then( result =>{
                     if ( result && result.length > 0 ) {
-                        for ( let i = 0; i < result.length; i++ ) {
+                        for ( let i = 0, i < result.length; i++ ) {
                             if ( result[i] == this.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION ) {
                                 this.domain.preventIPInspectionCreation = true;
                                 this.domain.sfeOperation = this.sfedomain.currentOperationInfo;
@@ -281,7 +281,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     doLogout = false;
                     this.domain.tipSfeClockComponent.loadComponent().then(element => {
                         element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
-                            this.domain.alreadyWarnedForClockOn = true;
+                            this.domain.alreadyWarnedForClockOn = true,
                             if (result.lessSerialValidationFailed) {
                                 return;
                             }
@@ -420,7 +420,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 
     resetCurrentSelectedRecordAndIndex() {
         let index = this.domain.currentIpGridResults.findIndex( item => {
-            return item.ipsn == this.domain.ipSelectRow.ipsn;});
+            return item.ipsn == this.domain.ipSelectRow.ipsn,});
         if (!this.domain.ipSelectRow || index< 0) {
             this.domain.ipSelectRow = null;
             this.domain.currentIpRecordIndex = 0;
@@ -523,7 +523,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         if (!isNullOrUndefined(inspectionRecord)) {
             this.domain.ipSelectRow = inspectionRecord;
             this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex( item => {
-                return item.ipsn == this.domain.ipSelectRow.ipsn;
+                return item.ipsn == this.domain.ipSelectRow.ipsn,
             });
             if(!isNullOrUndefined(navigateToPage) && navigateToPage){
                 this.navigateToTab();

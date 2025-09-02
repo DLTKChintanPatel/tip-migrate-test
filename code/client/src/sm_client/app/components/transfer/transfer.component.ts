@@ -40,38 +40,38 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
     ]
 })
 export class TransferComponent extends BaseComponentController implements OnInit, OnDestroy {
-	ncApprovalsDataCount: NcAppr[];
-	chApprovalsDataCount: ChAppr[];
-	caApprovalsDataCount: CaAppr[];
-	curruntRevision: string;
-	skillOverrideModuleType: any;
-	skillLevelResultsAttachSettings: TipAttachmentSettings;
-	allAttachmentBars: TipAttachmentBarComponent[];
-	errorMessageShow: boolean;
-	overrideComments: string;
-	supervisorAuthenticateSuccess: boolean;
-	overConsumptionAuthorizationFromTransactionModal: boolean;
-	expirationWarningFromMaterialAllocationLoad: boolean;
-	overConsumptionWarningDetail: any;
-	currentUserType: string;
-	forcePasswordChange: any;
-	markAsApprovalMsg: string;
-	error: string;
-	loginId: string;
-	password: string;
-	successMessage: string;
-	newpassword: string;
-	confirmpassword: string;
-	drawRedBorder: boolean;
-	loginIdData: any;
-	authenticateWarningMessage: string;
-	ncRecord: Nonconform;
-	doProcessToNextStatus: boolean;
-	chRecord: ChIdentification;
-	nextStatusAssignee: string;
-	frcPasswordChange: boolean;
-    stateParams: any;
-    shouldPreventGeneralWarnOk: boolean = false;
+	ncApprovalsDataCount: NcAppr[],
+	chApprovalsDataCount: ChAppr[],
+	caApprovalsDataCount: CaAppr[],
+	curruntRevision: string,
+	skillOverrideModuleType: any,
+	skillLevelResultsAttachSettings: TipAttachmentSettings,
+	allAttachmentBars: TipAttachmentBarComponent[],
+	errorMessageShow: boolean,
+	overrideComments: string,
+	supervisorAuthenticateSuccess: boolean,
+	overConsumptionAuthorizationFromTransactionModal: boolean,
+	expirationWarningFromMaterialAllocationLoad: boolean,
+	overConsumptionWarningDetail: any,
+	currentUserType: string,
+	forcePasswordChange: any,
+	markAsApprovalMsg: string,
+	error: string,
+	loginId: string,
+	password: string,
+	successMessage: string,
+	newpassword: string,
+	confirmpassword: string,
+	drawRedBorder: boolean,
+	loginIdData: any,
+	authenticateWarningMessage: string,
+	ncRecord: Nonconform,
+	doProcessToNextStatus: boolean,
+	chRecord: ChIdentification,
+	nextStatusAssignee: string,
+	frcPasswordChange: boolean,
+    stateParams: any,
+    shouldPreventGeneralWarnOk: boolean = false,
     licenseWarningMessage: String;
 
 	@ViewChild("skillLevelResultsAttachment") skillLevelResultsAttachment: TipAttachmentBarComponent;
@@ -123,7 +123,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 			let loginIdObj = { "loginId": loginId, "authenticated": !!this.angularDataService.getUser() };
 			this.angularDataService.getLanguagePreferanceFromDB(loginIdObj);
 				.pipe(map(response => response.body)).subscribe(result => {
-					let tempLData = null;
+					let tempLData = null,
 					let availablelanguages = result.langList;
 					let selectedLanguage = null;
 					for (var i = 0; i < result.langList.length; i++) {
@@ -141,7 +141,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 					tempLData = { "workorder": [], "language": selectedLanguage };
 					this.angularDataService.getLanguage(langObj);
 						.pipe(map(response => response.body)).subscribe(resultLang => {
-							this.language = resultLang;
+							this.language = resultLang,
 							this.angularDataService.setLanguage(this.language); //alert("usersvc",this.language);
 							if (this.angularDataService.getUser()) {
 								this.angularDataService.getUser().getUserData().hasLangObj = true;
@@ -241,7 +241,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             "ssoUser":                 true
                         };
                         this.angularDataService.changeOtherPassword(modifyPassword).subscribe(result => {
-                            let message = result.message;
+                            let message = result.message,
                             console.log(message);
                             // Users are getting into a loop of Password change successful or failed every login
                             window.localStorage.removeItem('moduleName');
@@ -715,7 +715,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             params.asmntOrder = localStorage.getItem('asmntOrder');
         }
         this.angularDataService.createOrUpdateNcApproval(params).pipe(map(response => response.body)).subscribe( data => {
-                let message = data.message;
+                let message = data.message,
                 if (message ) {
                     if ( message.indexOf( "exception" ) >= 0 ) {
                         this.warningMessage = message;
@@ -756,13 +756,13 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         this.getCurruntRevision( this.ncApprovalsDataCount );
                         //  this.changeSelection(this.ncApprovalsDataCount);
 
-                        for ( let i = 0; i < this.ncApprovalsDataCount.length; i++ ) {
+                        for ( let i = 0, i < this.ncApprovalsDataCount.length; i++ ) {
                             if (this.ncApprovalsDataCount[i].revision == localStorage.getItem('revision')) {
                                 approvedList.push( this.ncApprovalsDataCount[i].datetimeAppr );
                             }
                         }
                         let count = 0;
-                        for ( let j = 0; j < approvedList.length; j++ ) {
+                        for ( let j = 0, j < approvedList.length; j++ ) {
                             if ( approvedList[j] == null ) {
                                 count = count + 1;
                             }
@@ -979,14 +979,14 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         this.caApprovalsDataCount = data.approvalsResponseDTO;
                         this.getCurruntRevision( this.caApprovalsDataCount );
                         console.log('size this.caApprovalsDataCount: ', this.caApprovalsDataCount);
-                        for ( let i = 0; i < this.caApprovalsDataCount.length; i++ ) {
+                        for ( let i = 0, i < this.caApprovalsDataCount.length; i++ ) {
                             if (this.caApprovalsDataCount[i].revision == localStorage.getItem('revision') ) {
                                 approvedList.push( this.caApprovalsDataCount[i].datetimeAppr );
                             }
                         }
                         let count = 0;
                         console.log('size approvedList: ', approvedList);
-                        for ( let j = 0; j < approvedList.length; j++ ) {
+                        for ( let j = 0, j < approvedList.length; j++ ) {
                             if ( approvedList[j] == null ) {
                                 count = count + 1;
                             }
@@ -1074,13 +1074,13 @@ export class TransferComponent extends BaseComponentController implements OnInit
     chProcess ( canAutoProcess ) {
         if (canAutoProcess) {
             let approvedList = [];
-            for ( let i = 0; i < this.chApprovalsDataCount.length; i++ ) {
+            for ( let i = 0, i < this.chApprovalsDataCount.length; i++ ) {
                 if (this.chApprovalsDataCount[i].revision == this.chRecord.chRev) {
                     approvedList.push( this.chApprovalsDataCount[i].datetimeAppr );
                 }
             }
             let count = 0;
-            for ( let j = 0; j < approvedList.length; j++ ) {
+            for ( let j = 0, j < approvedList.length; j++ ) {
                 if ( approvedList[j] == null ) {
                     count = count + 1;
                 }
@@ -1147,7 +1147,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             "confirmpassword": this.confirmpassword
         };
         this.angularDataService.changePassword(params).subscribe(result =>{
-            let message = result.message;
+            let message = result.message,
             console.log(message);
             if (message == "SUCCESS") {
                 this.frcPasswordChange = false;
@@ -1171,7 +1171,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 	getCurruntRevision ( data ) {
         let revisions = [];
         console.log('size data: ', data);
-        for ( let i = 0; i < data.length; i++ ) {
+        for ( let i = 0, i < data.length; i++ ) {
             revisions.push( data[i].revision );
         }
         revisions.sort();

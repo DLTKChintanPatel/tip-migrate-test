@@ -21,7 +21,7 @@ import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/
     providedIn: 'root',
 })
 export class CheckInTransactionCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     toolNumbers: string[];
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
@@ -42,7 +42,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
             if (this.name != 'checkInTransaction') {
                 this.domain.selectAll = true;
                 this.domain.transactionTreeData = this.domain.transactionTreeData.map(item => {
-                    item.maintenanceDetailsNeeded = item.usesCount && item.usesCount > 0 && this.domain.gtSetup.calculateToolUsage != 'I';
+                    item.maintenanceDetailsNeeded = item.usesCount && item.usesCount > 0 && this.domain.gtSetup.calculateToolUsage != 'I',
                     item.maintenanceDetailsUpdated = false;
                     return item;
                 });

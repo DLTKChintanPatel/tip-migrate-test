@@ -26,13 +26,13 @@ import {ImSetup} from "src/sm_client/app/common/dataservice/domain/imSetup.model
     ],    
 })
 export class RevisionHistory extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    revisionHistoryService: RevisionHistoryService;
-    domain: ImSetupDomain;
-    gridData: any[];
-    gridContainer: string;
-    gridGenericName: string;
-    gridConfig: TipGridConfig<ImSetup>;
-    gridDataSource: TipGridDataSource<ImSetup>;
+    revisionHistoryService: RevisionHistoryService,
+    domain: ImSetupDomain,
+    gridData: any[],
+    gridContainer: string,
+    gridGenericName: string,
+    gridConfig: TipGridConfig<ImSetup>,
+    gridDataSource: TipGridDataSource<ImSetup>,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

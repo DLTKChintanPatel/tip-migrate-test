@@ -104,7 +104,7 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
         gridRow.contractPostDate = this.domain.currentSelectedRecord.contractPostDate;
         gridRow.calDueDate = this.domain.currentSelectedRecord.calDueDate;
         this.domain.selectedRows.forEach(row => {
-            row.location = this.domain.currentSelectedRecord.location;
+            row.location = this.domain.currentSelectedRecord.location,
             row.inLocation = this.domain.currentSelectedRecord.location;
             this.loadStockRoomLocation(row);
         });

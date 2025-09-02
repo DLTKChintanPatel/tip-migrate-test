@@ -38,14 +38,14 @@ import { CommonModule } from '@angular/common';
     
 })
 export class RskEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    rskEscalationFormViewService: RskEscalationFormViewService;
-    angularDataService: AngularDataService;
-    domain: RskEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newRskEscalationRecord: any;
-    record: any;
-    vari: any[];
+    rskEscalationFormViewService: RskEscalationFormViewService,
+    angularDataService: AngularDataService,
+    domain: RskEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newRskEscalationRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

@@ -18,33 +18,33 @@ export type ExportLicenseDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AcExportLicense, ExportLicenseDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (AcExportLicense) [];
-    recordEdited: boolean;
-    currentSelectedRecord: AcExportLicense;
-    record: AcExportLicense;
-    originalGridData: (AcExportLicense) [];
-    newRecord: boolean;
-    queryData: ExportLicenseQueryData;
-    userData: ExportLicenseQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    partNumberMRUValues: string[];
-    supplierMRUValues: string[];
-     siteCodeMRUValues: string[];
-    siteCodeList: string[];
-    memoText: string;
-    memoTextEdited: boolean;
-    customTabSettings: CustomTabInfoListSettings;
-    exportLicenseRelations: AcExportLicenseDetailDTO[];
-    orignialExportLicenseRelations: AcExportLicenseDetailDTO[];
-    copycurrentSelectedRecord: AcExportLicense;
-    readOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (AcExportLicense) [],
+    recordEdited: boolean,
+    currentSelectedRecord: AcExportLicense,
+    record: AcExportLicense,
+    originalGridData: (AcExportLicense) [],
+    newRecord: boolean,
+    queryData: ExportLicenseQueryData,
+    userData: ExportLicenseQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    partNumberMRUValues: string[],
+    supplierMRUValues: string[],
+     siteCodeMRUValues: string[],
+    siteCodeList: string[],
+    memoText: string,
+    memoTextEdited: boolean,
+    customTabSettings: CustomTabInfoListSettings,
+    exportLicenseRelations: AcExportLicenseDetailDTO[],
+    orignialExportLicenseRelations: AcExportLicenseDetailDTO[],
+    copycurrentSelectedRecord: AcExportLicense,
+    readOnly: boolean,
     commentAttachment: TipAttachmentBarComponent;
 
     constructor () {

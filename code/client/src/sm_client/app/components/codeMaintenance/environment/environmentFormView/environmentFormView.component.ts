@@ -21,14 +21,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class EnvironmentFormView extends BaseComponentController implements OnInit, OnDestroy {
-    environmentFormViewService: EnvironmentFormViewService;
-    angularDataService: AngularDataService;
-    domain: EnvironmentDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newEnvironmentRecord: any;
-    record: ChEnvironment;
-    vari: any[];
+    environmentFormViewService: EnvironmentFormViewService,
+    angularDataService: AngularDataService,
+    domain: EnvironmentDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newEnvironmentRecord: any,
+    record: ChEnvironment,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

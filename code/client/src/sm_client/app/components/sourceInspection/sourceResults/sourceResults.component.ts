@@ -60,78 +60,78 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
     ]
 })
 export class SourceResultsComponent extends SourceInspectionCommonController implements OnInit, AfterViewInit, OnDestroy {
-    stateName: string;
-    fromState: string;
-    instructions: string;
-    defaultContacts: SupplierContactDTO[];
-    sourceResultsGenericName: string;
-    standardTextGridContainer: string;
-    instructionAttachSettings: TipAttachmentSettings;
-    resultRemarks: string;
-    initialRemarks: string;
-    resultAttachSettings: TipAttachmentSettings;
-    inspectorRemarks: string;
-    initialInspectorRemarks: string;
-    inspectorRemarksAttachSettings: TipAttachmentSettings;
-    standardTextAttachSettings:TipAttachmentSettings;
-    ncAttachSettings: TipAttachmentSettings;
-    defectCodes: GDefectCodes[];
-    operationStatus: GOperationStatus[];
-    isSerialized: boolean;
-    recordIsViewOnly: boolean;
-    recordIsLocked: boolean;
-    gridCanEdit: boolean;
-    siResultsData: SiIdentificationResponseDTO;
-    siConfigData: RiSetup;
-    sourceResultsGridConfig: TipGridConfig<any>;
-    gridLayout: any;
+    stateName: string,
+    fromState: string,
+    instructions: string,
+    defaultContacts: SupplierContactDTO[],
+    sourceResultsGenericName: string,
+    standardTextGridContainer: string,
+    instructionAttachSettings: TipAttachmentSettings,
+    resultRemarks: string,
+    initialRemarks: string,
+    resultAttachSettings: TipAttachmentSettings,
+    inspectorRemarks: string,
+    initialInspectorRemarks: string,
+    inspectorRemarksAttachSettings: TipAttachmentSettings,
+    standardTextAttachSettings:TipAttachmentSettings,
+    ncAttachSettings: TipAttachmentSettings,
+    defectCodes: GDefectCodes[],
+    operationStatus: GOperationStatus[],
+    isSerialized: boolean,
+    recordIsViewOnly: boolean,
+    recordIsLocked: boolean,
+    gridCanEdit: boolean,
+    siResultsData: SiIdentificationResponseDTO,
+    siConfigData: RiSetup,
+    sourceResultsGridConfig: TipGridConfig<any>,
+    gridLayout: any,
     siCriteriaDTO: any[];  //SourceInspectionCriteriaDTO
-    entryStateParameters: any;
-    data: any;
+    entryStateParameters: any,
+    data: any,
     changedRow: any = {};
-    isRowUpdated: boolean;
-    currentRowIsReadOnly: boolean;
-    measurePassQty: number;
-    measureFailQty: number;
-    sourceResultsGridContainer: string;
-    sourceResultsgridCanEdit: boolean;
-    criteriaErrorModalAllowsUserToContinue: boolean;
-    failedCriteria: SourceInspectionCriteriaDTO[];
-    failedCritList: SourceInspectionCriteriaDTO[];
-    ncExists: boolean;
-    openNcData: NonconformanceListDTO[];
-    saveMode: string;
-    saveInspectionRowRequestDTO: any;
-    focusId: string;
-    validations: any;
-    MAX_MEASUREMENT: number;
-    remElement: ZoomElementDataType;
-    suppressCriteria: boolean;
-    instElement: ZoomElementDataType;
-    inspRemElement: ZoomElementDataType;
-    readOnly: boolean;
-    sourceResultsGridHelper: GridHelper;
-    StopNav: boolean;
-    serialList: SiSerialDTO[];
+    isRowUpdated: boolean,
+    currentRowIsReadOnly: boolean,
+    measurePassQty: number,
+    measureFailQty: number,
+    sourceResultsGridContainer: string,
+    sourceResultsgridCanEdit: boolean,
+    criteriaErrorModalAllowsUserToContinue: boolean,
+    failedCriteria: SourceInspectionCriteriaDTO[],
+    failedCritList: SourceInspectionCriteriaDTO[],
+    ncExists: boolean,
+    openNcData: NonconformanceListDTO[],
+    saveMode: string,
+    saveInspectionRowRequestDTO: any,
+    focusId: string,
+    validations: any,
+    MAX_MEASUREMENT: number,
+    remElement: ZoomElementDataType,
+    suppressCriteria: boolean,
+    instElement: ZoomElementDataType,
+    inspRemElement: ZoomElementDataType,
+    readOnly: boolean,
+    sourceResultsGridHelper: GridHelper,
+    StopNav: boolean,
+    serialList: SiSerialDTO[],
     serialDisplayList: {serialNum: string}[];
-    siCritGridData: SourceInspectionCriteriaDTO[] = [];
-    originalSiCritGridData: SourceInspectionCriteriaDTO [];
-    inpsectionImage: string;
-    isRecordToolsHidden: boolean;
-    currentCriteria: any;
-    employeeSkills: GSkillsToEmp;
-    defectCode: any;
-    errorMessage: string;
-    siRecord: RiRecord;
-    siResultData: SiIdentificationResponseDTO;
-    standardTextModalValue: string;
-    standardTextGridConfig: TipGridConfig<any>;
-    zoomElement: ZoomElementDataType;
-    standardTextGridData: GStandardText[];
-    stateParams: any;
-    thisContext: any;
-    isAttachmentRevised: string;
-    upper: any;
+    siCritGridData: SourceInspectionCriteriaDTO[] = [],
+    originalSiCritGridData: SourceInspectionCriteriaDTO [],
+    inpsectionImage: string,
+    isRecordToolsHidden: boolean,
+    currentCriteria: any,
+    employeeSkills: GSkillsToEmp,
+    defectCode: any,
+    errorMessage: string,
+    siRecord: RiRecord,
+    siResultData: SiIdentificationResponseDTO,
+    standardTextModalValue: string,
+    standardTextGridConfig: TipGridConfig<any>,
+    zoomElement: ZoomElementDataType,
+    standardTextGridData: GStandardText[],
+    stateParams: any,
+    thisContext: any,
+    isAttachmentRevised: string,
+    upper: any,
 	standardTextAttachTemplate: number;
 
     @ViewChild(GridComponent) standardTextGridComponent: GridComponent;
@@ -456,7 +456,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             return (c.critCode === updatedRow.critCode) && (c.critSN === updatedRow.critSN) && (c.critType === updatedRow.critType);
         });
         critList.forEach(row => {
-            row.resultAttachmentGrp = attachmentGrp;
+            row.resultAttachmentGrp = attachmentGrp,
         });
         // }
     }
@@ -484,7 +484,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             return (c.critCode === updatedRow.critCode) && (c.critSN === updatedRow.critSN) && (c.critType === updatedRow.critType);
         });
         critList.forEach(row => {
-            row.ncDiscrepancyAttachmentGrp = attachmentGrp;
+            row.ncDiscrepancyAttachmentGrp = attachmentGrp,
         });
         // }
     }
@@ -587,12 +587,12 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         //$("#gridContainer").dxDataGrid('instance').clearFilter();
         dataGrid.clearFilter();
         this.siCriteriaDTO.forEach(row => {
-            row.failed = false;
+            row.failed = false,
         });
 
         // -	check that all criteria have been given a attribute or measurement
         let failedCrit: any = this.siCriteriaDTO.filter(row => {
-            let failed = false;
+            let failed = false,
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                 failed = this.validateMeasureRecorded(row);
             }
@@ -604,7 +604,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
         // -  pass + fail is not > sample size.
         failedCrit = this.siCriteriaDTO.filter(row => {
-            let failed = false;
+            let failed = false,
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                 failed = this.validatePassFail(row);
             }
@@ -616,7 +616,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
         //Pass + Fail can't be more than the Lot Qty.
         failedCrit = this.siCriteriaDTO.filter(row => {
-            let failed = false;
+            let failed = false,
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                 failed = this.validatePassFailForLotQty(row);
             }
@@ -628,7 +628,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
         //Attribute or Measurement is failed, but failed qty is not > 0.
         failedCrit = this.siCriteriaDTO.filter(row => {
-            let failed = false;
+            let failed = false,
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                 failed = this.validateMeasurementFailQty(row);
             }
@@ -640,7 +640,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
         // -	all criteria status have been populated
         failedCrit = this.siCriteriaDTO.filter(row => {
-            let failed = false;
+            let failed = false,
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                 failed = this.validateOperationStatus(row);
             }
@@ -652,7 +652,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
         // -	all failed criteria have a defect code
         failedCrit = this.siCriteriaDTO.filter(row => {
-            let failed = false;
+            let failed = false,
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                 failed = this.validateDefectCode(row);
             }
@@ -665,7 +665,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         if (this.isSerialized) {
             // - serial number is assigned to only one piece
             failedCrit = this.siCriteriaDTO.filter(row => {
-                let failed = false;
+                let failed = false,
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                     failed = this.validateOnePiecePerSerial(row);
                 }
@@ -677,7 +677,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             }
             // -	piece only uses one serial number
             failedCrit = this.siCriteriaDTO.filter(row => {
-                let failed = false;
+                let failed = false,
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                     failed = this.validateOneSerialPerPiece(row);
                 }
@@ -696,7 +696,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         // -    based on security, make sure result text has been entered.
         if (this.data.riSetup.reqResultText.toUpperCase() != "N") {
             failedCrit = this.siCriteriaDTO.filter(row => {
-                let ok = true;
+                let ok = true,
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                     ok = row.result ? row.result.length > 0 : false;
                 }
@@ -726,7 +726,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         }
         if (this.isSerialized && this.data.riSetup.requireSerialMeasurements === 'T') {
             failedCrit = this.siCriteriaDTO.filter(row => {
-                let failed = false;
+                let failed = false,
                 if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                     failed = this.validateSerialNumberExists(row);
                 }
@@ -918,7 +918,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         };
         return this.saveInspection().then(result => { //Save any row data pending before generating NC just in case.
             //Pass save object without criteria so that when NC generation is done ipnccriteriaselect can complete the inspection.
-            this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+            this.saveInspectionRowRequestDTO.isCriteriaRowSaving = false,
             this.saveInspectionRowRequestDTO.riCrit = [];
             param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
             console.log(param);
@@ -931,13 +931,13 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         let critList = [];
         //Create list of all failed criteria not already used in a NC.
         critList = this.siCriteriaDTO.filter(c => {
-            let serialAvailable = false;
+            let serialAvailable = false,
             //if serialized then find the criteria's serial number in seriallist
             if (this.isSerialized) {
                 //if the serial number doesn't have a rincsn then the criteria can be used for nc generation.
                 let riNcsn = 0;
                 let found = false;
-                for (let i = 0; i < this.serialList.length && !found; i++) {
+                for (let i = 0, i < this.serialList.length && !found; i++) {
                     if (this.serialList[i].serialNum === c.serialNumber) {
                         riNcsn = this.serialList[i].riNcsn;
                         found = true;
@@ -961,7 +961,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 "critSN":     c.critSN,
                 "critType":   c.critType,
                 "critSerial": c.serialNumber
-            };
+            },
             var diff = !lodash.isEqual(crit, prevCrit);
             if (diff) {
                 prevCrit = crit;
@@ -1109,7 +1109,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             //get a unique list of criteria, from the first criteria to previous of selected. Can't count each measurement row.
             let critList = [];
             let prevCrit = {};
-            for (let i = 0; i < currCritRow; i++) {
+            for (let i = 0, i < currCritRow; i++) {
                 var crit = { "critCode": this.siCriteriaDTO[i].critCode, "critSN": this.siCriteriaDTO[i].critSN, "critType": this.siCriteriaDTO[i].critType };
                 var diff = !lodash.isEqual(crit, prevCrit);
                 if (diff && rowData.critCode != crit.critCode) { // Don't include the selected criteria.
@@ -1179,8 +1179,8 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         const hideLoadPanel = false;
         // TODO: Fix hlog usage - $log.info('saveInspectionRowRequestDTO' + this.saveInspectionRowRequestDTO);
         return this.saveRow(row, hideLoadPanel, sync).then(result => {
-            this.saveInspectionRowRequestDTO.isSaving = false;
-            this.saveInspectionRowRequestDTO.isInspectorRemarksRevised = "F";
+            this.saveInspectionRowRequestDTO.isSaving = false,
+            this.saveInspectionRowRequestDTO.isInspectorRemarksRevised = "F",
             this.initialInspectorRemarks = this.inspectorRemarks;
             this.saveInspectionRowRequestDTO.isInspectorRemarksAttachmentRevised = "F";
             this.originalSiCritGridData = lodash.cloneDeep(this.siCritGridData);
@@ -1252,7 +1252,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 return (c.critCode === rowData.critCode) && (c.critSN === rowData.critSN) && (c.critType === rowData.critType);
             });
             critList.forEach(e => {
-                e.result = this.resultRemarks;
+                e.result = this.resultRemarks,
             });
         }
     }
@@ -1612,7 +1612,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 if (row.piece != currentPiece) { //If we are on a new piece  or the last one.
                     //             //Get all measurements for this piece
                     let pieceCritList = critList.filter(c => {
-                        return c.piece === row.piece;
+                        return c.piece === row.piece,
                     });
                     //             //are all the measurements recorded for this piece?
                     const allMeasurementsTaken = pieceCritList.every(r => {
@@ -1653,7 +1653,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             e.key.failQty = fail;
             //     //Update all criteria's rows with these values.
             critList.forEach(row => {
-                row.passQty = e.key.passQty;
+                row.passQty = e.key.passQty,
                 row.failQty = e.key.failQty;
             });
             //     //if all measurement taken and status (operationCode) is not set then set all these criteria rows to the this.data.riSetup.dfltCritStatus value.
@@ -1734,7 +1734,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 }
 
                 critList.forEach(row => {
-                    row.operationStatus = e.newData.operationStatus;
+                    row.operationStatus = e.newData.operationStatus,
 
                     if (suppressCriteriaValidation) { //Clear row data for this kind of operation status.
                         //                         //Do not clear serials or piece.  This breaks 32414
@@ -1768,7 +1768,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             }
             if (!lodash.isUndefined(e.newData.defectCode)) {
                 critList.forEach(row => {
-                    row.defectCode = e.newData.defectCode;
+                    row.defectCode = e.newData.defectCode,
                 });
             }
         }
@@ -1830,7 +1830,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
     validateCriteria() {
         this.siCriteriaDTO.forEach(row => {
-            row.failed = false;
+            row.failed = false,
             if (this.allowCriteriaValidationFromOperationStatus(row.operationStatus)) {
                 if (this.isSerialized && this.data.riSetup.requireSerialMeasurements === 'T' && this.validateSerialNumberExists(row)) {
                     row.failed = true;
@@ -2080,7 +2080,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             if (rowData.skillLevel) {
                 if (rowData.skillLevel != "") {
                     var hasSkill = this.employeeSkills.some(skill => {
-                        return skill.skillLevel === rowData.skillLevel;
+                        return skill.skillLevel === rowData.skillLevel,
                     });
                     if (!hasSkill) {
                         this.warningMessage = "You have not been assigned the required Skill Level (".concat(rowData.skillLevel).concat(") or the required Skill Level has expired.");
@@ -2213,7 +2213,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                     ((e.data.measurementType === 'A' && e.data.attribute) || (e.data.measurementType === 'V' && lodash.isNumber(e.data.measure))) && (e.data.measureFailQty > 0)) {
                     let found = false;
                     let tooltip = "";
-                    for (let i = 0; i < (e.column.lookup.dataSource as any).length && !found; i++) {
+                    for (let i = 0, i < (e.column.lookup.dataSource as any).length && !found; i++) {
                         found = e.column.lookup.dataSource[i].defectCode === e.displayValue;
                         if (found) {
                             tooltip = e.column.lookup.dataSource[i].defLongDesc;
@@ -2712,7 +2712,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
         };
         if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
             this.sourceResultsService.getMemoText(standardTextMemoReqDto).subscribe(data => {
-                    this.standardTextModalValue = data.text;
+                    this.standardTextModalValue = data.text,
                 });
         } else {
             this.standardTextModalValue = '';
@@ -2764,7 +2764,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.resultAttachSettings.attachmentGrp;
 
             this.sourceResultsService.copyAttachments(copyAttachmentsDTO).subscribe(data => {
-                    this.resultAttachSettings.attachmentGrp = this.resultAttachSettings.attachmentGrp = data;
+                    this.resultAttachSettings.attachmentGrp = this.resultAttachSettings.attachmentGrp = data,
                     this.isAttachmentRevised = 'T';
                 });
         }
@@ -2788,7 +2788,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.ncAttachSettings.attachmentGrp;
 
             this.sourceResultsService.copyAttachments(copyAttachmentsDTO).subscribe(data => {
-                    this.ncAttachSettings.attachmentGrp = this.ncAttachSettings.attachmentGrp = data;
+                    this.ncAttachSettings.attachmentGrp = this.ncAttachSettings.attachmentGrp = data,
                     this.isAttachmentRevised = 'T'; 
                     this.ncDiscrepancyAttachments(this.ncAttachSettings.attachmentGrp);
                 });
@@ -2811,7 +2811,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
         if (inspectorRemarksParams.mtsn != null && inspectorRemarksParams.mtsn != 0) {
             this.sourceResultsService.getMemoText(inspectorRemarksParams).subscribe(data => {
-                this.inspectorRemarks = data.text;
+                this.inspectorRemarks = data.text,
                 this.initialInspectorRemarks = this.inspectorRemarks;
             });
         } else {
@@ -2913,7 +2913,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
                    attachmentGrp: savedRow.resultAttachmentGrp ?? 0,
                    moduleType:    this.resultsAttachment.settings.moduleType,
-                   businessUnit:  this.resultsAttachment.settings.businessUnit;
+                   businessUnit:  this.resultsAttachment.settings.businessUnit,
                });
            }
        }

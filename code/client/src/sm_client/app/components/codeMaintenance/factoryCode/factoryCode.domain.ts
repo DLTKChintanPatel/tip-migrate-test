@@ -15,16 +15,16 @@ export type FactoryCodeDomainEventTypes = 'FACTORY_CODE_RECORD_CHANGED' | 'SAVE_
 })
 
 export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventTypes, any> implements DomainInterface {
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    mapSource: DataSource;
-    active: boolean;
-    originalGridData: (GFactoryCode) [];
-    gridSettings: any;
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    mapSource: DataSource,
+    active: boolean,
+    originalGridData: (GFactoryCode) [],
+    gridSettings: any,
     gridDataResults: (GFactoryCode)[]
-    currentRecordIndex: number;
-    currentSelectedRecord: GFactoryCode;
+    currentRecordIndex: number,
+    currentSelectedRecord: GFactoryCode,
     viewOnly: boolean;
     
     queryData: {
@@ -49,7 +49,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
         appliesToDm: string,
         usingChildren: boolean
     };
-    businessUnit: string;
+    businessUnit: string,
     dataGrid: GridComponent;
     constructor () {
         super();

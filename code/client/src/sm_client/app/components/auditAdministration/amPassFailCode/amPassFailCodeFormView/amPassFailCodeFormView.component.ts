@@ -24,14 +24,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class AmPassFailCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    amPassFailCodeFormViewService: AmPassFailCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: AmPassFailCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newAmPassFailCodeRecord: any;
-    record: any;
-    vari: any[];
+    amPassFailCodeFormViewService: AmPassFailCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: AmPassFailCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newAmPassFailCodeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

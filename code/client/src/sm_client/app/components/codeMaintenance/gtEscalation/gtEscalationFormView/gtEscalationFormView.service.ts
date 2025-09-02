@@ -12,7 +12,7 @@ import { GtEscalationDomain } from '../gtEscalation.domain';
     providedIn: 'root',
 })
 export class GtEscalationFormViewService {
-    angularDataService: AngularDataService;
+    angularDataService: AngularDataService,
     domain: GtEscalationDomain;
 
     constructor(angularDataService: AngularDataService, gtEscalationDomain: GtEscalationDomain) {

@@ -34,30 +34,30 @@ let childScope: any;
         GridComponent,        FormsModule
     ],})
 export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    specCalCopyWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specCalCopyWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specCalCopyWizCurrSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specCalCopyWizCurrSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specCalCopyWizPrevDataGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specCalCopyWizPrevDataGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    screenNames: stringToString;
-    assetNumberFindFormDataField: string;
-    specCalCopyWizListGridConfig: TipGridConfig<any>;
-    specCalCopyWizCurrSelectGridConfig: TipGridConfig<any>;
-    specCalCopyWizPrevDataGridConfig: TipGridConfig<any>;
-    visibleTabs: stringToBoolean;
-    prevCritListGridData: GtCalCriteria[];
-    queryCriteriaCode: string;
-    queryToolNumber: string;
+    specCalCopyWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specCalCopyWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specCalCopyWizCurrSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specCalCopyWizCurrSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specCalCopyWizPrevDataGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specCalCopyWizPrevDataGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    screenNames: stringToString,
+    assetNumberFindFormDataField: string,
+    specCalCopyWizListGridConfig: TipGridConfig<any>,
+    specCalCopyWizCurrSelectGridConfig: TipGridConfig<any>,
+    specCalCopyWizPrevDataGridConfig: TipGridConfig<any>,
+    visibleTabs: stringToBoolean,
+    prevCritListGridData: GtCalCriteria[],
+    queryCriteriaCode: string,
+    queryToolNumber: string,
     newHeaderToolNumber: string;
 
     @ViewChild('listGridContainer') listDataGrid: GridComponent;
     @ViewChild('currSelectGridContainer') currentSelectedDataGrid: GridComponent;
     @ViewChild('prevDataGridContainer') prevDataGrid: GridComponent;
-    listGridHelper: GridHelper;
-    currentSelectedGridHelper: GridHelper;
-    prevGridHelper: GridHelper;
-    selectedCritFromList: GtCalCritValidateDTO[];
+    listGridHelper: GridHelper,
+    currentSelectedGridHelper: GridHelper,
+    prevGridHelper: GridHelper,
+    selectedCritFromList: GtCalCritValidateDTO[],
     critListGridData: GtCalCriteria[];
 
     isCritCreated: boolean;

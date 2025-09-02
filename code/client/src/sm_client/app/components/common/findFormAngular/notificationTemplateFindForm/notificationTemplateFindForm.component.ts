@@ -37,11 +37,11 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     @Input() templateDescriptionFromParent: string;
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<NotificationTemplateFindFormEvent>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GNotificationTemplate> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -50,16 +50,16 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     @ViewChild('insertFieldModalFindForm', { static: false }) insertFieldModalFindForm: ElementRef;
     @ViewChild('templateEditorContainerFindForm', { static: false }) templateEditorContainerFindForm: ElementRef;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-    currentSelectedTemplate: GNotificationTemplate;
+    currentSelectedTemplate: GNotificationTemplate,
     notificationTemplate: {};
-    templateList: GNotificationTemplate[];
-    template: GNotificationTemplate;
+    templateList: GNotificationTemplate[],
+    template: GNotificationTemplate,
     insertFieldList: { displayKey: string; displayValue: string; }[];
-    readOnly: boolean;
-    recordEdited: boolean;
-    newRecord: boolean;
-    contentEdited: boolean;
-    currentFocusElement: any;
+    readOnly: boolean,
+    recordEdited: boolean,
+    newRecord: boolean,
+    contentEdited: boolean,
+    currentFocusElement: any,
     selectedField: string;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {

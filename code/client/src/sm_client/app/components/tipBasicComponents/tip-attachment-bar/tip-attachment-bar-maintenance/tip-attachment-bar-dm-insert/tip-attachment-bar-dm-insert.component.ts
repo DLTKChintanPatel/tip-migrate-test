@@ -30,11 +30,11 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     }
     @ViewChild('pageInputModal') pageInputModal: TemplateRef<any>;
 
-    pageNumber: number | null;
-    currentSelectedDm: DMDocumentDTO | null;
-    linkingDmTemplate: boolean;
-    userData: any;
-    modalRef: BsModalRef;
+    pageNumber: number | null,
+    currentSelectedDm: DMDocumentDTO | null,
+    linkingDmTemplate: boolean,
+    userData: any,
+    modalRef: BsModalRef,
     restoreTabIndex: Function;
 
     constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
@@ -52,7 +52,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     open(linkingDmTemplate: boolean) {
         this.linkingDmTemplate = linkingDmTemplate;
         this.dmDocumentFindForm.loadComponent().then(element => {
-                this.pageNumber = 1;
+                this.pageNumber = 1,
                 this.currentSelectedDm = null;
                 element.showFindForm(this.linkingDmTemplate, false, this.linkingDmTemplate);
             });
@@ -73,7 +73,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
             "storeFile": this.linkingDmTemplate && !this.settings.useDmTemplate ? "T" : "F"
         };
         this.attachmentService.doProprietaryCheck(this.settings, this.vari).then(proprietary => {
-                params.proprietary = proprietary;
+                params.proprietary = proprietary,
                 this.applyDm(params);
             })
     }

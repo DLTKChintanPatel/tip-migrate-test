@@ -34,22 +34,22 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
   ]
 })
 export class StandardClosureFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    domain: StandardClosureDomain;
-    navigationService: NavigationService;
-    record: GStandardClosure;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: StandardClosureDomain,
+    navigationService: NavigationService,
+    record: GStandardClosure,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("toolbarAttachment") toolbarAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-    memoText: string;
-    prevMemoText: string;
-    memoLoading: boolean;
-    commentsAttachSettings: TipAttachmentSettings;
-    toolbarAttachSettings: TipAttachmentSettings;
-    commentChanged: boolean;
+    memoText: string,
+    prevMemoText: string,
+    memoLoading: boolean,
+    commentsAttachSettings: TipAttachmentSettings,
+    toolbarAttachSettings: TipAttachmentSettings,
+    commentChanged: boolean,
     memoTextEdited: boolean;
 
     constructor(private standardClosureFormViewService: StandardClosureFormViewService, angularDataService: AngularDataService,

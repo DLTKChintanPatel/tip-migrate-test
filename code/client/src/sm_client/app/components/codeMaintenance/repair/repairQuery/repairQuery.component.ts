@@ -26,11 +26,11 @@ import $log from 'hlog'
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class RepairQuery extends BaseComponentController {
-    repairQueryService: RepairQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RepairDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    repairQueryService: RepairQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RepairDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(repairQueryService: RepairQueryService, angularDataService: AngularDataService, 

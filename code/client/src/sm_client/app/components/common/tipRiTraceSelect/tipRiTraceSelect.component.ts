@@ -26,13 +26,13 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     @Output() onEditReceiverNumber = new EventEmitter<any>();
     @ViewChild('riTraceSelect', { static: false }) riTraceSelect: ElementRef;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    enums: Enums;
-    riTraceListGridContainer: string;
-    messageDialogBoxService: MessageDialogBoxService;
+    enums: Enums,
+    riTraceListGridContainer: string,
+    messageDialogBoxService: MessageDialogBoxService,
     tipRiTraceSelectService: TipRiTraceSelectService
-    riTraceListGridConfig: TipGridConfig<RiTransact>;
-    riTraceListGridData: RiTransact[];
-    receiverNum: string;
+    riTraceListGridConfig: TipGridConfig<RiTransact>,
+    riTraceListGridData: RiTransact[],
+    receiverNum: string,
     userData: any;
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, tipRiTraceSelectService: TipRiTraceSelectService) { 
@@ -83,7 +83,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
                     "businessUnit": this.userData.businessUnit
                 };
                 this.tipRiTraceSelectService.getRiTransactList(params1).subscribe(data => {
-                    let rows: RiTransact[] = data.riTransactList;
+                    let rows: RiTransact[] = data.riTransactList,
                     if (field) {
                         rows = rows.filter(row => row[field] == value);
                     }

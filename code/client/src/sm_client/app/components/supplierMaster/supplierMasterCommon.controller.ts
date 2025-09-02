@@ -39,19 +39,19 @@ export interface SrCategoryList extends SrCategoryDTO {
 }
 
 export class SupplierMasterCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    currentSupplier: SupplierListResultDTOExt;
-    activateBySiteCode: boolean;
-    currentSiteCode: string;
-    customElementData: any;
-    focusId: string;
-    srCategoryList: SrCategoryList[];
-    adminDrawerView: TipQaUiElement[] = [];
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
+    messageDialogBoxService: MessageDialogBoxService,
+    currentSupplier: SupplierListResultDTOExt,
+    activateBySiteCode: boolean,
+    currentSiteCode: string,
+    customElementData: any,
+    focusId: string,
+    srCategoryList: SrCategoryList[],
+    adminDrawerView: TipQaUiElement[] = [],
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    isFromSupplierCategoryUIConfig: boolean;
-    angularDataService: AngularDataService;
+    isFromSupplierCategoryUIConfig: boolean,
+    angularDataService: AngularDataService,
     zoomMemoForm: TipZoomMemoFormComponent;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
@@ -190,14 +190,14 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.supplierMasterService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], false);
                             this.adminDrawerView.push(data.elements[i]);
@@ -373,7 +373,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                 "businessUnit":  smRecord.businessUnit
             };
             return firstValueFrom(this.supplierMasterService.getSavedCustomElementDataForSr(params)).then(result => result).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -389,7 +389,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: SrCustomData[]): void {
         if (dataFromDb && dataFromDb.length > 0) {
-            for (let i = 0; i < dataFromDb.length; i++) {
+            for (let i = 0, i < dataFromDb.length; i++) {
                 for (let value of this.lookUpUIElementById.values()) {
                     if (dataFromDb[i].elementId == value.elementId) {
                         switch (value.elementType) {
@@ -403,7 +403,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
@@ -493,7 +493,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                 "businessUnit":      this.userData.businessUnit
             };
             this.supplierMasterService.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -551,7 +551,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "SR"
-                };
+                },
                 element.showFindForm(findFormParams, false, false, false, true);
             });
     }
@@ -560,7 +560,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent): void {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, MESSAGE_DIALOG_BOX.OK);
@@ -717,7 +717,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     populateSrCategoryListForCreatingSmRecord(): Promise<void> {
         return this.getSRCategoryList().then(data => {
-            this.srCategoryList = data.srCategoryList;
+            this.srCategoryList = data.srCategoryList,
             this.srCategoryList.forEach(item => {
                 item.displayName = item.srCategory + (item.srCategoryDesc ? ' - ' + item.srCategoryDesc : '');
             });

@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class ViewConsumableTransactions extends BaseComponentController implements OnInit, OnDestroy{
-    viewConsumableTransactionsService: ViewConsumableTransactionsService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ViewConsumableTransactionsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    viewConsumableTransactionsService: ViewConsumableTransactionsService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ViewConsumableTransactionsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

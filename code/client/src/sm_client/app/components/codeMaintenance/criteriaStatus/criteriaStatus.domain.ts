@@ -14,34 +14,34 @@ export type CriteriaStatusDomainEventTypes =
   providedIn: 'root',
 })
 export class CriteriaStatusDomain extends EventQueueService<CriteriaStatusDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentCriteriaStatusGridResults: (GOperationStatus) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GOperationStatus;
-    originalGridData: (GOperationStatus) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
+    currentRecordIndex: number,
+    currentCriteriaStatusGridResults: (GOperationStatus) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GOperationStatus,
+    originalGridData: (GOperationStatus) [],
+    newRecord: boolean,
+    saveDataDisable: boolean,
     queryData: {
-        active: boolean;
+        active: boolean,
         usingChildren : boolean;
         [key: string]: any;
     };
     userData: {
-        active: boolean;
+        active: boolean,
         usingChildren : boolean;
         [key: string]: any;
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    originalGridDataResults: (GOperationStatus) [];
-    isScreenReadOnly: boolean;
-    currentCriteriaStatusAuditTrailRecordIndex: number;
-    currentCriteriaStatusAuditTrailGridResults: (GOperationStatusHist) [];
-    currentSelectedCriteriaStatusAuditTrailRecord: GOperationStatusHist;
-    originalCriteriaStatusAuditTrailGridData: (GOperationStatusHist) [];
-    criteriaStatusAuditTrailDataGrid: GridComponent;
-    criteriaStatusAuditTrailGridSettings: any;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    originalGridDataResults: (GOperationStatus) [],
+    isScreenReadOnly: boolean,
+    currentCriteriaStatusAuditTrailRecordIndex: number,
+    currentCriteriaStatusAuditTrailGridResults: (GOperationStatusHist) [],
+    currentSelectedCriteriaStatusAuditTrailRecord: GOperationStatusHist,
+    originalCriteriaStatusAuditTrailGridData: (GOperationStatusHist) [],
+    criteriaStatusAuditTrailDataGrid: GridComponent,
+    criteriaStatusAuditTrailGridSettings: any,
     originalCriteriaStatusAuditTrailGridDataResults: (GOperationStatusHist) [];
 
     constructor () {

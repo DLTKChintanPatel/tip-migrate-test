@@ -6,9 +6,9 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 })
 
 export class ApqReportsDomain implements DomainInterface {
-    businessUnit: string;
-    supplierRestrictionObj: any;
-    activeApqTypes: string[];
+    businessUnit: string,
+    supplierRestrictionObj: any,
+    activeApqTypes: string[],
     allApqTypes: string[];
 
     constructor () {

@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class IntervalType extends BaseComponentController implements OnInit, OnDestroy{
-    intervalTypeService: IntervalTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: IntervalTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    intervalTypeService: IntervalTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: IntervalTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

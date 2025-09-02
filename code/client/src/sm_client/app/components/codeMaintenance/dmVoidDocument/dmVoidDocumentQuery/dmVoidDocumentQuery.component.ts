@@ -43,12 +43,12 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class DmVoidDocumentQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dmVoidDocumentQueryService: DmVoidDocumentQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DmVoidDocumentDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    dmVoidDocumentQueryService: DmVoidDocumentQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DmVoidDocumentDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     assigned: string;
     
     dmNumberMRUValues: string[];

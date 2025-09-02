@@ -33,20 +33,20 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 export class CaTypeRelDefectLocation extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeDefectLocRelDTO, CaTypeDomain, CaTypeRelDefectLocationService> {
 
-    domain: CaTypeDomain;
-    relationService: CaTypeRelDefectLocationService;
-    selectedRelationIndex: number;
-    selectedRelation: CaTypeDefectLocRelDTO;
-    selectedRelationOriginalData: CaTypeDefectLocRelDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: CaTypeDefectLocRelDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<CaTypeDefectLocRelDTO>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    domain: CaTypeDomain,
+    relationService: CaTypeRelDefectLocationService,
+    selectedRelationIndex: number,
+    selectedRelation: CaTypeDefectLocRelDTO,
+    selectedRelationOriginalData: CaTypeDefectLocRelDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: CaTypeDefectLocRelDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<CaTypeDefectLocRelDTO>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     parentScope: CaTypeRelDefectLocation;
 
     @ViewChild("caTypeRelDefectLocationGrid") dataGrid: GridComponent;

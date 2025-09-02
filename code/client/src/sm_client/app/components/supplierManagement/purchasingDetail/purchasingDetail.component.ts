@@ -31,18 +31,18 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
         TipAttachmentBarComponent
     ],})
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    purchasingDetailService: PurchasingDetailService;
-    angularDataService: AngularDataService;
-    domain: PurchasingDetailDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    router: Router;
-    vari: any[];
-    hasOracleInterface: boolean;
-    poAuditGridContainer: string;
-    poAuditGenericName: string;
-    poAuditGridData: PurchasingDetailAuditTrailDTO[];
-    poAuditGridConfig: TipGridConfig<PurchasingDetailAuditTrailDTO>;
-    currentShipmentIndex: number;
+    purchasingDetailService: PurchasingDetailService,
+    angularDataService: AngularDataService,
+    domain: PurchasingDetailDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    router: Router,
+    vari: any[],
+    hasOracleInterface: boolean,
+    poAuditGridContainer: string,
+    poAuditGenericName: string,
+    poAuditGridData: PurchasingDetailAuditTrailDTO[],
+    poAuditGridConfig: TipGridConfig<PurchasingDetailAuditTrailDTO>,
+    currentShipmentIndex: number,
     purchaseData: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('poAuditTrailModal', { static: false }) poAuditTrailModal: ElementRef;
@@ -75,7 +75,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         this.purchasingDetailService.canDelete = false;
         this.purchasingDetailService.canSave = false;
         if (this.hasOracleInterface == null || this.hasOracleInterface == undefined) {
-            for (var i = 0; i < this.userData.interfaceProfileListForCurrentBU.length; i++) {
+            for (var i = 0, i < this.userData.interfaceProfileListForCurrentBU.length; i++) {
                 if (this.userData.interfaceProfileListForCurrentBU[i].interfaceDbType == 'Oracle') {
                     this.hasOracleInterface = true;
                 }
@@ -429,7 +429,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                 "poLine":        this.purchasingDetailService.currentPOLine.poLine
             };
             this.purchasingDetailService.getPoAuditTrail(params).subscribe(result => {
-                let data = result;
+                let data = result,
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
@@ -486,7 +486,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         let poLineList = [];
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
-            for (let dataIndex = 0; dataIndex < keys.length; dataIndex++) {
+            for (let dataIndex = 0, dataIndex < keys.length; dataIndex++) {
                 let poLine = {
                     "poNumber":          keys[dataIndex].poNumber,
                     "poLine":            keys[dataIndex].poLine,

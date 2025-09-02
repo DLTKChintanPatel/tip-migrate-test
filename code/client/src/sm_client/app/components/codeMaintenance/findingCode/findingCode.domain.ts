@@ -15,24 +15,24 @@ export type FindingCodeDomainEventTypes = 'CREATE_RECORD' |
 })
 export class FindingCodeDomain extends EventQueueService<FindingCodeDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
-    active: boolean;
-    recordEdited: boolean;
-    queryData:  Query;
-    userData: Query;
-    originalGridData: (GFindingCodes) [];
-    originalGridDataResults: (GFindingCodes) [];
-    booleanFields: (string)[];
-    currentSelectedRecord: GFindingCodes;
-    saveDataDisable: boolean;
-    currentRecordIndex: number;
-    isNew: any;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    isScreenReadOnly: boolean;
-    module: any;
-    businessUnit: string;
-    firstLoad: boolean;
-    dataGrid: GridComponent;
+    active: boolean,
+    recordEdited: boolean,
+    queryData:  Query,
+    userData: Query,
+    originalGridData: (GFindingCodes) [],
+    originalGridDataResults: (GFindingCodes) [],
+    booleanFields: (string)[],
+    currentSelectedRecord: GFindingCodes,
+    saveDataDisable: boolean,
+    currentRecordIndex: number,
+    isNew: any,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    isScreenReadOnly: boolean,
+    module: any,
+    businessUnit: string,
+    firstLoad: boolean,
+    dataGrid: GridComponent,
     gridSettings: any;
     newRecord?: boolean;
     constructor() {

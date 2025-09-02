@@ -40,14 +40,14 @@ import { CommonModule } from '@angular/common';
 
 export class LogEventsQuery extends LogEventsCommonController implements OnInit, OnDestroy {
 
-    logEventsQueryService: LogEventsQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: LogEventsDomain;
+    logEventsQueryService: LogEventsQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: LogEventsDomain,
     navigationService: NavigationService;
     eventTypeList = [ '' ];
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
     segmentMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -148,7 +148,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
             this.partNumberFindForm.loadComponent().then(element => {
                 let params = {
                     "forceTraceBySerialNumber": 'T'
-                };
+                },
                 element.showFindForm(false, params);
             })
         }, 0);
@@ -180,7 +180,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
             this.dataSegmentFindForm.loadComponent().then(component => {
                 let params = {
                     "appliesTo": 'fleetManagement'
-                };
+                },
                 component.showFindForm(params);
             });
         }, 0);

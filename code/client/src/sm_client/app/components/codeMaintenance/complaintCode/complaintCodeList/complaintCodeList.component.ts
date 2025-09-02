@@ -26,18 +26,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ComplaintCodeList extends ComplaintCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    complaintCodeListService: ComplaintCodeListService;
-    angularDataService: AngularDataService;
-    domain: ComplaintCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    complaintCodeListService: ComplaintCodeListService,
+    angularDataService: AngularDataService,
+    domain: ComplaintCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[]
 
-    gridListConfig: TipGridConfig<any>;
-    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>,
+    gridListContainer: string,
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    complaintCodeGridHelper: GridHelper;
+    complaintCodeGridHelper: GridHelper,
     complaintCodeGridDataSource: TipGridDataSource<any>;
 
     constructor(complaintCodeListService: ComplaintCodeListService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,

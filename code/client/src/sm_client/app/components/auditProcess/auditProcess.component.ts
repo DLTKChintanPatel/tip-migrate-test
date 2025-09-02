@@ -65,10 +65,10 @@ type ProcessReportOption = {
         TipAttachmentBarComponent
     ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
-    amTypeListGridContainer: string;
-    amTypeListGridConfig: TipGridConfig<AmType>;
-    amTypeListGridData: AmType[];
-    processReport: ProcessReportOption;
+    amTypeListGridContainer: string,
+    amTypeListGridConfig: TipGridConfig<AmType>,
+    amTypeListGridData: AmType[],
+    processReport: ProcessReportOption,
     isSubscribed: boolean = false;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -450,7 +450,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.domain.isFromUIConfiguration = false;
         if(!isNullOrEmptyString(newAuditParams.auditDTO.customerNumber)) {
             getCustomerName(newAuditParams.auditDTO.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
-                newAuditParams.auditDTO.customerName = customerName;
+                newAuditParams.auditDTO.customerName = customerName,
                 this.loadIdentificationtab(newAuditParams);
             })
             .catch(error => {

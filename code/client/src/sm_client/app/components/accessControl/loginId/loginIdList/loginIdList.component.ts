@@ -50,26 +50,26 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     
 })
 export class LoginIdListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy  {
-    loginIdListGridContainer: string;
-    loginIdListGenericName: string;
-    mapSource: DataSource;
-    gridHelper: GridHelper;
-    loginIdListGridConfig: TipGridConfig<LoginIdDTO>;
-    loginIdGridData: LoginIdDTO[];
-    loginIdRowData: LoginIdDTO;
-    selectedLoginids: LoginIdDTO[];
-    doubleClickDelay: boolean;
-    massUpdateDepartmentNumber: string;
-    massUpdateSupervisor: string;
-    massUpdateWhenViewingScreen: boolean;
-    massUpdateWhenPrintingReport: boolean;
+    loginIdListGridContainer: string,
+    loginIdListGenericName: string,
+    mapSource: DataSource,
+    gridHelper: GridHelper,
+    loginIdListGridConfig: TipGridConfig<LoginIdDTO>,
+    loginIdGridData: LoginIdDTO[],
+    loginIdRowData: LoginIdDTO,
+    selectedLoginids: LoginIdDTO[],
+    doubleClickDelay: boolean,
+    massUpdateDepartmentNumber: string,
+    massUpdateSupervisor: string,
+    massUpdateWhenViewingScreen: boolean,
+    massUpdateWhenPrintingReport: boolean,
     loginIdListGridCanEdit: boolean;
 
-    customStore: CustomStore;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
+    customStore: CustomStore,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 
@@ -253,7 +253,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
       // Store current state
       const state = {
-          pageIndex: dataSource.pageIndex();
+          pageIndex: dataSource.pageIndex(),
           pageSize: dataSource.pageSize(),
           selectedRowKeys: grid.getSelectedRowKeys(),
           filterValue: grid.option('filterValue'),
@@ -412,7 +412,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
                 return {
                     "loginid":      logins.loginid,
                     "businessUnit": logins.businessUnit
-                };
+                },
             }) : [],
     
             "supervisor":         this.massUpdateSupervisor,
@@ -432,7 +432,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
                     mapByLoginBU[login.loginid][login.businessUnit] = login;
                 }
                   const updatedRecords = this.selectedLoginids.map(login => {
-              const updated = {...login};
+              const updated = {...login},
               if (!lodash.isEmpty(this.massUpdateSupervisor)) {
                   updated.supervisor = this.massUpdateSupervisor;
               }

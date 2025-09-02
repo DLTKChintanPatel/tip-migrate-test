@@ -15,20 +15,20 @@ export type TmTrainingMethodDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TmTrainingMethod, TmTrainingMethodDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TmTrainingMethod) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TmTrainingMethod;
-    originalGridData: (TmTrainingMethod) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TmTrainingMethod) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TmTrainingMethod,
+    originalGridData: (TmTrainingMethod) [],
+    newRecord: boolean,
     queryData: QueryType; //Add properties, or create a separate type for queryData
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

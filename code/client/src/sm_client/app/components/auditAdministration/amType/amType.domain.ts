@@ -12,32 +12,32 @@ export type AmTypeDomainEventType = "AM_TYPE_RECORD_CHANGED" | "AM_TYPE_RECORD_C
     providedIn: 'root'
 })
 export class AmTypeDomain extends EventQueueService<AmTypeDomainEventType, any> implements DomainInterface {
-    userData: any;
-    recordEdited: boolean;
-    newRecord: boolean;
-    relationDataEdited: boolean;
-    saveDataDisable: boolean;
-    isScreenReadOnly: boolean;
-    savedIsScreenReadOnly: boolean;
-    showHistory: boolean;
-    memoTextEdited: boolean;
-    saveDataWarningModalActive: boolean;
-    currentRecordIndex: number;
-    savedCurrentRecordIndex: number;
-    savedamTypeFilterValue: string;
-    amTypeFilterValue: string;
-    mapSource: DataSource;
+    userData: any,
+    recordEdited: boolean,
+    newRecord: boolean,
+    relationDataEdited: boolean,
+    saveDataDisable: boolean,
+    isScreenReadOnly: boolean,
+    savedIsScreenReadOnly: boolean,
+    showHistory: boolean,
+    memoTextEdited: boolean,
+    saveDataWarningModalActive: boolean,
+    currentRecordIndex: number,
+    savedCurrentRecordIndex: number,
+    savedamTypeFilterValue: string,
+    amTypeFilterValue: string,
+    mapSource: DataSource,
     currentSelectedRecord: AmType = {};
-    localizationService: LocalizationService;
-    amTypeGridOriginalData: AmType[];
-    amTypeGridData: AmType[];
-    amTypeGridResults: AmType[];
-    savedamTypeGridOriginalData: AmType[];
-    savedamTypeGridData: AmType[];
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    currentSelectedRecordOriginalData: AmType;
-    previouslySelectedRecordIndex: number;
-    firstLoad: boolean;
+    localizationService: LocalizationService,
+    amTypeGridOriginalData: AmType[],
+    amTypeGridData: AmType[],
+    amTypeGridResults: AmType[],
+    savedamTypeGridOriginalData: AmType[],
+    savedamTypeGridData: AmType[],
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    currentSelectedRecordOriginalData: AmType,
+    previouslySelectedRecordIndex: number,
+    firstLoad: boolean,
     memoText: string;
 
     constructor () {

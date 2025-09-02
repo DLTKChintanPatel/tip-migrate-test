@@ -34,20 +34,20 @@ import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { prepareSingularMessage } from '../../utils/tipUtils';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
-    BROADCAST_MESSAGES: any;
-    messageDialogBoxService: MessageDialogBoxService;
-    customElementData: any;
-    adminDrawerView: TipQaUiElement[];
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    isFromUIConfig: boolean;
+    BROADCAST_MESSAGES: any,
+    messageDialogBoxService: MessageDialogBoxService,
+    customElementData: any,
+    adminDrawerView: TipQaUiElement[],
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    isFromUIConfig: boolean,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    focusId: string;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    goingToStateWithoutSaving: string;
-    zoomElement: TipQaUiElement;
-    requireGroupForProcess: boolean;
-    dmWhereUsedDataChanged: boolean;
+    focusId: string,
+    zoomMemoForm: TipZoomMemoFormComponent,
+    goingToStateWithoutSaving: string,
+    zoomElement: TipQaUiElement,
+    requireGroupForProcess: boolean,
+    dmWhereUsedDataChanged: boolean,
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     isRecordLockProcessing: boolean = false;
@@ -765,7 +765,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             .then(element => {
                 let findFormParams = {
                     "appliesTo": "FME"
-                };
+                },
                 element.showFindForm(findFormParams, false, false, false, true);
             });
     }
@@ -774,7 +774,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
@@ -807,14 +807,14 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.failureModeEffectsService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], false);
                             this.adminDrawerView.push(data.elements[i]);
@@ -921,7 +921,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 "businessUnit":  fmeRecord.businessUnit
             };
             return firstValueFrom(this.failureModeEffectsService.getSavedCustomElementDataForFme( params )).then( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     this.showWarningMessage(message);
                 } else {
@@ -936,7 +936,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     /**Assign database data to element to display on screen */
     assignCustomDataToElement ( dataFromDb: FmeCustomData[] ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
+            for ( let i = 0, i < dataFromDb.length; i++ ) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
                     const element = this.lookUpUIElementById.get(key);
                     if ( dataFromDb[i].elementId == element.elementId ) {
@@ -951,7 +951,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
                                         element.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
@@ -1020,7 +1020,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 "businessUnit":      this.userData.businessUnit
             };
             this.failureModeEffectsService.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -1042,7 +1042,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 "screenName":         this.name
             };
             return firstValueFrom(this.failureModeEffectsService.saveCustomElementDataForFme(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 }

@@ -52,25 +52,25 @@ interface FmeApprovalData extends FmeData {
     ]
 })
 export class FmeApprovalsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    thisContext: FmeApprovalsComponent = this;
-    fmeApprovalsGridContainer: string;
-    fmeApprovalsGridGenericName: string;
-    fmeApprovalsGridHelper: GridHelper;
-    fmeApprovalsGridConfig: TipGridConfig<FmeAppr>;
-    fmeData: FmeApprovalData;
-    fmeRecord: ExtendedFmeRecord;
-    fmePwadmin: FmePwadmin;
-    currentRevision: string;
-    addApprovalGrp: boolean;
-    fmeApprovalsGridData: FmeAppr[];
-    fmeType: FmeTypeHist;
-    isStatusViewOnly: boolean;
-    commentsAttachSettings: TipAttachmentSettings;
-    updateCommentsAttachSettings: TipAttachmentSettings;
-    selectedRowData: FmeAppr;
-    previousDescriptionText: string;
-    previousAttachmentGrp: number;
-    ApprPassword: string;
+    thisContext: FmeApprovalsComponent = this,
+    fmeApprovalsGridContainer: string,
+    fmeApprovalsGridGenericName: string,
+    fmeApprovalsGridHelper: GridHelper,
+    fmeApprovalsGridConfig: TipGridConfig<FmeAppr>,
+    fmeData: FmeApprovalData,
+    fmeRecord: ExtendedFmeRecord,
+    fmePwadmin: FmePwadmin,
+    currentRevision: string,
+    addApprovalGrp: boolean,
+    fmeApprovalsGridData: FmeAppr[],
+    fmeType: FmeTypeHist,
+    isStatusViewOnly: boolean,
+    commentsAttachSettings: TipAttachmentSettings,
+    updateCommentsAttachSettings: TipAttachmentSettings,
+    selectedRowData: FmeAppr,
+    previousDescriptionText: string,
+    previousAttachmentGrp: number,
+    ApprPassword: string,
     ApprUserName: string;
 
     @ViewChild('instructionsMemo') instructionsMemo: DxHtmlEditorComponent;
@@ -259,7 +259,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     addRequirement() {
         this.lockFme(this.fmeRecord.fmesn);
         this.reassignFindForm.loadComponent().then(element => {
-                this.addApprovalGrp = true;
+                this.addApprovalGrp = true,
                 element.showPersonApprovalFindForm(false);
             });
     }

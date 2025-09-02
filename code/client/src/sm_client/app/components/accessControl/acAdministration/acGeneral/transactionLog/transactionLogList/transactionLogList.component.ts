@@ -22,10 +22,10 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
     
   })
 export class TransactionLogList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    transactionLogListService: TransactionLogListService;
-    domain: TransactionLogDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    transactionLogListService: TransactionLogListService,
+    domain: TransactionLogDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

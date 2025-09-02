@@ -43,12 +43,12 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
     ]
 })
 export class CmClosureComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmRecord: CmClosureApqRecord;
-    closureAttachSettings: TipAttachmentSettings;
-    generalView: TipQaUiElement[] = [];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView: TipUiSortableOptions;
-    receiving: boolean;
+    cmRecord: CmClosureApqRecord,
+    closureAttachSettings: TipAttachmentSettings,
+    generalView: TipQaUiElement[] = [],
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsGeneralView: TipUiSortableOptions,
+    receiving: boolean,
     updating: boolean;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -324,7 +324,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     loadMemoTextOfClosureTab(): void {
         this.cmRecord.closureComment = null;
         this.getMemoTextByMtsn(this.cmRecord.closureMtsn).then(data => {
-            this.cmRecord.closureComment = data.text;
+            this.cmRecord.closureComment = data.text,
         });
     }
 
@@ -437,7 +437,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                         "drilldownValue2": fieldData2,
                         "businessUnit":    this.userData.businessUnit,
                         "drilldownType":   type
-                    };
+                    },
                     element.showInfoDrilldown(caption, params);
                 })
         }

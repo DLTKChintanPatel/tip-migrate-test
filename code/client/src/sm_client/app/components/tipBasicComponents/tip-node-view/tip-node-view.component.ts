@@ -13,8 +13,8 @@ export interface TipChartNode {
 }
 
 interface OrgChardNode {
-    nodeId: string;
-	parentNodeId: string;
+    nodeId: string,
+	parentNodeId: string,
 	description: string;
 }
 
@@ -35,7 +35,7 @@ export class TipNodeViewComponent{
 	@Output() nodeClicked = new EventEmitter<NodeClickEvent>();
 	@Output() iconClicked = new EventEmitter<IconClickEvent>();
 	@ViewChild("chartContainer") chartContainer: ElementRef;
-	chart: any;
+	chart: any,
 	nodeList: OrgChardNode[];
 
 	constructor() { }
@@ -74,7 +74,7 @@ export class TipNodeViewComponent{
 			})
 			.nodeContent(d => {
 				return `
-						<div style="color:white;background-color:#4682b4;text-align: center;font-size:14">${
+						<div style="color:white,background-color:#4682b4;text-align: center;font-size:14">${
 								d.data.description}
 						</div>
 					`;
@@ -124,7 +124,7 @@ export class TipNodeViewComponent{
 		}
 		this.nodeList.push(chartNode);
 		if(node.children && node.children.length > 0) {
-			for (let i = 0; i < node.children.length; i++) {
+			for (let i = 0, i < node.children.length; i++) {
 				this.addNode(node.children[i], id+"-"+i.toString(), id);
 			}
 		}

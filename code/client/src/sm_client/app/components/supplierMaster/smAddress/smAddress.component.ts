@@ -54,21 +54,21 @@ import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
     
 })
 export class SmAddressComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    receiving: boolean;
-    updating: boolean;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsSMDrawer: TipUiSortableOptions;
-    criticalView: TipQaUiElement[] = [];
-    viewlooker: TipQaUiElement[];
-    addressEdited: boolean;
-    addressIdx: number;
-    addressList: SiteDetailsResultDTO[];
-    goingToStateWithoutSaving: string;
-    isSmAddressViewOnly: boolean;
-    userCanEdit: boolean;
-    stateName: string;
-    loginIdFindFromData: string;
-    smRecord: any;
+    receiving: boolean,
+    updating: boolean,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsSMDrawer: TipUiSortableOptions,
+    criticalView: TipQaUiElement[] = [],
+    viewlooker: TipQaUiElement[],
+    addressEdited: boolean,
+    addressIdx: number,
+    addressList: SiteDetailsResultDTO[],
+    goingToStateWithoutSaving: string,
+    isSmAddressViewOnly: boolean,
+    userCanEdit: boolean,
+    stateName: string,
+    loginIdFindFromData: string,
+    smRecord: any,
     smAddressData: SupplierListResultDTOExt;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -911,7 +911,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     "businessUnit": this.userData.businessUnit
                 };
                 this.smAddressService.reactivateSmAddress(params).subscribe(data => {
-                    let newrec: GVendorSites = data.smRecord;
+                    let newrec: GVendorSites = data.smRecord,
                     let customDataParam: GVendorSitesExt = lodash.cloneDeep(newrec);
                     customDataParam.supplier = customDataParam.vnumber;
                     this.saveCustomElementsData(customDataParam, false).then(() => {
@@ -1092,7 +1092,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     getSrSetupAndSaveConfiguration(categoryInfo: any): void {
         this.getSrSetupRecord(categoryInfo).then(data => {
-            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
+            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data,
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.saveConfiguration();
         });
@@ -1308,7 +1308,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             "supplierNumber": this.domain.currentSupplierNumber
         };
         this.smAddressService.getSiteDetails(params).subscribe(data => {
-            this.addressList = [];
+            this.addressList = [],
             this.smRecord = data ? data : {};
             this.addressList.push(lodash.cloneDeep(this.smRecord));
             this.addressIdx = 0;

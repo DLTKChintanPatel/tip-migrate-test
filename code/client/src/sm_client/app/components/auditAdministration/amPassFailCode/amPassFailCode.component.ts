@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class AmPassFailCode extends BaseComponentController implements OnInit, OnDestroy{
-    amPassFailCodeService: AmPassFailCodeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AmPassFailCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    amPassFailCodeService: AmPassFailCodeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AmPassFailCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

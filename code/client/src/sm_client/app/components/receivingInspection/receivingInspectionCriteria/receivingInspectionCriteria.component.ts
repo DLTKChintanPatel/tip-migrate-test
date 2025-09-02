@@ -79,78 +79,78 @@ let inputElem = null;
     ]
 })
 export class ReceivingInspectionCriteria extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    resultAttachSettings: TipAttachmentSettings;
-    instructionAttachSettings: TipAttachmentSettings;
-    faiAttachSettings: TipAttachmentSettings;
-    instructionEditAttachSettings: TipAttachmentSettings;
-    receivingInspectionCriteriaGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    receivingInspectionCriteriaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    riToolUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    RIToolUsageGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    riFaiDetailGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    RIToolListingGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    moduleType:string= "appliesToRiCriteria";
-    showInspectionText: boolean = true;
-    validatingSkillLevel: boolean;
-    validationData: RICriteriaRecordDTO;
-    validatingSkillLevelValue: string;
-    validatingSkillLevelValueSn: number;
-    criteriaAccountabilityType: string;
-    zoom: number;
-    inspectionImage: any;
-    transparentImage: any;
-    receivingInspectionCriteriaGridCanEdit: boolean;
-    isInAutoAcceptMode: boolean;
-    instructionsEditMemo: string;
-    customDataCalcGridContainer: string;
-    actionList: GActionCodes[];
-    findingList: GFindingCodes[];
-    isUpDownOrEnterKeyPressed: boolean;
-    validatedCriteria: boolean;
-    insertCriteriaObj: any;
-    resultEditor: any;
-    faiTextArea: string;
-    customDataMachineFunctioning: boolean;
-    isInPollingMode: boolean;
-    currentCritCodeDeviceId: string;
-    currentCritCodeMachineDataRetrievalMethod: string;
-    machineVariableActual: string;
-    editCustomDataRow: boolean;
-    instructionsExpanded: boolean;
-    resultEditorHeight: number;
-    instructionEditorHeight: number;
-    autoAcceptMachineStartIndex: number;
-    customDataCalcGridData: any;
-    currentCustomGrid: any;
-    critCodeDesc: string;
-    numOfCustomRows: number;
-    customDataCalcIndex: number;
-    customDataCalcGridInstance: any;
-    riCriteriaGridDataSource: TipGridDataSource<RICriteriaRecordDTO>;
-    receivingInspectionCriteriaGridHelper: GridHelper;
-    receivingInspectionCriteriaGridConfig: TipGridConfig<RICriteriaRecordDTO>;
+    resultAttachSettings: TipAttachmentSettings,
+    instructionAttachSettings: TipAttachmentSettings,
+    faiAttachSettings: TipAttachmentSettings,
+    instructionEditAttachSettings: TipAttachmentSettings,
+    receivingInspectionCriteriaGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    receivingInspectionCriteriaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    riToolUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    RIToolUsageGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    riFaiDetailGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    RIToolListingGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    moduleType:string= "appliesToRiCriteria",
+    showInspectionText: boolean = true,
+    validatingSkillLevel: boolean,
+    validationData: RICriteriaRecordDTO,
+    validatingSkillLevelValue: string,
+    validatingSkillLevelValueSn: number,
+    criteriaAccountabilityType: string,
+    zoom: number,
+    inspectionImage: any,
+    transparentImage: any,
+    receivingInspectionCriteriaGridCanEdit: boolean,
+    isInAutoAcceptMode: boolean,
+    instructionsEditMemo: string,
+    customDataCalcGridContainer: string,
+    actionList: GActionCodes[],
+    findingList: GFindingCodes[],
+    isUpDownOrEnterKeyPressed: boolean,
+    validatedCriteria: boolean,
+    insertCriteriaObj: any,
+    resultEditor: any,
+    faiTextArea: string,
+    customDataMachineFunctioning: boolean,
+    isInPollingMode: boolean,
+    currentCritCodeDeviceId: string,
+    currentCritCodeMachineDataRetrievalMethod: string,
+    machineVariableActual: string,
+    editCustomDataRow: boolean,
+    instructionsExpanded: boolean,
+    resultEditorHeight: number,
+    instructionEditorHeight: number,
+    autoAcceptMachineStartIndex: number,
+    customDataCalcGridData: any,
+    currentCustomGrid: any,
+    critCodeDesc: string,
+    numOfCustomRows: number,
+    customDataCalcIndex: number,
+    customDataCalcGridInstance: any,
+    riCriteriaGridDataSource: TipGridDataSource<RICriteriaRecordDTO>,
+    receivingInspectionCriteriaGridHelper: GridHelper,
+    receivingInspectionCriteriaGridConfig: TipGridConfig<RICriteriaRecordDTO>,
     customDataCalcGridConfig:TipGridConfig<any>;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    riFaiDetailGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    loadingFirstArticle: boolean;
-    riInspectInspectWarningData: string[];
+    riFaiDetailGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    loadingFirstArticle: boolean,
+    riInspectInspectWarningData: string[],
     inspectionData: any = {};
-    riToolUsageData: any;
-    canEditCriteriaGridAndResults: boolean;
-    actualInstructionsEditMemo: string;
-    currentRiNumCustomData: RiNumCustDataCalcHistDTO;
+    riToolUsageData: any,
+    canEditCriteriaGridAndResults: boolean,
+    actualInstructionsEditMemo: string,
+    currentRiNumCustomData: RiNumCustDataCalcHistDTO,
     retrievalMethods: { Method: string; }[];
-    riFaiDetailGridConfig: TipGridConfig<RiFirstArticleTransact>;
-    fieldReadOnly: boolean;
-    editAccessBasedOnModuleSetup: boolean;
-    firstLoad: boolean;
+    riFaiDetailGridConfig: TipGridConfig<RiFirstArticleTransact>,
+    fieldReadOnly: boolean,
+    editAccessBasedOnModuleSetup: boolean,
+    firstLoad: boolean,
     faiFaiTypes: { id: string; name: string; }[];
     faiPartTypes: { id: string; name: string; }[];
     toolNumEntry: { toolNum: string; toolNumDesc: string; toolBeingValidated: boolean; };
-    image: any;
-    sanitizer: DomSanitizer;
-    currentModifiedRICriteriaPKList: number[];
-    lastEditedRow: RICriteriaRecordDTO;
+    image: any,
+    sanitizer: DomSanitizer,
+    currentModifiedRICriteriaPKList: number[],
+    lastEditedRow: RICriteriaRecordDTO,
     handlingSelection: any;
 
     @ViewChild(TipInfoDrilldownComponent) set InfoDrilDownFindFormInit(e: TipInfoDrilldownComponent) {
@@ -300,7 +300,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             
             if (this.isInAutoAcceptMode) {
                 // In auto-accept mode, save all rows with machine data changes
-                for (var j = 0 ; j < this.domain.RICriteriaListData.length ; j++) {
+                for (var j = 0 , j < this.domain.RICriteriaListData.length ; j++) {
                     if (this.domain.RICriteriaListData[j].machineDataChanged) {
                         if (!rows.includes(this.domain.RICriteriaListData[j])) {
                             rows.push(this.domain.RICriteriaListData[j]);
@@ -310,7 +310,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             } else {
                 // CRITICAL FIX: Save ALL modified rows, not just the selected one
                 // This fixes the issue where criteria changes aren't saved during doSkipLot
-                for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                for (var i = 0, i < this.domain.RICriteriaListData.length; i++) {
                     const criteriaRow = this.domain.RICriteriaListData[i];
                     
                     // Check if this row has been modified by looking at the tracking list
@@ -427,7 +427,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             RStatus:      "A"
         };
         return this.receivingInspectionCriteriaService.listFindingCodes(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -444,7 +444,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             RStatus:      "A",
         };
         return this.receivingInspectionCriteriaService.listActionCodes(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -783,7 +783,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     countRIResultRows(riResultPk: number): number {
         let count = 0;
         let self = this;
-        for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+        for (let i = 0, i < this.domain.RICriteriaListData.length; i++) {
             if (this.domain.RICriteriaListData[i].riResultPk == riResultPk) {
                 count++;
             }
@@ -792,7 +792,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     processRIResultFields(field: string, value: any, e: EditorPreparingEvent) {
-        for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+        for (let i = 0, i < this.domain.RICriteriaListData.length; i++) {
             if (this.domain.RICriteriaListData[i].riResultPk == e.row.data.riResultPk) {
                 this.domain.RICriteriaListData[i][field] = value;
             }
@@ -937,7 +937,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                     e.row.data[e.dataField] = args.event.target.value;
                                     this.dataModified();
                                     this.processRIResultFields(e.dataField, args.event.target.value, e);
-                                    for (let c = 0; c < this.domain.RICriteriaListData.length; c++) {
+                                    for (let c = 0, c < this.domain.RICriteriaListData.length; c++) {
                                         if (this.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
                                             this.criteriaStatusUpdate(this.domain.RICriteriaListData[c]);
                                             this.attributeUpdate(this.domain.RICriteriaListData[c]);
@@ -949,7 +949,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         };
                     } else if (e.dataField === 'actionCode') {
                         let selectedFinding = this.findingList.filter( item => {
-                            return item.findingCode === this.domain.selectedCriteria.findingCode;
+                            return item.findingCode === this.domain.selectedCriteria.findingCode,
                         });
                         e.editorOptions.dataSource = {
                             "store":  this.actionList,
@@ -982,7 +982,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             }
 
                             if (e.dataField == "faiComplete") {
-                                // TODO: Fix hlog usage - $log.info('onValueChanged'; args);
+                                // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                                 e.row.data.faiComplete = args.value ? 'T' : 'F';
                                 this.dataModified();
                                 this.processRIResultFields('faiComplete', e.row.data.faiComplete, e);
@@ -1086,7 +1086,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 if (this.userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus == 'T') {
                     let statusCode = e.data.operationStatus;
                     let opStatus = this.inspectionData.operationStati.find( item => {
-                        return item.statusCode == statusCode;
+                        return item.statusCode == statusCode,
                     });
                     if (opStatus && opStatus.suppressCriteriaMeasureRi == 'T') {
                         overrideNoEdit = true;
@@ -1133,7 +1133,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     countResultRows(riResultPk: number) {
         let count = 0;
-        for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+        for (let i = 0, i < this.domain.RICriteriaListData.length; i++) {
             if (this.domain.RICriteriaListData[i].riResultPk == riResultPk) {
                 count++;
             }
@@ -1254,7 +1254,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         let skipValidationForCritType: string[] = ['X', 'I'];
         
         if (this.inspectionData.riRecord.isSerialized === "T") {
-            for (var i = 0; i < this.domain.RICriteriaListData.length; i++) {
+            for (var i = 0, i < this.domain.RICriteriaListData.length; i++) {
                 if (this.domain.selectedCriteriaIndex != i && this.domain.RICriteriaListData[i].critCode == critCode
                     && areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].piece, piece) && areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].serialNum, serialNumber)
                     && !isValueInList(critType, skipValidationForCritType) && !isValueInList(this.domain.RICriteriaListData[i].critType, skipValidationForCritType)) {
@@ -1281,7 +1281,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.insertCriteriaObj = [];
         if (this.domain.selectedCriteria && this.domain.selectedCriteria.critType == 'X' && this.domain.selectedCriteria.instMtsn) {
             this.getInstructionMemoText(this.domain.selectedCriteria.instMtsn, this.domain.selectedCriteria.critCode, this.domain.selectedCriteria.critRev, this.domain.selectedCriteria.critType, this.domain.selectedCriteria.critSn, this.domain.selectedCriteria.originatingBusinessUnit).then(data => {
-                this.actualInstructionsEditMemo = data;
+                this.actualInstructionsEditMemo = data,
                 this.instructionsEditMemo = data;
             }).catch(err => {
                 this.showWarningMessages(err);
@@ -1327,7 +1327,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             } else {
                                 data2.riCriteriaRecords = data2.riCriteriaRecords ? data2.riCriteriaRecords : [];
                                 data2.riCriteriaRecords.forEach(row => {
-                                    row.passQty = 0;
+                                    row.passQty = 0,
                                     row.failQty = 0;
                                     this.domain.RICriteriaListData.splice(this.domain.selectedCriteriaIndex++, 0, row);
                                     this.domain.originalCriteriaGridData.splice(this.domain.selectedCriteriaIndex++, 0, row);
@@ -1427,7 +1427,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
-                for(let index = 0; index<this.currentModifiedRICriteriaPKList.length; index++) {
+                for(let index = 0, index<this.currentModifiedRICriteriaPKList.length; index++) {
                     if(this.currentModifiedRICriteriaPKList[index] == this.domain.selectedCriteria.riNumResultPk) {
                         this.currentModifiedRICriteriaPKList.splice(index, 1);
                         break;
@@ -1604,7 +1604,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     recalculateRowOrder() {
-        for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+        for (let i = 0, i < this.domain.RICriteriaListData.length; i++) {
             this.domain.RICriteriaListData[i].rowOrder = i + 1;
             this.domain.originalCriteriaGridData[i].rowOrder = i + 1;
         }
@@ -1631,7 +1631,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.faiAttachSettings.attachmentGrp = fai.faiScopeAttachGrp;
 
         this.getMemoText(fai.faiScopeMtsn).then(data => {
-            this.faiTextArea = data;
+            this.faiTextArea = data,
         }).catch(message => {
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         });
@@ -1683,7 +1683,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 return (c.riResultPk === rowData.riResultPk);
             });
             critList.forEach(e => {
-                e.isTextRevised = true;
+                e.isTextRevised = true,
                 e.resultText = rowData.resultText;
             });
         }
@@ -1696,7 +1696,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 return (c.riResultPk === rowData.riResultPk);
             });
             critList.forEach(e => {
-                e.isTextRevised = true;
+                e.isTextRevised = true,
                 e.instructionsText = rowData.instructionsText;
                 this.tryAutoExpandInstructions();
             });
@@ -1787,12 +1787,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 } else {
                     this.domain.selectedCriteria.inspectionImage = this.transparentImage;
                 }
-                this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.domain.selectedCriteria?.inspectionImage+'');
+                this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*,base64, '+this.domain.selectedCriteria?.inspectionImage+'');
             });
         } else {
             if ( this.domain.selectedCriteria ) {
                 this.domain.selectedCriteria.inspectionImage = this.transparentImage;
-                this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.domain.selectedCriteria?.inspectionImage+'');
+                this.image = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*,base64, '+this.domain.selectedCriteria?.inspectionImage+'');
             }
         }
     }
@@ -1822,7 +1822,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             return (c.riResultPk === rowData.riResultPk);
         });
         critList.forEach(e => {
-            e.resultAttachmentGrp = rowData.resultAttachmentGrp;
+            e.resultAttachmentGrp = rowData.resultAttachmentGrp,
         });
     }
 
@@ -1876,7 +1876,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (this.domain.riSetup.frcDefectCodeFailCrit == "M" || this.domain.riSetup.frcDefectCodeFailCrit == "P") {
                 this.riInspectInspectWarningData = [];
 
-                for (var i = 0; i < rows.length; i++) {
+                for (var i = 0, i < rows.length; i++) {
                     if (rows[i].operationStatus == 'FAIL' && rows[i].defectCode == null) {
                         this.riInspectInspectWarningData.push(rows[i].critCode);
                     }
@@ -1905,7 +1905,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         return new Promise((resolve, reject) => {
             this.riInspectInspectWarningData = [];
 
-            for (let i = 0; i < rows.length; i++) {
+            for (let i = 0, i < rows.length; i++) {
                 if (rows[i].resultText == '' || rows[i].resultText == null) {
                     this.riInspectInspectWarningData.push(rows[i].critCode);
                 }
@@ -1932,7 +1932,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (this.domain.riSetup.reqPassFail == "M" || this.domain.riSetup.reqPassFail == "P") {
                 this.riInspectInspectWarningData = [];
 
-                for (var i = 0; i < rows.length; i++) {
+                for (var i = 0, i < rows.length; i++) {
                     if ((rows[i].passQty + rows[i].failQty) < rows[i].sampleSize) {
                         this.riInspectInspectWarningData.push(rows[i].critCode);
                     }
@@ -1960,7 +1960,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         return new Promise((resolve, reject) => {
             this.riInspectInspectWarningData = [];
 
-            for (let i = 0; i < rows.length; i++) {
+            for (let i = 0, i < rows.length; i++) {
                 if ((rows[i].passQty + rows[i].failQty) > this.domain.riIdentRec.riRecord.lotQty) {
                     this.riInspectInspectWarningData.push(rows[i].critCode);
                 }
@@ -2017,7 +2017,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             if (this.userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus == 'T') {
                                 let statusCode = e.row.data.operationStatus;
                                 let opStatus = this.inspectionData.gOperationStatusList?.find(item => {
-                                    return item.statusCode == statusCode;
+                                    return item.statusCode == statusCode,
                                 });
                                 if (opStatus && opStatus.suppressCriteriaMeasureRi == 'T') {
                                     overrideNoEdit = true;
@@ -2041,7 +2041,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         //Variable Actual
         if (data.measurementType == "V") {
             let dupRows = [];
-            for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+            for (let i = 0, i < this.domain.RICriteriaListData.length; i++) {
                 if (this.domain.RICriteriaListData[i].riResultPk == data.riResultPk) {
                     dupRows.push(this.domain.RICriteriaListData[i]);
                 }
@@ -2056,7 +2056,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     } else if (data.measure !== null) {
                         data.isMeasurementFailed = true;
                     }
-                    for (let j = 0; j < dupRows.length; j++) {
+                    for (let j = 0, j < dupRows.length; j++) {
                         if (dupRows[j].measure !== null && this.isMeasurementPass(dupRows[j].measure, dupRows[j].specMin, dupRows[j].specMax, dupRows[j].target, dupRows[j].toleranceType)) {
                             multiComplete++;
                         } else if (dupRows[j].measure !== null) {
@@ -2068,7 +2068,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 } else { //multiple rows per piece
                     let passes = [];
                     let failures = [];
-                    for (let j = 0; j < dupRows.length; j++) {
+                    for (let j = 0, j < dupRows.length; j++) {
                         let pair = {
                             "serialNumber": dupRows[j].serialNum,
                             "piece":        dupRows[j].piece
@@ -2109,7 +2109,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         //Pass/Fail
         if (data.measurementType == "A") {
             let dupRows = [];
-            for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+            for (let i = 0, i < this.domain.RICriteriaListData.length; i++) {
                 if (this.domain.RICriteriaListData[i].riResultPk == data.riResultPk) {
                     dupRows.push(this.domain.RICriteriaListData[i]);
                 }
@@ -2119,7 +2119,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 if (dupRows.length == data.sampleSize) {
                     let multiComplete = 0;
                     let multiFailed = 0;
-                    for (let j = 0; j < dupRows.length; j++) {
+                    for (let j = 0, j < dupRows.length; j++) {
                         if (dupRows[j].attribute == "PASS") {
                             multiComplete++;
                         } else if (dupRows[j].attribute == "FAIL") {
@@ -2131,7 +2131,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 } else { //multiple rows per piece
                     let passes = [];
                     let failures = [];
-                    for (let j = 0; j < dupRows.length; j++) {
+                    for (let j = 0, j < dupRows.length; j++) {
                         let pair = {
                             "serialNumber": dupRows[j].serialNum,
                             "piece":        dupRows[j].piece
@@ -2186,14 +2186,14 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
         }
 
-        for (let c = 0; c < this.domain.RICriteriaListData.length; c++) {
+        for (let c = 0, c < this.domain.RICriteriaListData.length; c++) {
             if (this.domain.RICriteriaListData[c].riResultPk == data.riResultPk) {
                 this.domain.RICriteriaListData[c].passQty = data.passQty;
                 this.domain.RICriteriaListData[c].failQty = data.failQty;
             }
         }
 
-        for (let c = 0; c < this.domain.RICriteriaListData.length; c++) {
+        for (let c = 0, c < this.domain.RICriteriaListData.length; c++) {
             if (this.domain.RICriteriaListData[c].riResultPk == data.riResultPk) {
                 this.criteriaStatusUpdate(this.domain.RICriteriaListData[c]);
                 this.attributeUpdate(this.domain.RICriteriaListData[c]);
@@ -2202,7 +2202,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     isSerialPiecePairMember([], pair) {
-        for (let i = 0; i < [].length; i++) {
+        for (let i = 0, i < [].length; i++) {
             if ([][i].serialNumber == pair.serialNumber && [,i].piece == pair.piece) {
                 return true;
             }
@@ -2211,7 +2211,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     removeSerialPiecePairFromArray([], pair) {
-        for (let i = 0; i < [].length; i++) {
+        for (let i = 0, i < [].length; i++) {
             if ([][i].serialNumber == pair.serialNumber && [,i].piece == pair.piece) {
                 [].splice(i, 1);
                 break;
@@ -2265,7 +2265,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     showWarnForToleranceOutOfRange() {
         let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
 
-        for (let index = 0; index < this.customDataCalcGridData.length ; index++) {
+        for (let index = 0, index < this.customDataCalcGridData.length ; index++) {
             let row = this.customDataCalcGridData[index];
             if (row.measure && row.toleranceMin && row.toleranceMax) {
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
@@ -2322,7 +2322,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         return 0;
                     });
                 }
-                for (;i < gridData.length;i++) {
+                for (,i < gridData.length;i++) {
                     if (gridData[i].finalChekbox == "T") {
                         gridData[i].toleranceMin = rows[0].specMin;
                         gridData[i].toleranceMax = rows[0].specMax;
@@ -2367,7 +2367,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         return 0;
                     });
                 }
-                for (;i < gridData.length;i++) {
+                for (,i < gridData.length;i++) {
                     if (gridData[i].finalChekbox == "T") {
                         gridData[i].measure = rows[0].measure;
                         gridData[i].toleranceMin = rows[0].specMin;
@@ -2547,7 +2547,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     measurementsValidation (rows) {
         return new Promise( ( resolve, reject ) => {
             this.riInspectInspectWarningData = [];
-            for ( var i = 0; i < rows.length; i++) {
+            for ( var i = 0, i < rows.length; i++) {
                 if ( rows[i].measurementRequired == true ) {
                     if ( rows[i].measure == '' || rows[i].measure == null ) {
                         this.riInspectInspectWarningData = rows[i].critCode;
@@ -2569,8 +2569,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.riInspectInspectWarningData = [];
             if (this.inspectionData.riRecord.isSerialized == true) {
                 if (this.domain.RICriteriaListData.length > 2) {
-                    for (var i = 0; i <= this.domain.RICriteriaListData.length - 1; i++) {
-                        for (var a = 1; a < this.domain.RICriteriaListData.length - 1; a++) {
+                    for (var i = 0, i <= this.domain.RICriteriaListData.length - 1; i++) {
+                        for (var a = 1, a < this.domain.RICriteriaListData.length - 1; a++) {
                             if (this.domain.RICriteriaListData[i].riResultPk == this.domain.RICriteriaListData[a].riResultPk) {
                                 if (this.domain.RICriteriaListData[i].serialNum == this.domain.RICriteriaListData[a].serialNum && this.domain.RICriteriaListData[i].piece != this.domain.RICriteriaListData[a].piece) {
                                     this.riInspectInspectWarningData.push(this.domain.RICriteriaListData[i].serialNum);
@@ -2608,7 +2608,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     validateSingleRow(row: RICriteriaRecordDTO) {
         return this.singleRowValidations(row).then(e => {
-            return true;
+            return true,
         }, reason => {
             this.warningMessage = reason;
         });
@@ -2617,7 +2617,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     singleRowValidations(row: RICriteriaRecordDTO) {
         return this.measurementsValidation(row).then(d => {
             this.duplicateSnCheckValidation().then(e => {
-                return true;
+                return true,
             });
         });
     }
@@ -2735,7 +2735,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (element) {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
 
-                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks; element));
+                saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, element));
             }
             // TODO: Fix hlog usage - $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
         }
@@ -2829,7 +2829,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         let dkey = "";
 
         Object.keys(errors).forEach(key => {
-            let valType = errors[key][0];
+            let valType = errors[key][0],
             if (valType == 'V' || valType == 'N') {
                 this.validData = false;
                 ekey = errors[key][1];
@@ -3084,7 +3084,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.isInPollingMode = false;
     }
 
-    skillValidationDone(e: { validation: boolean; whoApproved: string; overrideComments: string; attachmentGrp: number; }) {
+    skillValidationDone(e: { validation: boolean, whoApproved: string; overrideComments: string; attachmentGrp: number; }) {
         this.validatingSkillLevel = false;
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
@@ -3100,7 +3100,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.dataGrid.getGridInstance().selectRows([this.validationData], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (e.whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if (this.validationData.hasBeenOverridden) {
-                for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                for (let i = 0, i < this.domain.RICriteriaListData.length; i++) {
                     if (this.domain.RICriteriaListData[i].riResultPk == this.validationData.riResultPk) {
                         this.domain.RICriteriaListData[i].hasBeenOverridden = true;
                         this.domain.RICriteriaListData[i].overrideComments = e.overrideComments;
@@ -3122,7 +3122,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
             let finalRow: any = {};
             var i = 0;
-            for (;i < this.customDataCalcGridData.length ; i++) {
+            for (,i < this.customDataCalcGridData.length ; i++) {
                 if (this.customDataCalcGridData[i].finalChekbox == "T") {
                     finalRow = this.customDataCalcGridData[i];
                 }

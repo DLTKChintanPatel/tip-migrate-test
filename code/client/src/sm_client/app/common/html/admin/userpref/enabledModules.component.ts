@@ -21,8 +21,8 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 export class EnabledModulesComponent implements OnInit {
     @Input() scope: AppComponent;
 
-    gridContainer: string;
-	gridGenericName: string;
+    gridContainer: string,
+	gridGenericName: string,
 	gridConfig: TipGridConfig<GSetupModule>;
 	@ViewChild('enabledModulesGrid') dataGrid: GridComponent;
 

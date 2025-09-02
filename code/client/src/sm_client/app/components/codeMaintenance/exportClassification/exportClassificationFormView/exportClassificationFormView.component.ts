@@ -22,12 +22,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ExportClassificationFormView extends ExportClassificationCommonController implements OnInit, OnDestroy{
-    exportClassificationFormViewService: ExportClassificationFormViewService;
-    angularDataService: AngularDataService;
-    domain: ExportClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    exportClassificationFormViewService: ExportClassificationFormViewService,
+    angularDataService: AngularDataService,
+    domain: ExportClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     record: any;
     constructor(exportClassificationFormViewService: ExportClassificationFormViewService,angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {

@@ -33,27 +33,27 @@ export interface CmProcessQueryParams extends QueryRequestDTO {
     
 })
 export class CmListComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    queryArg: QueryBuilderConfig;
-    autoload: boolean;
+    queryArg: QueryBuilderConfig,
+    autoload: boolean,
     addCol: {[key: string]: QueryBuilderField;};
-    cmListGridContainer: string;
-    cmListGenericName: string;
-    cmListGridConfig: TipGridConfig<CmListResultDTO>;
-    cmListGridHelper: GridHelper;
+    cmListGridContainer: string,
+    cmListGenericName: string,
+    cmListGridConfig: TipGridConfig<CmListResultDTO>,
+    cmListGridHelper: GridHelper,
     firstLoad: boolean;
     @ViewChild('cmListGrid') cmListGrid: GridComponent;
-    cmMapSource: DataSource;
-    filter: any;
-    sortOptions: any;
-    lastRowCLickedId: number;
-    clickTimer: any;
+    cmMapSource: DataSource,
+    filter: any,
+    sortOptions: any,
+    lastRowCLickedId: number,
+    clickTimer: any,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    loadPivotGrid: boolean;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
+    loadPivotGrid: boolean,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
     passedQuery: any;
     
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmListService: CmListService,
@@ -412,15 +412,15 @@ export class CmListComponent extends ChangemanagementCommonController implements
         var columnCount = datagrid.columnCount();
         var dateFields = [];
 
-        for (var i = 0; i < columnCount; i++) {
+        for (var i = 0, i < columnCount; i++) {
             var column = datagrid.columnOption(i);
             if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
                 dateFields.push(column.dataField);
             }
         }
 
-        for (var j = 0; j < this.domain.originalCmGridData.length; j++) {
-            for (var k = 0; k < dateFields.length; k++) {
+        for (var j = 0, j < this.domain.originalCmGridData.length; j++) {
+            for (var k = 0, k < dateFields.length; k++) {
                 if (this.domain.originalCmGridData[j][dateFields[k]]) {
                     this.domain.originalCmGridData[j][dateFields[k]] = new Date(this.domain.originalCmGridData[j][dateFields[k]]);
                 }

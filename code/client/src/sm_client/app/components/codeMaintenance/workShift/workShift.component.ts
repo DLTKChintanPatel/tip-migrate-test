@@ -25,10 +25,10 @@ import {WorkShiftUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dt
 })
 
 export class WorkShift extends WorkShiftCommonController implements OnInit, OnDestroy{
-	workShiftService: WorkShiftService;
-    angularDataService: AngularDataService;
-    domain: WorkShiftDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+	workShiftService: WorkShiftService,
+    angularDataService: AngularDataService,
+    domain: WorkShiftDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     vari: any[];
 	// showTest: boolean;
 	constructor(workShiftService : WorkShiftService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, private router: Router) {
@@ -210,7 +210,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
     //     let params = {};
     //     params.filePath = this.filePath;
     //     this.angularDataService.testConversion(params).then( result => {
-    //         let data = result.data;
+    //         let data = result.data,
     //         if (data.message) {
     //             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
     //         } else {

@@ -14,8 +14,8 @@ import { ContractToProgramRelationService } from './contractToProgramRelation.se
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
  
 export class ContractToProgramRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    contractToProgramRelationService: ContractToProgramRelationService;
+    messageDialogBoxService: MessageDialogBoxService,
+    contractToProgramRelationService: ContractToProgramRelationService,
     domain: ContractToProgramRelationDomain;
 
     constructor(name: string, contractToProgramRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 

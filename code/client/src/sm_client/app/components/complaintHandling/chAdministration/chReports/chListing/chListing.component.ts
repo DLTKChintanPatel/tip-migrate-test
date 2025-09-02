@@ -32,33 +32,33 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {
 
-    chListingService: ChListingService;
-    statusList: statusType[];
-    openStati: string[];
-    chTypeListAll: ChType[];
-    chTypeListActive: ChType[];
-    chType: string[];
-    chTypes: ChType[];
-    status: string[];
-    chNumberMRUValues: string[];
-    partNumberMRUValues: string[];
-    customerMRUValues: string[];
-    includeInactive: boolean;
-    toDate: Date;
-    fromDate: Date;
-    groupBy: string;
-    partNumber: string;
-    customer: string;
-    assignedTo: string;
-    department: string;
-    showSql: boolean;
-    showChNumberRead: boolean;
+    chListingService: ChListingService,
+    statusList: statusType[],
+    openStati: string[],
+    chTypeListAll: ChType[],
+    chTypeListActive: ChType[],
+    chType: string[],
+    chTypes: ChType[],
+    status: string[],
+    chNumberMRUValues: string[],
+    partNumberMRUValues: string[],
+    customerMRUValues: string[],
+    includeInactive: boolean,
+    toDate: Date,
+    fromDate: Date,
+    groupBy: string,
+    partNumber: string,
+    customer: string,
+    assignedTo: string,
+    department: string,
+    showSql: boolean,
+    showChNumberRead: boolean,
     domain: ChReportsDomain;
 
-    loginIdFindFormComponent: LoginIdFindFormComponent;
-    customerFindFormComponent: CustomerFindFormComponent;
-    partNumberFindFormComponent: PartNumberFindFormComponent;
-    departmentFindFormComponent: DepartmentFindFormComponent;
+    loginIdFindFormComponent: LoginIdFindFormComponent,
+    customerFindFormComponent: CustomerFindFormComponent,
+    partNumberFindFormComponent: PartNumberFindFormComponent,
+    departmentFindFormComponent: DepartmentFindFormComponent,
     findFormLoaded: { 
         loginId: boolean,
         partNumber: boolean,
@@ -205,7 +205,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
         }
         for (let i = (this.chType.length - 1); i >= 0; i--) {
             let idx = this.chTypes.findIndex( item => {
-                return item.chType == this.chType[i];
+                return item.chType == this.chType[i],
             } );
             if (idx < 0) {
                 this.chType.splice(idx, 1);
@@ -256,7 +256,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
 
     validate() {
         let result = {
-            success: true;
+            success: true,
             messages: []
         };
         if (!this.chType || this.chType.length < 1) {

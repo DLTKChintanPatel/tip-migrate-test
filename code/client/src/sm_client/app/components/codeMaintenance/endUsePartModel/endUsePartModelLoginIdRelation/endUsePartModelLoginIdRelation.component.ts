@@ -33,20 +33,20 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonController implements OnInit, OnDestroy {
-    endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService;
-    domain: EndUsePartModelDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    endUsePartModelLoginRelationListGridContainer: string;
-    endUsePartModelLoginIdRelationListGridGenericName: string;
-    endUsePartModelLoginIdRelationListData: EndUsePartModelLoginRelationDTO[];
-    originalLoginIdRelationData: EndUsePartModelLoginRelationDTO[];
-    newRelation: boolean;
-    selectedRelationKey: EndUsePartModelLoginRelationDTO;
-    clickOkAction: any;
+    endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService,
+    domain: EndUsePartModelDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    endUsePartModelLoginRelationListGridContainer: string,
+    endUsePartModelLoginIdRelationListGridGenericName: string,
+    endUsePartModelLoginIdRelationListData: EndUsePartModelLoginRelationDTO[],
+    originalLoginIdRelationData: EndUsePartModelLoginRelationDTO[],
+    newRelation: boolean,
+    selectedRelationKey: EndUsePartModelLoginRelationDTO,
+    clickOkAction: any,
     gridCanEdit: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    endUsePartModelLoginIdRelationListGridConfig: TipGridConfig<EndUsePartModelLoginRelationDTO>;
-    endUsePartModelLoginIdRelationGridHelper: GridHelper;
+    endUsePartModelLoginIdRelationListGridConfig: TipGridConfig<EndUsePartModelLoginRelationDTO>,
+    endUsePartModelLoginIdRelationGridHelper: GridHelper,
     loginIdKey: EndUsePartModelLoginRelationDTO;
     
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -303,7 +303,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
                     "loginId":              keyData.loginId,
                     "emailRecipient":       keyData.emailRecipient != null ? keyData.emailRecipient : "F",
                     "businessUnit":         this.userData.businessUnit
-                };
+                },
                 this.endUsePartModelLoginIdRelationService.saveEndUsePartModelLoginIdRelation(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

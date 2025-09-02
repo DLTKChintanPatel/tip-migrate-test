@@ -12,16 +12,16 @@ import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAd
 
 export class TraceableBOMCommonController extends BaseComponentController {
 
-    traceableBOMService: TraceableBOMService;
-    domain: TraceableBOMDomain;
-    traceableBOMUpperHistoryData: SnBomUpper[];
-    traceableBOMLowerHistoryData: SnBomLower[];
-    currentSelectedLowerHistoryRecord: SnBomLower;
-    currentSelectedUpperHistoryRecord: SnBomUpper;
-    llHistoryMemoText: string;
-    ulHistoryMemoText: string;
-    dataLoading: boolean;
-    isScreenReadOnly: boolean;
+    traceableBOMService: TraceableBOMService,
+    domain: TraceableBOMDomain,
+    traceableBOMUpperHistoryData: SnBomUpper[],
+    traceableBOMLowerHistoryData: SnBomLower[],
+    currentSelectedLowerHistoryRecord: SnBomLower,
+    currentSelectedUpperHistoryRecord: SnBomUpper,
+    llHistoryMemoText: string,
+    ulHistoryMemoText: string,
+    dataLoading: boolean,
+    isScreenReadOnly: boolean,
     placeholderLowerPk: number = -1;
     
     constructor(name: string, traceableBomService: TraceableBOMService, domain: TraceableBOMDomain, tipSharedService: TipSharedService) {
@@ -72,7 +72,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit
         };
         this.traceableBOMService.getSnPwAdmin(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

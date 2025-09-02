@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class DefectLocationToDefectRelation extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy{
-    defectLocationToDefectRelationService: DefectLocationToDefectRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DefectLocationToDefectRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    defectLocationToDefectRelationService: DefectLocationToDefectRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DefectLocationToDefectRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

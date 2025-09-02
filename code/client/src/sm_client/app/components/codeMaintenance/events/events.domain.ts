@@ -18,24 +18,24 @@ export type EventsDomainEventTypes = DomainEventTypes
     providedIn: 'root',
 })
 export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SnEvent, EventsDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (SnEvent) array;
-    recordEdited: boolean;
-    currentSelectedRecord: SnEvent;
-    originalGridData: (SnEvent) array;
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (SnEvent) array,
+    recordEdited: boolean,
+    currentSelectedRecord: SnEvent,
+    originalGridData: (SnEvent) array,
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean;eventType: string; description: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfoarray;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfoarray,
     viewOnly: boolean;
 
-    accessType: string;
-    saveDataDisable: boolean;
-    createNewDisable: boolean;
+    accessType: string,
+    saveDataDisable: boolean,
+    createNewDisable: boolean,
     deleteDisable: boolean;
 
     constructor () {

@@ -15,20 +15,20 @@ export type RiClauseDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GClauseCode, RiClauseDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GClauseCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GClauseCode;
-    originalGridData: (GClauseCode) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GClauseCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GClauseCode,
+    originalGridData: (GClauseCode) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean; clauseCode: string; clauseDesc: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     isAttachmentAvailable: boolean;
 
     constructor () {

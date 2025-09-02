@@ -32,11 +32,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
   })
 export class StockRoomLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    stockRoomLocationQueryService: StockRoomLocationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StockRoomLocationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    stockRoomLocationQueryService: StockRoomLocationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StockRoomLocationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent : GenericCodeMaintenanceQueryComponent;

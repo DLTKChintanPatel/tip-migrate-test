@@ -23,10 +23,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class ConsumableItemList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    consumableItemListService: ConsumableItemListService;
-    domain: ConsumableItemDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    consumableItemListService: ConsumableItemListService,
+    domain: ConsumableItemDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GtConsumables> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

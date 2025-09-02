@@ -31,28 +31,28 @@ let parentScope = {};
         TipAttachmentBarComponent
     ],  })
 export class MassUpdateWorkOrderComponent implements OnInit{
-    angularDataService: AngularDataService;
-    userData: any;
-    vari: any;
-    messageDialogBoxService: any;
-    tipSharedService: TipSharedService;
-    upperGridContainer: string;
-    lowerGridContainer: string;
-    specificInstruction: any;
-    routeCode: any;
-    showWarningMessageFirst: boolean;
-    currentStep: any;
-    currentWorkOrder: any;
-    instructionData: SFEInstructionDataResponseDTO ;
-    enums: Enums;
-    specificInstructionText: string ;
-    attachmentSettings: any;
-    stepOrderAttachmentSettings: any;
-    upperGridData: any[];
-    applyOnce: boolean;
-    upperGridConfig: TipGridConfig<any>;
-    lowerGridData: any[];
-    lowerGridConfig: TipGridConfig<any>;
+    angularDataService: AngularDataService,
+    userData: any,
+    vari: any,
+    messageDialogBoxService: any,
+    tipSharedService: TipSharedService,
+    upperGridContainer: string,
+    lowerGridContainer: string,
+    specificInstruction: any,
+    routeCode: any,
+    showWarningMessageFirst: boolean,
+    currentStep: any,
+    currentWorkOrder: any,
+    instructionData: SFEInstructionDataResponseDTO ,
+    enums: Enums,
+    specificInstructionText: string ,
+    attachmentSettings: any,
+    stepOrderAttachmentSettings: any,
+    upperGridData: any[],
+    applyOnce: boolean,
+    upperGridConfig: TipGridConfig<any>,
+    lowerGridData: any[],
+    lowerGridConfig: TipGridConfig<any>,
     upperToLowerMap: {};
     mtsnToHtmlMap: {};
     currentStepSn: any;
@@ -60,7 +60,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
     @ViewChild('lowerGridComponent') lowerGridComponent: GridComponent;
     @ViewChild('specificInstructionMassUpdateWorkOrderContainer') specificInstructionMassUpdateWorkOrderContainer: DxHtmlEditorComponent;
     @ViewChild('notesMassUpdateWorkOrderContainer') notesMassUpdateWorkOrderContainer: DxHtmlEditorComponent;
-    stepOrderNoteText: string;
+    stepOrderNoteText: string,
     newRouteCodeRev: any;
 
     constructor(navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
@@ -235,7 +235,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.workOrderList && data.workOrderList.length) {
                     this.upperGridData = data.workOrderList.map(row => {
-                        row.selected = false;
+                        row.selected = false,
                         row.updated = false;
                         return row;
                     }).sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
@@ -607,7 +607,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     selectedRows.forEach(row => {
-                        row.updated = true;
+                        row.updated = true,
                         row.selected = false;
                     });
                     this.applyOnce = true;

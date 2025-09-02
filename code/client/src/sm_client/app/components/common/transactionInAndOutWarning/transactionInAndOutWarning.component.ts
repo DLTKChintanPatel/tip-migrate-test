@@ -21,10 +21,10 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<InventoryRecordForTransactionOutResponse[]>();
     @Output() onCancelClicked = new EventEmitter<void>();
-    transactionInAndOutWarningListGridContainer: string;
-    vari: any;
-    allowContinue: boolean;
-    transactionInAndOutWarningListGridData: InventoryRecordForTransactionOutResponse[];
+    transactionInAndOutWarningListGridContainer: string,
+    vari: any,
+    allowContinue: boolean,
+    transactionInAndOutWarningListGridData: InventoryRecordForTransactionOutResponse[],
     transactionInAndOutWarningListGridConfig: TipGridConfig<InventoryRecordForTransactionOutResponse>;
 
     constructor(private tipSharedService: TipSharedService) {}
@@ -129,7 +129,7 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
     
     prepareRecords(invalidInventoryList: InventoryRecordForTransactionOutResponse[]): InventoryRecordForTransactionOutResponse[] {
         return invalidInventoryList?.map(data => {
-            data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber;
+            data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber,
             data.partNumber = data.inventoryRecord.partNumber;
             data.continue = false;
             data.message = getVariMessage(this.vari, data.message);

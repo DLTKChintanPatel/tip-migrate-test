@@ -20,10 +20,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class AssetCriticalityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    assetCriticalityCodeListService: AssetCriticalityCodeListService;
-    domain: AssetCriticalityCodeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    assetCriticalityCodeListService: AssetCriticalityCodeListService,
+    domain: AssetCriticalityCodeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GtToolCriticalityResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

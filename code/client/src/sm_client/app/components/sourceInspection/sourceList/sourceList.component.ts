@@ -40,41 +40,41 @@ import { Router } from '@angular/router';
     ]
 })
 export class SourceListComponent extends SourceInspectionCommonController implements OnInit, AfterViewInit, OnDestroy {
-    sourceListGridContainer: string;
-    internalUser: boolean;
-    currentPageNumber: number;
-    samePage: boolean;
-    queryButton: boolean;
-    fromState: string;
-    pivotGridConfig: TipPivotGridConfig;
-    sourceListGenericName: string;
+    sourceListGridContainer: string,
+    internalUser: boolean,
+    currentPageNumber: number,
+    samePage: boolean,
+    queryButton: boolean,
+    fromState: string,
+    pivotGridConfig: TipPivotGridConfig,
+    sourceListGenericName: string,
     mapSource: DataSource<any, any>;
-    siListGridData: RiRecordListDTO[];
-    sourceListGridConfig: TipGridConfig<RiRecordListDTO>;
-    sourceListgridCanEdit: boolean;
-    gridCanEdit: boolean;
-    poNumber: string;
-    poLineNumber: string;
-    siPoPartNumber: string;
-    supplier: string;
-    siteCode: string;
-    results: any;
-    siUserAuth: any;
-    queryArg: QueryBuilderConfig;
-    siResultData: SiIdentificationResponseDTO;
-    siRowData: RiRecordListDTO;
-    riPwadmin:  RiPwadmin;
-    firstLoad: boolean;
-    sourceListGridHelper: GridHelper;
-    pivotGridHelper: TipPivotGridHelper;
+    siListGridData: RiRecordListDTO[],
+    sourceListGridConfig: TipGridConfig<RiRecordListDTO>,
+    sourceListgridCanEdit: boolean,
+    gridCanEdit: boolean,
+    poNumber: string,
+    poLineNumber: string,
+    siPoPartNumber: string,
+    supplier: string,
+    siteCode: string,
+    results: any,
+    siUserAuth: any,
+    queryArg: QueryBuilderConfig,
+    siResultData: SiIdentificationResponseDTO,
+    siRowData: RiRecordListDTO,
+    riPwadmin:  RiPwadmin,
+    firstLoad: boolean,
+    sourceListGridHelper: GridHelper,
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
 
     @ViewChild(GridComponent) sourceListGridComponent: GridComponent; 
     @ViewChild('pivotGrid') pivotGridComponent: TipPivotGridComponent;
 
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
     ncRowData: any;
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
@@ -285,7 +285,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
 
         dataGrid.beginUpdate();
 
-        for (let i = 0; i < addon.length; i++) {
+        for (let i = 0, i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
             let display = this.getVariMessage(addon[i].displayName);
@@ -309,7 +309,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
 
         dataGrid.state(state);
 
-        for (let i = 0; i < addon.length; i++) {
+        for (let i = 0, i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
 

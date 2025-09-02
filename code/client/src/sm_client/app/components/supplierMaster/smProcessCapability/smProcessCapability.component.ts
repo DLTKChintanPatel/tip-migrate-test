@@ -42,26 +42,26 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ],    
 })
 export class SmProcessCapabilityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smProcessCapabilityGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    smProcessCapabilityGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smProcessCapabilityGridConfig: TipGridConfig<ProcessCapabilityDTO>;
-    smProcessCapabilityGridHelper: GridHelper;
-    smProcessCapabilityGridData: ProcessCapabilityDTO[];
-    smProcessCapabilityGridDataCopy: ProcessCapabilityDTO[];
-    processCodesSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    processCodesSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    processCodesSelectGridConfig: TipGridConfig<GProcessCodes>;
-    processCodesSelectGridHelper: GridHelper;
-    processCodesSelectGridData: GProcessCodes[];
-    commentAttachSettings: TipAttachmentSettings;
-    capabilityCodes: SrPCodeStatus[];
-    targetRow: ProcessCapabilityDTO;
-    selectedRowIndex: number;
-    newProcessCode: string;
-    commentsText: string;
-    stateName: string;
-    gridCanEdit: boolean;
-    userCanEdit: boolean;
+    smProcessCapabilityGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    smProcessCapabilityGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    smProcessCapabilityGridConfig: TipGridConfig<ProcessCapabilityDTO>,
+    smProcessCapabilityGridHelper: GridHelper,
+    smProcessCapabilityGridData: ProcessCapabilityDTO[],
+    smProcessCapabilityGridDataCopy: ProcessCapabilityDTO[],
+    processCodesSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    processCodesSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    processCodesSelectGridConfig: TipGridConfig<GProcessCodes>,
+    processCodesSelectGridHelper: GridHelper,
+    processCodesSelectGridData: GProcessCodes[],
+    commentAttachSettings: TipAttachmentSettings,
+    capabilityCodes: SrPCodeStatus[],
+    targetRow: ProcessCapabilityDTO,
+    selectedRowIndex: number,
+    newProcessCode: string,
+    commentsText: string,
+    stateName: string,
+    gridCanEdit: boolean,
+    userCanEdit: boolean,
     isSmProcessViewOnly: boolean;
 
     @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
@@ -351,7 +351,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.smProcessCapabilityService.getMemoText(commentTextReqDto).subscribe(data => {
-                    this.commentsText = data.text;
+                    this.commentsText = data.text,
                 });
         } else {
             this.commentsText = '';
@@ -607,7 +607,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                     attachmentGrp: savedRow.attachmentGrp,
                     moduleType:    this.commentAttachment.settings.moduleType,
                     businessUnit:  this.commentAttachment.settings.businessUnit,
-                    ...additionalDmWhereUsedData;
+                    ...additionalDmWhereUsedData,
                 });
             }
         }

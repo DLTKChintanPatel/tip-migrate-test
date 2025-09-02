@@ -37,23 +37,23 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
     ],    
 })
 export class IpMainSerialComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
-    gridContainer: string;
-    ipSerialGenericName: string;
-    ipMaintenanceSerialGridConfig: TipGridConfig<SerialDTO>;
-    traceBySerialGridContainer: string;
-    gridHelper: GridHelper;
-    partNumber: string;
-    numberOfSn: number;
-    serialPattern: string;
-    startSerialNum: string;
-    endSerialNum: string;
-    traceBySerialGridConfig: TipGridConfig<SerialDTO>;
-    traceBySerialGridData: SerialListType;
-    assigned: string[];
-    invalidSerialRangeMessage: string;
-    selectedRowIndex: number;
-    traceBySerialGridSelectedData: SerialDTO;
-    invalidSerialRange: boolean;
+    gridContainer: string,
+    ipSerialGenericName: string,
+    ipMaintenanceSerialGridConfig: TipGridConfig<SerialDTO>,
+    traceBySerialGridContainer: string,
+    gridHelper: GridHelper,
+    partNumber: string,
+    numberOfSn: number,
+    serialPattern: string,
+    startSerialNum: string,
+    endSerialNum: string,
+    traceBySerialGridConfig: TipGridConfig<SerialDTO>,
+    traceBySerialGridData: SerialListType,
+    assigned: string[],
+    invalidSerialRangeMessage: string,
+    selectedRowIndex: number,
+    traceBySerialGridSelectedData: SerialDTO,
+    invalidSerialRange: boolean,
     disOkRemoveSerialBtn: boolean;
 
     @ViewChild(GridComponent) serialGridComponent: GridComponent;
@@ -210,7 +210,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                     return {
                         "serialNum": serial,
                         "quantity":  1
-                    };
+                    },
                 })) ;
                 this.domain.inspectDetails.ipRec.lotQty = this.domain.inspectDetails.assigned.length;
                 this.saveSerials();
@@ -264,7 +264,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             "quantity":       0//this.domain.inspectDetails.ipRec.lotQty
         };
         this.ipMainSerialService.getSerialNumberRange(params).subscribe(data => {
-            this.invalidSerialRange = false;
+            this.invalidSerialRange = false,
             this.invalidSerialRangeMessage = '';
             if (data.message) {
                 this.invalidSerialRange = true;
@@ -293,7 +293,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum});)
                 this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 let serialNum = '';
-                for (let i = 0; i < data.serialNumbers.length; i++) {
+                for (let i = 0, i < data.serialNumbers.length; i++) {
                     serialNum = data.serialNumbers[i];
                     let serialNumObj = {
                         "serialNum": serialNum
@@ -309,7 +309,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
 
     removeSerialNum(): void {
         if (this.traceBySerialGridSelectedData) {
-            for (var i = 0; i < this.traceBySerialGridData.length; i++) {
+            for (var i = 0, i < this.traceBySerialGridData.length; i++) {
                 if (this.traceBySerialGridData[i].serialNum === this.traceBySerialGridSelectedData) {
                     this.traceBySerialGridData.splice(i, 1);
                 }
@@ -396,7 +396,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
             return {
                 "serialNum": serial.serialNum,
                 "quantity":  1
-            };
+            },
         });
         this.saveSerials();
     }

@@ -39,8 +39,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class GtPMSchedule extends BaseComponentController implements OnInit, OnDestroy{
-    record: QueryValues;
-    workCenterMRUValues: string[];
+    record: QueryValues,
+    workCenterMRUValues: string[],
     reportType: ReportType = {};
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();

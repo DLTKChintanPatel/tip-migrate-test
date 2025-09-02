@@ -17,19 +17,19 @@ export type EndUsePartModelDomainEventTypes = 'SAVE_END_USE_PART_MODEL_CHANGES' 
   providedIn: 'root',
 })
 export class EndUsePartModelDomain extends EventQueueService<EndUsePartModelDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    recordEdited: boolean;
-    newRecord: boolean;
-    currentSelectedRecord: GModelNumber;
-    originalGridData: GModelNumber[];
-    originalGridDataResults: GModelNumber[];
-    queryData: Query;
-    userData: Query;
+    businessUnit: string,
+    recordEdited: boolean,
+    newRecord: boolean,
+    currentSelectedRecord: GModelNumber,
+    originalGridData: GModelNumber[],
+    originalGridDataResults: GModelNumber[],
+    queryData: Query,
+    userData: Query,
     screenReadOnly: boolean;
     mapSource?: DataSource;
-    currentRecordIndex: number;
-    endUsePartModelGridState: any;
-    dataGrid: GridComponent;
+    currentRecordIndex: number,
+    endUsePartModelGridState: any,
+    dataGrid: GridComponent,
     saveDataDisable: boolean;
 
     constructor () {

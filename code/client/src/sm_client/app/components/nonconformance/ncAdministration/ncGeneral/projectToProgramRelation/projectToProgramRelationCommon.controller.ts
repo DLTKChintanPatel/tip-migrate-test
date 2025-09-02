@@ -16,8 +16,8 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
  
 export class ProjectToProgramRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    projectToProgramRelationService: ProjectToProgramRelationService;
+    messageDialogBoxService: MessageDialogBoxService,
+    projectToProgramRelationService: ProjectToProgramRelationService,
     domain: ProjectToProgramRelationDomain;
 
     constructor(name: string, projectToProgramRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 

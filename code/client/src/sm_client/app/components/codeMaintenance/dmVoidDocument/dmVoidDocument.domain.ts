@@ -17,30 +17,30 @@ export type DmVoidDocumentDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<DmDocument, DmVoidDocumentDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (DmDocument) [];
-    recordEdited: boolean;
-    currentSelectedRecord: DmDocument;
-    originalGridData: (DmDocument) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (DmDocument) [],
+    recordEdited: boolean,
+    currentSelectedRecord: DmDocument,
+    originalGridData: (DmDocument) [],
+    newRecord: boolean,
     queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    dmTypeCodeList: DmType[];
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    dmTypeCodeList: DmType[],
     dmTypeList: string[];
     
     toggleBtns: string[];
     toggleBtn?: string;
     toggleBtn2?: string;
 
-    allOpenStatusSelected: boolean = true;
-    allOpenTypeSelected: boolean = false;
+    allOpenStatusSelected: boolean = true,
+    allOpenTypeSelected: boolean = false,
     customTabSettings: CustomTabInfoListSettings;
 
     constructor () {

@@ -61,36 +61,36 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
 })
 export class GtMasterGridViewComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListConfig: TipGridConfig<ExtendedGtMaster>;
-    gtTypeList: string[];
-    stockroomList: string[];
-    partNumberMRUValues: string[];
-    routingListGridData: ExtendedGtMaster[];
-    gtStockRoomListWithDups: AcGtAccess[];
-    gtStockRoomList: AcGtAccess[];
-    selectedGtMasters: ExtendedGtMaster[];
-    massUpdatePartNumber: string;
-    massUpdateOwningContract: string;
-    massUpdateContractAuthDoc: string;
-    massUpdateContractAuthDate: Date;
-    massUpdateOwningOrganization: string;
-    massUpdateLocation: string;
-    massUpdateAssetFamily: string;
-    owningContractClean: boolean;
-    contractAuthDocClean: boolean;
-    dateAuthDocClean: boolean;
-    customerClean: boolean;
-    stockRoomLocationClean: boolean;
-    partNumClean: boolean;
-    assetFamilyClean: boolean;
-    gtMasterListGridHelper: GridHelper;
-    loadPivotGrid: boolean;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridListConfig: TipGridConfig<ExtendedGtMaster>,
+    gtTypeList: string[],
+    stockroomList: string[],
+    partNumberMRUValues: string[],
+    routingListGridData: ExtendedGtMaster[],
+    gtStockRoomListWithDups: AcGtAccess[],
+    gtStockRoomList: AcGtAccess[],
+    selectedGtMasters: ExtendedGtMaster[],
+    massUpdatePartNumber: string,
+    massUpdateOwningContract: string,
+    massUpdateContractAuthDoc: string,
+    massUpdateContractAuthDate: Date,
+    massUpdateOwningOrganization: string,
+    massUpdateLocation: string,
+    massUpdateAssetFamily: string,
+    owningContractClean: boolean,
+    contractAuthDocClean: boolean,
+    dateAuthDocClean: boolean,
+    customerClean: boolean,
+    stockRoomLocationClean: boolean,
+    partNumClean: boolean,
+    assetFamilyClean: boolean,
+    gtMasterListGridHelper: GridHelper,
+    loadPivotGrid: boolean,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotDataSource: PivotGridDataSource;
+    pivotDataSource: PivotGridDataSource,
     pivotGridHelper: TipPivotGridHelper;
 
     @ViewChild(GridComponent) gtMasterListGridComponent: GridComponent;
@@ -214,7 +214,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                 } else {
                     this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
                     let stockRoomMap = {};
-                    for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
+                    for (let i = 0, i < this.gtStockRoomListWithDups.length; i++) {
                         let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
                         if (!stockRoomMap[key]) {
                             stockRoomMap[key] = [];
@@ -224,7 +224,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                             stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
                         }
                     }
-                    for (let i = 0; i < gtStockRoomList.length; i++) {
+                    for (let i = 0, i < gtStockRoomList.length; i++) {
                         let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
                         gtStockRoomList[i].gtsnGroup = stockRoomMap[groupKey];
                     }
@@ -431,7 +431,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                 return {
                     "toolNum":      gtMasters.toolNum,
                     "businessUnit": gtMasters.businessUnit
-                };
+                },
             }) : [],
             "owningContract":         this.massUpdateOwningContract,
             "contractAuthDoc":        this.massUpdateContractAuthDoc,
@@ -450,7 +450,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         };
 
         this.massUpdateGtMaster(params).then(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

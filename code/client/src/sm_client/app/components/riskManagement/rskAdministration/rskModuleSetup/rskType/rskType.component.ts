@@ -298,7 +298,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
             this.domain.currentSelectedRecord = this.domain.rskTypeGridData.find(row => {
                 return row.type == this.domain.savedCurrentSelectedRecord.type && 
                     row.typeRev == this.domain.savedCurrentSelectedRecord.typeRev && 
-                    row.businessUnit == this.domain.savedCurrentSelectedRecord.businessUnit;
+                    row.businessUnit == this.domain.savedCurrentSelectedRecord.businessUnit,
             });
             this.domain.rskTypeGridResults = this.domain.savedRskTypeGridResults;
             this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
@@ -310,7 +310,7 @@ export class RskTypeComponent extends RskTypeCommonController implements OnInit,
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBars.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type, null,
                 null, "Type Comments", null);

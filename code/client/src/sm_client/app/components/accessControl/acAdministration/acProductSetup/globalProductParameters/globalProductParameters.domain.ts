@@ -17,26 +17,26 @@ export type GlobalProductParametersDomainEventTypes = 'HISTORY_RECORD_CHANGED'
     providedIn: 'root',
 })
 export class GlobalProductParametersDomain extends EventQueueService<GlobalProductParametersDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (GSetupDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GSetupDTO;
-    currentSelectedRecordOriginal: GSetupDTO;
-    lastSelectedRecord: GSetupDTO;
-    originalGridData: (GSetupDTO) [];
-    newRecord: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GSetupDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GSetupDTO,
+    currentSelectedRecordOriginal: GSetupDTO,
+    lastSelectedRecord: GSetupDTO,
+    originalGridData: (GSetupDTO) [],
+    newRecord: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
 
-    accessType: string;
-    saveDataDisable: boolean;
+    accessType: string,
+    saveDataDisable: boolean,
     historyVisible: boolean;
     latestGsetupSn?: number;
 

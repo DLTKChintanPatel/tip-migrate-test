@@ -38,14 +38,14 @@ import { CommonModule } from '@angular/common';
     
 })
 export class ConsumableItemFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    consumableItemFormViewService: ConsumableItemFormViewService;
-    angularDataService: AngularDataService;
-    domain: ConsumableItemDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    consumableItemFormViewService: ConsumableItemFormViewService,
+    angularDataService: AngularDataService,
+    domain: ConsumableItemDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     newConsumableItemRecord: any;
     record?: any;
-    vari: any[];
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -54,9 +54,9 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     @ViewChild("consumableAttachments") consumableAttachmentsComponent: TipAttachmentBarComponent;
     commentsText?: string;
     prevCommentsText?: string;
-    commentChanged: boolean;
-    memoLoading: boolean;
-    assetCategoryList: any[];
+    commentChanged: boolean,
+    memoLoading: boolean,
+    assetCategoryList: any[],
     categoryList: any[];
     consumableAttachmentSettings?: TipAttachmentSettings;
     constructor(consumableItemFormViewService: ConsumableItemFormViewService, angularDataService: AngularDataService,

@@ -56,15 +56,15 @@ interface RskProcessingRecord extends ExtendedRskRecord {
     ],    
 })
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskRecord: RskProcessingRecord;
-    standardView: TipQaUiElement[];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    processingCommentAttachSettings: TipAttachmentSettings;
-    receiving: boolean;
-    updating: boolean;
-    validationWarningMessage: string;
-    thisContext: RskProcessingComponent = this;
+    rskRecord: RskProcessingRecord,
+    standardView: TipQaUiElement[],
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    processingCommentAttachSettings: TipAttachmentSettings,
+    receiving: boolean,
+    updating: boolean,
+    validationWarningMessage: string,
+    thisContext: RskProcessingComponent = this,
     dmNumberFindFormParams: {};
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -392,7 +392,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     loadMemoTextOfProcessingTab(): void {
         this.rskRecord.processingComment = null;
         this.getMemoTextByMtsn(this.rskRecord.processingMtsn).then(data => {
-            this.rskRecord.processingComment = data?.text;
+            this.rskRecord.processingComment = data?.text,
         });
     }
 
@@ -700,7 +700,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
                 null, "Processing Comments", this.rskRecord.rsksn);
         });

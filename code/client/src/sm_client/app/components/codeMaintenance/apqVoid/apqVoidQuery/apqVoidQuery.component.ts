@@ -21,14 +21,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ],  })
   export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
-    apqVoidQueryService: ApqVoidQueryService;
-    angularDataService: AngularDataService;
-    vari: anyarray;
-    domain: ApqVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    query: any;
-    criticalView: TipQaUiElementarray;
+    apqVoidQueryService: ApqVoidQueryService,
+    angularDataService: AngularDataService,
+    vari: anyarray,
+    domain: ApqVoidDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    query: any,
+    criticalView: TipQaUiElementarray,
     lookUpUIElementById: any;
     constructor(apqVoidQueryService: ApqVoidQueryService, angularDataService: AngularDataService, 
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

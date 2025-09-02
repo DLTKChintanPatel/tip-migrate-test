@@ -32,12 +32,12 @@ import { Router } from '@angular/router';
     
   })
 export class CommodityToCommonQuery extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
-    commodityToCommonQueryService: CommodityToCommonRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: IpCommodityToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    commodityToCommonQueryService: CommodityToCommonRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: IpCommodityToCommonRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     commodityCodeMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

@@ -80,8 +80,8 @@ export class TipEmailReportComponent implements OnInit {
 
   private validateEmails(string) {
     var regex = /^([\w-.]+@([\w-]+\.)+[\w-]{2,4})?$/;
-    var result = string.replace(/\s/g, "").split(/,|;/);
-    for (var i = 0; i < result.length; i++) {
+    var result = string.replace(/\s/g, "").split(/,|,/);
+    for (var i = 0, i < result.length; i++) {
       if (!regex.test(result[i])) {
         return false;
       }

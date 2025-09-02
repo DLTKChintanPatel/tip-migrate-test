@@ -29,18 +29,18 @@ import { Observable } from "rxjs";
     ]
 })
 export class ChartWizardComponent extends BaseComponentController implements OnInit, OnDestroy {
-    canSaveChart: boolean;
-    addingChart: boolean;
-    chartWizardGridConfig: TipGridConfig<DashboardResponseDTO>;
-    chartWizardGridContainer: string;
-    chartWizardGridData: DashboardResponseDTO[];
-    chartWizardConfigGenericName: string;
-    isRstatus: boolean;
-    addChart: ChartType;
-    lastClickedCell: CellClickEvent;
-    queries: DashboardResponseDTO[];
-    dataSetQueries: DashboardResponseDTO[];
-    fieldsForQueryType: QFieldDTO[];
+    canSaveChart: boolean,
+    addingChart: boolean,
+    chartWizardGridConfig: TipGridConfig<DashboardResponseDTO>,
+    chartWizardGridContainer: string,
+    chartWizardGridData: DashboardResponseDTO[],
+    chartWizardConfigGenericName: string,
+    isRstatus: boolean,
+    addChart: ChartType,
+    lastClickedCell: CellClickEvent,
+    queries: DashboardResponseDTO[],
+    dataSetQueries: DashboardResponseDTO[],
+    fieldsForQueryType: QFieldDTO[],
     chartTypes: { displayLabel: string; value: string; }[];
     yAxisColumn: any;
 
@@ -167,7 +167,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
                 "chartId": this.lastClickedCell.data.chartId
             })
             .subscribe(data => {
-                var chartDetails = data;
+                var chartDetails = data,
                 // itemId is the queryId
                 if (chartDetails && chartDetails.itemId) {
                     var selectedQuery = this.queries.filter((query) => {
@@ -187,7 +187,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
                     this.chartWizardService.getQueryDetails({
                         "gDashboardConfigWebPk": selectedQuery.gDashboardConfigWebPk
                     }).subscribe(data => {
-                        let queryDetails = data;
+                        let queryDetails = data,
                         this.fetchFieldsForQueryType(queryDetails.queryType).subscribe( (data) => {
                             this.fieldsForQueryType = data;
                             this.addingChart = false;
@@ -215,7 +215,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         this
             .chartWizardService
             .getQueries().subscribe(data => {
-                this.queries = data;
+                this.queries = data,
                 this.dataSetQueries = lodash.cloneDeep(this.queries).sort((a, b) => {
                     if(a.description < b.description) return -1;
                     if(a.description > b.description) return 1;
@@ -233,7 +233,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         this.chartWizardService.getQueryDetails({
             "gDashboardConfigWebPk": selectedQuery.gDashboardConfigWebPk
         }).subscribe(data => {
-            let queryDetails = data;
+            let queryDetails = data,
             this.addChart.chartPointsToPlot = data.pointsToPlot;
             this.fetchFieldsForQueryType(queryDetails.queryType).subscribe((data1) => {
                 this.fieldsForQueryType = data1;
@@ -295,7 +295,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
         }
 
         observerCall.subscribe(data => {
-            this.lastClickedCell = null;
+            this.lastClickedCell = null,
             this.loadChartWizardGrid();
         })
        

@@ -34,26 +34,26 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class AmAuditTypeToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
-    amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService;
-    angularDataService: AngularDataService;
-    domain: AmAuditTypeToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService,
+    angularDataService: AngularDataService,
+    domain: AmAuditTypeToCommonRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     readOnly: boolean;
 
-    amAuditTypeToCommonCritGridContainer: string = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_CONTAINER;
-    amAuditTypeToCommonCritGridGenericName: string = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_GENERIC_NAME;
-    gridListConfig: TipGridConfig<AmAuditToCrit>;
-    gridListHelper: GridHelper;
+    amAuditTypeToCommonCritGridContainer: string = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_CONTAINER,
+    amAuditTypeToCommonCritGridGenericName: string = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_GENERIC_NAME,
+    gridListConfig: TipGridConfig<AmAuditToCrit>,
+    gridListHelper: GridHelper,
     amAuditTypeToCommonCritListGridData: AmAuditToCrit[] = [];
 
-    queryInactiveCriterias: boolean = false;
-    originalCommonCritGridData: AmAuditToCrit[] = [];
-    selectedRelationRecord: AmAuditToCrit;
-    gridDataCopyBeforeInserting: AmAuditToCrit[] = [];
-    relationDataEdited: boolean = false;
-    relationNewRecord: boolean = false;
+    queryInactiveCriterias: boolean = false,
+    originalCommonCritGridData: AmAuditToCrit[] = [],
+    selectedRelationRecord: AmAuditToCrit,
+    gridDataCopyBeforeInserting: AmAuditToCrit[] = [],
+    relationDataEdited: boolean = false,
+    relationNewRecord: boolean = false,
     multiSelectCommonCritFindForm: boolean = false;
     mapSource;
     commonCritGridKey: AmAuditToCrit;
@@ -224,7 +224,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         
         let draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
         const changedCriterias: AmAuditToCrit[] = [];
-        for (let dataIndex = 0; dataIndex < this.amAuditTypeToCommonCritListGridData.length; dataIndex++) {
+        for (let dataIndex = 0, dataIndex < this.amAuditTypeToCommonCritListGridData.length; dataIndex++) {
             if ((this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) 
                 && (this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence)));
             {
@@ -274,7 +274,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
                 this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
-                for (let i = 0;i < selectedCriterias.length ; i++) {
+                for (let i = 0,i < selectedCriterias.length ; i++) {
                     let criteriaObj: AmAuditToCrit = {
                         "critCode":         selectedCriterias[i].critCode,
                         "critDesc":         selectedCriterias[i].critDesc,
@@ -328,7 +328,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         let selectedCriterias = dataGrid.getSelectedRowsData();
         let criteriasToBeActivated: AmAuditToCrit[] = [];
         if (selectedCriterias && selectedCriterias.length > 0) {
-            for (let i = 0;i < selectedCriterias.length ; i++) {
+            for (let i = 0,i < selectedCriterias.length ; i++) {
                 let criteriaObj: AmAuditToCrit = {
                     "amAuditToCritPk":  selectedCriterias[i].amCommToCritPk,
                     "critCode":         selectedCriterias[i].critCode,

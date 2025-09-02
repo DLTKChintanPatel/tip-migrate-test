@@ -37,12 +37,12 @@ import { CommonModule } from '@angular/common';
     
   })
 export class TransactionLogQuery extends BaseComponentController implements OnInit, OnDestroy {
-    transactionLogQueryService: TransactionLogQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TransactionLogDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    transactionLogQueryService: TransactionLogQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TransactionLogDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     transactionType: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

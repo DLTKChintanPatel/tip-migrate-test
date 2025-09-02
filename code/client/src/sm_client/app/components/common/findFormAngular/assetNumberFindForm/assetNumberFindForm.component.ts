@@ -55,31 +55,31 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetNumberFindFormResponseType>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    gtDataReadOnly: boolean = false;
-    isForTransfer: boolean = false;
-    toggleBtn: number;
-    clearObject: ClearObjectDataType;
-    statusCodeGridContainer: string;
-    statusCodeGridConfig: TipGridConfig<any>;
+    gtDataReadOnly: boolean = false,
+    isForTransfer: boolean = false,
+    toggleBtn: number,
+    clearObject: ClearObjectDataType,
+    statusCodeGridContainer: string,
+    statusCodeGridConfig: TipGridConfig<any>,
     assetNumberTreeListConfig: TipTreeListConfig<any>
-    statusCodeList: GtStatus[];
-    fixedStatusList: string[];
-    selectedRows: GtMaster[] | GtTransUseInfoObj[];
-    partNumberMRUValues: string[];
-    supplierMRUValues: string[];
-    customerMRUValues: string[];
-    isToolRecording: boolean = false;
-    findFormLoaded: FindFormLoadedType;
-    assetNumberListGridData: GtMaster[] | GtTransUseInfoObj[];
-    assetNumberListGridContainer: string;
-    toolNumbersToIdMap: any;
+    statusCodeList: GtStatus[],
+    fixedStatusList: string[],
+    selectedRows: GtMaster[] | GtTransUseInfoObj[],
+    partNumberMRUValues: string[],
+    supplierMRUValues: string[],
+    customerMRUValues: string[],
+    isToolRecording: boolean = false,
+    findFormLoaded: FindFormLoadedType,
+    assetNumberListGridData: GtMaster[] | GtTransUseInfoObj[],
+    assetNumberListGridContainer: string,
+    toolNumbersToIdMap: any,
     isQueryClicked: boolean = false;
     @ViewChild(AssetCategoryFindFormComponent) assetCategoryFindFormComponent : AssetCategoryFindFormComponent;
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent : SupplierFindFormComponent;
@@ -159,7 +159,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                     this.statusCodeList = this.statusCodeList.filter(row => this.fixedStatusList.includes(row.gtStatusCode));
                     if (this.statusCodeList.length == 0) {
                         this.statusCodeList = this.fixedStatusList.map(row => {
-                            return { "gtStatusCode": row };
+                            return { "gtStatusCode": row },
                         });
                     }
                 }
@@ -413,7 +413,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                     this.assetNumberListGridData = data.gtMasterList || [];
                 } else {
                     this.assetNumberListGridData = data.transactionList || [];
-                    for (let i = 0; i < this.assetNumberListGridData.length; i++) {
+                    for (let i = 0, i < this.assetNumberListGridData.length; i++) {
                         let item = this.assetNumberListGridData[i] as GtTransUseInfoObj;
                         item.gtype = item.inToolType;
                         item.stockRoom = item.inStockRoom;

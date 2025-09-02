@@ -28,12 +28,12 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 })
 
 export class DmHeaderPageBody extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dmHeaderPageBodyService: DmHeaderPageBodyService;
-    angularDataService: AngularDataService;
-    domain: DmHeaderPageDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    dmHeaderPageBodyService: DmHeaderPageBodyService,
+    angularDataService: AngularDataService,
+    domain: DmHeaderPageDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     pageFooterLoading: boolean;
 
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;

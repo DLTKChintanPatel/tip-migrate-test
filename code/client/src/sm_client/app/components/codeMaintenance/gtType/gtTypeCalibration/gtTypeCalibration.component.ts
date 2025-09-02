@@ -18,8 +18,8 @@ import { GtTypeService } from '../gtType.service';
         DxHtmlEditorModule,        FormsModule
     ],  })
 export class GtTypeCalibration extends  GtTypeCommonController implements OnInit, OnDestroy {
-    domain: GtTypeDomain;
-    screenIsViewOnly: boolean;
+    domain: GtTypeDomain,
+    screenIsViewOnly: boolean,
     validationTypes: { id: string; name: string; }[];
     nmpOptions: { id: string; name: string; }[];
     cdbOptions: { id: string; name: string; }[];
@@ -97,7 +97,7 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.gtTypeCalibrationService.getMemo( memoRequestDto ).subscribe( data => {
-                        this.domain.gtType.certReportText = data.memoHtml;
+                        this.domain.gtType.certReportText = data.memoHtml,
                         this.domain.gtType.certReportTextEdited = false;
                     } );
             } else {

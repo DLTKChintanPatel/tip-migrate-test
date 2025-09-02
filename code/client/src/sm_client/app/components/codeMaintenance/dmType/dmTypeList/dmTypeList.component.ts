@@ -30,15 +30,15 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
 })
 export class DmTypeList extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	dmTypeListGridContainer: string;
-	dmTypeListGenericName: string;
-	dmTypeListGridConfig: TipGridConfig<ExtendedDmType>;
+	stateParams: any,
+	dmTypeListGridContainer: string,
+	dmTypeListGenericName: string,
+	dmTypeListGridConfig: TipGridConfig<ExtendedDmType>,
 	dmTypeListGridData: ExtendedDmType[];
 	@ViewChild("dmTypeListGrid") dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
-    gridHelper: GridHelper;
-    gridDataSource: TipGridDataSource<ExtendedDmType>;
+    gridHelper: GridHelper,
+    gridDataSource: TipGridDataSource<ExtendedDmType>,
 	screenIsViewOnly: boolean;
 	
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeListService: DmTypeListService, dmTypeService: DmTypeService, private router: Router) {

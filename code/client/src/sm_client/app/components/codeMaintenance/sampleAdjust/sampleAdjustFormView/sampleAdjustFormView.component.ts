@@ -32,14 +32,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class SampleAdjustFormView extends BaseComponentController implements OnInit, OnDestroy {
-    sampleAdjustFormViewService: SampleAdjustFormViewService;
-    angularDataService: AngularDataService;
-    domain: SampleAdjustDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newSampleAdjustRecord: GAutoLevelDTO;
-    record: GAutoLevelDTO;
-    vari: any[];
+    sampleAdjustFormViewService: SampleAdjustFormViewService,
+    angularDataService: AngularDataService,
+    domain: SampleAdjustDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newSampleAdjustRecord: GAutoLevelDTO,
+    record: GAutoLevelDTO,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -87,7 +87,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         result.push({ "id": "%", "name": "% -- " + this.vari[0].PERCENTAGE });
         result.push({ "id": "F", "name": "F -- " + this.vari[0].FIXED_QUANTITY });
         if (plans) {
-            for (let i = 0; i < plans.length; i++) {
+            for (let i = 0, i < plans.length; i++) {
                 let plan = plans[i].planCode;
                 if (plan !== '%' && plan !== 'F' && plans[i].tipDefault !== 'T') {
                     let name = plan + " -- " + plans[i].planName;
@@ -133,7 +133,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
 
             let filtList = this.domain.sampleLevels.filter( filterFunc );
             if (filtList && filtList.length > 0) {
-                for (let i = 0; i < filtList.length; i++) {
+                for (let i = 0, i < filtList.length; i++) {
                     this.domain.levelChoices.push( { "id": filtList[i].inspectionLevel, "name": filtList[i].inspectionLevel + " - " + filtList[i].inspLevelName });
                 }
             }
@@ -142,9 +142,9 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         this.domain.aqlChoices = [];
         if (this.domain.aqlSample) {
             let filtList = this.domain.aqlSample.filter( item => {
-                return item.planCode == this.record.planCode;
+                return item.planCode == this.record.planCode,
             }).map( item => {
-                return item.aql;
+                return item.aql,
             });
             this.domain.aqlChoices = lodash.sortedUniq(filtList);
         }

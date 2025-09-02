@@ -62,42 +62,42 @@ export interface ChCcaExtendedDTO extends ChCca {
 })
 export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     
-    stateName: string;
-    processClick: boolean;
-    siState: string;
-    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridHelper: GridHelper;
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    chLineItem: ChCcaExtendedDTO;
-    chLineItemOrig: ChCcaExtendedDTO;
-    currentNumber: number;
-    letterHighest: string;
-    hasDependency: boolean;
-    internalUser: boolean;
-    dataLoading: boolean;
-    chTypeObject: ChType;
-    chPwAdmin: ChPwadmin;
-    isStatusViewOnly: boolean;
-    origIdx: number;
-    nextStatusAssignee: string;
-    assignToTemp: string;
-    isCreateApprovalGroup: boolean;
-    canEditThisStatus: boolean;
-    canEditWithoutReverse: boolean;
-    insertPaText: boolean;
-    inserCaText: boolean;
-    insertCauseText: boolean;
+    stateName: string,
+    processClick: boolean,
+    siState: string,
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridHelper: GridHelper,
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    chLineItem: ChCcaExtendedDTO,
+    chLineItemOrig: ChCcaExtendedDTO,
+    currentNumber: number,
+    letterHighest: string,
+    hasDependency: boolean,
+    internalUser: boolean,
+    dataLoading: boolean,
+    chTypeObject: ChType,
+    chPwAdmin: ChPwadmin,
+    isStatusViewOnly: boolean,
+    origIdx: number,
+    nextStatusAssignee: string,
+    assignToTemp: string,
+    isCreateApprovalGroup: boolean,
+    canEditThisStatus: boolean,
+    canEditWithoutReverse: boolean,
+    insertPaText: boolean,
+    inserCaText: boolean,
+    insertCauseText: boolean,
     validData: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    sortableOptionsGeneralView : TipUiSortableOptions;
-    sortableOptionsAdminDrawerView: TipUiSortableOptions;
+    stateParams: any,
+    sortableOptionsGeneralView : TipUiSortableOptions,
+    sortableOptionsAdminDrawerView: TipUiSortableOptions,
     generalView: TipQaUiElement[] = [];
 
-    preventiveActionAttachSettings: TipAttachmentSettings;
-    correctiveActionAttachSettings: TipAttachmentSettings;
+    preventiveActionAttachSettings: TipAttachmentSettings,
+    correctiveActionAttachSettings: TipAttachmentSettings,
     causeAttachSettings: TipAttachmentSettings;
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -729,7 +729,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     //             "chLetter":     this.chLineItem.chLetter
     //         };
     //         this.chCauseCorrectiveActionService.checkModifyChlineC(params).then(data => {
-    //             this.hasDependency = !data.modifiable;
+    //             this.hasDependency = !data.modifiable,
     //             this.enableDisableFields();
     //         });
     //     }
@@ -782,7 +782,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 this.chLineItem.causeDescription = caMemoText;
             } else {
                 this.chCauseCorrectiveActionService.getMemoText( causeMemoReqDto ).subscribe( data => {
-                        self.chLineItem.causeDescription = data.text;
+                        self.chLineItem.causeDescription = data.text,
                         self.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
                     } );
             }
@@ -804,7 +804,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 this.chLineItem.correctiveActionDescription = coMemoText;
             } else {
                 this.chCauseCorrectiveActionService.getMemoText( correctMemoReqDto ).subscribe( data => {
-                        self.chLineItem.correctiveActionDescription = data.text;
+                        self.chLineItem.correctiveActionDescription = data.text,
                         self.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
                     } );
             }
@@ -826,7 +826,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 this.chLineItem.preventiveActionDescription = coMemoText;
             } else {
                 this.chCauseCorrectiveActionService.getMemoText( preventMemoReqDto ).subscribe( data => {
-                        self.chLineItem.preventiveActionDescription = data.text;
+                        self.chLineItem.preventiveActionDescription = data.text,
                         self.domain.setMemoText( preventMemoReqDto.mtsn, data.text );
                     } );
             }
@@ -877,7 +877,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     resetMemoTextFlags (): void {
         console.log( "resetMemoTextFlags" );
         if ( this.chDomainData.causeCorrectiveActions ) {
-            for ( let i = 0; i < this.chDomainData.causeCorrectiveActions.length; i++ ) {
+            for ( let i = 0, i < this.chDomainData.causeCorrectiveActions.length; i++ ) {
                 this.chDomainData.causeCorrectiveActions[i].isCauseTextRevised = 'F';
                 this.chDomainData.causeCorrectiveActions[i].isCaTextRevised = 'F';
                 this.chDomainData.causeCorrectiveActions[i].isPaTextRevised = 'F';
@@ -962,7 +962,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.warningMessage = '';
         this.origIdx = this.currentNumber;
 
-        for ( let i = 0; i < this.chDomainData.causeCorrectiveActions.length; i++ ) {
+        for ( let i = 0, i < this.chDomainData.causeCorrectiveActions.length; i++ ) {
             if ( this.currentNumber != i ) {
                 this.currentNumber = i;
                 this.chLineItem = this.getCHLine( this.chDomainData.causeCorrectiveActions, this.getLetterFromNumber( this.currentNumber ) );
@@ -1074,7 +1074,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                             fromModule: "CH_APPROVALS"
                         }
                         this.domain.reassignFindFormComponent.loadComponent().then(reassignFindForm => {
-                            this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            this.isCreateApprovalGroup = data.isCreateApprovalGroup,
                             reassignFindForm.showPersonApprovalFindForm();
                         })
                     } else {
@@ -1450,7 +1450,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
             };
             this.chCauseCorrectiveActionService.processToNextChStatus(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1477,7 +1477,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     causeCodeModified(): void {
-        for (var i = 0; i < this.chData.causeCodes.length; i++) {
+        for (var i = 0, i < this.chData.causeCodes.length; i++) {
             if (this.chData.causeCodes[i].causeCode == this.chLineItem.causeCode) {
                 this.chLineItem.causeDescription = ( this.chLineItem.causeDescription || '' ) + '\n';
                 if(this.chData.chTypeObject?.chShowCcDesc == "T"){
@@ -1490,7 +1490,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     }
 
     correctCodeModified(): void {
-        for (var i = 0; i < this.chData.correctiveActionCodes.length; i++) {
+        for (var i = 0, i < this.chData.correctiveActionCodes.length; i++) {
             if (this.chData.correctiveActionCodes[i].correctCode == this.chLineItem.correctCode) {
                 this.chLineItem.correctiveActionDescription = ( this.chLineItem.correctiveActionDescription || '' ) + '\n' ;
                 if(this.chData.chTypeObject?.chShowCaDesc == "T"){
@@ -1504,7 +1504,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     openStandardTextFind(insertCauseText: boolean, inserCaText: boolean, insertPaText: boolean): void {
         this.domain.standardTextFindFormComponent.loadComponent().then(standardTextFindForm => {
-            this.insertCauseText = insertCauseText;
+            this.insertCauseText = insertCauseText,
             this.inserCaText = inserCaText;
             this.insertPaText = insertPaText;
             this.domain.standartTextAppliesToModule = "appliesToChCause";
@@ -1615,7 +1615,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     attachmentGrp: savedLine.attachGrpCause ?? 0,
                     moduleType:    causeAttachment.settings.moduleType,
                     businessUnit:  causeAttachment.settings.businessUnit,
-                    seqSuppNum:    savedLine.chsn?.toString();
+                    seqSuppNum:    savedLine.chsn?.toString(),
                     attachBarName: "Cause Description"
                 });
             }

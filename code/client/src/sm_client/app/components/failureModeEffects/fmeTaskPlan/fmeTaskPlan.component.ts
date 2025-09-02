@@ -58,37 +58,37 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
     ]
 })
 export class FmeTaskPlanComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeTaskPlanGridContainer: string;
-    fmeTaskPlanGridGenericName: string;
-    fmeTaskPlanRecordsForCaGridContainer: string;
-    fmeTaskPlanRecordsForCaGridGenericName: string;
-    isModified: boolean;
-    fmeRecord: ExtendedFmeRecord;
-    detectionControlList: FmeDetectionControl[];
-    preventionControlList: FmePreventionControl[];
-    failureModeList: FmeFailureMode[];
-    fmeTaskPlanRecordsForCaList: FmeTaskPlanDTO[];
-    fmeTaskPlanGridData: FmeTaskPlanDTO[];
-    originalFmeTaskPlanGridData: FmeTaskPlanDTO[];
-    gridCanEdit: boolean;
-    isScreenViewOnly: boolean;
-    isTaskPlanRestrictToClose: boolean;
-    enableFmeTaskPlanRecordsForCaOk: boolean;
-    selectedFmeTaskPlanRowIndex: number;
-    fmeTaskPlanGridConfig: TipGridConfig<FmeTaskPlanDTO>;
-    fmeTaskPlanRecordsForCaGridConfig: TipGridConfig<FmeTaskPlanDTO>;
-    loginIdFindFormClickIndex: number;
-    rowIndexForFindForm: number;
-    fmeTaskPlanGridHelper: GridHelper;
-    fmeTaskPlanRecordsForCaGridHelper: GridHelper;
+    fmeTaskPlanGridContainer: string,
+    fmeTaskPlanGridGenericName: string,
+    fmeTaskPlanRecordsForCaGridContainer: string,
+    fmeTaskPlanRecordsForCaGridGenericName: string,
+    isModified: boolean,
+    fmeRecord: ExtendedFmeRecord,
+    detectionControlList: FmeDetectionControl[],
+    preventionControlList: FmePreventionControl[],
+    failureModeList: FmeFailureMode[],
+    fmeTaskPlanRecordsForCaList: FmeTaskPlanDTO[],
+    fmeTaskPlanGridData: FmeTaskPlanDTO[],
+    originalFmeTaskPlanGridData: FmeTaskPlanDTO[],
+    gridCanEdit: boolean,
+    isScreenViewOnly: boolean,
+    isTaskPlanRestrictToClose: boolean,
+    enableFmeTaskPlanRecordsForCaOk: boolean,
+    selectedFmeTaskPlanRowIndex: number,
+    fmeTaskPlanGridConfig: TipGridConfig<FmeTaskPlanDTO>,
+    fmeTaskPlanRecordsForCaGridConfig: TipGridConfig<FmeTaskPlanDTO>,
+    loginIdFindFormClickIndex: number,
+    rowIndexForFindForm: number,
+    fmeTaskPlanGridHelper: GridHelper,
+    fmeTaskPlanRecordsForCaGridHelper: GridHelper,
     editableColumns: string[] = [];
 
     @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGridComponent: GridComponent;
     @ViewChild('fmeTaskPlanRecordsForCaGrid') fmeTaskPlanRecordsForCaGridComponent: GridComponent;
     
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
-    reasonDateExtended: any;
-    dateExtendedRecordIndex: number;
+    reasonDateExtended: any,
+    dateExtendedRecordIndex: number,
     isRowFocusedAfterWarning: boolean;
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
         this.linkedCaCreationPrompt.componentSetter(element);
@@ -538,7 +538,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 "nclineMtsn":           data.mtsn,
                 "businessUnit":         row.businessUnit,
                 "defaultAttachmentGrp": 0
-            };
+            },
         });
     }
 
@@ -991,7 +991,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     dateExtendedValidation(): boolean {
         let isDateExtendedUpdated = false;
         let index = -1;
-        for (let i = 0;i < this.fmeTaskPlanGridData.length;i++) {
+        for (let i = 0,i < this.fmeTaskPlanGridData.length;i++) {
             if (this.fmeTaskPlanGridData[i].dateExtended && this.fmeTaskPlanGridData[i].dateActionDue) {
                 let dateExtended = frmtDateToDate(lodash.clone(this.fmeTaskPlanGridData[i].dateExtended));
                 let dateActionDue = frmtDateToDate(lodash.clone(this.fmeTaskPlanGridData[i].dateActionDue));
@@ -1183,7 +1183,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         };
 
         nullFields.forEach(field => {
-            taskObject[field] = null;
+            taskObject[field] = null,
         });
         this.fmeTaskPlanGridData.push(taskObject);
         this.selectedFmeTaskPlanRowIndex = this.fmeTaskPlanGridData.length - 1;

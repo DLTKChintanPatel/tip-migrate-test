@@ -34,7 +34,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 export class ConsumableTransaction extends ConsumableTransactionCommonController  implements OnInit, OnDestroy, AfterViewInit {
 
-    duplicateFound: Boolean;
+    duplicateFound: Boolean,
     multiSelectItemNumber: Boolean;
 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -75,7 +75,7 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
             "gtType":       this.userData.gtData.gtype
         };
         this.consumableTransactionService.getGtType(params).subscribe(data => {
-            this.domain.gtSetup = data.gtType;
+            this.domain.gtSetup = data.gtType,
             this.doFocus('requestingEmployee');
         });
     }

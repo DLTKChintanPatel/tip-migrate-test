@@ -22,10 +22,10 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
   })
 
   export class TmPersonnelClassQuery extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
-    tmPersonnelClassQueryService: TmPersonnelClassQueryService;
-    vari: any[];
-    domain: TmPersonnelClassDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    tmPersonnelClassQueryService: TmPersonnelClassQueryService,
+    vari: any[],
+    domain: TmPersonnelClassDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     constructor(tmPersonnelClassQueryService: TmPersonnelClassQueryService, 
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

@@ -15,21 +15,21 @@ export type StandardTextDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class StandardTextDomain extends EventQueueService<StandardTextDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GStandardText, StandardTextDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GStandardText) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GStandardText;
-    originalGridData: (GStandardText) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GStandardText) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GStandardText,
+    originalGridData: (GStandardText) [],
+    newRecord: boolean,
     queryData: QueryDataType; //Add properties, or create a separate type for queryData
-    userData: QueryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    userData: QueryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     standardTextUpdated: boolean;
 
     constructor () {
@@ -194,7 +194,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
 }
 
 type QueryDataType = GStandardText & {
-    active: boolean;
+    active: boolean,
     usingChildren: boolean;
     [key: string]: any;
 }

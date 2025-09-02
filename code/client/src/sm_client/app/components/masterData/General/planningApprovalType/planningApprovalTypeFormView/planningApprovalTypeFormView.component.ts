@@ -41,26 +41,26 @@ interface DisabledState {
         NotificationTemplateFindFormComponent],})
 export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild(GridComponent) dataGrid: GridComponent;
-	readOnly: boolean;
-	record: GPlanningApprovalType;
-	disabledState: DisabledState;
-	gridData: GPlanApprTypeApprGrp[];
-	currentRecordIndex: number;
-	currentSelectedRecord: GPlanApprTypeApprGrp;
-	visibleItems: GPlanApprTypeApprGrp[];
+	readOnly: boolean,
+	record: GPlanningApprovalType,
+	disabledState: DisabledState,
+	gridData: GPlanApprTypeApprGrp[],
+	currentRecordIndex: number,
+	currentSelectedRecord: GPlanApprTypeApprGrp,
+	visibleItems: GPlanApprTypeApprGrp[],
 	customEditField: {approvalGroup?: string};
-	approvalGroupGridHelper: GridHelper;
-	approvalGroupGridDataSource: TipGridDataSource<GPlanApprTypeApprGrp>;
-	approvalGroupGridConfig: TipGridConfig<GPlanApprTypeApprGrp>;
-	gridListContainer: string;
-	genericName: string;
-	formMode: string;
-	oldDataForCancel: any;
-	openFindFormIndex: any;
-	gridConfig: TipGridConfig<GPlanApprTypeApprGrp>;
+	approvalGroupGridHelper: GridHelper,
+	approvalGroupGridDataSource: TipGridDataSource<GPlanApprTypeApprGrp>,
+	approvalGroupGridConfig: TipGridConfig<GPlanApprTypeApprGrp>,
+	gridListContainer: string,
+	genericName: string,
+	formMode: string,
+	oldDataForCancel: any,
+	openFindFormIndex: any,
+	gridConfig: TipGridConfig<GPlanApprTypeApprGrp>,
 	disableBtn: { New: boolean; Delete: boolean; Accept: boolean; Cancel: boolean; };
-	templateFindFormDataField: string;
-	alreadySelectedTemplateDescription: string;
+	templateFindFormDataField: string,
+	alreadySelectedTemplateDescription: string,
 	notificationTemplateType: string;
 
 	@ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;

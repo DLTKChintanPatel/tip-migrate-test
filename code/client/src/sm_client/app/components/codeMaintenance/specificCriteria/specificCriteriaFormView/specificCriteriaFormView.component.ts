@@ -73,20 +73,20 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   ]
 })
 export class SpecificCriteriaFormView extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    specificCriteriaFormViewService: SpecificCriteriaFormViewService;
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: SpecificCriteriaDomain;
-    navigationService: NavigationService;
+    angularDataService: AngularDataService,
+    specificCriteriaFormViewService: SpecificCriteriaFormViewService,
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: SpecificCriteriaDomain,
+    navigationService: NavigationService,
     vari: anyarray;
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    critRecord: any;
-    numOfCurrentCustomRows: number;
-    methodDesc: string;
-    classificationCodeDesc: string;
-    skillLevelDesc: string;
+    critRecord: any,
+    numOfCurrentCustomRows: number,
+    methodDesc: string,
+    classificationCodeDesc: string,
+    skillLevelDesc: string,
     inspectionLevelDesc: string;
 	@ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
@@ -107,50 +107,50 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     @ViewChild('specificCriteriaHistoryGrid') auditDataGrid: GridComponent;
     @ViewChild('requiredToolGrid') requiredToolDataGrid: GridComponent;
     @ViewChild('customDataCalcGrid') customDataGrid: GridComponent;
-    instructionAttachSettings: TipAttachmentSettings;
-    visibleAttachmentSettings: TipAttachmentSettings;
-    dmTemplateAttachSettings: TipAttachmentSettings;
-    auditTextAttachSettings: TipAttachmentSettings;
-    gdtPrimaryList: stringarray;
-    frequencyTypeList: stringarray;
-    qtyTypeList: stringarray;
+    instructionAttachSettings: TipAttachmentSettings,
+    visibleAttachmentSettings: TipAttachmentSettings,
+    dmTemplateAttachSettings: TipAttachmentSettings,
+    auditTextAttachSettings: TipAttachmentSettings,
+    gdtPrimaryList: stringarray,
+    frequencyTypeList: stringarray,
+    qtyTypeList: stringarray,
     accountabilityValues: { label: string; value: string; }array;
-    specificCriteriaHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCriteriaHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    customDataCalcGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    customDataCalcGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCriteriaHistoryListGridHelper: GridHelper;
-    requiredToolsGridConfig: TipGridConfig<IpCritRequiredTools>;
-    classCodeList: GClassCodearray;
-    skillLevelList: GInspSkillLevelarray;
-    defectLocationList: GDefectLocationarray;
-    methodList: GSamplePlansarray;
-    levelList: GSampleLevelsarray;
+    specificCriteriaHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCriteriaHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    customDataCalcGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    customDataCalcGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCriteriaHistoryListGridHelper: GridHelper,
+    requiredToolsGridConfig: TipGridConfig<IpCritRequiredTools>,
+    classCodeList: GClassCodearray,
+    skillLevelList: GInspSkillLevelarray,
+    defectLocationList: GDefectLocationarray,
+    methodList: GSamplePlansarray,
+    levelList: GSampleLevelsarray,
     aqlArrayList: {aql: numberarray, order: number}array;
-    auditMemoText: string;
-    specificCriteriaHistoryList: IpCriteriaHistarray;
-    specificCriteriaHistoryListGridConfig: TipGridConfig<IpCriteriaHist>;
-    requiredToolsGridHelper: GridHelper;
-    customDataCaptureView: CustomElementDTO;
-    customDataCalcGridData: anyarray;
-    currentCustomGrid: anyarray;
+    auditMemoText: string,
+    specificCriteriaHistoryList: IpCriteriaHistarray,
+    specificCriteriaHistoryListGridConfig: TipGridConfig<IpCriteriaHist>,
+    requiredToolsGridHelper: GridHelper,
+    customDataCaptureView: CustomElementDTO,
+    customDataCalcGridData: anyarray,
+    currentCustomGrid: anyarray,
     retrievalMethods: { method: string; }array;
-    customDataCalcGridHelper: GridHelper;
-    customDataCalcGridConfig: TipGridConfig<any>;
-    editCustomDataRow: boolean;
-    assetRecordType: string;
-    selectedRequiredTool: IpCritRequiredTools;
-    searchOnAssetType: string;
-    isToleranceControlCustom: boolean;
-    dateExpiresDisable: boolean;
-    quantityDisable: boolean;
-    quantityTypeDisable: boolean;
-    frequencyDisable: boolean;
-    frequencyTypeDisable: boolean;
-    measurementReqDisable: boolean;
-    toleranceControlDisable: boolean;
+    customDataCalcGridHelper: GridHelper,
+    customDataCalcGridConfig: TipGridConfig<any>,
+    editCustomDataRow: boolean,
+    assetRecordType: string,
+    selectedRequiredTool: IpCritRequiredTools,
+    searchOnAssetType: string,
+    isToleranceControlCustom: boolean,
+    dateExpiresDisable: boolean,
+    quantityDisable: boolean,
+    quantityTypeDisable: boolean,
+    frequencyDisable: boolean,
+    frequencyTypeDisable: boolean,
+    measurementReqDisable: boolean,
+    toleranceControlDisable: boolean,
     classCodeElementArrayList: {value?: string, label?: string}array;
     skillLevelElementArrayList: { value?: string; label?: string; }array;
     defectLocationElementArrayList: { value?: string; label?: string; }array;
@@ -158,21 +158,21 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     levelElementArrayList: { value?: string; label?: string; }array;
     aqlDisable: boolean;
    
-    percentQtyDisable: boolean;
-    isToolNumberDisable: boolean;
+    percentQtyDisable: boolean,
+    isToolNumberDisable: boolean,
     toolNumberBtnDisable: {add?: boolean, delete?: boolean, save?: boolean, cancel?: boolean};
-    specMinDisable: boolean;
-    bilateralToleranceDisable: boolean;
-    positiveToleranceDisable: boolean;
-    negativeToleranceDisable: boolean;
-    targetDisable: boolean;
-    positionDimEnabled: boolean;
-    specMaxDisable: boolean;
-    stepVal: number;
-    reToolsEditRowIndex: number;
-    requiredToolsEdit: boolean;
-    externalScope: CharManagementFormView;
-    expanded: boolean;
+    specMinDisable: boolean,
+    bilateralToleranceDisable: boolean,
+    positiveToleranceDisable: boolean,
+    negativeToleranceDisable: boolean,
+    targetDisable: boolean,
+    positionDimEnabled: boolean,
+    specMaxDisable: boolean,
+    stepVal: number,
+    reToolsEditRowIndex: number,
+    requiredToolsEdit: boolean,
+    externalScope: CharManagementFormView,
+    expanded: boolean,
     isRequired: boolean;
     @Output() onContentReady = new EventEmitter();
     
@@ -789,7 +789,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                             order: index++
                         });
                     }
-                    this.aqlArrayList.sort((aqlA; aqlB) => aqlA.order - aqlB.order);
+                    this.aqlArrayList.sort((aqlA, aqlB) => aqlA.order - aqlB.order);
                 }
             } );
         }
@@ -802,7 +802,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 if (includeBlank  && fieldName !== 'inspectionLevel') {
                     resultElementArrayList.push({ value: '', label: '' });
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( {
                         value: objectArrayToBeConverted[i][fieldName],
                         label: objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
@@ -814,7 +814,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 if (includeBlank) {
                     resultElementArrayList.push({value: ""});
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push({value: objectArrayToBeConverted[i][fieldName]});
                 }
                 resultElementArrayList.sort();
@@ -1111,7 +1111,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             this.specificCriteriaFormViewService.getMemoHistText( memoTextReqDto )
                 .subscribe( data => {
-                    this.auditMemoText = data.text;
+                    this.auditMemoText = data.text,
             } );
         } else {
             this.auditMemoText = "";
@@ -1483,7 +1483,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             let customAttributes: any = {};
             if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {
                 let index = 0;
-                for (; index < this.customDataCalcGridData.length ;) {
+                for (, index < this.customDataCalcGridData.length ;) {
                     let row = this.customDataCalcGridData[index];
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
                         let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
@@ -1659,7 +1659,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
      updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.domain.record.critCode, "Criteria Instructions", null);

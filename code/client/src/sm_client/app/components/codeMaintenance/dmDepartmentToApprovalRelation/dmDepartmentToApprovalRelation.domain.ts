@@ -16,25 +16,25 @@ export type DmDepartmentToApprovalRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDepartmentToApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GDepartments, DmDepartmentToApprovalRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GDepartments) array;
-    recordEdited: boolean;
-    currentSelectedRecord: GDepartments;
-    originalGridData: (GDepartments) array;
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GDepartments) array,
+    recordEdited: boolean,
+    currentSelectedRecord: GDepartments,
+    originalGridData: (GDepartments) array,
+    newRecord: boolean,
     queryData: DmDepartmentToApprovalRelationQuery; //Add properties, or create a separate type for queryData
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfoarray;
-    viewOnly: boolean;
-    originalRelationGridData: GDepartmentToAprovalRelationsDetailsDTOarray;
-    currentSelectedRelation: any;
-    currentRelationGridResults: GDepartmentToAprovalRelationsDetailsDTOarray;
-    currentSelectedRelationIndex: number;
-    relationGridSettings: any;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfoarray,
+    viewOnly: boolean,
+    originalRelationGridData: GDepartmentToAprovalRelationsDetailsDTOarray,
+    currentSelectedRelation: any,
+    currentRelationGridResults: GDepartmentToAprovalRelationsDetailsDTOarray,
+    currentSelectedRelationIndex: number,
+    relationGridSettings: any,
     originalRelationData: anyarray;
 
     constructor () {

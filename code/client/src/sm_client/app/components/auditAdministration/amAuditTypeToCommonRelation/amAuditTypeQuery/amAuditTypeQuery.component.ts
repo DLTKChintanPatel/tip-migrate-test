@@ -26,11 +26,11 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class AmAuditTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    amAuditTypeQueryService: AmAuditTypeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AmAuditTypeToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    amAuditTypeQueryService: AmAuditTypeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AmAuditTypeToCommonRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

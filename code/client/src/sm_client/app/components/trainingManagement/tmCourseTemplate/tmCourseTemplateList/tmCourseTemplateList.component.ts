@@ -28,11 +28,11 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 
 export class TmCourseTemplateList extends TmCourseTemplateCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmCourseTemplateGridContainer: string;
-    tmCourseTemplateGenericName: string;
-    mapSource: DataSource;
-    tmCourseTemplateGridConfig: TipGridConfig<TmCourseTemplateResponseDTO>;
-    tmCourseTemplateListGridHelper: GridHelper;
+    tmCourseTemplateGridContainer: string,
+    tmCourseTemplateGenericName: string,
+    mapSource: DataSource,
+    tmCourseTemplateGridConfig: TipGridConfig<TmCourseTemplateResponseDTO>,
+    tmCourseTemplateListGridHelper: GridHelper,
     tmCourseTemplateRowData: TmCourseTemplates;
     @ViewChild(GridComponent) tmCourseTemplateListGrid: GridComponent;
 

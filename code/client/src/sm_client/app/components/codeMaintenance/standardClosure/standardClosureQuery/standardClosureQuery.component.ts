@@ -24,9 +24,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class StandardClosureQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StandardClosureDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StandardClosureDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(private standardClosureQueryService: StandardClosureQueryService, angularDataService: AngularDataService, 

@@ -26,11 +26,11 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class FactoryToOperationRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FactoryToOperationRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FactoryToOperationRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

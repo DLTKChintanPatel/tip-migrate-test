@@ -15,21 +15,21 @@ export type ContractToLocationRelationDomainEventTypes = DomainEventTypes | "CON
   providedIn: 'root',
 })
 export class ContractToLocationRelationDomain extends EventQueueService<ContractToLocationRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralContractDataDTO, ContractToLocationRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (NcGeneralContractDataDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: NcGeneralContractDataDTO;
-    originalGridData: (NcGeneralContractDataDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (NcGeneralContractDataDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: NcGeneralContractDataDTO,
+    originalGridData: (NcGeneralContractDataDTO) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean; contract: string;}; //Add properties, or create a separate type for queryData
     userData: { active: boolean; usingChildren: boolean; contract: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     contractLocationData: ContractLocationRelDTO[];
 
     constructor () {

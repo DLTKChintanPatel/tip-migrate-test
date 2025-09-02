@@ -46,38 +46,38 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
         SupplierFindFormComponent
     ],})
 export class SupplierRecoveryComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: SupplierRecoveryDomain;
-    supplierMasterDomain: SupplierMasterDomainNew;
-    supplierRecoveryService: SupplierRecoveryService;
-    messageDialogBoxService: MessageDialogBoxService;
-    tipSharedService: TipSharedService;
-    supplier: string;
-    canumber: string;
-    refNumber: string;
-    docTypes: string;
-    sqmData: any[];
-    lineRemarks: string;
-    availableDocTypes: any[];
-    gridListContainer: string;
-    gridListGenericName: string;
-    supplierMRUValues: any;
-    caNumberMRUValues: any;
-    angularDataService: AngularDataService;
-    gridListConfig: TipGridConfig<any>;
-    gridcanedit: boolean;
-    delimiter: any;
-    specificRemarksAttachSettings: any;
-    userCanEdit: boolean;
-    isFromSupplierMaster: boolean;
-    firstLoad: boolean;
-    originalGridData: any[];
+    domain: SupplierRecoveryDomain,
+    supplierMasterDomain: SupplierMasterDomainNew,
+    supplierRecoveryService: SupplierRecoveryService,
+    messageDialogBoxService: MessageDialogBoxService,
+    tipSharedService: TipSharedService,
+    supplier: string,
+    canumber: string,
+    refNumber: string,
+    docTypes: string,
+    sqmData: any[],
+    lineRemarks: string,
+    availableDocTypes: any[],
+    gridListContainer: string,
+    gridListGenericName: string,
+    supplierMRUValues: any,
+    caNumberMRUValues: any,
+    angularDataService: AngularDataService,
+    gridListConfig: TipGridConfig<any>,
+    gridcanedit: boolean,
+    delimiter: any,
+    specificRemarksAttachSettings: any,
+    userCanEdit: boolean,
+    isFromSupplierMaster: boolean,
+    firstLoad: boolean,
+    originalGridData: any[],
     gridSettings: {};
-    mapSourceGridData: any[];
-    currentRecordIndex: number;
-    currentSelectedRecord: any;
+    mapSourceGridData: any[],
+    currentRecordIndex: number,
+    currentSelectedRecord: any,
     mapSource: DataSource<any, any>;
-    navigationService: NavigationService;
-    gridListHelper: GridHelper;
+    navigationService: NavigationService,
+    gridListHelper: GridHelper,
     menuAccessKey: string;
     @ViewChild('gridDataComponent') gridDataComponent: GridComponent;
     @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindFormComponent: CorrectiveActionFindFormComponent;
@@ -159,7 +159,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
                     this.router.navigate(['/error'], { queryParams: { "data": data[0].message } });
                 }
                 this.availableDocTypes.push("");
-                for (var i = 0; i < data.length; i++) {
+                for (var i = 0, i < data.length; i++) {
                     this.availableDocTypes.push(data[i]);
                 }
             });

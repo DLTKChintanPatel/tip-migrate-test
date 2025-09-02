@@ -56,16 +56,16 @@ let inputElem = null;
     ]
   })
 export class RiSpecificCriteria extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiSpecificCriteriaDomain;
-    riSpecificCriteriaService: RiSpecificCriteriaService;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiSpecificCriteriaDomain,
+    riSpecificCriteriaService: RiSpecificCriteriaService,
     navigationService: NavigationService;
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    copyWizSiteCodeList: string[];
+    copyWizSiteCodeList: string[],
     newHeaderSiteCodeList: string[];
 	@ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(e: ManufacturerFindFormComponent) {
         this.manufacturerFindForm.componentSetter(e);
@@ -83,23 +83,23 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     @ViewChild('specCritWizDataGrid') specCritWizDataGrid: GridComponent;
     @ViewChild('newSpecCritWizDataGrid') newSpecCritWizDataGrid: GridComponent;
     @ViewChild('prevSpecCritWizDataGrid') prevSpecCritWizDataGrid: GridComponent;
-    findFormTarget: string;
-    specCritWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specCritWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    newSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    newSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    prevSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    prevSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specCritWizList: RiCriteria[];
-    specCritWizListGridConfig: TipGridConfig<RiCriteria>;
-    specCritWizDataGridHelper: GridHelper;
-    newSpecCritWizDataGridHelper: GridHelper;
-    prevSpecCritWizDataGridHelper: GridHelper;
-    newSpecCritGridConfig: TipGridConfig<RiCriteria>;
-    prevSpecCritGridConfig: TipGridConfig<RiCriteria>;
-    selectedCritCopyFromList: RiCriteria[];
-    prevSpecCritList: RiCriteria[];
-    showError: boolean;
+    findFormTarget: string,
+    specCritWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specCritWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    newSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    newSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    prevSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    prevSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specCritWizList: RiCriteria[],
+    specCritWizListGridConfig: TipGridConfig<RiCriteria>,
+    specCritWizDataGridHelper: GridHelper,
+    newSpecCritWizDataGridHelper: GridHelper,
+    prevSpecCritWizDataGridHelper: GridHelper,
+    newSpecCritGridConfig: TipGridConfig<RiCriteria>,
+    prevSpecCritGridConfig: TipGridConfig<RiCriteria>,
+    selectedCritCopyFromList: RiCriteria[],
+    prevSpecCritList: RiCriteria[],
+    showError: boolean,
     uploadedCritRecord: RiCriteria;
 
     constructor(riSpecificCriteriaService: RiSpecificCriteriaService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
@@ -464,7 +464,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
 
     mergeNewHeaderWithSelectedCritRows() {
         if (this.selectedCritCopyFromList) {
-            for (let i = 0; i < this.selectedCritCopyFromList.length; i++) {
+            for (let i = 0, i < this.selectedCritCopyFromList.length; i++) {
                 this.selectedCritCopyFromList[i].partNumber = this.domain.newHeaderObj.partNumber ? this.domain.newHeaderObj.partNumber : null;
                 this.selectedCritCopyFromList[i].partRevision = this.domain.newHeaderObj.partRevision ? this.domain.newHeaderObj.partRevision : null;
                 this.selectedCritCopyFromList[i].supplier = this.domain.newHeaderObj.supplier ? this.domain.newHeaderObj.supplier : null;
@@ -519,7 +519,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             inputElem.setAttribute( "ngModelChange", "uploadCriteriaFile()" );
             inputElem.setAttribute( "accept", ".qif, .xml" );
 
-            inputElem.addEventListener( 'change', (evt: { target: { files: Blob; value: any; }; }) => {
+            inputElem.addEventListener( 'change', (evt: { target: { files: Blob, value: any; }; }) => {
                 let selectedFiles = evt.target.files;
                 let fileRef = selectedFiles[0];
                 this.uploadCriteriaFile(fileRef);

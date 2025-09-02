@@ -25,11 +25,11 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
     ],    
   })
 export class ChProcessReportType extends ChProcessReportTypeCommonController implements OnInit, OnDestroy{
-    chProcessReportTypeService: ChProcessReportTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    chProcessReportTypeService: ChProcessReportTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     booleanFields: string[]

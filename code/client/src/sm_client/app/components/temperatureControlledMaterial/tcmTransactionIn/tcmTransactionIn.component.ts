@@ -54,16 +54,16 @@ interface IMInventoryTransactionRecord extends IMInventoryTransactionRecordDTO {
 }
 
 type CurrentRecordType = {
-    inventoryItemNumber: string;
-    inventoryStatus:     string;
-    toolNum:             string;
-    workOrder:           string;
-    storageType:         string;
-    partNumber:          string;
-    stockRoomLocation:   string;
-    locationCode:        string;
-    transactionType:     string;
-    inventoryOutStatus:  string;
+    inventoryItemNumber: string,
+    inventoryStatus:     string,
+    toolNum:             string,
+    workOrder:           string,
+    storageType:         string,
+    partNumber:          string,
+    stockRoomLocation:   string,
+    locationCode:        string,
+    transactionType:     string,
+    inventoryOutStatus:  string,
     allocationStatus:    string;
 }
 
@@ -84,38 +84,38 @@ type CurrentRecordType = {
     ],    
 })
 export class TcmTransactionInComponent extends BaseComponentController implements OnInit, AfterViewInit {
-    visibleItems: IMInventoryTransactionRecord[];
-    tcmSetup: ImSetup;
-    workOrderMRUValues: string[];
-    storageLocMRUValues: string[];
-    nextId: number;
-    transactionGridData: IMInventoryTransactionRecord[];
-    gridListContainer: string;
-    gridListGenericName: string;
-    screenReadOnly: boolean;
-    currentRecord: CurrentRecordType;
-    locationCodeDropDownList: string[];
-    inventoryStatusList: string[];
-    inventoryOutStatusListData: TCMInventoryStatus[];
-    inventoryOutStatusList: string[];
-    currentSelectedRecord: IMInventoryTransactionRecord;
-    pnList: string[];
-    firstLoad: boolean;
-    sortOptions: any;
-    filter: any;
-    gridListConfig: TipGridConfig<IMInventoryTransactionRecord>;
-    validInventoryListAppend: IMInventoryTransactionRecord[];
-    recordEdited: boolean;
-    splitQuantity: number;
-    gtLocationList: GtLocationResponseDTO[];
-    currentRecordIndex: number;
-    transactionInGridHelper: GridHelper;
-    newRemainingContainerQty: number;
-    gridListTotal: number;
-    splitRecordListGenerated: boolean;
-    splitRecordListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    splitRecordListGridConfig: TipGridConfig<IMInventoryTransactionRecord>;
-    splitRecordListData: IMInventoryTransactionRecord[];
+    visibleItems: IMInventoryTransactionRecord[],
+    tcmSetup: ImSetup,
+    workOrderMRUValues: string[],
+    storageLocMRUValues: string[],
+    nextId: number,
+    transactionGridData: IMInventoryTransactionRecord[],
+    gridListContainer: string,
+    gridListGenericName: string,
+    screenReadOnly: boolean,
+    currentRecord: CurrentRecordType,
+    locationCodeDropDownList: string[],
+    inventoryStatusList: string[],
+    inventoryOutStatusListData: TCMInventoryStatus[],
+    inventoryOutStatusList: string[],
+    currentSelectedRecord: IMInventoryTransactionRecord,
+    pnList: string[],
+    firstLoad: boolean,
+    sortOptions: any,
+    filter: any,
+    gridListConfig: TipGridConfig<IMInventoryTransactionRecord>,
+    validInventoryListAppend: IMInventoryTransactionRecord[],
+    recordEdited: boolean,
+    splitQuantity: number,
+    gtLocationList: GtLocationResponseDTO[],
+    currentRecordIndex: number,
+    transactionInGridHelper: GridHelper,
+    newRemainingContainerQty: number,
+    gridListTotal: number,
+    splitRecordListGenerated: boolean,
+    splitRecordListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    splitRecordListGridConfig: TipGridConfig<IMInventoryTransactionRecord>,
+    splitRecordListData: IMInventoryTransactionRecord[],
     invListAfterSplit: IMInventoryTransactionRecord[];
 
     @ViewChild(GridComponent) tcmTransactionInGridComponent: GridComponent;
@@ -229,7 +229,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
             "businessUnit": this.userData.businessUnit
         };
         this.tcmTransactionInService.getTcmImSetup(params).subscribe(data => {
-            this.tcmSetup = data.imSetup || {};
+            this.tcmSetup = data.imSetup || {},
         });
     }
 
@@ -729,7 +729,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
             this.currentRecord.partNumber = "";
             this.pnList = [];
             data.forEach(row => {
-                row.id = this.nextId++;
+                row.id = this.nextId++,
                 let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber && transaction.partNumber == row.partNumber);
                 if (findIndex == -1) {
                     row.transactionIn = true;
@@ -741,7 +741,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
             this.currentRecord.workOrder = '';
             let clonedTransactionGridData = lodash.cloneDeep(this.transactionGridData);
             data.forEach(row => {
-                row.id = this.nextId++;
+                row.id = this.nextId++,
                 let findIndex = clonedTransactionGridData.findIndex(transaction =>
                     transaction.inventoryItemNumber == row.inventoryItemNumber &&
                     transaction.parentWorkOrder == row.parentWorkOrder &&
@@ -1024,11 +1024,11 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     readFromBarcode(barCodeString: string) {
         let inventoryItemNumberInput = document.getElementById('tcm-itemnumber');
         if (inventoryItemNumberInput === document.activeElement && barCodeString.startsWith("PN:")) {
-            var codeEntries = barCodeString.split(';');
+            var codeEntries = barCodeString.split(',');
             (inventoryItemNumberInput as HTMLInputElement).value = null;
             var isCarriageReturn = barCodeString.slice(-1) === '\n';
             var i = 0;
-            for (i = 0; i < codeEntries.length; i++) {
+            for (i = 0, i < codeEntries.length; i++) {
                 if (codeEntries[i].startsWith('INV:') || codeEntries[i].startsWith(' INV:')) {
                     codeEntries[i] = codeEntries[i].trim();
                     (inventoryItemNumberInput as HTMLInputElement).value = codeEntries[i].substring(4);

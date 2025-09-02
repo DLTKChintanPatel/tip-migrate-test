@@ -56,13 +56,13 @@ export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys> {
 })
 export class AuditManagementModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    parentScope: any;
-    angularDataService: AngularDataService;
-    auditManagementModuleService: AuditManagementModuleService;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    parentScope: any,
+    angularDataService: AngularDataService,
+    auditManagementModuleService: AuditManagementModuleService,
     auditManagement: amPwadminExtended;
 
     constructor(angularDataService: AngularDataService,

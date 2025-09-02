@@ -24,26 +24,26 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     @Input()  queryObjectVarName: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     @Output() OnSaveQueryChange = new EventEmitter<any[]>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('saveQueryElement', { static: false }) saveQueryElement: ElementRef;
     @ViewChild('warnElement', { static: false }) warnPromptElement: ElementRef;
     @ViewChild('savePromptElement', { static: false }) savePromptElement: ElementRef;
     @ViewChild('deletePromptElement', { static: false }) deletePromptElement: ElementRef;
 
-    configName: string;
-    isPublic: boolean;
-    canEdit: boolean;
-    queryInfos: any;
-    securityGroups: any[];
-    settingPkToQueryMap: any;
-    currentSelectedQuery: any;
-    savedQueries: any;
-    selectedQuery: SelectedQuery;
-    hasSecGroups: boolean;
+    configName: string,
+    isPublic: boolean,
+    canEdit: boolean,
+    queryInfos: any,
+    securityGroups: any[],
+    settingPkToQueryMap: any,
+    currentSelectedQuery: any,
+    savedQueries: any,
+    selectedQuery: SelectedQuery,
+    hasSecGroups: boolean,
     warningMessage: string;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -70,7 +70,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
         this.settingPkToQueryMap = {};
         this.currentSelectedQuery = {};
         this.savedQueries = [];
-        for (let i = 0; i < this.userData.securityGroups.length; i++) {
+        for (let i = 0, i < this.userData.securityGroups.length; i++) {
             let element = {
                 "group":   this.userData.securityGroups[i],
                 "enabled": false
@@ -80,7 +80,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
         this.angularDataService.getGridLayoutConfigList(this.angularDataService.getUser(), this.findFormName, "findFormSaveQuery").then((data: any) => {
             if (data) {
                 //Create a configuration list to display in dropdown list
-                for (let i = 0; i < data.length; i++) {
+                for (let i = 0, i < data.length; i++) {
                     this.savedQueries.push({ "gUserSettingPk": data[i].gUserSettingsPk, "configName": data[i].configName });
                     this.settingPkToQueryMap[data[i].gUserSettingsPk] = data[i];
                 }
@@ -88,7 +88,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
                 let allowedSecurityGroups = this.queryInfos.securityGroups;
                 this.hasSecGroups = this.userData.securityGroups.length > 0;
                 if (allowedSecurityGroups && allowedSecurityGroups.length > 0) {
-                    for (let i = 0; i < this.securityGroups.length; i++) {
+                    for (let i = 0, i < this.securityGroups.length; i++) {
                         if (allowedSecurityGroups.includes(this.securityGroups[i].group)) {
                             this.securityGroups[i].enabled = true;
                         } else {
@@ -107,7 +107,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     savedQueryChanged() {
         if (!isNullOrEmpty(this.selectedQuery)) {
             let selectedQuery = this.savedQueries.find(x => {
-                return x.configName == this.selectedQuery.configName;
+                return x.configName == this.selectedQuery.configName,
             });
             this.currentSelectedQuery = lodash.cloneDeep(selectedQuery);
             let queryRecord = this.settingPkToQueryMap[this.currentSelectedQuery.gUserSettingPk];

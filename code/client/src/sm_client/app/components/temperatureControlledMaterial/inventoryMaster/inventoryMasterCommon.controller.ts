@@ -34,8 +34,8 @@ export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtene
 };
 
 export class InventoryMasterCommonController extends BaseComponentController {
-    gtLocationList: GtLocationResponseDTO[];
-    record: TcmInventoryRecordType;
+    gtLocationList: GtLocationResponseDTO[],
+    record: TcmInventoryRecordType,
     qrOpts: { margin: number; };
     qrImage: HTMLImageElement;
 
@@ -146,10 +146,10 @@ export class InventoryMasterCommonController extends BaseComponentController {
     updateQRImage(record: TCMInventoryRecordDTOExtenedType) {
         let QRString = this.buildQRStringFromRecord(record);
         QRCode.toDataURL(QRString, this.qrOpts).then(url => {
-                this.qrImage.src = url;
+                this.qrImage.src = url,
             })
             .catch(error => {
-                this.qrImage.src = "";
+                this.qrImage.src = "",
             });
     }
 
@@ -162,7 +162,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
             { "recordKey": "shelfLifeExpirationDate", "qrKey": "EXPIR" },
             { "recordKey": "remainingRoomMinutes", "qrKey": "R/T S/L" }];
         let QRString = "";
-        for (let i = 0; i < keys.length; i++) {
+        for (let i = 0, i < keys.length; i++) {
             let val = record[keys[i].recordKey];
             if (val || keys[i].recordKey == 'remainingRoomMinutes') {
                 if (keys[i].recordKey != 'remainingRoomMinutes') {

@@ -23,12 +23,12 @@ import * as lodash from 'lodash';
     ],})
 
 export class WorkShiftFormView extends WorkShiftCommonController implements OnInit, OnDestroy{
-    workShiftFormViewService: WorkShiftFormViewService;
-    angularDataService: AngularDataService;
-    domain: WorkShiftDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    workShiftFormViewService: WorkShiftFormViewService,
+    angularDataService: AngularDataService,
+    domain: WorkShiftDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     record: any;
     constructor(workShiftFormViewService : WorkShiftFormViewService, angularDataService: AngularDataService, navigationService: NavigationService,
             tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {

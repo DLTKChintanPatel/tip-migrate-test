@@ -37,24 +37,24 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 export class DmAssociatedSuppliers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmSupplierDTO, DmProcessDomain, DmAssociatedSuppliersService> {
 
-    domain: DmProcessDomain;
-    relationService: DmAssociatedSuppliersService;
-    selectedRelationIndex: number;
-    selectedRelation: DmSupplierDTO;
-    selectedRelationOriginalData: DmSupplierDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: DmSupplierDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<DmSupplierDTO>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    domain: DmProcessDomain,
+    relationService: DmAssociatedSuppliersService,
+    selectedRelationIndex: number,
+    selectedRelation: DmSupplierDTO,
+    selectedRelationOriginalData: DmSupplierDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: DmSupplierDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<DmSupplierDTO>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     stateName: string;
     @ViewChild("dmAssociatedSuppliersGrid") dataGrid: GridComponent;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    userData: any;
+    userData: any,
     angularDataService: AngularDataService;
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
@@ -210,7 +210,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
          ** user tries to modify an existing record into duplicate of another existing relation
          */
         let nRelation = this.gridData.length;
-        for(let idx=0; idx<nRelation; idx++){
+        for(let idx=0, idx<nRelation; idx++){
             if(idx==selectedRelationIndex){
                 continue;
             }

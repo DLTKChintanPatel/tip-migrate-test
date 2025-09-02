@@ -24,7 +24,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     ]
 })
 export class SnParamsComments extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    snParamsAttachmentSettings: TipAttachmentSettings;
+    snParamsAttachmentSettings: TipAttachmentSettings,
     snComments: string;
     @ViewChild("snParamsCommentsContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("snParamsCommentsAttachment") snParamsCommentsAttachmentComponent: TipAttachmentBarComponent;

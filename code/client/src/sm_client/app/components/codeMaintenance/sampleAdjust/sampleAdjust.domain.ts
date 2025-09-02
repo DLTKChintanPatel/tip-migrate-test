@@ -18,26 +18,26 @@ export type SampleAdjustDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, SampleAdjustDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GAutoLevelDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GAutoLevelDTO;
-    originalGridData: (GAutoLevelDTO) [];
-    newRecord: boolean;
-    queryData: SampleAdjustQueryData;
-    userData: SampleAdjustQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    sampleMethod: (SampleMethod) [];
-    sampleLevels: (GSampleLevels) [];
-    aqlSample: (GAqlSample)[];
-    aqlChoices: number[];
-    levelChoices: (SampleMethod) [];
+    currentRecordIndex: number,
+    currentGridResults: (GAutoLevelDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GAutoLevelDTO,
+    originalGridData: (GAutoLevelDTO) [],
+    newRecord: boolean,
+    queryData: SampleAdjustQueryData,
+    userData: SampleAdjustQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    sampleMethod: (SampleMethod) [],
+    sampleLevels: (GSampleLevels) [],
+    aqlSample: (GAqlSample)[],
+    aqlChoices: number[],
+    levelChoices: (SampleMethod) [],
     typeOptions: string[] = ["AUTO", "Z1.4", "1916"];
     sampleType: string = "AUTO";
 

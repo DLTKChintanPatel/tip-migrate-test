@@ -79,63 +79,63 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     chsn: number;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    goToApprovals: boolean;
-    chPwAdmin: ChPwadmin;
-    stateName: string;
-    traceBySerialGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    traceBySerialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    traceBySerialGridData: TraceSerialGridRecod[];
-    traceBySerialGridConfig: TipGridConfig<TraceSerialGridRecod>;
-    traceBySerialGridSelectedData: string[];
-    traceBySerialGridSelectedDataByTransSn: string[];
-    traceBySerialGridHelper: GridHelper;
-    continueWithoutSaving: boolean;
-    isSerialRemoved: boolean;
-    isTraceBySerialDisabled: boolean;
-    isTraceByLotDateHeatDisabled: boolean;
-    isTraceByNoneDisabled: boolean;
-    savedDataWarningMsgs: string[];
-    userAcceptedAllWarnings: boolean;
-    repaintGrid : boolean;
-    dataLoading : boolean;
-    canEditWithoutReverse : boolean;
-    canEditThisStatus : boolean;
-    serialsAlreadyAssigned : boolean;
-    hasDependency: boolean;
-    workOrder: string;
-    paDateCheckedStatus: string;
-    isPaCommentsUpdating: boolean;
-    paUpdatedComments: string[];
-    isTraceByNone: boolean;
-    isTraceBySerial : boolean | string;
-    isTraceByLotDateHeat: boolean | string;
-    serialMasterList: ChSerialMaster[];
-    chTypeObject: ChType;
-    sortableOptionsCriticalView : TipUiSortableOptions;
-    sortableOptionsQuantityView : TipUiSortableOptions;
-    sortableOptionsCustomerIdentificationView : TipUiSortableOptions;
-    sortableOptionsReportedByView : TipUiSortableOptions;
-    criticalView: TipQaUiElement[] = [];
-    quantityView: TipQaUiElement[] = [];
-    customerIdentificationView: TipQaUiElement[] = [];
-    reportedByView: TipQaUiElement[] = [];
-    chRecordOrig: ChIdentification;
-    validData: boolean;
-    isChUpdating: boolean;
-    isStatusViewOnly: boolean;
-    disOkRemoveSerialBtn: boolean;
-    chPn: string;
-    chSerialProductList: ChSerialProductDTO[];
-    disSerial: boolean;
-    serialPattern: string;
-    startSerialNum: string;
-    endSerialNum: string;
-    invalidSerialRange: boolean;
-    invalidSerialRangeMessage: string;
-    numberOfSn: number;
-    warningMessForSerial: string;
-    workOrderSerials: TraceSerialGridRecod[];
+    stateParams: any,
+    goToApprovals: boolean,
+    chPwAdmin: ChPwadmin,
+    stateName: string,
+    traceBySerialGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    traceBySerialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    traceBySerialGridData: TraceSerialGridRecod[],
+    traceBySerialGridConfig: TipGridConfig<TraceSerialGridRecod>,
+    traceBySerialGridSelectedData: string[],
+    traceBySerialGridSelectedDataByTransSn: string[],
+    traceBySerialGridHelper: GridHelper,
+    continueWithoutSaving: boolean,
+    isSerialRemoved: boolean,
+    isTraceBySerialDisabled: boolean,
+    isTraceByLotDateHeatDisabled: boolean,
+    isTraceByNoneDisabled: boolean,
+    savedDataWarningMsgs: string[],
+    userAcceptedAllWarnings: boolean,
+    repaintGrid : boolean,
+    dataLoading : boolean,
+    canEditWithoutReverse : boolean,
+    canEditThisStatus : boolean,
+    serialsAlreadyAssigned : boolean,
+    hasDependency: boolean,
+    workOrder: string,
+    paDateCheckedStatus: string,
+    isPaCommentsUpdating: boolean,
+    paUpdatedComments: string[],
+    isTraceByNone: boolean,
+    isTraceBySerial : boolean | string,
+    isTraceByLotDateHeat: boolean | string,
+    serialMasterList: ChSerialMaster[],
+    chTypeObject: ChType,
+    sortableOptionsCriticalView : TipUiSortableOptions,
+    sortableOptionsQuantityView : TipUiSortableOptions,
+    sortableOptionsCustomerIdentificationView : TipUiSortableOptions,
+    sortableOptionsReportedByView : TipUiSortableOptions,
+    criticalView: TipQaUiElement[] = [],
+    quantityView: TipQaUiElement[] = [],
+    customerIdentificationView: TipQaUiElement[] = [],
+    reportedByView: TipQaUiElement[] = [],
+    chRecordOrig: ChIdentification,
+    validData: boolean,
+    isChUpdating: boolean,
+    isStatusViewOnly: boolean,
+    disOkRemoveSerialBtn: boolean,
+    chPn: string,
+    chSerialProductList: ChSerialProductDTO[],
+    disSerial: boolean,
+    serialPattern: string,
+    startSerialNum: string,
+    endSerialNum: string,
+    invalidSerialRange: boolean,
+    invalidSerialRangeMessage: string,
+    numberOfSn: number,
+    warningMessForSerial: string,
+    workOrderSerials: TraceSerialGridRecod[],
     selectedRowIndex: number;
 
     @ViewChild('traceBySerialGrid') traceBySerialDataGrid: GridComponent;
@@ -348,7 +348,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             };
             this.chIdentificationService.getChRecord(request)
                 .subscribe(data => {
-                    let response: ComplaintHandlingDTO = data;
+                    let response: ComplaintHandlingDTO = data,
                     if (!response.message || response.messageType === 'INFO') {
                         this.domain.setChData(response);
                         this.chData = this.domain.getChData();
@@ -983,7 +983,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.serialMasterList =  data.chSerialMasterList;
                 this.traceBySerialGridData = [];
 
-                for (let i = 0; i < this.serialMasterList.length; i++) {
+                for (let i = 0, i < this.serialMasterList.length; i++) {
                     let serial: TraceSerialGridRecod = {...this.serialMasterList[i], serialNumber: this.serialMasterList[i].sn};
                     this.traceBySerialGridData.push(serial);
                 }               
@@ -1103,7 +1103,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         };
 
         this.chIdentificationService.getSerialNumberRange(params).subscribe(data => {
-            this.invalidSerialRange = false;
+            this.invalidSerialRange = false,
             this.invalidSerialRangeMessage = '';
 
             if (data.message) {
@@ -1134,7 +1134,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                     let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNumber});)
                     this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                     let serialNum = '';
-                    for (let i = 0; i < data.serialNumbers.length; i++) {
+                    for (let i = 0, i < data.serialNumbers.length; i++) {
                         serialNum = data.serialNumbers[i];
                         let serialNumObj = {
                             "serialNumber": serialNum
@@ -1157,7 +1157,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     removeSerialNum(): void {
         if (this.traceBySerialGridSelectedData) {
             if (this.chSerialProductList && this.chSerialProductList.length > 0 && this.traceBySerialGridSelectedDataByTransSn && this.traceBySerialGridSelectedDataByTransSn.length > 0) {
-                for ( let k = 0; k < this.chSerialProductList.length; k++ ) {
+                for ( let k = 0, k < this.chSerialProductList.length; k++ ) {
                     if ( this.traceBySerialGridSelectedDataByTransSn.includes(this.chSerialProductList[k].sn)) {
                         this.messageDialogBoxService.show(this.getVariMessage("TRACEABILITY_ALLOCATED_TO_SERIAL_CH"), MESSAGE_DIALOG_BOX.OK);
                         return;
@@ -1166,10 +1166,10 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             }
 
             let currentSerialList: TraceSerialGridRecod[] = lodash.cloneDeep(this.traceBySerialGridData);
-            for (let i = 0; i < currentSerialList.length; i++) {
+            for (let i = 0, i < currentSerialList.length; i++) {
                 if (this.traceBySerialGridSelectedData.includes(currentSerialList[i].serialNumber)) {
                     let index = this.traceBySerialGridData.findIndex(row => {
-                        return row.serialNumber == currentSerialList[i].serialNumber;
+                        return row.serialNumber == currentSerialList[i].serialNumber,
                     });
                     if (index >= 0) {
                         this.traceBySerialGridData.splice(index, 1);
@@ -1362,7 +1362,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D' && !(element == "fracasIdentifier" && this.chPwAdmin.allowFracasReporting != 'T')) {
             let alreadyHidden = false;
-            for (let i = 0; i < this.CHDrawerView.length; i++) {
+            for (let i = 0, i < this.CHDrawerView.length; i++) {
                 let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -2534,7 +2534,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     populateChSerialMaster(gridData: TraceSerialGridRecod[]) {
         this.serialMasterList = [];
-        for (let i = 0; i < gridData.length; i++) {
+        for (let i = 0, i < gridData.length; i++) {
             let element: ChSerialMaster = {
                 "businessUnit": this.userData.businessUnit,
                 "sn":           gridData[i].serialNumber ? gridData[i].serialNumber : null
@@ -2672,7 +2672,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     // moveGridData(moveData, fromGridData, toGridData) {
     //     if (moveData) {
-    //         for (let i = 0; i < moveData.length; i++) {
+    //         for (let i = 0, i < moveData.length; i++) {
     //             toGridData.push(moveData[i]);
     //             fromGridData.splice(moveData[i], 1);
     //         }
@@ -2775,7 +2775,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.chRecord.chQtyCh = qty;
         this.serialsAlreadyAssigned = (qty > 0);
         this.isTraceBySerial = true;
-        for (let i = 0; i < serialNumbers.length; i++) {
+        for (let i = 0, i < serialNumbers.length; i++) {
             let element = {
                 "businessUnit":      this.userData.businessUnit,
                 "transactSn":        0,

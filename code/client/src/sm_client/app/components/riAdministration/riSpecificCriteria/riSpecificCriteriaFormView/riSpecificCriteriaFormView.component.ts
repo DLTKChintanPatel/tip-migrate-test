@@ -74,21 +74,21 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ]
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService;
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: RiSpecificCriteriaDomain;
-    navigationService: NavigationService;
+    angularDataService: AngularDataService,
+    riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService,
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: RiSpecificCriteriaDomain,
+    navigationService: NavigationService,
     vari: any[];
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    critRecord: any;
-    numOfCurrentCustomRows: number;
-    methodDesc: string;
-    classificationCodeDesc: string;
-    skillLevelDesc: string;
-    inspectionLevelDesc: string;
+    critRecord: any,
+    numOfCurrentCustomRows: number,
+    methodDesc: string,
+    classificationCodeDesc: string,
+    skillLevelDesc: string,
+    inspectionLevelDesc: string,
     classCodeOrMethodToggling: boolean;
 	@ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
@@ -109,72 +109,72 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     @ViewChild('riSpecificCriteriaHistoryGrid') auditDataGrid: GridComponent;
     @ViewChild('requiredToolGrid') requiredToolDataGrid: GridComponent;
     @ViewChild('customDataCalcGrid') customDataGrid: GridComponent;
-    instructionAttachSettings: TipAttachmentSettings;
-    visibleAttachmentSettings: TipAttachmentSettings;
-    dmTemplateAttachSettings: TipAttachmentSettings;
-    auditTextAttachSettings: TipAttachmentSettings;
-    gdtPrimaryList: string[];
-    frequencyTypeList: string[];
-    qtyTypeList: string[];
+    instructionAttachSettings: TipAttachmentSettings,
+    visibleAttachmentSettings: TipAttachmentSettings,
+    dmTemplateAttachSettings: TipAttachmentSettings,
+    auditTextAttachSettings: TipAttachmentSettings,
+    gdtPrimaryList: string[],
+    frequencyTypeList: string[],
+    qtyTypeList: string[],
     accountabilityValues: { label: string; value: string; }[];
-    riSpecificCriteriaHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    riSpecificCriteriaHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    customDataCalcGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    customDataCalcGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    riSpecificCriteriaHistoryListGridHelper: GridHelper;
-    requiredToolsGridConfig: TipGridConfig<RiCritRequiredTools>;
-    classCodeList: GClassCode[];
-    skillLevelList: GInspSkillLevel[];
-    defectLocationList: GDefectLocation[];
-    methodList: GSamplePlans[];
-    levelList: GSampleLevels[];
+    riSpecificCriteriaHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    riSpecificCriteriaHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    customDataCalcGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    customDataCalcGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    riSpecificCriteriaHistoryListGridHelper: GridHelper,
+    requiredToolsGridConfig: TipGridConfig<RiCritRequiredTools>,
+    classCodeList: GClassCode[],
+    skillLevelList: GInspSkillLevel[],
+    defectLocationList: GDefectLocation[],
+    methodList: GSamplePlans[],
+    levelList: GSampleLevels[],
     aqlArrayList: {aql: number[], order: number}[];
-    auditMemoText: string;
-    riSpecificCriteriaHistoryList: RiCriteria[];
-    riSpecificCriteriaHistoryListGridConfig: TipGridConfig<RiCriteria>;
-    requiredToolsGridHelper: GridHelper;
-    customDataCaptureView: CustomElementDTO;
-    customDataCalcGridData: any[];
-    currentCustomGrid: any[];
+    auditMemoText: string,
+    riSpecificCriteriaHistoryList: RiCriteria[],
+    riSpecificCriteriaHistoryListGridConfig: TipGridConfig<RiCriteria>,
+    requiredToolsGridHelper: GridHelper,
+    customDataCaptureView: CustomElementDTO,
+    customDataCalcGridData: any[],
+    currentCustomGrid: any[],
     retrievalMethods: { method: string; }[];
-    customDataCalcGridHelper: GridHelper;
-    customDataCalcGridConfig: TipGridConfig<any>;
-    editCustomDataRow: boolean;
-    assetRecordType: string;
-    selectedRequiredTool: RiCritRequiredTools;
-    searchOnAssetType: string;
-    isToleranceControlCustom: boolean;
-    dateExpiresDisable: boolean;
-    quantityDisable: boolean;
-    quantityTypeDisable: boolean;
-    frequencyDisable: boolean;
-    frequencyTypeDisable: boolean;
-    measurementReqDisable: boolean;
-    toleranceControlDisable: boolean;
+    customDataCalcGridHelper: GridHelper,
+    customDataCalcGridConfig: TipGridConfig<any>,
+    editCustomDataRow: boolean,
+    assetRecordType: string,
+    selectedRequiredTool: RiCritRequiredTools,
+    searchOnAssetType: string,
+    isToleranceControlCustom: boolean,
+    dateExpiresDisable: boolean,
+    quantityDisable: boolean,
+    quantityTypeDisable: boolean,
+    frequencyDisable: boolean,
+    frequencyTypeDisable: boolean,
+    measurementReqDisable: boolean,
+    toleranceControlDisable: boolean,
     classCodeElementArrayList: {value?: string, label?: string}[];
     skillLevelElementArrayList: { value?: string; label?: string; }[];
     defectLocationElementArrayList: { value?: string; label?: string; }[];
     methodElementArrayList: { value?: string; label?: string; }[];
     levelElementArrayList: { value?: string; label?: string; }[];
-    aqlDisable: boolean;
-    percentQtyDisable: boolean;
-    isToolNumberDisable: boolean;
+    aqlDisable: boolean,
+    percentQtyDisable: boolean,
+    isToolNumberDisable: boolean,
     toolNumberBtnDisable: {add?: boolean, delete?: boolean, save?: boolean, cancel?: boolean};
-    specMinDisable: boolean;
-    bilateralToleranceDisable: boolean;
-    positiveToleranceDisable: boolean;
-    negativeToleranceDisable: boolean;
-    targetDisable: boolean;
-    positionDimEnabled: boolean;
-    specMaxDisable: boolean;
-    stepVal: number;
-    reToolsEditRowIndex: number;
-    requiredToolsEdit: boolean;
-    externalScope: CharManagementFormView;
-    expanded: boolean;
-    isRequired: boolean;
+    specMinDisable: boolean,
+    bilateralToleranceDisable: boolean,
+    positiveToleranceDisable: boolean,
+    negativeToleranceDisable: boolean,
+    targetDisable: boolean,
+    positionDimEnabled: boolean,
+    specMaxDisable: boolean,
+    stepVal: number,
+    reToolsEditRowIndex: number,
+    requiredToolsEdit: boolean,
+    externalScope: CharManagementFormView,
+    expanded: boolean,
+    isRequired: boolean,
     dataLoading: boolean;
     @Output() onContentReady = new EventEmitter();
     constructor(riSpecificCriteriaFormViewService: RiSpecificCriteriaFormViewService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {
@@ -819,7 +819,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                             order: index++
                         });
                     }
-                    this.aqlArrayList.sort((aqlA; aqlB) => aqlA.order - aqlB.order);
+                    this.aqlArrayList.sort((aqlA, aqlB) => aqlA.order - aqlB.order);
                 }
             } );
         }
@@ -832,7 +832,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 if (includeBlank  && fieldName !== 'inspectionLevel') {
                     resultElementArrayList.push({ value: '', label: '' });
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( {
                         value: objectArrayToBeConverted[i][fieldName],
                         label: objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
@@ -844,7 +844,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
                 if (includeBlank) {
                     resultElementArrayList.push({value: ""});
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push({value: objectArrayToBeConverted[i][fieldName]});
                 }
                 resultElementArrayList.sort();
@@ -1144,7 +1144,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             this.riSpecificCriteriaFormViewService.getMemoHistText( memoTextReqDto )
                 .subscribe( data => {
-                    this.auditMemoText = data.text;
+                    this.auditMemoText = data.text,
             } );
         } else {
             this.auditMemoText = "";
@@ -1461,7 +1461,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             let customAttributes: any = {};
             if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {
                 let index = 0;
-                for (; index < this.customDataCalcGridData.length ;) {
+                for (, index < this.customDataCalcGridData.length ;) {
                     let row = this.customDataCalcGridData[index];
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
                         let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;

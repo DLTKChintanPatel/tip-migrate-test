@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class FmeEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    fmeEscalationListService: FmeEscalationListService;
-    domain: FmeEscalationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    fmeEscalationListService: FmeEscalationListService,
+    domain: FmeEscalationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<FmeRecord> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

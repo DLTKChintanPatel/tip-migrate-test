@@ -37,21 +37,21 @@ export interface ApqGanttTask extends TipGanttTask {
     ]
 })
 export class ApqRiskStatusGanttChartComponent {
-    ganttContainer: string;
+    ganttContainer: string,
     chartVisible: boolean;
     enums = new Enums();
-    currentDbDate: Date;
+    currentDbDate: Date,
     parentIdxList: number[];
 
     @Input() lang: any;
 
     @ViewChild(TipGanttComponent) ganttComponent: TipGanttComponent;
-    apqRecordWithDetails: ApqProcessHeaderInfo;
-    apqTaskList: ApqTaskPlan[];
+    apqRecordWithDetails: ApqProcessHeaderInfo,
+    apqTaskList: ApqTaskPlan[],
     childTaskListMap: Map<number, ApqTaskPlan[]>;
-    ganttChartConfig: TipGanttConfig;
-    startDateOfRange: Date;
-    completionDateOfRange: Date;
+    ganttChartConfig: TipGanttConfig,
+    startDateOfRange: Date,
+    completionDateOfRange: Date,
     TIP_GANTT_THEME: { RED_AND_BLUE: string; BLACK_AND_BLUE: string; };
     constructor(private tipSharedService: TipSharedService) {
         this.ganttContainer = "APQ_RISK_STATUS_GANTT_CONTAINER";
@@ -87,7 +87,7 @@ export class ApqRiskStatusGanttChartComponent {
             visibleTasksId = ganttInstance.getVisibleTaskKeys();
         }
         let taskElementList = $('#' + this.ganttContainer + ' .dx-gantt-task');
-        for (let idx = 0; idx < visibleTasksId.length; idx++) {
+        for (let idx = 0, idx < visibleTasksId.length; idx++) {
             let matchedParentId = this.parentIdxList.find(parentId => parentId == visibleTasksId[idx]);
             if (matchedParentId) {
                 $(taskElementList[idx]).addClass('dx-gantt-parent');
@@ -393,7 +393,7 @@ export class ApqRiskStatusGanttChartComponent {
         let taskList: any = lodash.get(this, 'ganttChartConfig.tasks.dataSource', []);
         taskList = lodash.cloneDeep(taskList);
         let filteredTaskPlans = [];
-        for (let i = 0; i < taskList.length; i++) {
+        for (let i = 0, i < taskList.length; i++) {
             let previousTaskRow = (i == 0) ? null : taskList[i - 1];
             let currentTaskRow = taskList[i];
             let nextTaskRow = (i == taskList.length - 1) ? null : taskList[i + 1];

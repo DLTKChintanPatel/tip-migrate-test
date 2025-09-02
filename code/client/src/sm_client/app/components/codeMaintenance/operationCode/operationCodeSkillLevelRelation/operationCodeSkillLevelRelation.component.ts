@@ -38,23 +38,23 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         InspectionSkillLevelFindFormComponent
     ],  })
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
-    operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService;
-    angularDataService : AngularDataService; 
-    vari : any[];
-    domain : OperationCodeDomain;
-    messageDialogBoxService : MessageDialogBoxService;
-    navigationService : NavigationService;
-    tipSharedService : TipSharedService;
-    qyeryButton: boolean;
-    isDataModified: boolean;
-    operationCodeSkillLevelRelationListGridContainer: string;
-    operationCodeSkillLevelRelationListGenericName: string;
-    operationCodeSkillRelationListData: OperationSkillRelationDTO[];
-    currentBuData: ParentChileBuListResponseDTO;
-    deleteDisbaleForSkillLevelBu: boolean;
-    operationCodeSkillLevelRelationListGridConfig: TipGridConfig<any>;
-    gridHelper: GridHelper;
-    screenIsViewOnly: boolean;
+    operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService,
+    angularDataService : AngularDataService,
+    vari : any[],
+    domain : OperationCodeDomain,
+    messageDialogBoxService : MessageDialogBoxService,
+    navigationService : NavigationService,
+    tipSharedService : TipSharedService,
+    qyeryButton: boolean,
+    isDataModified: boolean,
+    operationCodeSkillLevelRelationListGridContainer: string,
+    operationCodeSkillLevelRelationListGenericName: string,
+    operationCodeSkillRelationListData: OperationSkillRelationDTO[],
+    currentBuData: ParentChileBuListResponseDTO,
+    deleteDisbaleForSkillLevelBu: boolean,
+    operationCodeSkillLevelRelationListGridConfig: TipGridConfig<any>,
+    gridHelper: GridHelper,
+    screenIsViewOnly: boolean,
     originalSkillRelationData: OperationSkillRelationDTO[];
     @ViewChild('skillRelationGrid') skillRelationGrid: GridComponent;
     @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;
@@ -269,8 +269,8 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
            // self = this;
             let isSkillLevelExist = false;
             let duplicateSkill = "";
-            parentLoop: for ( let j = 0;j < selectedRows.length;j++ ) {
-                for ( let i = 0;i < this.operationCodeSkillRelationListData.length; i++ ) {
+            parentLoop: for ( let j = 0,j < selectedRows.length;j++ ) {
+                for ( let i = 0,i < this.operationCodeSkillRelationListData.length; i++ ) {
                     if ( selectedRows[j].skillLevel == this.operationCodeSkillRelationListData[i].gOperationToSkill.skillLevel
                         && selectedRows[j].businessUnit == this.operationCodeSkillRelationListData[i].gOperationToSkill.businessUnit) {
                         isSkillLevelExist = true;
@@ -286,7 +286,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                showModal("#operationCodeSkillRelationWarningModal");
             } else {
                 //save grid data
-                for ( let i = 0;i < selectedRows.length;i++ ) {
+                for ( let i = 0,i < selectedRows.length;i++ ) {
                     let opCodeToSkillRel = {
                         "skillLevel":          selectedRows[i].skillLevel,
                         "operationCode":       this.domain.currentSelectedOperationRecord.operationCode,

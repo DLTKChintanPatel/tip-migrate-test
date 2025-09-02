@@ -31,16 +31,16 @@ const ModalId = "exportImportLogModal";
 
 export class ExportImportLogComponent implements OnInit, OnDestroy {
 	@Input() lang: any;
-    queryData: any;
-    exportImportLogList: any;
-    exportImportLogGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    modalActive: boolean;
+    queryData: any,
+    exportImportLogList: any,
+    exportImportLogGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    modalActive: boolean,
     gridLogConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) exportImportLogDataGrid: GridComponent;
-    customStore: CustomStore;
-    userData: any;
-    vari: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    customStore: CustomStore,
+    userData: any,
+    vari: any,
+    messageDialogBoxService: MessageDialogBoxService,
     isExporting : boolean = false;
 
     constructor(public exportImportLogService: ExportImportLogService, public importExportBuSettingsService: ImportExportBuSettingsService,

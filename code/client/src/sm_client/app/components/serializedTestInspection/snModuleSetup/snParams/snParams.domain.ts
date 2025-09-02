@@ -20,23 +20,23 @@ export interface ExtendedSnSetupDTO extends SnSetupDTO {
     providedIn: 'root',
   })
 export class SnParamsDomain extends EventQueueService<SnParamsDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
-    businessUnit: string;
-    userData: any;
-    screenIsViewOnly: boolean;
-    relationDataEdited: boolean;
-    saveDataDisable: boolean;
-    localizationService: LocalizationService;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    dataChanged: boolean;
-    recordNotEditing: boolean;
+    businessUnit: string,
+    userData: any,
+    screenIsViewOnly: boolean,
+    relationDataEdited: boolean,
+    saveDataDisable: boolean,
+    localizationService: LocalizationService,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    dataChanged: boolean,
+    recordNotEditing: boolean,
     selectedListRow: ExtendedSnSetupDTO = {};
-    currentSnParamsRecordIndex: number;
-    originalRecord: ExtendedSnSetupDTO;
-    snParamsGridData: ExtendedSnSetupDTO[];
-    isFromUIConfig: boolean;
-    currentGridResults: ExtendedSnSetupDTO[];
-    createNewDisable: boolean;
-    accessType: string;
+    currentSnParamsRecordIndex: number,
+    originalRecord: ExtendedSnSetupDTO,
+    snParamsGridData: ExtendedSnSetupDTO[],
+    isFromUIConfig: boolean,
+    currentGridResults: ExtendedSnSetupDTO[],
+    createNewDisable: boolean,
+    accessType: string,
     deleteDisable: boolean;
     latestSnSetupSn?: number;
     

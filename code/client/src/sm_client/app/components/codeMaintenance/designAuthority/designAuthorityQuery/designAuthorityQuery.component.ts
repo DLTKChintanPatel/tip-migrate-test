@@ -21,11 +21,11 @@ import { DesignAuthorityCommonController } from '../designAuthorityCommon.contro
     ]
 })
 export class DesignAuthorityQuery extends DesignAuthorityCommonController implements OnInit, OnDestroy {
-    designAuthorityQueryService: DesignAuthorityQueryService;
-    angularDataService: AngularDataService;
-    domain: DesignAuthorityDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    designAuthorityQueryService: DesignAuthorityQueryService,
+    angularDataService: AngularDataService,
+    domain: DesignAuthorityDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     constructor(designAuthorityQueryService: DesignAuthorityQueryService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

@@ -31,21 +31,21 @@ export interface ApqProcessQueryParams extends QueryRequestDTO{
     
 })
 export class ApqListComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit{
-    passedQuery: any;
-    apqListGridContainer: string;
-    apqListGenericName: string;
-    firstLoad: boolean;
-    apqListGridData: ApqListResultDTO[];
-    apqMapSource: DataSource;
-    filter: any;
-    sortOptions: any;
-    autoload: boolean;
+    passedQuery: any,
+    apqListGridContainer: string,
+    apqListGenericName: string,
+    firstLoad: boolean,
+    apqListGridData: ApqListResultDTO[],
+    apqMapSource: DataSource,
+    filter: any,
+    sortOptions: any,
+    autoload: boolean,
     addCol: {[key: string]: QueryBuilderField;}
-    queryArg: QueryBuilderConfig;
-    apqListGridConfig: TipGridConfig<ApqListResultDTO>;
-    apqListGridHelper: GridHelper;
-    lastRowCLickedId: number;
-    clickTimer: any;
+    queryArg: QueryBuilderConfig,
+    apqListGridConfig: TipGridConfig<ApqListResultDTO>,
+    apqListGridHelper: GridHelper,
+    lastRowCLickedId: number,
+    clickTimer: any,
     pageSize: number;
     @ViewChild(GridComponent) apqListGrid: GridComponent;
     constructor ( private apqListService: ApqListService, public angularDataService: AngularDataService, public navigationService: NavigationService,
@@ -339,7 +339,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             columns = dataGrid.option("columns") as TipGridColumn[];
         }
 
-        for (let i = 0; i < addon.length; i++) {
+        for (let i = 0, i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
             let display = this.getVariMessage(addon[i].displayName);
@@ -363,7 +363,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
 
         dataGrid.state(state);
 
-        for (let i = 0; i < addon.length; i++) {
+        for (let i = 0, i < addon.length; i++) {
             let name = "AD-" + addon[i].displayName;
             let field = "additionalFields[" + i + "].customValue";
 

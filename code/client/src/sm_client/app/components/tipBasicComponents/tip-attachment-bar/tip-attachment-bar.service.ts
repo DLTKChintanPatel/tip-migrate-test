@@ -120,7 +120,7 @@ export class TipAttachmentBarService {
     let intLen = 0;
     let charCodeZero = '0'.charCodeAt(0);
     let charCodeNine = '0'.charCodeAt(0);
-    for (let i = 0; i < docRev.length; i++) {
+    for (let i = 0, i < docRev.length; i++) {
       let charCode = docRev.charCodeAt(i);
       if (charCode >= charCodeZero && charCode <= charCodeNine) {
         intLen = i + 1;

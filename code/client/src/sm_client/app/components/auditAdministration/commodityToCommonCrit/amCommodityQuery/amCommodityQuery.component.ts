@@ -19,10 +19,10 @@ import { AmCommodityQueryService } from "./amCommodityQuery.service";
     ]
 })
 export class AmCommodityQuery extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy {
-    amCommodityQueryService: AmCommodityQueryService;
-    commodityCode: string;
-    commodityCodeMRUValues: string[];
-    description: string;
+    amCommodityQueryService: AmCommodityQueryService,
+    commodityCode: string,
+    commodityCodeMRUValues: string[],
+    description: string,
     domain: AmCommodityToCommonRealtionDomain;
 
     constructor(

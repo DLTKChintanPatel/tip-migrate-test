@@ -16,21 +16,21 @@ export type CaVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED
   providedIn: 'root',
 })
 export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, CaVoidDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TempEmptyModel) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TempEmptyModel,
+    originalGridData: (TempEmptyModel) [],
+    newRecord: boolean,
     userData: queryDataType; //Add properties, or create a separate type for queryData
-    queryData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    queryData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     customTabSettings: CustomTabInfoListSettings;
 
     constructor () {

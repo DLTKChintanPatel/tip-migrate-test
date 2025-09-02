@@ -35,27 +35,27 @@ import { AmCommodityToCommonCritService } from './amCommodityToCommonCrit.servic
     ]
 })
 export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit {
-    amCommodityToCommonCritGridConfig: TipGridConfig<any>;
-    amCommodityToCommonCritListGridContainer: string;
-    amCommodityToCommonCritListGridData: AmCommToCrit[];
-    amCommodityToCommonCritListGridGenericName: string;
-    amCommodityToCommonCritService: AmCommodityToCommonCritService;
-    commonCritCode: string;
-    commonCritDescription: string;
+    amCommodityToCommonCritGridConfig: TipGridConfig<any>,
+    amCommodityToCommonCritListGridContainer: string,
+    amCommodityToCommonCritListGridData: AmCommToCrit[],
+    amCommodityToCommonCritListGridGenericName: string,
+    amCommodityToCommonCritService: AmCommodityToCommonCritService,
+    commonCritCode: string,
+    commonCritDescription: string,
     currentSelectedRecord: AmCommToCrit = {};
-    domain: AmCommodityToCommonRealtionDomain;
-    gridcanupdate: boolean;
-    gridDataCopyBeforeInserting: AmCommToCrit[];
-    gridHelper: GridHelper;
-    isScreenReadOnly: boolean;
-    locationGridKey: AmCommToCrit;
-    mapSource: DataSource;
-    messageDialogBoxService: MessageDialogBoxService;
-    multiSelectCommonCritFindForm: boolean;
-    oldData: AmCommToCrit;
-    originalGridData: AmCommToCrit[];
-    queryInactiveCriterias: boolean;
-    relationDataEdited: boolean;
+    domain: AmCommodityToCommonRealtionDomain,
+    gridcanupdate: boolean,
+    gridDataCopyBeforeInserting: AmCommToCrit[],
+    gridHelper: GridHelper,
+    isScreenReadOnly: boolean,
+    locationGridKey: AmCommToCrit,
+    mapSource: DataSource,
+    messageDialogBoxService: MessageDialogBoxService,
+    multiSelectCommonCritFindForm: boolean,
+    oldData: AmCommToCrit,
+    originalGridData: AmCommToCrit[],
+    queryInactiveCriterias: boolean,
+    relationDataEdited: boolean,
     relationNewRecord: boolean;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -282,7 +282,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
         
         let draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
         const changedCriterias: AmCommToCrit[] = [];
-        for (let dataIndex = 0; dataIndex < this.amCommodityToCommonCritListGridData.length; dataIndex++) {
+        for (let dataIndex = 0, dataIndex < this.amCommodityToCommonCritListGridData.length; dataIndex++) {
             if ((this.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) 
                 && (this.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence));
             ) {
@@ -340,7 +340,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
                 this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
-                for (let i = 0;i < selectedCriterias.length ; i++) {
+                for (let i = 0,i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
                         "critCode":         selectedCriterias[i].critCode,
                         "critDesc":         selectedCriterias[i].critDesc,
@@ -411,7 +411,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
         let dataGrid = this.dataGrid.getGridInstance();
         let selectedCriterias = dataGrid.getSelectedRowsData();
         let criteriasToBeActivated: AmCommToCrit[] = [];
-        for (let i=0; i<selectedCriterias.length; i++) {
+        for (let i=0, i<selectedCriterias.length; i++) {
             let criteriaObj: AmCommToCrit = {
                 "amCommToCritPk":   selectedCriterias[i].amCommToCritPk,
                 "critCode":         selectedCriterias[i].critCode,

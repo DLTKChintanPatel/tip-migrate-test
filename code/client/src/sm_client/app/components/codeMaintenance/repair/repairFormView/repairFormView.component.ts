@@ -24,14 +24,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class RepairFormView extends BaseComponentController implements OnInit, OnDestroy {
-    repairFormViewService: RepairFormViewService;
-    angularDataService: AngularDataService;
-    domain: RepairDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newRepairRecord: any;
-    record: any;
-    vari: any[];
+    repairFormViewService: RepairFormViewService,
+    angularDataService: AngularDataService,
+    domain: RepairDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newRepairRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

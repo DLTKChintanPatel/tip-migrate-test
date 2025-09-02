@@ -14,7 +14,7 @@ const PIXELS_PER_EXCEL_WIDTH_UNIT = 8;
 const CELL_PADDING = 2;
 
 interface TreeListExcelProps {
-  component: TreeList;
+  component: TreeList,
   worksheet: Worksheet;
 }
 
@@ -303,7 +303,7 @@ class TreeListHelpers {
           if (!isNullOrUndefined(cellElement)) {
             cellElement.fill = {
               type: 'pattern',
-              pattern:'solid';
+              pattern:'solid',
               fgColor:{argb:value}
             };
           }

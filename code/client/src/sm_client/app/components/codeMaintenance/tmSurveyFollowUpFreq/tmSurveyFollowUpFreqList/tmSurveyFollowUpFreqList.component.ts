@@ -23,10 +23,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class TmSurveyFollowUpFreqList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    tmSurveyFollowUpFreqListService: TmSurveyFollowUpFreqListService;
-    domain: TmSurveyFollowUpFreqDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    tmSurveyFollowUpFreqListService: TmSurveyFollowUpFreqListService,
+    domain: TmSurveyFollowUpFreqDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

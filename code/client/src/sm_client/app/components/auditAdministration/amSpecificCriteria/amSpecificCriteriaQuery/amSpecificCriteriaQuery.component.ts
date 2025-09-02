@@ -38,9 +38,9 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AmSpecificCriteriaDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AmSpecificCriteriaDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;
@@ -135,7 +135,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
         };
         this.amSpecificCriteriaQueryService.getSupplierName(params)
             .subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 if (this.siteCodeList && this.siteCodeList.length == 1) {
                     this.domain.userData.siteCode = this.siteCodeList[0];
                 }

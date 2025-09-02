@@ -23,10 +23,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class CaTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    caTaskPlanTemplateListService: CaTaskPlanTemplateListService;
-    domain: CaTaskPlanTemplateDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    caTaskPlanTemplateListService: CaTaskPlanTemplateListService,
+    domain: CaTaskPlanTemplateDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<CaTaskPlanTemplateUpper> = {};
     messageDialogBoxService: MessageDialogBoxService;
 

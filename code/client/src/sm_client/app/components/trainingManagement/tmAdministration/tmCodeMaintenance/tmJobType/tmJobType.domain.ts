@@ -17,26 +17,26 @@ const AP = new WeakMap();
 })
 export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
-    active: boolean;
-    queryData:  Query;
-    userData: Query;
-    originalGridData: (TmJobCode) [];
-    currentGridResults: (TmJobCode) [];
-    booleanFields: (string)[];
-    currentSelectedRecord: TmJobCode;
-    saveDataDisable: boolean;
-    currentRecordIndex: number;
-    newRecord: any;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    module: any;
-    businessUnit: string;
-    firstLoad: boolean;
-    dataGrid: GridComponent;
+    active: boolean,
+    queryData:  Query,
+    userData: Query,
+    originalGridData: (TmJobCode) [],
+    currentGridResults: (TmJobCode) [],
+    booleanFields: (string)[],
+    currentSelectedRecord: TmJobCode,
+    saveDataDisable: boolean,
+    currentRecordIndex: number,
+    newRecord: any,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    module: any,
+    businessUnit: string,
+    firstLoad: boolean,
+    dataGrid: GridComponent,
     gridSettings: any;
 
-    recordEdited: any;
-    usingChildren: boolean;
+    recordEdited: any,
+    usingChildren: boolean,
     viewOnly: boolean;
     constructor() {
         super();

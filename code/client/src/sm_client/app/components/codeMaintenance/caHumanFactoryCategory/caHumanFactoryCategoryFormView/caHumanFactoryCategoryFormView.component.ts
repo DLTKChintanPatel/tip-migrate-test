@@ -20,19 +20,19 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class CaHumanFactoryCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
-    caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService;
-    angularDataService: AngularDataService;
-    domain: CaHumanFactoryCategoryDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newCaHumanFactoryCategoryRecord: any;
-    record: any;
-    vari: any[];
+    caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService,
+    angularDataService: AngularDataService,
+    domain: CaHumanFactoryCategoryDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newCaHumanFactoryCategoryRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
-    isNew: any;
+    isNew: any,
     dataChanged: boolean;
 
     constructor(caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService, angularDataService: AngularDataService,

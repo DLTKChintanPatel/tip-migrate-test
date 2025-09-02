@@ -61,23 +61,23 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],    
   })
 export class NcReportsAging extends NcReportsCommonController implements OnInit, OnDestroy {
-    ncReportsAgingService: NcReportsAgingService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: NcReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    ncReportsAgingService: NcReportsAgingService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: NcReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    record: NcHistoryReportRequestDTO;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    commodityCodeMRUValues: string[];
-    receiverNumberMRUValues: string[];
-    supplierMRUValues: string[];
-    workCenterMRUValues: string[];
-    customerNumberMRUValues: string[];
-    ncNumberMRUValues: string[];
-    ncTypes: string[];
+    record: NcHistoryReportRequestDTO,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    commodityCodeMRUValues: string[],
+    receiverNumberMRUValues: string[],
+    supplierMRUValues: string[],
+    workCenterMRUValues: string[],
+    customerNumberMRUValues: string[],
+    ncNumberMRUValues: string[],
+    ncTypes: string[],
     hasSetNcStatus: boolean;
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         this.locationFindFormComponent.componentSetter(element);
@@ -238,7 +238,7 @@ export class NcReportsAging extends NcReportsCommonController implements OnInit,
         let status = [];
 
         let ncStatusLength = this.record.ncStatus != undefined ? this.record.ncStatus.length : 0;
-        for (let i = 0; i < ncStatusLength; i++) {
+        for (let i = 0, i < ncStatusLength; i++) {
             status.push(this.record.ncStatus[i]);
         }
 

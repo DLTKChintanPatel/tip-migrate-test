@@ -15,29 +15,29 @@ export type PartGroupDomainEventTypes = DomainEventTypes | 'SAVE_DATA' | 'DELETE
   providedIn: 'root',
 })
 export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<PartGroupDTO, PartGroupDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (PartGroupDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: PartGroupDTO;
-    originalGridData: (PartGroupDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (PartGroupDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: PartGroupDTO,
+    originalGridData: (PartGroupDTO) [],
+    newRecord: boolean,
     queryData: { 
-        active: boolean;
-        usingChildren: boolean;
+        active: boolean,
+        usingChildren: boolean,
         partGroup: string,
         partGroupDesc: string,
         clauseCode: string,
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
-    saveDataDisable: boolean;
-    recordEditing: boolean;
+    saveDataDisable: boolean,
+    recordEditing: boolean,
     deleteDisable: boolean;
 
     constructor () {

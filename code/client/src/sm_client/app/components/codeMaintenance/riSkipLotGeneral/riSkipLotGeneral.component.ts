@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class RiSkipLotGeneral extends BaseComponentController implements OnInit, OnDestroy{
-    riSkipLotGeneralService: RiSkipLotGeneralService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiSkipLotGeneralDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riSkipLotGeneralService: RiSkipLotGeneralService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiSkipLotGeneralDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

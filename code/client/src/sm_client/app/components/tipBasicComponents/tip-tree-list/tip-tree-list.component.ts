@@ -119,7 +119,7 @@ export class TipTreeListComponent implements OnInit {
         columns.sort(function (column1, column2) {
           return column1.visibleIndex - column2.visibleIndex;
         });
-        for (let i = 0; i < columns.length; i++) {
+        for (let i = 0, i < columns.length; i++) {
           (columns[i] as any).index = columns[i].visibleIndex;
         }
       },

@@ -29,11 +29,11 @@ import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/da
 export class StepOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<StepOrderFindFormEventType>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<FindFormGWorkOrderOperationStepsDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -142,7 +142,7 @@ export class StepOrderFindFormComponent implements OnInit {
 
     showFindForm(workOrder?: any, operationCode?: any, apliesToFilter?: any, multiSelect?: boolean, fromWorkOrderHoldStep?: boolean) {
         let additionalParams = {
-            multipleSelection: multiSelect ? multiSelect : false;
+            multipleSelection: multiSelect ? multiSelect : false,
             fromWorkorderHoldStep: fromWorkOrderHoldStep ? fromWorkOrderHoldStep : false
         }
         this.clearFields();

@@ -23,10 +23,10 @@ import { AmEscalationQuery } from '../amEscalationQuery/amEscalationQuery.compon
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, AmEscalationQuery]
   })
 export class AmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    amEscalationListService: AmEscalationListService;
-    domain: AmEscalationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    amEscalationListService: AmEscalationListService,
+    domain: AmEscalationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<AmEscalationDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

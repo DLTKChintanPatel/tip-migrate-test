@@ -12,31 +12,31 @@ export type FmeTypeDomainEventType = "FME_TYPE_RECORD_CHANGED" | "CANCEL_FME_TYP
     providedIn: 'root'
 })
 export class FmeTypeDomain extends EventQueueService<FmeTypeDomainEventType, any> implements DomainInterface {
-    userData: any;
-    recordEdited: boolean;
-    newRecord: boolean;
-    relationDataEdited: boolean;
-    saveDataDisable: boolean;
-    isScreenReadOnly: boolean;
-    isCommentsUpdated: boolean;
-    showHistory: boolean;
-    saveDataWarningModalActive: boolean;
-    comments: string;
-    currentRecordIndex: number;
-    fmeTypeGridOriginalData: FmeTypeExtendedType[];    
-    fmeTypeGridData: FmeTypeExtendedType[];    
-    fmeTypeGridResults: FmeTypeExtendedType[];    
-    savedFmeTypeGridOriginalData: FmeTypeExtendedType[]; 
-    savedFmeTypeGridResults: FmeTypeExtendedType[];   
-    savedFmeTypeGridData: FmeTypeExtendedType[];   
-    currentSelectedRecord: FmeTypeExtendedType;
-    savedCurrentSelectedRecord: FmeTypeExtendedType;    
-    currentSelectedRecordOriginalData: FmeTypeExtendedType;     
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    mapSource: DataSource;
-    localizationService: LocalizationService;
-    firstLoad: boolean;
-    savedCurrentRecordIndex: number;
+    userData: any,
+    recordEdited: boolean,
+    newRecord: boolean,
+    relationDataEdited: boolean,
+    saveDataDisable: boolean,
+    isScreenReadOnly: boolean,
+    isCommentsUpdated: boolean,
+    showHistory: boolean,
+    saveDataWarningModalActive: boolean,
+    comments: string,
+    currentRecordIndex: number,
+    fmeTypeGridOriginalData: FmeTypeExtendedType[],
+    fmeTypeGridData: FmeTypeExtendedType[],
+    fmeTypeGridResults: FmeTypeExtendedType[],
+    savedFmeTypeGridOriginalData: FmeTypeExtendedType[],
+    savedFmeTypeGridResults: FmeTypeExtendedType[],
+    savedFmeTypeGridData: FmeTypeExtendedType[],
+    currentSelectedRecord: FmeTypeExtendedType,
+    savedCurrentSelectedRecord: FmeTypeExtendedType,
+    currentSelectedRecordOriginalData: FmeTypeExtendedType,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    mapSource: DataSource,
+    localizationService: LocalizationService,
+    firstLoad: boolean,
+    savedCurrentRecordIndex: number,
     dataToConvert: string[];
     
     constructor () {

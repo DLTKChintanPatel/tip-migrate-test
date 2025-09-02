@@ -15,7 +15,7 @@ type ValueLabelObj = {
     providedIn: 'root'
 })
 export class FmeTaskPlanService {
-    oneToTen: ValueLabelObj[];
+    oneToTen: ValueLabelObj[],
     aToD: ValueLabelObj[];
 
     constructor(private angularDataService: AngularDataService) {

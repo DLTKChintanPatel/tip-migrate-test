@@ -25,7 +25,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy{
-    motdQueryService: MotdQueryService;
+    motdQueryService: MotdQueryService,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(motdQueryService: MotdQueryService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
@@ -101,7 +101,7 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let modifiedData = data.motdList.map(row => {
-                    let temp: ExtendedGMotd = row as ExtendedGMotd;
+                    let temp: ExtendedGMotd = row as ExtendedGMotd,
                     temp.expireDateValue = dateToFrmtDate(temp.expireDate);
                     this.convertStringToBoolean(temp, this.domain.booleanFields, this.domain.booleanExtFields);
                     return temp;
@@ -125,11 +125,11 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
 
     convertStringToBoolean(row,  booleanFields, booleanExtFields) {
         booleanFields.forEach(dataField => {
-            row[dataField] = row[dataField] == 'T' ? true : false;
+            row[dataField] = row[dataField] == 'T' ? true : false,
         });
 
         booleanExtFields.forEach(dataField => {
-            row.gMotdExt[dataField] = row.gMotdExt[dataField] == 'T' ? true : false;
+            row.gMotdExt[dataField] = row.gMotdExt[dataField] == 'T' ? true : false,
         });
     }
 

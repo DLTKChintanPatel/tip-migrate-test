@@ -26,12 +26,12 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 })
 
 export class GtMasterViewTransactionComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    viewTransactionListGridData: GtTransRecordDTO[];
-    gridListConfig: TipGridConfig<GtTransRecordDTO>;
-    gtMasterViewTransactionGridHelper: GridHelper;
-    currentRecordIndex: number;
+    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    viewTransactionListGridData: GtTransRecordDTO[],
+    gridListConfig: TipGridConfig<GtTransRecordDTO>,
+    gtMasterViewTransactionGridHelper: GridHelper,
+    currentRecordIndex: number,
     currentSelectedRecord: GtTransRecordDTO;
     
     @ViewChild(GridComponent) gtMasterViewTransactionGridComponent: GridComponent;

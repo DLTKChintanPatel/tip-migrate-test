@@ -21,10 +21,10 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class PartGroupToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
-    partGroupToCommonCritService: PartGroupToCommonCritService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: PartGroupToCommonCritDomain;
+    partGroupToCommonCritService: PartGroupToCommonCritService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: PartGroupToCommonCritDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

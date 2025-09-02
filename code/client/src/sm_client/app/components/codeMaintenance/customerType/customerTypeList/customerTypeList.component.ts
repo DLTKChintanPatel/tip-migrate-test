@@ -27,17 +27,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class CustomerTypeList extends CustomerTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    customerTypeListService: CustomerTypeListService;
-    angularDataService: AngularDataService;
-    domain: CustomerTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    customerTypeListGridContainer: string;
-    customerTypeListGridGenericName: string;
-    currentCustomerTypeGridResults: any[];
-    customerTypeGridConfig: TipGridConfig<any>;
-    customerTypeGridDataSource: TipGridDataSource<any>;
+    customerTypeListService: CustomerTypeListService,
+    angularDataService: AngularDataService,
+    domain: CustomerTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    customerTypeListGridContainer: string,
+    customerTypeListGridGenericName: string,
+    currentCustomerTypeGridResults: any[],
+    customerTypeGridConfig: TipGridConfig<any>,
+    customerTypeGridDataSource: TipGridDataSource<any>,
     customerTypeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(customerTypeListService: CustomerTypeListService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

@@ -13,7 +13,7 @@ export type DayOfWeekTypes = '';
 })
 
 export class DayOfWeekDomain extends EventQueueService<DayOfWeekTypes, any> implements DomainInterface{
-    businessUnit: string;
+    businessUnit: string,
     screenReadOnly: boolean;
     constructor(){
         super();

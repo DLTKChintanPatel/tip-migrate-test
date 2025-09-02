@@ -16,21 +16,21 @@ export type RiPriorityByPartNumberDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class RiPriorityByPartNumberDomain extends EventQueueService<RiPriorityByPartNumberDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiPriorityWithNamesDTO, RiPriorityByPartNumberDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RiPriorityWithNamesDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RiPriorityWithNamesDTO;
-    originalGridData: (RiPriorityWithNamesDTO) [];
-    newRecord: boolean;
-    queryData:  QueryType;
-    userData: QueryType; 
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (RiPriorityWithNamesDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RiPriorityWithNamesDTO,
+    originalGridData: (RiPriorityWithNamesDTO) [],
+    newRecord: boolean,
+    queryData:  QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     priorityComboList: string[];
 
     constructor () {

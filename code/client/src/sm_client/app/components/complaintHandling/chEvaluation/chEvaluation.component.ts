@@ -77,67 +77,67 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
 })
 export class ChEvaluationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    stateName: string;
+    stateName: string,
     previousStateName: string;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    siState: string;
-    complaintVisible: boolean;
-    chEvaluation: ChEvaluationExtendedDTO;
+    stateParams: any,
+    siState: string,
+    complaintVisible: boolean,
+    chEvaluation: ChEvaluationExtendedDTO,
     chEvaluationOrig: ChEvaluationExtendedDTO;
 
-    serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    letterListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    letterListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    letterListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    letterListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES,
     loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
-    serialAssignGridData: ChSerialEvaluation[];
+    serialAssignGridData: ChSerialEvaluation[],
     serialAssignGridConfig: TipGridConfig<ChSerialEvaluation>;
 
-    serialAssignGridHelper: GridHelper;
-    loginIdGridHelper: GridHelper;
+    serialAssignGridHelper: GridHelper,
+    loginIdGridHelper: GridHelper,
     letterListGridHelper: GridHelper;
 
-    sortableOptionsGeneralView : TipUiSortableOptions;
-    sortableOptionsStandardView : TipUiSortableOptions;
-    sortableOptionsCommentView : TipUiSortableOptions;
-    generalView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
+    sortableOptionsGeneralView : TipUiSortableOptions,
+    sortableOptionsStandardView : TipUiSortableOptions,
+    sortableOptionsCommentView : TipUiSortableOptions,
+    generalView: TipQaUiElement[] = [],
+    standardView: TipQaUiElement[] = [],
     commentView: TipQaUiElement[] = [];
 
-    currentNumber: number;
-    letterHighest: string;
-    chTypeObject: ChType;
-    chPwAdmin: ChPwadmin;
-    isChNonTraceable: boolean;
-    currentLineIndex: number;
-    origIdx: number;
-    validData: boolean;
-    isStatusViewOnly: boolean;
-    nextStatusAssignee: string;
-    userAcceptedAllWarnings: boolean;
-    processClick: boolean;
-    creatingCH: boolean;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    assignToTemp: string;
-    userClickedOkayForChDescWarning: number[];
-    internalUser: boolean;
-    textLoadedSet: Set<number>;
-    hasDependency: boolean;
-    canEditWithoutReverse: boolean;
-    canEditThisStatus: boolean;
-    dataLoading: boolean;
-    savedDataWarningMsgs: WarningMessageType[];
-    invalidField: WarningMessageType;
+    currentNumber: number,
+    letterHighest: string,
+    chTypeObject: ChType,
+    chPwAdmin: ChPwadmin,
+    isChNonTraceable: boolean,
+    currentLineIndex: number,
+    origIdx: number,
+    validData: boolean,
+    isStatusViewOnly: boolean,
+    nextStatusAssignee: string,
+    userAcceptedAllWarnings: boolean,
+    processClick: boolean,
+    creatingCH: boolean,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    assignToTemp: string,
+    userClickedOkayForChDescWarning: number[],
+    internalUser: boolean,
+    textLoadedSet: Set<number>,
+    hasDependency: boolean,
+    canEditWithoutReverse: boolean,
+    canEditThisStatus: boolean,
+    dataLoading: boolean,
+    savedDataWarningMsgs: WarningMessageType[],
+    invalidField: WarningMessageType,
     originalCasn: number;
 
-    letterListGridData: ChLetterListResponseDTO[];
+    letterListGridData: ChLetterListResponseDTO[],
     letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
 
-    chStdDisElement: TipQaUiElement;
+    chStdDisElement: TipQaUiElement,
     commentAttachSettings: TipAttachmentSettings;
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -366,7 +366,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.chTypeObject = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
         this.chPwAdmin = this.domain.getPwadmin();
         if (this.chData && this.chData.chEvaluation) {
-            for ( let i = 0; i < this.chData.chEvaluation.length; i++ ) {
+            for ( let i = 0, i < this.chData.chEvaluation.length; i++ ) {
                 this.chData.chEvaluation[i].isTextRevised = 'F';
                 this.chData.chEvaluation[i].isAttachmentRevised = 'F';
             }
@@ -846,7 +846,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if ( validateValue == 'D' ) {
             let alreadyHidden = false;
-            for (let i = 0; i < this.CHDrawerView.length; i++) {
+            for (let i = 0, i < this.CHDrawerView.length; i++) {
                 let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -1058,7 +1058,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     // Need memos loaded so we can do validation correctly
     preloadAllMemos (): Promise<any> {
         var promiseList = [];
-        for ( let i = 0; i < this.chData.chEvaluation.length;i++ ) {
+        for ( let i = 0, i < this.chData.chEvaluation.length;i++ ) {
             let promise = this.loadMemosForLine( i );
             promiseList.push( promise );
         }
@@ -1162,7 +1162,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             let chlinesQtyTotal = 0;
             if ( this.chRecord.chSerials != 'T' ) {
                 //Do this for lot controlled and non serialized
-                for ( let i = 0; i < this.chData.chEvaluation.length;i++ ) {
+                for ( let i = 0, i < this.chData.chEvaluation.length;i++ ) {
                     chlinesQtyTotal = chlinesQtyTotal + this.chData.chEvaluation[i].lineQty;
                 }
                 if ( chlinesQtyTotal < this.chRecord.chQtyCh ) {
@@ -1199,7 +1199,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
         if ( this.chRecord.chsn && this.chData.chEvaluation.length > 0 ) {
             let chEvaluationList = lodash.cloneDeep( this.chData.chEvaluation );
-            for ( let i = 0; i < chEvaluationList.length; i++ ) {
+            for ( let i = 0, i < chEvaluationList.length; i++ ) {
                 chEvaluationList[i].dateActualReturn = dateToFrmtDate( chEvaluationList[i].dateActualReturn );
                 chEvaluationList[i].canRemoveCa = true;
                 chEvaluationList[i].costWorkType = chEvaluationList[i].costWorkType ? chEvaluationList[i].costWorkType : null;
@@ -1411,7 +1411,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             fromModule: "CH_APPROVALS"
                         }
                         this.domain.reassignFindFormComponent.loadComponent().then(reassignFindForm => {
-                            this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            this.isCreateApprovalGroup = data.isCreateApprovalGroup,
                             reassignFindForm.showPersonApprovalFindForm();
                         })
                     } else {
@@ -1463,7 +1463,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             let str: string = "";
             let errorMsg: string = "";
             let letterHavingError = null;
-            for (let i = 0; i < errors.length; i++) {
+            for (let i = 0, i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     this.validData = false;
 
@@ -1626,7 +1626,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     //             "chLetter":     this.chEvaluation.chLetter
     //         };
     //         this.chEvaluationService.checkModifyChEvaluation(params).then(data => {
-    //             this.hasDependency = !data.modifiable;
+    //             this.hasDependency = !data.modifiable,
     //             this.enableDisableFields();
     //         });
     //     } else {
@@ -1660,7 +1660,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     getHighestChEvaluation (): ChEvaluationDTO {
         if ( this.chData.chEvaluation && this.chData.chEvaluation.length > 0 ) {
             let largestChEvaluationIndex = 0;
-            for ( let i = 0; i < this.chData.chEvaluation.length; i++ ) {
+            for ( let i = 0, i < this.chData.chEvaluation.length; i++ ) {
                 if ( this.getNumberFromLetter( this.chData.chEvaluation[i].chLetter ) > this.getNumberFromLetter( this.chData.chEvaluation[largestChEvaluationIndex].chLetter ) ) {
                     largestChEvaluationIndex = i;
                 }
@@ -1704,7 +1704,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     updateMemosTextForLetter (): void {
-        for ( let i = 0; i < this.chData.chEvaluation.length; i++ ) {
+        for ( let i = 0, i < this.chData.chEvaluation.length; i++ ) {
             if ( this.chData.chEvaluation[i].isTextRevised == 'T' ) {
                 this.domain.setMemoText( this.chData.chEvaluation[i].evaluationMtsn, this.chData.chEvaluation[i].commentsText );
             }
@@ -1780,7 +1780,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     resetMemoTextFlags (): void {
         if ( this.chData.chEvaluation ) {
-            for ( let i = 0; i < this.chData.chEvaluation.length; i++ ) {
+            for ( let i = 0, i < this.chData.chEvaluation.length; i++ ) {
                 this.chData.chEvaluation[i].isTextRevised = 'F';
                 this.chData.chEvaluation[i].isAttachmentRevised = 'F';
             }
@@ -2173,7 +2173,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
             };
             this.chEvaluationService.processToNextChStatus( params ).subscribe( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -2236,7 +2236,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     openStandardTextFind(): void {
         this.domain.standardTextFindFormComponent.loadComponent().then(standardTextFindForm => {
-            this.domain.standartTextAppliesToModule = "appliesToChEval";
+            this.domain.standartTextAppliesToModule = "appliesToChEval",
             let copyToAttachmentDTO = {
                 "moduleType":    this.commentAttachSettings.moduleType,
                 "rStatus":       "A",
@@ -2264,7 +2264,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.defectCodeFindFormComponent.loadComponent().then(defectCodeFindForm => {
             let findFormParams = {
                 moduleType: "CH"
-            };
+            },
             defectCodeFindForm.showFindForm(false, findFormParams);
         })
     }
@@ -2382,7 +2382,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
                         moduleType:    commentAttachment.settings.moduleType,
                         businessUnit:  commentAttachment.settings.businessUnit,
-                        seqSuppNum:    savedLine.chsn?.toString();
+                        seqSuppNum:    savedLine.chsn?.toString(),
                         attachBarName: "Evaluation Comments"
                     });
                 }

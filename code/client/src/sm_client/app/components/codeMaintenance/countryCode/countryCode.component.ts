@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class CountryCode extends BaseComponentController implements OnInit, OnDestroy{
-    countryCodeService: CountryCodeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CountryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    countryCodeService: CountryCodeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CountryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

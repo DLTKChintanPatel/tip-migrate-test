@@ -28,11 +28,11 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class ProgramToProjectRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    programToProjectRelationQueryService: ProgramToProjectRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ProgramToProjectRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    programToProjectRelationQueryService: ProgramToProjectRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ProgramToProjectRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     
     @ViewChild(ProgramFindFormComponent) programFindFormComponent : ProgramFindFormComponent;

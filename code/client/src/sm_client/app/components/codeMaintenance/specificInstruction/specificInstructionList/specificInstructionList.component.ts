@@ -34,22 +34,22 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class SpecificInstructionListComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
-    specificInstructionListService: SpecificInstructionListService;
-    angularDataService: AngularDataService;
-    domain: SpecificInstructionDomain;
-    tipSharedService: TipSharedService;
-    navigationService: NavigationService;
-    specificInstructionListGridContainer: string;
-    specificInstructionListGenericName: string;
-    specificInstructionRecord: any;
-    specificInstructionGridData: any[];
-    mapSource: DataSource;
-    specificInstrucionListGridConfig: TipGridConfig<any>;
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
+    specificInstructionListService: SpecificInstructionListService,
+    angularDataService: AngularDataService,
+    domain: SpecificInstructionDomain,
+    tipSharedService: TipSharedService,
+    navigationService: NavigationService,
+    specificInstructionListGridContainer: string,
+    specificInstructionListGenericName: string,
+    specificInstructionRecord: any,
+    specificInstructionGridData: any[],
+    mapSource: DataSource,
+    specificInstrucionListGridConfig: TipGridConfig<any>,
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('specificInstructionListGridComponent') specificInstructionListGridComponent: GridComponent;
-    isAllInstructionMismatchedWithOperationStep: any;
-    specificInstructionListGridCanEdit: boolean;
+    isAllInstructionMismatchedWithOperationStep: any,
+    specificInstructionListGridCanEdit: boolean,
     specificInstructionGridHelper: any;
     
     constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, public notificationService: NotificationService, private router: Router) {
@@ -263,7 +263,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.findIndex(row => {
                     return row.operationCode === this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep.operationCode
                         && row.stepOrder === this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep.stepOrder
-                        && row.stepOrderSub === this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep.stepOrderSub;
+                        && row.stepOrderSub === this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep.stepOrderSub,
                 });
                 if (this.domain.currentRecordIndex != -1) {
                     this.domain.currentSelectedSpecificInstructionRecord = this.domain.currentSpecificInstructionGridResults[this.domain.currentRecordIndex];
@@ -421,7 +421,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 showModal("#specificInstructionWarningModal");
             } else {
                 let rowIndex = this.specificInstructionGridData.findIndex(rec => {
-                    return rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk;
+                    return rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk,
                 });
                 this.specificInstructionGridData.splice( rowIndex, 1);
                 if (rowIndex == this.specificInstructionGridData.length) {

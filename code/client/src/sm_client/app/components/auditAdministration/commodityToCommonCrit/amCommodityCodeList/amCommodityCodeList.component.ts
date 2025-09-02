@@ -24,15 +24,15 @@ import { AmCommodityCodeListService } from './amCommodityCodeList.service';
     ]
 })
 export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit  {
-    amCommodityCodeListGenericName: string;
-    amCommodityCodeListGridConfig: TipGridConfig<any>;
-    amCommodityCodeListGridContainer: string;
-    amCommodityListGridData: GCommCode[] = [];
-    amCommodityCodeListService: AmCommodityCodeListService;
-    domain: AmCommodityToCommonRealtionDomain;
-    firstLoad: boolean;
-    gridcanedit: boolean;
-    gridHelper: GridHelper;
+    amCommodityCodeListGenericName: string,
+    amCommodityCodeListGridConfig: TipGridConfig<any>,
+    amCommodityCodeListGridContainer: string,
+    amCommodityListGridData: GCommCode[] = [],
+    amCommodityCodeListService: AmCommodityCodeListService,
+    domain: AmCommodityToCommonRealtionDomain,
+    firstLoad: boolean,
+    gridcanedit: boolean,
+    gridHelper: GridHelper,
     mapSource: DataSource;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

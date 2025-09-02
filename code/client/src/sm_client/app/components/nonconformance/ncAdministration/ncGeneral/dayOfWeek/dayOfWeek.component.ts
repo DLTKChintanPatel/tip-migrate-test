@@ -25,20 +25,20 @@ import { GAgeHours } from 'src/sm_client/app/common/dataservice/domain/gAgeHours
 })
 
 export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDestroy{
-    dayOfWeekService: DayOfWeekService;
-    angularDataService: AngularDataService;
-    domain: DayOfWeekDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    dayOfWeekService: DayOfWeekService,
+    angularDataService: AngularDataService,
+    domain: DayOfWeekDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     confirmDelete: any;
 
-    dayDataEdited: boolean;
-    recordEdited: boolean;
-    disabledNavigationBar: boolean;
-    screenIsViewOnly: boolean;
-    tempDayArray: number[];
-    selectedDayOfWeekIndex: number;
+    dayDataEdited: boolean,
+    recordEdited: boolean,
+    disabledNavigationBar: boolean,
+    screenIsViewOnly: boolean,
+    tempDayArray: number[],
+    selectedDayOfWeekIndex: number,
     objectData: {
         currentSelectedData: GAgeHours,
         currentSelectedDay: { 
@@ -46,13 +46,13 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
             dow?: number,
         },
     };
-    dayOfWeekListData: any;
-    dayOfWeekListDataInDb: any;
-    currentSelectedDay: any;
-    copyCurrentSelectedDay: any;
-    copyDayOfWeekListData: any;
-    copyListOfDays: any;
-    listOfDays: any;
+    dayOfWeekListData: any,
+    dayOfWeekListDataInDb: any,
+    currentSelectedDay: any,
+    copyCurrentSelectedDay: any,
+    copyDayOfWeekListData: any,
+    copyListOfDays: any,
+    listOfDays: any,
     availableDays: any;
     constructor(dayOfWeekService: DayOfWeekService, angularDataService: AngularDataService,
         dayOfWeekDomain: DayOfWeekDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -140,17 +140,17 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         this.tempDayArray = [ 1, 2, 3, 4, 5, 6, 7 ];
         this.availableDays = [];
         if (this.copyListOfDays.length > 0) {
-            for (var i = 0; i < this.copyListOfDays.length; i++) {
+            for (var i = 0, i < this.copyListOfDays.length; i++) {
                 this.tempDayArray = this.remove(this.tempDayArray, this.copyListOfDays[i].dow);
             }
             this.availableDays = this.tempDayArray;
-            for (var j = 0; j < this.availableDays.length; j++) {
+            for (var j = 0, j < this.availableDays.length; j++) {
                 let day;
                 day = this.getWeekDay(this.availableDays[j]);
                 this.listOfDays.push(day);
             }
         } else {
-            for (var k = 0; k < this.tempDayArray.length; k++) {
+            for (var k = 0, k < this.tempDayArray.length; k++) {
                 let day;
                 day = this.getWeekDay(this.tempDayArray[k]);
                 this.listOfDays.push(day);
@@ -219,7 +219,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
 
     getWeekOffDays() {
         this.listOfDays = [];
-        for (var i = 0; i < this.dayOfWeekListData.length; i++) {
+        for (var i = 0, i < this.dayOfWeekListData.length; i++) {
             let day;
             day = this.getWeekDay(this.dayOfWeekListData[i].dow);
             this.listOfDays.push(day);
@@ -290,7 +290,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
 
     getWeekDay(dow) {
         let data = {
-            day: null;
+            day: null,
             dow: null,
         };
         switch (dow) {

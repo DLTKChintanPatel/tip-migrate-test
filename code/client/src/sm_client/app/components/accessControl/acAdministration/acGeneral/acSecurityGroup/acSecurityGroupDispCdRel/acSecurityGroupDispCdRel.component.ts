@@ -33,27 +33,27 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class AcSecurityGroupDispCdRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupDispCdRelService: AcSecurityGroupDispCdRelService;
-    angularDataService: AngularDataService;
-    secGrpToDispCdRelationGridData: SecGrpToDispCdRelDTO[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupDispCdRelService: AcSecurityGroupDispCdRelService,
+    angularDataService: AngularDataService,
+    secGrpToDispCdRelationGridData: SecGrpToDispCdRelDTO[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToDispCdGridComponent') secGrpToDispCdGridComponent:GridComponent;
     @ViewChild(DispositionCodeFindFormComponent) dispositionCodeFindFormComponent: DispositionCodeFindFormComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
-    selectedRelationCopy: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
+    selectedRelationCopy: any,
     gridKey: any;
     
     constructor(acSecurityGroupDispCdRelService : AcSecurityGroupDispCdRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -393,10 +393,10 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
             "securityGroup":         "",
             "businessUnit":          this.userData.businessUnit
         };
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].disCode) {
                 exists = false;
-                for (var j = 0; j < this.secGrpToDispCdRelationGridData.length; j++) {
+                for (var j = 0, j < this.secGrpToDispCdRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectFindForm && this.gridDataCopyBeforeInserting[j].disCode && (this.gridDataCopyBeforeInserting[j].disCode == data[i].disCode)) {

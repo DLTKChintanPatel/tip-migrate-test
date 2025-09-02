@@ -23,10 +23,10 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 })
 
 export class TmSetupComments extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmSetupCommentsService: TmSetupCommentsService;
-    domain: TmSetupDomain;
-    hasSavedAttachmentBars: boolean;
-    setupAttachSettings: TipAttachmentSettings;
+    tmSetupCommentsService: TmSetupCommentsService,
+    domain: TmSetupDomain,
+    hasSavedAttachmentBars: boolean,
+    setupAttachSettings: TipAttachmentSettings,
     tmComments: string;
     @ViewChild("setupMemoContainer") setupMemoContainerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("attachmentGrpForTmParams"), attachmentGrpForTmParamsComponent: TipAttachmentBarComponent;

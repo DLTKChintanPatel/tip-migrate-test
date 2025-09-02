@@ -25,13 +25,13 @@ import * as lodash from 'lodash';
     ],    
 })
 export class GlobalProductParametersHistoryComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    globalProductParametersHistoryService: GlobalProductParametersHistoryService;
+    globalProductParametersHistoryService: GlobalProductParametersHistoryService,
     domain: GlobalProductParametersDomain;
 
-    gridContainer: string;
-    gridGenericName: string;
-    gridConfig: TipGridConfig<GSetupDTO>;
-    gridDataSource: TipGridDataSource<GSetupDTO>;
+    gridContainer: string,
+    gridGenericName: string,
+    gridConfig: TipGridConfig<GSetupDTO>,
+    gridDataSource: TipGridDataSource<GSetupDTO>,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

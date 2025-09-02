@@ -24,8 +24,8 @@ import * as lodash from 'lodash';
 
 export class SessionVariables extends DocumentManagementController implements OnInit, OnDestroy {
 
-    sessionVar: SessionVarType;
-    canEdit: boolean;
+    sessionVar: SessionVarType,
+    canEdit: boolean,
     domain: DmProcessDomain;
 
     dmTypeFindForm = new LazyLoadedChildHelper<DmTypeFindFormComponent>();

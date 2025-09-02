@@ -12,19 +12,19 @@ const AP = new WeakMap();
     providedIn: 'root',
 })
 export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    active: boolean;
+    businessUnit: string,
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    active: boolean,
     queryData: {usingChildren: boolean, workCenter: string, wcDesc: string};
     userData: {usingChildren: boolean, workCenter: string, wcDesc: string};
-    viewOnly: boolean;
-    originalGridData: GWorkCenter [];
+    viewOnly: boolean,
+    originalGridData: GWorkCenter [],
     gridSettings: {};
-    gridDataResults: GWorkCenter [];
-    currentRecordIndex: number;
-    currentSelectedRecord: GWorkCenter;
+    gridDataResults: GWorkCenter [],
+    currentRecordIndex: number,
+    currentSelectedRecord: GWorkCenter,
     dataGrid: GridComponent;
     
     constructor () {

@@ -84,124 +84,124 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         assetNumber?: boolean;
         workCenter?: boolean;
     } = {}
-    tiBOMGridContainer: string;
-    tiBOMPartRevGridContainer: string;
-    showCustom: boolean;
-    shopDataDisabled: boolean;
-    isOperationFail: boolean;
-    shopToolsGridData: SFEToolUsageDTO[];
-    shopToolsAdded: SFEToolUsageDTO[];
-    shopToolsDeleted: SFEToolUsageDTO[];
-    dataObject: any & SfeTestInspCreateSetup;
-    partNumberMRUValues: any;
-    workOrderMRUValues: any;
-    supplierMRUValues: any;
-    isMultiple: boolean;
-    multiDefectGridContainer: string;
-    shopToolsGridContainer: string;
-    standardTextGridContainer: string;
-    multiDefectGridCanEdit: boolean;
-    testAccess: any;
-    hasCanceledAttachmentBars: boolean;
-    isAfterNcCreation: boolean;
-    inspectionViewOnly: boolean;
-    readOnlyPasswordField: boolean;
-    allSelected: boolean;
-    allowSubmit: boolean;
-    isSerialized: boolean;
-    standardRemarkModalValue: string;
-    tiToolUsageGridConfiguration: any;
-    parentSerialNumber: string;
-    isRetest: boolean;
-    uniqueId: number;
-    siteCodesList: string[];
-    lastSupplier: string;
-    focusId: string;
-    BOMRefDesList: SnRefDesignatorDTO[];
-    BOMPartRev: any;
-    BOMPartRevList: ComponentPartFromBOMDTO[];
-    tiBomRefDesSubmitFn: string;
-    tiBomPartRevisionSubmitFn: string;
-    tiRefDesRowSelected: string | boolean;
-    tiPartRevSelected: string;
-    fromGridRefDes: string;
-    fromGridPartRev: string;
-    needsFailChain: boolean;
-    warningMessOkEvent: any;
-    dateCodeEntry: any;
-    currentDateCodeEntry: any;
-    validations: any;
-    componentDetails: any;
-    componentItem: any;
-    toolNumEntry: any;
-    instructionAttachSettings: TipAttachmentSettings;
-    resultAttachSettings: TipAttachmentSettings;
-    standardRemarkAttachSettings: TipAttachmentSettings;
-    disabledNCCreate: boolean;
-    disallowDefectFreeComments: boolean;
-    recordIsViewOnly: boolean;
-    BOMulPartRev: any;
-    showImgPlus: boolean;
-    showSingleMultiple: boolean;
-    hideWorkOrderPartRev: any;
-    hidePartRevision: any;
-    hideSingle: boolean;
-    allowPrintLabel: boolean;
-    hideComponentdetail: boolean;
-    forceCompDetail: string;
-    hideGetSupplierBtn: boolean;
-    hideDateCodeEntry: boolean;
-    multiDefectGridConfig: any;
-    tiBOMRefDesGridConfiguration: any;
-    tiBOMPartRevGridConfiguration: any;
-    ncCreationDone: boolean;
-    operation: GOperation;
-    workOrder: any;
-    stateParams: any;
-    lastWorkOrder: any;
-    lastPartNumber: any;
-    validationWarningMessage: any;
-    supplierNumberField: boolean;
-    validRtn: TestInspectValidationResponseDTO;
-    isToolsValidationFail: any;
-    skipPartValidation: any;
-    skipSupplierValidation: any;
-    skipRetestValidation: boolean;
-    disableRetestCheckbox: boolean;
-    hasDestroyedSerial: boolean;
-    serialNumbers: string[];
-    assignedSerialNumbers: string[];
-    scrapStatusBySerial: any;
-    serialNumbersClickOK: any;
-    allocateSerialNumbersCompletions: any;
-    disOkButton: boolean;
-    disableStandardRemarkButton: boolean;
-    openNcSnList: any[];
-    routeRev: any;
-    additionalDataMessage: string;
-    disableStartingSN: boolean;
-    shopToolsGridConfig: any;
-    selectedRowPartNumber: any;
-    partNumberField: boolean;
-    gridInstanceTemp: any;
-    standardTextGridConfig: any;
-    standardTextGridData: any;
-    BOMPartNumber: any;
-    partNumberList: any;
-    workOrderList: any;
-    selectedDefectOnModal: GDefectCodes;
-    defectCodeRowValue: string;
-    defectCodeRowData: any;
-    preDefCode: GDefectCodes;
-    addNewDefCode: boolean;
-    copyNewDefCode: boolean;
-    isDateCodeEntryVisible: boolean;
-    defectCode: string;
-    defectCodeList: string[];
-    orginalDefectCodeList: GDefectCodes[];
-    isQueryParamsChanged: boolean;
-    gridRef: any;
-    shouldSkipUndefined: boolean;
+    tiBOMGridContainer: string,
+    tiBOMPartRevGridContainer: string,
+    showCustom: boolean,
+    shopDataDisabled: boolean,
+    isOperationFail: boolean,
+    shopToolsGridData: SFEToolUsageDTO[],
+    shopToolsAdded: SFEToolUsageDTO[],
+    shopToolsDeleted: SFEToolUsageDTO[],
+    dataObject: any & SfeTestInspCreateSetup,
+    partNumberMRUValues: any,
+    workOrderMRUValues: any,
+    supplierMRUValues: any,
+    isMultiple: boolean,
+    multiDefectGridContainer: string,
+    shopToolsGridContainer: string,
+    standardTextGridContainer: string,
+    multiDefectGridCanEdit: boolean,
+    testAccess: any,
+    hasCanceledAttachmentBars: boolean,
+    isAfterNcCreation: boolean,
+    inspectionViewOnly: boolean,
+    readOnlyPasswordField: boolean,
+    allSelected: boolean,
+    allowSubmit: boolean,
+    isSerialized: boolean,
+    standardRemarkModalValue: string,
+    tiToolUsageGridConfiguration: any,
+    parentSerialNumber: string,
+    isRetest: boolean,
+    uniqueId: number,
+    siteCodesList: string[],
+    lastSupplier: string,
+    focusId: string,
+    BOMRefDesList: SnRefDesignatorDTO[],
+    BOMPartRev: any,
+    BOMPartRevList: ComponentPartFromBOMDTO[],
+    tiBomRefDesSubmitFn: string,
+    tiBomPartRevisionSubmitFn: string,
+    tiRefDesRowSelected: string | boolean,
+    tiPartRevSelected: string,
+    fromGridRefDes: string,
+    fromGridPartRev: string,
+    needsFailChain: boolean,
+    warningMessOkEvent: any,
+    dateCodeEntry: any,
+    currentDateCodeEntry: any,
+    validations: any,
+    componentDetails: any,
+    componentItem: any,
+    toolNumEntry: any,
+    instructionAttachSettings: TipAttachmentSettings,
+    resultAttachSettings: TipAttachmentSettings,
+    standardRemarkAttachSettings: TipAttachmentSettings,
+    disabledNCCreate: boolean,
+    disallowDefectFreeComments: boolean,
+    recordIsViewOnly: boolean,
+    BOMulPartRev: any,
+    showImgPlus: boolean,
+    showSingleMultiple: boolean,
+    hideWorkOrderPartRev: any,
+    hidePartRevision: any,
+    hideSingle: boolean,
+    allowPrintLabel: boolean,
+    hideComponentdetail: boolean,
+    forceCompDetail: string,
+    hideGetSupplierBtn: boolean,
+    hideDateCodeEntry: boolean,
+    multiDefectGridConfig: any,
+    tiBOMRefDesGridConfiguration: any,
+    tiBOMPartRevGridConfiguration: any,
+    ncCreationDone: boolean,
+    operation: GOperation,
+    workOrder: any,
+    stateParams: any,
+    lastWorkOrder: any,
+    lastPartNumber: any,
+    validationWarningMessage: any,
+    supplierNumberField: boolean,
+    validRtn: TestInspectValidationResponseDTO,
+    isToolsValidationFail: any,
+    skipPartValidation: any,
+    skipSupplierValidation: any,
+    skipRetestValidation: boolean,
+    disableRetestCheckbox: boolean,
+    hasDestroyedSerial: boolean,
+    serialNumbers: string[],
+    assignedSerialNumbers: string[],
+    scrapStatusBySerial: any,
+    serialNumbersClickOK: any,
+    allocateSerialNumbersCompletions: any,
+    disOkButton: boolean,
+    disableStandardRemarkButton: boolean,
+    openNcSnList: any[],
+    routeRev: any,
+    additionalDataMessage: string,
+    disableStartingSN: boolean,
+    shopToolsGridConfig: any,
+    selectedRowPartNumber: any,
+    partNumberField: boolean,
+    gridInstanceTemp: any,
+    standardTextGridConfig: any,
+    standardTextGridData: any,
+    BOMPartNumber: any,
+    partNumberList: any,
+    workOrderList: any,
+    selectedDefectOnModal: GDefectCodes,
+    defectCodeRowValue: string,
+    defectCodeRowData: any,
+    preDefCode: GDefectCodes,
+    addNewDefCode: boolean,
+    copyNewDefCode: boolean,
+    isDateCodeEntryVisible: boolean,
+    defectCode: string,
+    defectCodeList: string[],
+    orginalDefectCodeList: GDefectCodes[],
+    isQueryParamsChanged: boolean,
+    gridRef: any,
+    shouldSkipUndefined: boolean,
 	standardTextAttachTemplate: number;
 
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -247,7 +247,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     @ViewChild('remarksHtmlEditor') remarksHtmlEditor: DxHtmlEditorComponent;
     operationFindFormParams: any = {};
     lookUpParams: any = {};
-    inspectionQuantity: number;
+    inspectionQuantity: number,
     serialWorkOrderSelectionLock: boolean;
     constructor(public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService, public notificationService: NotificationService, public navigationService: NavigationService, private router: Router) {
         super('testInspectCreate', domain, tipSharedService, notificationService, navigationService);
@@ -438,7 +438,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             'businessUnit': this.userData.businessUnit,
         };
         this.testInspectCreateService.getTestInspectionSetup(params).subscribe(results => {
-            let data = results;
+            let data = results,
             this.orginalDefectCodeList = data.defectCodeList;
             this.dataObject.defectCodeList = data.defectCodeList;
             this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
@@ -686,7 +686,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                                 'businessUnit': this.userData.businessUnit,
                             };
                             this.testInspectCreateService.getTestInspectionSetup(params1).subscribe(results => {
-                                this.dataObject.defectCodeList = results.defectCodeList;
+                                this.dataObject.defectCodeList = results.defectCodeList,
                                 this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
                                 if (results.defectCodeList.length > 0) {
                                     this.dataObject.selectedDefectCode = lodash.cloneDeep(self.dataObject.defectCodeList[0]);
@@ -750,7 +750,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     preDoTestInspectComplete(): void {
         let params: TestInspectValidationRequestDTO = this.setBaseParams();
         this.testInspectCreateService.validateTestInspect(params).subscribe(validRtn => {
-            this.validRtn = validRtn;
+            this.validRtn = validRtn,
             this.isToolsValidationFail = validRtn.toolsValidationFail ? validRtn.toolsValidationFail : false;
             if (!validRtn.validated && (validRtn.message == "SERIAL_NUM_CANNOT_BE_TRANSACTED")) {
                 let stringOfFailedSerials = "";
@@ -772,7 +772,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.warningMessage = validRtn.message.includes("YES_NO") ? this.getVariMessage(validRtn.message) : validRtn.message;
                 if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
-                    for (let i = 1; i < validRtn.failedFields.length; i++) {
+                    for (let i = 1, i < validRtn.failedFields.length; i++) {
                         stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
                     }
                     this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
@@ -1164,7 +1164,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "businessUnit": this.userData.businessUnit
             };
             this.testInspectCreateService.getSupplierFromReceiver(params).subscribe(results => {
-                this.componentDetails.supplier = results.supplier;
+                this.componentDetails.supplier = results.supplier,
                 this.setSiteCodes(results.siteCode);
             });
         } else {
@@ -1436,7 +1436,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "serialNumbers": this.dataObject.serialNumberList,
         };
         this.testInspectCreateService.getOpenNcSnList(params).subscribe(result => {
-            this.openNcSnList = result.openNcList;
+            this.openNcSnList = result.openNcList,
             if (this.openNcSnList && this.openNcSnList.length == 0) {
                 //if no openSn, just complete
                 if (this.dataObject.serialNumberList) {
@@ -1482,17 +1482,17 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             };
 
             this.testInspectCreateService.getNotCompleteSnOperations(openParams).subscribe(result => {
-                this.warningMessage = "";
-                this.additionalDataMessage = "";
+                this.warningMessage = "",
+                this.additionalDataMessage = "",
                 if (result.snOperationList.length > 0) {
                     var snOpList = this.sortSerialNum(result.snOperationList);
-                    for (var i = 0; i < snOpList.length; i++) {//go through the list
+                    for (var i = 0, i < snOpList.length; i++) {//go through the list
                         var serialNum = snOpList[i].serialNum;
                         var serialNumOpList = snOpList[i].operationList.length > 0 ? snOpList[i].operationList : null;
                         var message = "";
                         if (serialNumOpList) {
                             message += this.vari[0].SERIAL_NUMBER + " " + serialNum + ":\n";
-                            for (var j = 0; j < serialNumOpList.length; j++) {
+                            for (var j = 0, j < serialNumOpList.length; j++) {
                                 var opMessage = this.vari[0].OPERATION + ": " + serialNumOpList[j].operationCode
                                     + this.vari[0].STEP_ORDER + ": " + serialNumOpList[j].stepOrder
                                     + this.vari[0].SUB_STEP + ": " + serialNumOpList[j].stepOrderSub;
@@ -1532,7 +1532,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             this.disableStartingSN = true;
         }
         this.dataObject.selectedSerials = [];
-        for (let i = 0; i < selectedSerialNumbers.length; i++) {
+        for (let i = 0, i < selectedSerialNumbers.length; i++) {
             this.dataObject.selectedSerials.push(selectedSerialNumbers[i]);
         }
 
@@ -1734,7 +1734,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.warningMessage = validRtn.message;
                 if  (validRtn.failedFields?.length > 0) {
                     let stringOfFailedFields = this.getVariMessage(validRtn.failedFields[0]);
-                    for (let i = 1; i < validRtn.failedFields.length; i++) {
+                    for (let i = 1, i < validRtn.failedFields.length; i++) {
                         stringOfFailedFields += ", " + this.getVariMessage(validRtn.failedFields[i]);
                     }
                     this.warningMessage = this.getVariMessage(this.warningMessage).replace("%1%", stringOfFailedFields);
@@ -1829,7 +1829,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 let found = false;
                 let tooltip = "";
                 // first Item in the list is an empty object.
-                for (let i = 1; i < e.column.lookup.dataSource.length && !found; i++) {
+                for (let i = 1, i < e.column.lookup.dataSource.length && !found; i++) {
                     found = e.column.lookup.dataSource[i].defectCode === e.displayValue;
                     if (found) {
                         tooltip = e.column.lookup.dataSource[i].defLongDesc;
@@ -2050,7 +2050,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         //Check for duplicate entry for this operation.
         this.toolNumEntry.toolBeingValidated = true;
         this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.dataObject.snSetup.gageValidate).then(validation => {
-            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc,
             this.doFocus('txtToolNumber');
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
@@ -2072,7 +2072,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     validateToolNumber(toolNum: string, toolUsage: SFEToolUsageDTO[], gageValidate: string): Promise<ValidateToolNumberPromiseType> {
         return new Promise(resolve => {
-            let validation: ValidateToolNumberPromiseType = {};
+            let validation: ValidateToolNumberPromiseType = {},
             const dupExits = toolUsage.some(row => {
                 return (row.toolNum === toolNum);
             });
@@ -2094,7 +2094,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     doToolValidation(toolNum: string, gageValidate: string): Promise<ValidateToolNumberPromiseType> {
         //call server to validate tool and skill.
         return firstValueFrom(this.testInspectCreateService.validateToolNumber(toolNum, gageValidate)).then(result => {
-            return { "validated": result.validated, "message": result.message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
+            return { "validated": result.validated, "message": result.message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc },
         });
     }
 
@@ -2136,7 +2136,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     deleteToolData(toolNum: string) {
         let index: number = -1;
-        for (let i = 0; (i < this.shopToolsGridData.length) && (index == -1); i++) {
+        for (let i = 0, (i < this.shopToolsGridData.length) && (index == -1); i++) {
             if (this.shopToolsGridData[i].toolNum === toolNum) {
                 index = i;
             }
@@ -2325,7 +2325,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     inputSerial(): void {
         let found: boolean = false;
         let selectedOpts: JQuery<HTMLOptionElement> = $('#assignedSerial option');
-        for (var i = 0; i < selectedOpts.length; i++) {
+        for (var i = 0, i < selectedOpts.length; i++) {
             if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
                 this.manageAssignedUnassignedSerialsInput(this.assignedSerialNumbers, this.serialNumbers, selectedOpts[i]);
                 $('#inputAssignedSerial').val("");
@@ -2334,7 +2334,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         if (found == false) {
             selectedOpts = $('#unassignedSerial option');
             // console.log($('#inputAssignedSerial').val());
-            for (let i = 0; i < selectedOpts.length; i++) {
+            for (let i = 0, i < selectedOpts.length; i++) {
                 if (selectedOpts[i].value == $('#inputAssignedSerial').val()) {
                     this.manageAssignedUnassignedSerialsInput(this.serialNumbers, this.assignedSerialNumbers, selectedOpts[i]);
                     $('#inputAssignedSerial').val("");
@@ -2546,7 +2546,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     setRetestReinspect(serials: any): void {
         if (this.dataObject.snSetup) {
             this.testInspectCreateService.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject).then(result => {
-                this.dataObject.isRetest = result;
+                this.dataObject.isRetest = result,
             });
         } else {
             this.dataObject.isRetest = false;
@@ -2561,7 +2561,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 'businessUnit': this.userData.businessUnit
             };
             this.testInspectCreateService.getTestInspectSerialAssign(params).subscribe(results => {
-                    let data = results;
+                    let data = results,
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal('#warningMess');
@@ -2925,7 +2925,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                         "drilldownValue2": fieldData2,
                         "businessUnit":    this.userData.businessUnit,
                         "drilldownType":   type
-                    };
+                    },
                     element.showInfoDrilldown(caption, params);
                 });
         }
@@ -3017,7 +3017,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             if (defect.defectCode === defectCode) {
                 if (this.gridRef) {             //gridRef is the reference for the editorPreparing event that will be used when the defect code dropdown value changes.
                     this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "failChainRequired", defect.forceFailChain === "T");
-                    this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "ncRequired"; defect.forceNcCreation === "T");
+                    this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "ncRequired", defect.forceNcCreation === "T");
                     this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "defectCode", defectCode);
                     this.gridRef.component.cellValue(this.gridRef.row.rowIndex, "isNcRequired", defect.forceNcCreation === "T");
                     this.gridRef.component.saveEditData();
@@ -3051,7 +3051,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     getDefectCodeObject(defectCode: string) {
         return this.dataObject.defectCodeList.filter(defect => {
-            return   defect.defectCode == defectCode;
+            return   defect.defectCode == defectCode,
          })[0]
     }
 

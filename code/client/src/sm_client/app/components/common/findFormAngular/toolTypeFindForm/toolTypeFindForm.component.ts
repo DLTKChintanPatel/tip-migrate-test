@@ -28,11 +28,11 @@ export class ToolTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() currentBusinessUnitOnly: boolean = false;
     @Output() onOkClicked= new EventEmitter<ToolTypeFindFormEvent>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GtType> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

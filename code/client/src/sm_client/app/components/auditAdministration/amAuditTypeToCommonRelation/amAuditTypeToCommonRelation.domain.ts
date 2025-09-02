@@ -16,21 +16,21 @@ export type AmAuditTypeToCommonRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAuditTypeToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmType, AmAuditTypeToCommonRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (AmType) [];
-    recordEdited: boolean;
-    currentSelectedRecord: AmType;
-    originalGridData: (AmType) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (AmType) [],
+    recordEdited: boolean,
+    currentSelectedRecord: AmType,
+    originalGridData: (AmType) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean; auditTypeCode: string; description: string;};
     userData: { active: boolean; usingChildren: boolean; auditTypeCode: string; description: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     auditTypeCritList: AmAuditToCrit[];
 
     constructor () {

@@ -27,11 +27,11 @@ import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice
     ]
 })
 export class CauseCode extends CauseCodeCommonController implements OnInit, OnDestroy{
-    domain : CauseCodeDomain;
-    angularDataService : AngularDataService;
-    causeCodeService : CauseCodeService;
-    vari : any[];
-    messageDialogBoxService : MessageDialogBoxService;
+    domain : CauseCodeDomain,
+    angularDataService : AngularDataService,
+    causeCodeService : CauseCodeService,
+    vari : any[],
+    messageDialogBoxService : MessageDialogBoxService,
     navigationService : NavigationService;
 
     constructor(causeCodeService: CauseCodeService, angularDataService: AngularDataService,

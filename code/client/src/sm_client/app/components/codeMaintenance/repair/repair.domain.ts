@@ -15,19 +15,19 @@ export type RepairDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class RepairDomain extends EventQueueService<RepairDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtRepairCdResponseDTO, RepairDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtRepairCdResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtRepairCdResponseDTO;
-    originalGridData: (GtRepairCdResponseDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GtRepairCdResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtRepairCdResponseDTO,
+    originalGridData: (GtRepairCdResponseDTO) [],
+    newRecord: boolean,
     queryData: repairQuery; //Add properties, or create a separate type for queryData
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

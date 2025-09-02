@@ -38,12 +38,12 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
   ]
   })
 export class DmEscalationQuery extends BaseComponentController {
-    dmEscalationQueryService: DmEscalationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DmEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    dmEscalationQueryService: DmEscalationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DmEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     dmNumberMRUValues: string[];
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

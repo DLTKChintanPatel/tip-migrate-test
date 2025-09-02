@@ -43,33 +43,33 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 export class CaClosureComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	caRecord: ExtendedCaRecord;
+	stateParams: any,
+	caRecord: ExtendedCaRecord,
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
-	canEditWithoutReverse: boolean = false;
-	canEditThisStatus: boolean = false;
-	defaultContacts: SupplierContactDTO[] = [];
-	userAcceptedAllWarnings: boolean = false;
-	deleteTaskplanData: boolean = false;
-	isCreateApprovalGroup: boolean = false;
+	canEditWithoutReverse: boolean = false,
+	canEditThisStatus: boolean = false,
+	defaultContacts: SupplierContactDTO[] = [],
+	userAcceptedAllWarnings: boolean = false,
+	deleteTaskplanData: boolean = false,
+	isCreateApprovalGroup: boolean = false,
 	userAcceptedClientWarnings: boolean = false;
 	isCaViewOnly?: boolean = false;
-	generalView: TipQaUiElement[] = [];
-	d7EffectivenessView: TipQaUiElement[] = [];
-	teamRecognitionView: TipQaUiElement[] = [];
-	sortableOptionsGeneralView: TipUiSortableOptions;
-	sortableOptionsTeamRecognitionView: TipUiSortableOptions;
-	sortableOptionsD7EffectivenessView: TipUiSortableOptions;
-	savedDataWarningMsgs: any[];
-	closureAttachSettings: TipAttachmentSettings;
-	effectivenessAttachSettings: TipAttachmentSettings;
-	thisContext: any;
+	generalView: TipQaUiElement[] = [],
+	d7EffectivenessView: TipQaUiElement[] = [],
+	teamRecognitionView: TipQaUiElement[] = [],
+	sortableOptionsGeneralView: TipUiSortableOptions,
+	sortableOptionsTeamRecognitionView: TipUiSortableOptions,
+	sortableOptionsD7EffectivenessView: TipUiSortableOptions,
+	savedDataWarningMsgs: any[],
+	closureAttachSettings: TipAttachmentSettings,
+	effectivenessAttachSettings: TipAttachmentSettings,
+	thisContext: any,
 	lookUp: {};
-	caRecordOrig: ExtendedCaRecord;
-	standardTextModalValue: string;
-	continueWithoutSaving: boolean;
-	caLineItemOrig: CaLineItem;
-	caData: CaData;
+	caRecordOrig: ExtendedCaRecord,
+	standardTextModalValue: string,
+	continueWithoutSaving: boolean,
+	caLineItemOrig: CaLineItem,
+	caData: CaData,
 	updateHeader : boolean = true;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -401,7 +401,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D') {
 			let alreadyHidden = false;
-			for (let i = 0; i < this.adminDrawerView.length; i++) {
+			for (let i = 0, i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
 					//Field is already in side drawer, then don't do anything
@@ -790,7 +790,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				this.caLineItem.closureComment = closeMemoText;
 			} else {
 				this.caClosureService.getMemoText(closureMemoReqDto).subscribe(data => {
-						this.caLineItem.closureComment = data?.text;
+						this.caLineItem.closureComment = data?.text,
 						// this.domain.setMemoText( closureMemoReqDto.mtsn, data.text );
 					});
 			}
@@ -812,7 +812,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				this.caRecord.effectivenessText = effectMemoText;
 			} else {
 				this.caClosureService.getMemoText(effectivenessMemoReqDto).subscribe(data => {
-						this.caRecord.effectivenessText = data?.text;
+						this.caRecord.effectivenessText = data?.text,
 						this.domain.setMemoText(effectivenessMemoReqDto.mtsn, data?.text);
 					});
 			}
@@ -839,7 +839,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		let today = new Date();
 		this.caLineItem.teamRecognized === 'T' ? this.caLineItem.dateTeamRecognized = dateToFrmtDate(today) : this.caLineItem.dateTeamRecognized = null;
 		this.caLineItem.teamRecognized === 'T' ? this.caLineItem.teamRecognizedBy = this.userData.loginId : this.caLineItem.teamRecognizedBy = null;
-		for (let i = 0; i < this.caData.caClosure.length; i++) {
+		for (let i = 0, i < this.caData.caClosure.length; i++) {
 			if (this.caLineItem.calineClsPk === this.caData.caClosure[i].calineClsPk) {
 				this.caData.caClosure[i].teamRecognized = this.caLineItem.teamRecognized;
 				this.caData.caClosure[i].dateTeamRecognized = this.caLineItem.dateTeamRecognized;
@@ -857,7 +857,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	resetMemoTextFlags() {
 		if (this.caData.caClosure) {
-			for (let i = 0; i < this.caData.caClosure.length; i++) {
+			for (let i = 0, i < this.caData.caClosure.length; i++) {
 				this.caData.caClosure[i].isTextRevised = 'F';
 				this.caData.caClosure[i].isAttachmentRevised = 'F';
 			}
@@ -964,7 +964,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	saveData(cleanup: boolean = false): Promise<void> {
 		return this.saveCustomElementsData(this.caLineItem.caLetter).then(() => {
 			let caClosureList = lodash.clone(this.caData.caClosure);
-			for (var i = 0; i < caClosureList.length; i++) {
+			for (var i = 0, i < caClosureList.length; i++) {
 				caClosureList[i].revisedDate = dateToFrmtDate(caClosureList[i].revisedDate);
 			}
 			let params = {
@@ -1027,7 +1027,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		coRecordParams.followupText = this.caRecord.followupText;
 		coRecordParams.effectivenessText = this.caRecord.effectivenessText;
 		return firstValueFrom(this.caClosureService.saveCaRecord( coRecordParams )).then( data => {
-				let message = data?.message;
+				let message = data?.message,
 				if ( message ) {
 					if (this.vari[0][message]) {
 						this.warningMessage = this.vari[0][message];
@@ -1128,7 +1128,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
     validateCaLines () {
         this.warningMessage = '';
-        for ( let i = 0; i < this.caData.caClosure.length; i++ ) {
+        for ( let i = 0, i < this.caData.caClosure.length; i++ ) {
             if ( this.caData.caClosure[i].teamRecognized === 'F' && this.caType.typeStyle === 'T' ) {
                 this.warningMessage = this.vari[0].CHECK_TEAM_RECOGNITION_WARN;
             }
@@ -1168,7 +1168,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
             "reassignTo":   reassignTo,
         };
 		this.correctiveActionService.processCa( params ).subscribe( data => {
-            let message = data?.message;
+            let message = data?.message,
             if ( message ) {
                 if (message === "ASSIGN_LOGIN") {
                     this.forceLoginIdOpen(data?.loginIdList);
@@ -1260,7 +1260,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	getCALineItem ( currentLetter ) {
         if ( currentLetter != '' ) {
             if ( this.caData.caClosure && this.caData.caClosure.length > 0 ) {
-                for ( let i = 0; i < this.caData.caClosure.length; i++ ) {
+                for ( let i = 0, i < this.caData.caClosure.length; i++ ) {
                     if ( this.caData.caClosure[i].caLetter === currentLetter ) {
                         return this.caData.caClosure[i];
                     }
@@ -1455,7 +1455,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				let prevLine = this.caDataCopy.caClosure?.find(row => row.calineClsPk == savedLine.calineClsPk);
 				if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
 					let tempObjForDmWhereDTO = {
-						moduleType:     clsAttachment.settings.moduleType;
+						moduleType:     clsAttachment.settings.moduleType,
 						businessUnit:   clsAttachment.settings.businessUnit,
 						partAssetNum:   this.domain.getCaRecord().caPn,
 						critTaskSerial: null,

@@ -20,14 +20,14 @@ import { BaseCommonCriteriaController } from "../../baseControllers/baseCommonCr
 
 export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
-    ipCommonCriteriaDomain: IpCommonCriteriaDomain;
-    ipCommonCriteriaService: IpCommonCriteriaService;
-    displayToleranceWarning: boolean;
-    focusId: string;
-    saveFunc: any;
-    validData: boolean;
-    lookupObj: any[];
-    warningYesNoMessage: string;
+    ipCommonCriteriaDomain: IpCommonCriteriaDomain,
+    ipCommonCriteriaService: IpCommonCriteriaService,
+    displayToleranceWarning: boolean,
+    focusId: string,
+    saveFunc: any,
+    validData: boolean,
+    lookupObj: any[],
+    warningYesNoMessage: string,
     yesAction: any;
 
     constructor(name, angularDataService: AngularDataService, navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService | null, private router: Router) {
@@ -337,7 +337,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 };
                 if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                     return this.ipCommonCriteriaService.getAllCustomElements(params).subscribe(data => {
-                        let message = data.message;
+                        let message = data.message,
                         if (message) {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
@@ -528,7 +528,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
             let dkey = "";
 
             Object.keys( errors ).forEach( key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if ( valType == 'V' || valType == 'N' ) {
                     self.validData = false;
                     //
@@ -659,7 +659,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     updateDmWhereUsedList(): void {
         if (lodash.size(this.ipCommonCriteriaDomain.allAttachmentBarComponents)) {
             this.ipCommonCriteriaDomain.allAttachmentBarComponents.forEach(att => {
-                att.settings.prevAttachGrp = att.settings.attachmentGrp;
+                att.settings.prevAttachGrp = att.settings.attachmentGrp,
             });
             this.ipCommonCriteriaDomain.instructionAttachmentBar.settings.attachmentGrp = this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrp;
             this.ipCommonCriteriaDomain.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.ipCommonCriteriaDomain.modifiedCritRecord.critCode, "Criteria Instructions", null);

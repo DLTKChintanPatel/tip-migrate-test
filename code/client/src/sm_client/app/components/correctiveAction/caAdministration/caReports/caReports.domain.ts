@@ -6,12 +6,12 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
   providedIn: 'root',
 })
 export class CaReportsDomain implements DomainInterface{
-    businessUnit: string;
-    supplierRestrictionObj: any;
-    activeCaTypes: string [];
-    allCaTypes: string [];
-    downloadReportScope: any;
-    reportType: string;
+    businessUnit: string,
+    supplierRestrictionObj: any,
+    activeCaTypes: string [],
+    allCaTypes: string [],
+    downloadReportScope: any,
+    reportType: string,
     reportTypeSelectionModal: any;
 
     constructor () {

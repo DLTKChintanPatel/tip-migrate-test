@@ -18,9 +18,9 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
     @Input() element: TipQaUiElement;
     @Input() multiple: boolean = false;
     @Output() onFocus = new EventEmitter();
-    name: string;
-    uniqueGroups: string[]; 
-    groupedSelectionOptions: GroupedSelectionOptions[]; 
+    name: string,
+    uniqueGroups: string[],
+    groupedSelectionOptions: GroupedSelectionOptions[],
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     
     constructor() {

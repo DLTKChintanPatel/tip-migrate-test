@@ -54,18 +54,18 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class TraceElementStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
-    traceElementStatusQueryService: TraceElementStatusQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TraceElementStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
+    traceElementStatusQueryService: TraceElementStatusQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TraceElementStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
     workCenterMRUValues: string[];
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    fldType : string;
+    stateParams: any,
+    fldType : string,
     operationFindFormParams: any;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

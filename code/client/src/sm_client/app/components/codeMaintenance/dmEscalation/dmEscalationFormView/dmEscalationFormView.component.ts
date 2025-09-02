@@ -36,14 +36,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class DmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmEscalationFormViewService: DmEscalationFormViewService;
-    angularDataService: AngularDataService;
-    domain: DmEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newDmEscalationRecord: any;
-    record: DmDocument;
-    vari: any[];
+    dmEscalationFormViewService: DmEscalationFormViewService,
+    angularDataService: AngularDataService,
+    domain: DmEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newDmEscalationRecord: any,
+    record: DmDocument,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

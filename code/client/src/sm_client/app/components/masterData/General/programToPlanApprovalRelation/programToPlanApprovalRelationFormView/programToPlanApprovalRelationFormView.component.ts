@@ -39,26 +39,26 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         LoginIdFindFormComponent
     ],})
 export class ProgramToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService;
-    domain: ProgramToPlanApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    multiSelectFormViewFindForm: boolean;
-    relationDataEdited: boolean;
-    programToPlanApprovalRelGridConfig: TipGridConfig<GdProgramToLoginDTO>;
-    programToPlanApprovalRelGridHelper: GridHelper;
-    selectedRelation: GdProgramToLoginDTO;
-    selectedRelationCopy: GdProgramToLoginDTO;
-    programToPlanApprovalRelationGridData: GdProgramToLoginDTO[];
-    originalProgramToPlanApprovalRelationGridData: GdProgramToLoginDTO[];
-    oldRecord: GdProgramToLoginDTO;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    selectedRelationIndex: number;
+    programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService,
+    domain: ProgramToPlanApprovalRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    multiSelectFormViewFindForm: boolean,
+    relationDataEdited: boolean,
+    programToPlanApprovalRelGridConfig: TipGridConfig<GdProgramToLoginDTO>,
+    programToPlanApprovalRelGridHelper: GridHelper,
+    selectedRelation: GdProgramToLoginDTO,
+    selectedRelationCopy: GdProgramToLoginDTO,
+    programToPlanApprovalRelationGridData: GdProgramToLoginDTO[],
+    originalProgramToPlanApprovalRelationGridData: GdProgramToLoginDTO[],
+    oldRecord: GdProgramToLoginDTO,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    selectedRelationIndex: number,
     formViewGridkey: GdProgramToLoginDTO;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    programToPlanApprovalRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    programToPlanApprovalRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
     programToPlanApprovalRelGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
@@ -257,7 +257,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
 
     isNewLoginIdAlreadyExists(newLoginid: string) {
         let exists = false;
-        for (let j = 0; j < this.programToPlanApprovalRelationGridData.length; j++) {
+        for (let j = 0, j < this.programToPlanApprovalRelationGridData.length; j++) {
             exists = this.multiSelectFormViewFindForm ? this.programToPlanApprovalRelationGridData[j]?.loginid == newLoginid 
                 : this.originalProgramToPlanApprovalRelationGridData[j]?.loginid == newLoginid;
             if (exists) {
@@ -272,7 +272,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             gdProgramToLoginList: [],
         };
         let exists = false;
-        for (var i = 0; i < recordsToSave.length; i++) {
+        for (var i = 0, i < recordsToSave.length; i++) {
             if (recordsToSave[i].loginid) {
                 exists = this.isNewLoginIdAlreadyExists(recordsToSave[i].loginid);
                 if (!exists) {
@@ -419,7 +419,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     loginIdFindFormOkClicked(rows: LoginIdFindFormEvent) {
         if (this.multiSelectFormViewFindForm) {
             rows.forEach(item => {
-                item.loginid = item.loginId;
+                item.loginid = item.loginId,
             });
             this.saveProgramToPlanApprovalRelation(rows);
         } else {

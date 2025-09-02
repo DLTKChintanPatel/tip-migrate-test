@@ -87,45 +87,45 @@ export interface CaTaskPlanExtended extends CaTaskPlanDTO {
 }
 
 export class CorrectiveActionCommonController extends BaseComponentController {
-    focusId: string;
-    caRecord: ExtendedCaRecord;
-    caType: CaTypeHist;
-    caLineItem: CaLineItem;
-    caData: CaData;
-    caDataCopy: CaData;
-    caPwadmin: CaPwadmin;
-    isFromCaUIConfig: boolean;
+    focusId: string,
+    caRecord: ExtendedCaRecord,
+    caType: CaTypeHist,
+    caLineItem: CaLineItem,
+    caData: CaData,
+    caDataCopy: CaData,
+    caPwadmin: CaPwadmin,
+    isFromCaUIConfig: boolean,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    customElementData: any;
-    goingToStateWithoutSaving: string;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    zoomElement: TipQaUiElement;
-    customDataDivArray: any[];
-    popupView: any;
-    isStatusViewOnly: boolean;
-    saveCustomDataFromOtherModule: boolean;
-    caTypeDomain: CaTypeDomain;
-    adminDrawerView: TipQaUiElement[] = [];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    receiving: boolean;
-    updating: boolean;
-    originalAdminDrawerView: TipQaUiElement[] = [];
-    caTypeSelect: CaType;
-    caTypeListConfigGenericName: string;
-    caTypeListGridContainer: string;
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    customElementData: any,
+    goingToStateWithoutSaving: string,
+    zoomMemoForm: TipZoomMemoFormComponent,
+    zoomElement: TipQaUiElement,
+    customDataDivArray: any[],
+    popupView: any,
+    isStatusViewOnly: boolean,
+    saveCustomDataFromOtherModule: boolean,
+    caTypeDomain: CaTypeDomain,
+    adminDrawerView: TipQaUiElement[] = [],
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    receiving: boolean,
+    updating: boolean,
+    originalAdminDrawerView: TipQaUiElement[] = [],
+    caTypeSelect: CaType,
+    caTypeListConfigGenericName: string,
+    caTypeListGridContainer: string,
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	caTypeListGridData?: CaType[] = [];
-	caTypeListGridHelper: GridHelper;
+	caTypeListGridHelper: GridHelper,
     customElementDataByLetter: Map<string, any>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    validData: boolean;
-    loginIdContainer: string;
-    loginIdGridData: AcIds[] = [];
-    loginIdGridConfig: TipGridConfig<AcIds>;
-    assignToTemp: any;
-    internalUser: boolean;
+    validData: boolean,
+    loginIdContainer: string,
+    loginIdGridData: AcIds[] = [],
+    loginIdGridConfig: TipGridConfig<AcIds>,
+    assignToTemp: any,
+    internalUser: boolean,
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -135,8 +135,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         parentType?: any;
     } = {}
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    fiveWhyPopUpTitle: string;
-    moduleName: string;
+    fiveWhyPopUpTitle: string,
+    moduleName: string,
     recordLockIsProcessing: boolean = false;
 
     constructor(public name: string, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, private router: Router) {
@@ -309,7 +309,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.customElementData = {};
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                 return firstValueFrom(this.correctiveActionService.getAllCustomElements(params)).then(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         this.showWarningMessage(this.warningMessage);
@@ -318,7 +318,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                         if (data.elements && data.elements.length > 0) {
                             this.hasCustomElement = true;
                             this.isCustomElementUpdated = false;
-                            for (let i = 0; i < data.elements.length; i++) {
+                            for (let i = 0, i < data.elements.length; i++) {
                                 data.elements[i].isCustomElement = true;
                                 let newElement = this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
                             if (newElement.carryForwardData) {
@@ -463,7 +463,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             /** Clear the custom data element values before loading them from DB and setting them. */
             this.clearCustomDataElementValues(elementIdList);
             return firstValueFrom(this.correctiveActionService.getSavedCustomElementDataForCa(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.showWarningMessage(this.warningMessage);
@@ -484,7 +484,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList?: any) {
-        for (let i = 0; i < elementIdList.length; i++) {
+        for (let i = 0, i < elementIdList.length; i++) {
             if(this.lookUpUIElementById) {
                 this.lookUpUIElementById.forEach((value: TipQaUiElement, key: TipQaUiElementId) => {
                     if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
@@ -528,7 +528,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     assignCustomDataToElement(dataFromDb: CaCustomData[], validationOnly: any, caLetter?: string, moduleName?: AttachmentModuleName, isfromOtherModule?: boolean) {
         let customElementData = validationOnly ? {} : this.customElementData;
         if (!listNullOrEmpty(dataFromDb)) {
-            for (let i = 0; i < dataFromDb.length; i++) {
+            for (let i = 0, i < dataFromDb.length; i++) {
                 if (caLetter && caLetter != dataFromDb[i].caLetter) {
                     continue;
                 }
@@ -555,7 +555,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                                 });
                                             } else {
                                                 this.getMemoTextByMtsn( dataFromDb[i].textMtsn).then( data => {
-                                                    customElementData[ dataFromDb[i].elementId ] = data.text;
+                                                    customElementData[ dataFromDb[i].elementId ] = data.text,
                                                     value.memoTextOriginal = lodash.cloneDeep(customElementData[ dataFromDb[i].elementId ]);
                                                 });
                                             }
@@ -568,7 +568,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                                             if (isfromOtherModule) {
                                                 this.copyAttachmentFromSourceModuleToDestModule(moduleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                                     "CA", this.userData.businessUnit).then(data => {
-                                                        value.attachmentSettings.attachmentGrp = data;
+                                                        value.attachmentSettings.attachmentGrp = data,
                                                 });
                                             } else {
                                                 value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
@@ -613,7 +613,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     //         }
     //     }
     //     this.customElementDataByLetter = {};
-    //     for ( let i = 0; i < caLines.length;i++ ) {
+    //     for ( let i = 0, i < caLines.length;i++ ) {
     //         let promise = this.loadCustomElementDataForLine( i, elementIdList, caLines, caLines[i].caLetter );
     //         promiseList.push( promise );
     //     }
@@ -649,7 +649,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     //             "businessUnit": this.domain.getCaRecord()?.businessUnit
     //         };
     //         return this.angularDataService.getSavedCustomElementDataForCa(params).then(data => {
-    //             data = data.data;
+    //             data = data.data,
     //             let message = data.message;
     //             if (message) {
     //                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -677,7 +677,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "caLetter": caLetter
             };
             return firstValueFrom(this.correctiveActionService.saveCustomElementDataForCa(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.showWarningMessage(this.warningMessage);
@@ -701,7 +701,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             "mtsn":         mtsn
         };
         return firstValueFrom(this.correctiveActionService.getMemoText(caParams)).then(data => {
-            return data ? data : null;
+            return data ? data : null,
         } );
     }
 
@@ -714,7 +714,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             "mtsn": mtsn
         };
         return firstValueFrom(this.correctiveActionService.getMemoText(caParams)).then(data => {
-            return data ? data : null;
+            return data ? data : null,
         } );
     }
 
@@ -889,7 +889,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             this.correctiveActionService.updateRecordsToElementsRelation(params).subscribe(result => {
-                let message = result.message;
+                let message = result.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.showWarningMessage(this.warningMessage);
@@ -948,7 +948,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             }
         }
         this.customElementDataByLetter =  new Map();
-        for ( let i = 0; i < caLines.length;i++ ) {
+        for ( let i = 0, i < caLines.length;i++ ) {
             let promise = this.loadCustomElementDataForLine( i, elementIdList, caLines, caLines[i].caLetter );
             promiseList.push( promise );
         }
@@ -986,7 +986,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "businessUnit": this.domain.getCaRecord().businessUnit
             };
             return firstValueFrom(this.correctiveActionService.getSavedCustomElementDataForCa(params)).then(data => {
-                let message = data?.message;
+                let message = data?.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1359,7 +1359,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     getHighestCALine ( lines: CaLineAny[]) {
         if ( lines && lines.length > 0 ) {
             let largestCALineIndex = 0;
-            for ( let i = 0; i < lines.length; i++ ) {
+            for ( let i = 0, i < lines.length; i++ ) {
                 if ( this.getNumberFromLetter( lines[i].caLetter ) > this.getNumberFromLetter( lines[largestCALineIndex].caLetter ) ) {
                     largestCALineIndex = i;
                 }
@@ -1372,7 +1372,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     getLowestCALine( lines: CaLineAny[]) {
         if ( lines && lines.length > 0 ) {
             let lowestCALineIndex = 0;
-            for ( let i = 0; i < lines.length; i++ ) {
+            for ( let i = 0, i < lines.length; i++ ) {
                 if ( this.getNumberFromLetter( lines[i].caLetter ) < this.getNumberFromLetter( lines[lowestCALineIndex].caLetter ) ) {
                     lowestCALineIndex = i;
                 }
@@ -1386,7 +1386,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if ( lines && lines.length > 0 ) {
             let newCALineIndex = 99999;
             let newLine = {};
-            for ( let i = 0; i < lines.length; i++ ) {
+            for ( let i = 0, i < lines.length; i++ ) {
                 if ( this.getNumberFromLetter( lines[i].caLetter ) > this.getNumberFromLetter( currentLetter ) && this.getNumberFromLetter( lines[i].caLetter ) < newCALineIndex ) {
                     newCALineIndex = this.getNumberFromLetter( lines[i].caLetter );
                     newLine = lines[i];
@@ -1401,7 +1401,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if ( lines && lines.length > 0 ) {
             let newCALineIndex = -1;
             let newLine = {};
-            for ( let i = 0; i < lines.length; i++ ) {
+            for ( let i = 0, i < lines.length; i++ ) {
                 if ( this.getNumberFromLetter( lines[i].caLetter ) < this.getNumberFromLetter( currentLetter ) && this.getNumberFromLetter( lines[i].caLetter ) > newCALineIndex ) {
                     newCALineIndex = this.getNumberFromLetter( lines[i].caLetter );
                     newLine = lines[i];
@@ -1415,7 +1415,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     getCALine ( lines?: CaLineAny[], currentLetter?: string ) {
         if ( currentLetter != '' ) {
             if ( lines && lines.length > 0 ) {
-                for ( let i = 0; i < lines.length; i++ ) {
+                for ( let i = 0, i < lines.length; i++ ) {
                     if ( lines[i].caLetter === currentLetter ) {
                         return lines[i];
                     }
@@ -1427,7 +1427,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     getCALineIndex ( lines?: CaLineAny[], currentLetter?: string ) {
         if ( lines && lines.length > 0 ) {
-            for ( let i = 0; i < lines.length; i++ ) {
+            for ( let i = 0, i < lines.length; i++ ) {
                 if ( lines[i].caLetter === currentLetter ) {
                     return i;
                 }
@@ -1441,7 +1441,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         this.dataSegmentFindForm.loadComponent().then(element => {
             let findFormParams = {
                 "appliesTo": "CA"
-            };
+            },
             element.showFindForm(findFormParams, false, false, false, true);
         });
     }
@@ -1450,7 +1450,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRow) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1710,7 +1710,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
-                    screenIsViewOnly : isScreenViewOnly;
+                    screenIsViewOnly : isScreenViewOnly,
                     moduleSn : caRecord.casn,
                     letter : letter,
                     record : caRecord,
@@ -1727,7 +1727,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return new Promise((resolve) => {
             this.loadPopupCodeSetupData(this.isPopupSetupDataNeeded(popupId)).then(() => {
                 let params = {
-                    popupId:            popupId;
+                    popupId:            popupId,
                     screenIsViewOnly:   isScreenViewOnly,
                     isPreview:          false,
                     moduleSn:           caRecord.casn,

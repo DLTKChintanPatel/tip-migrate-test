@@ -22,19 +22,19 @@ export class TipTwoPaneFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter();
     @Output() onCancelClicked = new EventEmitter();
 	@ViewChild('twoPaneForm', { static: false }) twoPaneForm: ElementRef;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    userData: any;
-    title: string;
-    itemOneTitle: string;
-    itemTwoTitle: string;
-    itemOne: any;
-    itemTwo: any;
-    leftTitle: string;
-    rightTitle: string;
-    leftItems: any;
-    rightItems: any;
-    scrapStatusBySerial: any[];
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    userData: any,
+    title: string,
+    itemOneTitle: string,
+    itemTwoTitle: string,
+    itemOne: any,
+    itemTwo: any,
+    leftTitle: string,
+    rightTitle: string,
+    leftItems: any,
+    rightItems: any,
+    scrapStatusBySerial: any[],
     hasDestroyedSerial: boolean;
 
 	constructor(messageDialogBoxService: MessageDialogBoxService, 
@@ -50,7 +50,7 @@ export class TipTwoPaneFormComponent implements OnInit {
 
     moveItems ( []From, []To, selectedOpts ) {
         if ( selectedOpts ) {
-            for ( let i = 0;i < selectedOpts.length;i++ ) {
+            for ( let i = 0,i < selectedOpts.length;i++ ) {
                 let elementIndex = []From.indexOf( selectedOpts[i].value );
                 if ( elementIndex > -1 ) {
                     []To.push( []From[elementIndex] );
@@ -83,7 +83,7 @@ export class TipTwoPaneFormComponent implements OnInit {
     inputOption () {
         let found = false;
         let selectedOpts = $( '#rightSide option' ) as any;
-        for ( let i = 0; i < selectedOpts.length; i++ ) {
+        for ( let i = 0, i < selectedOpts.length; i++ ) {
             if ( selectedOpts[i].value == $( '#inputField' ).val() ) {
                 let currentMatchingOption = 
                     this.getSelectionWithMatchingOption(selectedOpts, selectedOpts[i].value);                
@@ -95,7 +95,7 @@ export class TipTwoPaneFormComponent implements OnInit {
         }
         if ( found == false ) {
             selectedOpts = $( '#leftSide option' );
-            for ( let i = 0; i < selectedOpts.length; i++ ) {
+            for ( let i = 0, i < selectedOpts.length; i++ ) {
                 if ( selectedOpts[i].value == $( '#inputField' ).val() ) {
                     let currentMatchingOption = 
                         this.getSelectionWithMatchingOption(selectedOpts, selectedOpts[i].value);
@@ -109,7 +109,7 @@ export class TipTwoPaneFormComponent implements OnInit {
 
     getSelectionWithMatchingOption(selectedOpts, value) {
         let currentMatchingOption = lodash.clone(selectedOpts);
-        for ( let i = 0; i < currentMatchingOption.length; i++ ) {
+        for ( let i = 0, i < currentMatchingOption.length; i++ ) {
             if (currentMatchingOption[i].value == value ) {
                 currentMatchingOption = currentMatchingOption.splice(i, 1);
                 break;
@@ -155,14 +155,14 @@ export class TipTwoPaneFormComponent implements OnInit {
 }
 
 export type TipTwoPaneFormParamType = {
-    title: string;
-    itemOneTitle: string;
-    itemTwoTitle: string;
-    itemOne: any;
-    itemTwo: any;
-    leftTitle: string;
-    rightTitle: string;
-    leftItems: any;
+    title: string,
+    itemOneTitle: string,
+    itemTwoTitle: string,
+    itemOne: any,
+    itemTwo: any,
+    leftTitle: string,
+    rightTitle: string,
+    leftItems: any,
     rightItems: any;
     scrapStatusBySerial?: any;
     hasDestroyedSerial?: boolean;

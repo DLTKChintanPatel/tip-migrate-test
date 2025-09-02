@@ -22,12 +22,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class AcSecurityGroupSecurityViewComponent extends BaseComponentController implements OnInit, OnDestroy {
-     angularDataService : AngularDataService;
-     domain: AcSecurityGroupDomain;
-    acSecurityGroupSecurityViewService: AcSecurityGroupSecurityViewService;
-    gSetup: GSetupDTO;
-    messageDialogBoxService: MessageDialogBoxService;
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+     angularDataService : AngularDataService,
+     domain: AcSecurityGroupDomain,
+    acSecurityGroupSecurityViewService: AcSecurityGroupSecurityViewService,
+    gSetup: GSetupDTO,
+    messageDialogBoxService: MessageDialogBoxService,
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     navigationService: NavigationService
 
     constructor(acSecurityGroupSecurityViewService : AcSecurityGroupSecurityViewService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService,  acSecurityGroupComponent: AcSecurityGroupComponent){

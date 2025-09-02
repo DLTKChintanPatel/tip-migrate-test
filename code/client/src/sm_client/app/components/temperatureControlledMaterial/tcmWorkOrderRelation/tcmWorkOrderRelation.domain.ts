@@ -9,25 +9,25 @@ export type TcmWorkOrderRelationDomainEventType = "TCM_WORK_ORDER_RECORD_CHANGED
     providedIn: 'root'
 })
 export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRelationDomainEventType, any> implements DomainInterface {
-    userData: any;
-    currentInputField: TCMWORelationDTO; 
-    originalGridData: TCMWORelationDTO[]; 
-    firstLoad: boolean;
-    currentRecordIndex: number;
-    currentSelectedRecord: TCMWORelationDTO; 
-    currentTcmWorkOrderGridResults: TCMWORelationDTO[]; 
-    saveDataDisable: boolean;
-    isDataModified: boolean;
-    deleteDisable: boolean;
-    createNewDisable: boolean;
-    isCopyHeaderDisable: boolean;
-    reactivateDisable: boolean;
-    auditTrailDisable: boolean;
-    isCreatingNewSpecificInstruction: boolean;
-    currentSelectedModule: string;
-    accessTypeChanged: boolean;
-    canSubmit: boolean;
-    currentBuffer: any[]; 
+    userData: any,
+    currentInputField: TCMWORelationDTO,
+    originalGridData: TCMWORelationDTO[],
+    firstLoad: boolean,
+    currentRecordIndex: number,
+    currentSelectedRecord: TCMWORelationDTO,
+    currentTcmWorkOrderGridResults: TCMWORelationDTO[],
+    saveDataDisable: boolean,
+    isDataModified: boolean,
+    deleteDisable: boolean,
+    createNewDisable: boolean,
+    isCopyHeaderDisable: boolean,
+    reactivateDisable: boolean,
+    auditTrailDisable: boolean,
+    isCreatingNewSpecificInstruction: boolean,
+    currentSelectedModule: string,
+    accessTypeChanged: boolean,
+    canSubmit: boolean,
+    currentBuffer: any[],
     buttonDisableState: { first: boolean; prev: boolean; next: boolean; last: boolean; new: boolean; delete: boolean; accept: boolean; cancel: boolean; }; 
     mode: string;
 

@@ -23,10 +23,10 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 
 export class DataSegmentExportListComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataSegmentExportListGridHelper: GridHelper;
-    gridListConfig: TipGridConfig<DataSegmentExportDTO>;
-    dataSegmentExportGridListContainer: string;
-    dataSegmentExportListGridGenericName: string;
+    dataSegmentExportListGridHelper: GridHelper,
+    gridListConfig: TipGridConfig<DataSegmentExportDTO>,
+    dataSegmentExportGridListContainer: string,
+    dataSegmentExportListGridGenericName: string,
     startingIdentifier: number;
     @ViewChild(GridComponent) dataSegmentExportListGrid: GridComponent;
 
@@ -163,7 +163,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
             populateMethod = this.populateSpcSpecificFields;
         }
 
-        for (let i = 0; i < gridRows.length; i++) {
+        for (let i = 0, i < gridRows.length; i++) {
             let row = gridRows[i];
             if (i > 0) {
                 //repeating the various data elements in the list if a Data segment contains more than one row

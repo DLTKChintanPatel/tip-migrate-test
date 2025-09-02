@@ -17,24 +17,24 @@ import { TcCheckUlValidationRequestDTO } from 'src/sm_client/app/common/dataserv
 //This controller is used by the documentViewer directive.  It just passes the name to documentViewerController
 //Place any required functionality for documentViewer state in documentViewerController, not here.
 export class TraceableConfigurationCommonController extends BaseComponentController {
-    inventoryItems: any;
-    uniqueWorkOrders: any;
-    workOrderListForShelfLifeUpdateModal: any[];
-    inventoryAndWorkOrderDtoList: any[];
+    inventoryItems: any,
+    uniqueWorkOrders: any,
+    workOrderListForShelfLifeUpdateModal: any[],
+    inventoryAndWorkOrderDtoList: any[],
     imSetup: any = {};
-    gtLocationList: any;
-    messageDialogBoxService: any;
+    gtLocationList: any,
+    messageDialogBoxService: any,
     shelfLifeUpdateModalData: any= {};
-    findFormLoaded: any;
-    clockStatePromise: any;
-    disableConfigManagementReportOpt: boolean;
-    massDataEntry: boolean;
-    partNumberMRUValues: any;
-    printRelAttachDisable: boolean;
+    findFormLoaded: any,
+    clockStatePromise: any,
+    disableConfigManagementReportOpt: boolean,
+    massDataEntry: boolean,
+    partNumberMRUValues: any,
+    printRelAttachDisable: boolean,
     reportTypeDisable: boolean;
 
-    processReport: any;
-    disableLimitInput: boolean;
+    processReport: any,
+    disableLimitInput: boolean,
     disableDeviceHistoryReportOpt: boolean;
     constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
        
@@ -61,7 +61,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         if ( !this.domain.snSetup ) {
             let self = this;
             return firstValueFrom(this.traceableConfigurationService.getSnSetup()).then( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -86,7 +86,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.traceableConfigurationService.getSnPwAdmin( params )).then( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     let warningMessage = this.getVariMessage(message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -252,7 +252,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         }
 
                         if ( this.domain.snSetup.invokeTraceControl == "M" ) {
-                            this.showMessageBox(this.warningMessage; this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                            this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     resolve(true);
                                 } else {
@@ -290,7 +290,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             if ( element.qaConfirmed == "F" ) {
                 if (!failSilent) {
                     this.showMessageBox("QA_NOT_CONFIRMED", this.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
-                        this.domain.tcLowerLevelGrid?.getGridInstance().selectRows([element.id]; false);
+                        this.domain.tcLowerLevelGrid?.getGridInstance().selectRows([element.id], false);
                     });
                 }
                 return Promise.resolve(false);
@@ -339,7 +339,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     ulValSoftwareReq ( list: TcLowerLevel[], failSilent: boolean ): Promise<boolean> {
         //softwareReqired
         return new Promise( resolve => {
-            let softwareList: string[] = [];
+            let softwareList: string[] = [],
             let failedRowKey: number;
             list.forEach( element => {
                 if (element.alterOperation || element.llSupplyType == 'Bulk' ) {
@@ -526,7 +526,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 "toolNum":      gtMaster.toolNum
             };
             this.traceableConfigurationService.getAssetToStockRoomLocationRelList(params).subscribe(data => {
-                    data = data;
+                    data = data,
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -807,7 +807,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 "status":       "A",
             };
             this.traceableConfigurationService.listStockRoomLocation(params).subscribe(data => {
-                    data = data;
+                    data = data,
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -826,9 +826,9 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     getReportTypeList() {
         this.traceableConfigurationService.getSnProcReportTypeList().subscribe(data => {
-            this.domain.test = data.reportTypeList;
+            this.domain.test = data.reportTypeList,
             if (!data.message) {
-                for (let i = 0; data.reportTypeList && i < data.reportTypeList.length; i++) {
+                for (let i = 0, data.reportTypeList && i < data.reportTypeList.length; i++) {
                     this.domain.reportTypeList.push(data.reportTypeList[i].snRptType);
                 }
             }

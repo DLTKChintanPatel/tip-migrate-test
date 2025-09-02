@@ -22,11 +22,11 @@ import { DefectCodeFindFormRequestDTO } from 'src/sm_client/app/common/dataservi
         DxCheckBoxModule,        FormsModule
     ],  })
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {
-    defectCodeQueryService: DefectCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DefectCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    defectCodeQueryService: DefectCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DefectCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(defectCodeQueryService: DefectCodeQueryService, angularDataService: AngularDataService, 

@@ -21,12 +21,12 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
     })
 export class ClauseToCommonCritQuery extends BaseComponentController {
-    clauseToCommonCritQueryService: ClauseToCommonCritQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ClauseToCommonCritDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    clauseToCommonCritQueryService: ClauseToCommonCritQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ClauseToCommonCritDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     uiRouter: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(clauseToCommonCritQueryService: ClauseToCommonCritQueryService, 

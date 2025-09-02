@@ -26,11 +26,11 @@ import { WOPriorityService } from "./woPriority.service";
     ],})
 export class WOPriorityComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     
-    recordEdited: boolean;
+    recordEdited: boolean,
     sfePriority: SfePriority = {};
     curresntSfePriority: SfePriority = {};
     workOrderData: WorkOrderQueryResultMod = {};
-    prioritySequence: number;
+    prioritySequence: number,
     isLoading: boolean;
 
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();

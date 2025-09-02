@@ -36,24 +36,24 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class ProjectToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService;
-    domain: ProjectToPlanApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newProjectToPlanApprovalRelationRecord: any;
-    record: GdProjectToLoginDTO;
-    vari: any[];
-    readOnly: boolean;
-    loginIdApprovalRelationGridHelper: GridHelper;
-    loginIdApprovalRelationGridContainer: string;
-    loginIdApprovalRelationGridGenericName: string;
-    loginIdApprovalRelationGridConfig: TipGridConfig<GdProjectToLoginDTO>;
-    loginIdApprovalGridData: (GdProjectToLoginDTO) [] = [];
-    selectedRelation: GdProjectToLoginDTO;
-    relationDataEdited: boolean = false;
-    isCreatingNewRelation: boolean = false;
-    selectMultipleRelation: boolean = false;
-    disableDeleteButton: boolean = false;
+    projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService,
+    domain: ProjectToPlanApprovalRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newProjectToPlanApprovalRelationRecord: any,
+    record: GdProjectToLoginDTO,
+    vari: any[],
+    readOnly: boolean,
+    loginIdApprovalRelationGridHelper: GridHelper,
+    loginIdApprovalRelationGridContainer: string,
+    loginIdApprovalRelationGridGenericName: string,
+    loginIdApprovalRelationGridConfig: TipGridConfig<GdProjectToLoginDTO>,
+    loginIdApprovalGridData: (GdProjectToLoginDTO) [] = [],
+    selectedRelation: GdProjectToLoginDTO,
+    relationDataEdited: boolean = false,
+    isCreatingNewRelation: boolean = false,
+    selectMultipleRelation: boolean = false,
+    disableDeleteButton: boolean = false,
     selectedRelationOriginalData: GdProjectToLoginDTO;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -277,9 +277,9 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     saveRelationChanges() {
         if (this.selectedRelation.loginid) {
             if (this.loginIdApprovalGridData.map(item => {
-                return item.loginid;
+                return item.loginid,
             }).indexOf(this.selectedRelation.loginid) == this.loginIdApprovalGridData.map(item => {
-                return item.loginid;
+                return item.loginid,
             }).lastIndexOf(this.selectedRelation.loginid)) {
                 let params: SaveUpdateGdProjectToLoginRequestDTO = {
                     "gdProjectToLoginList": [ this.selectedRelation ],

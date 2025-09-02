@@ -37,18 +37,18 @@ import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chPr
 export class ChTypeRelProductGroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToProductGroupDTO, ChTypeDomain, ChTypeRelProductGroupService> {
 
-    selectedRelationIndex: number;
-    selectedRelation: ChTypeToProductGroupDTO;
-    selectedRelationOriginalData: ChTypeToProductGroupDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    messageDialogBoxService: MessageDialogBoxService;
-    gridData: ChTypeToProductGroupDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<ChTypeToProductGroupDTO>;
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    selectedRelationIndex: number,
+    selectedRelation: ChTypeToProductGroupDTO,
+    selectedRelationOriginalData: ChTypeToProductGroupDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    messageDialogBoxService: MessageDialogBoxService,
+    gridData: ChTypeToProductGroupDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<ChTypeToProductGroupDTO>,
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
     gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

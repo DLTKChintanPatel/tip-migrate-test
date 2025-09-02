@@ -25,14 +25,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CauseCodeFormView extends CauseCodeCommonController implements OnInit, OnDestroy {
-    causeCodeFormViewService: CauseCodeFormViewService;
-    causeCodeService: CauseCodeService;
-    angularDataService: AngularDataService;
-    domain: CauseCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newCauseCodeRecord: any;
-    record: GCauseCodes;
+    causeCodeFormViewService: CauseCodeFormViewService,
+    causeCodeService: CauseCodeService,
+    angularDataService: AngularDataService,
+    domain: CauseCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newCauseCodeRecord: any,
+    record: GCauseCodes,
     vari: any[];
 
     constructor(causeCodeFormViewService: CauseCodeFormViewService, angularDataService: AngularDataService,

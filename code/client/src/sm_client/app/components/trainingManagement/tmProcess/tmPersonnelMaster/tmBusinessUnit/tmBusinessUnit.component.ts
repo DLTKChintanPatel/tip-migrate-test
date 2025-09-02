@@ -68,21 +68,21 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         this.infoDrillDownComponent.componentSetter(element);
     }
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    tmBusinessUnitService: TmBusinessUnitService;
-    tmBusinessUnitListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    tmBusinessUnitListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    tmBusinessUnitListGridListHelper: GridHelper;
-    tmBusinessUnitListGridConfig: TipGridConfig<TmpersonnelJobDTO>;
-    tmBusinessUnitListData: TmpersonnelJobDTO[];
-    originalTmBusinessUnitListData: TmpersonnelJobDTO[];
-    saveJobDataDisable: boolean;
-    jobRecordEdited: boolean;
-    workShifts: string[];
-    gridcanedit: boolean;
-    gridKey: TmpersonnelJobDTO;
-    selectedRelationKey: TmpersonnelJobDTO;
-    newRelation: boolean;
-    selectedDataIndex: number;
+    tmBusinessUnitService: TmBusinessUnitService,
+    tmBusinessUnitListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    tmBusinessUnitListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    tmBusinessUnitListGridListHelper: GridHelper,
+    tmBusinessUnitListGridConfig: TipGridConfig<TmpersonnelJobDTO>,
+    tmBusinessUnitListData: TmpersonnelJobDTO[],
+    originalTmBusinessUnitListData: TmpersonnelJobDTO[],
+    saveJobDataDisable: boolean,
+    jobRecordEdited: boolean,
+    workShifts: string[],
+    gridcanedit: boolean,
+    gridKey: TmpersonnelJobDTO,
+    selectedRelationKey: TmpersonnelJobDTO,
+    newRelation: boolean,
+    selectedDataIndex: number,
     fromModule: string;
     
     constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmBusinessUnitService: TmBusinessUnitService, tipSharedService: TipSharedService) {
@@ -399,7 +399,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
         if (this.jobRecordEdited) {
             let dataGrid = this.dataGrid.getGridInstance();
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
-                let jobList = [];
+                let jobList = [],
                 jobList.push(keyData);
                 let params: TmPersonnelJobListDTO = {
                     "tmpersonnelJobDTO": jobList,
@@ -408,7 +408,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                     "pisn":              this.domain.currentSelectedRecord.pisn
                 };
                 let repeatCount = 0;
-                for (let i = 0; i < this.tmBusinessUnitListData.length; i++) {
+                for (let i = 0, i < this.tmBusinessUnitListData.length; i++) {
                     if (this.tmBusinessUnitListData[i].jobCode == keyData.jobCode) {
                         repeatCount++;
                     }

@@ -31,19 +31,19 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
   })
 export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqTypeListService: ApqTypeListService;
-    apqTypeService: ApqTypeService;
-    apqTypeListGridContainer: string;
-    apqTypeListGenericName: string;
-    apqTypeGridData: any[];
-    apqTypeGridDataSource: TipGridDataSource<any>;
-    domain: ApqTypeDomain;
-    apqTypeListCurrentGridConfig: TipGridConfig<any>;
-    apqTypeGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    vari: any[];
-    userData: any;
+    apqTypeListService: ApqTypeListService,
+    apqTypeService: ApqTypeService,
+    apqTypeListGridContainer: string,
+    apqTypeListGenericName: string,
+    apqTypeGridData: any[],
+    apqTypeGridDataSource: TipGridDataSource<any>,
+    domain: ApqTypeDomain,
+    apqTypeListCurrentGridConfig: TipGridConfig<any>,
+    apqTypeGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    vari: any[],
+    userData: any,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

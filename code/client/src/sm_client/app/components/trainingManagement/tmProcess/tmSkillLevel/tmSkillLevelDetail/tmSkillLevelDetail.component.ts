@@ -32,13 +32,13 @@ import { NavigationService } from '../../../../../services/navigation.service';
     ],    
 })
 export class TmSkillLevelDetail extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmSkillLevelDetailService: TmSkillLevelDetailService;
-    angularDataService: AngularDataService;
-    domain: TmSkillLevelDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    commentAttachmentSetting: TipAttachmentSettings;
+    tmSkillLevelDetailService: TmSkillLevelDetailService,
+    angularDataService: AngularDataService,
+    domain: TmSkillLevelDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    commentAttachmentSetting: TipAttachmentSettings,
     commentsText: string;
     dateModified?: string;
     @ViewChild('skillLevelCommentsTextContainer') commentTextComponent: DxHtmlEditorComponent;
@@ -122,7 +122,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
                     };
                     if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                         this.tmSkillLevelService.getMemo( memoRequestDto ).subscribe( data => {
-                                let response: MemoResponseDTO = data;
+                                let response: MemoResponseDTO = data,
                                 this.commentsText = response.memoHtml;
                             } );
                     } else {

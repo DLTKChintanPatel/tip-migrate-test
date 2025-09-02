@@ -43,17 +43,17 @@ import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/commo
 })
 
 export class GtMasterCalibrationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    goingToStateWithoutSaving: string;
-    criticalView: TipQaUiElement[] = [];
-    calibrateCateogory: TipQaDropDownSelectOptions[] = this.getCalibrateCateogoryObjectArray();
-    passFailList: TipQaDropDownSelectOptions[] = this.getPassFailListObjectArray();
-    freqTypeList: TipQaDropDownSelectOptions[]  = this.getFreqTypeListObjectArray();
-    siteCodeList: TipQaDropDownSelectOptions[] = [];
-    tabViewOnly: boolean;
-    sortableOptionsGTDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    receiving: boolean;
-    isStatusViewOnly: boolean;
+    goingToStateWithoutSaving: string,
+    criticalView: TipQaUiElement[] = [],
+    calibrateCateogory: TipQaDropDownSelectOptions[] = this.getCalibrateCateogoryObjectArray(),
+    passFailList: TipQaDropDownSelectOptions[] = this.getPassFailListObjectArray(),
+    freqTypeList: TipQaDropDownSelectOptions[]  = this.getFreqTypeListObjectArray(),
+    siteCodeList: TipQaDropDownSelectOptions[] = [],
+    tabViewOnly: boolean,
+    sortableOptionsGTDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    receiving: boolean,
+    isStatusViewOnly: boolean,
     dataLoading: any;
     
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
@@ -501,7 +501,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.GTDrawerView.length; i++) {
+            for (let i = 0, i < this.GTDrawerView.length; i++) {
                 let hiddenElement = this.GTDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -1086,7 +1086,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             "supplier":     this.domain.gtMaster.vnumber
         };
         return firstValueFrom(this.gtMasterCalibrationService.getSupplierName(params)).then(data => {
-            this.domain.gtMaster.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+            this.domain.gtMaster.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
             if (this.domain.gtMaster.siteCodeList && this.domain.gtMaster.siteCode && this.domain.gtMaster.siteCodeList.indexOf(this.domain.gtMaster.siteCode) < 0) {
                 this.domain.gtMaster.siteCode = "";
             }

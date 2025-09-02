@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class TmRoomSetupFormView extends BaseComponentController implements OnInit, OnDestroy {
-    tmRoomSetupFormViewService: TmRoomSetupFormViewService;
-    angularDataService: AngularDataService;
-    domain: TmRoomSetupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newTmRoomSetupRecord: any;
-    record: any;
-    vari: any[];
+    tmRoomSetupFormViewService: TmRoomSetupFormViewService,
+    angularDataService: AngularDataService,
+    domain: TmRoomSetupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newTmRoomSetupRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

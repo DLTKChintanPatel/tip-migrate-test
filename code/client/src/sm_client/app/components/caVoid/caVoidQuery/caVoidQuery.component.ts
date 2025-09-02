@@ -43,11 +43,11 @@ import { CommonModule } from '@angular/common';
     
   })
 export class CaVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
-    caVoidQueryService: CaVoidQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CaVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    caVoidQueryService: CaVoidQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CaVoidDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

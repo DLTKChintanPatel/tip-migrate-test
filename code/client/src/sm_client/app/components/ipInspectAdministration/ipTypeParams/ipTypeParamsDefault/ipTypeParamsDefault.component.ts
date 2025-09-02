@@ -19,7 +19,7 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
     ],    
   })
 export class IpTypeParamsDefault extends IpTypeParamsCommonController implements OnInit, OnDestroy {
-    domain: IpTypeParamsDomain;
+    domain: IpTypeParamsDomain,
     defaultInspTypeArray: BasicDropdownElement[];
 
     constructor(ipTypeParamsDefaultService: IpTypeParamsDefaultService, ipTypeParamsDomain: IpTypeParamsDomain, 

@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiMaintainLocByInspectionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    riMaintainLocByInspectionListService: RiMaintainLocByInspectionListService;
-    domain: RiMaintainLocByInspectionDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    riMaintainLocByInspectionListService: RiMaintainLocByInspectionListService,
+    domain: RiMaintainLocByInspectionDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<RiMaintainLocByInspDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

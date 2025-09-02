@@ -27,15 +27,15 @@ import { DxChartModule } from 'devextreme-angular/ui/chart';
 
 export class LoggedInUsersChartComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy {
 
-    loggedInUsersChartService: LoggedInUsersChartService;
-    domain: LoggedInUsersDomain;
-    vari: any[];
-    gridChoice: String;
-    userData: any;
-    radioItems:string[];
-    chartSeries: any[];
+    loggedInUsersChartService: LoggedInUsersChartService,
+    domain: LoggedInUsersDomain,
+    vari: any[],
+    gridChoice: String,
+    userData: any,
+    radioItems:string[],
+    chartSeries: any[],
     loginHistData: Map<String, LoggedInUserHistObjDTO[]>;
-    workflowChoice: String;
+    workflowChoice: String,
     workflowRadioItems: BasicDropdownElement[];
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ActionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    actionListService: ActionListService;
-    domain: ActionDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    actionListService: ActionListService,
+    domain: ActionDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GActionCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

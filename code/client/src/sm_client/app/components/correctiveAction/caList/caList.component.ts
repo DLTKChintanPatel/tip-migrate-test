@@ -57,32 +57,32 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     // Angular 20 Route Parameter Input Binding - automatically injected from route
     @Input() status?: string;
     
-    passedQuery: any;
-    caListGridContainer: string;
-    caListConfigGenericName: string;
-    firstLoad: boolean;
-    caListGridData: CAListResultDTO[];
-    mapSource: DataSource;
-    filter: any;
-    sortOptions: any;
-    autoload: boolean;
+    passedQuery: any,
+    caListGridContainer: string,
+    caListConfigGenericName: string,
+    firstLoad: boolean,
+    caListGridData: CAListResultDTO[],
+    mapSource: DataSource,
+    filter: any,
+    sortOptions: any,
+    autoload: boolean,
     addCol: { showLine?: any };
-    queryArg: any;
-    caListGridConfig: TipGridConfig<CAListResultDTO>;
-    caListGridHelper: GridHelper;
-    lastRowCLickedId: number;
+    queryArg: any,
+    caListGridConfig: TipGridConfig<CAListResultDTO>,
+    caListGridHelper: GridHelper,
+    lastRowCLickedId: number,
     clickTimer: any;
     @ViewChild(GridComponent) caListGrid: GridComponent;
-    internalUser: boolean;
+    internalUser: boolean,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    loadPivotGrid: boolean;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    caRowData: any;
-    caPwadmin: CaPwadmin;
+    loadPivotGrid: boolean,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
+    caRowData: any,
+    caPwadmin: CaPwadmin,
     paramsForRecLock: MassRecordLockRequestDTO;
 
     massReassCommForNcCa = new LazyLoadedChildHelper<MassReassCommForNcCaComponent>();
@@ -577,15 +577,15 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         var columnCount = datagrid.columnCount();
         var dateFields = [];
 
-        for (var i = 0; i < columnCount; i++) {
+        for (var i = 0, i < columnCount; i++) {
             var column = datagrid.columnOption(i);
             if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
                 dateFields.push(column['dataField']);
             }
         }
 
-        for (var j = 0; j < this.caListGridData.length; j++) {
-            for (var k = 0; k < dateFields.length; k++) {
+        for (var j = 0, j < this.caListGridData.length; j++) {
+            for (var k = 0, k < dateFields.length; k++) {
                 if (this.caListGridData[j][dateFields[k]]) {
                     this.caListGridData[j][dateFields[k]] = new Date(this.caListGridData[j][dateFields[k]]);
                 }
@@ -608,7 +608,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                     "operationType": "LOCK"
                 };
                 let recListForLockingRecord = [];
-                for (let i = 0; i < selectRows.length; i++) {
+                for (let i = 0, i < selectRows.length; i++) {
                     let rec = {
                         "caNumber": selectRows[i].canumber,
                         "casn": selectRows[i].casn,

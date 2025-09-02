@@ -31,15 +31,15 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmailIntegrationCommonController
  implements OnInit, OnDestroy {
 
-    recordEdited: boolean;
-    TEmailOptions: TEmailOptions;
-    queryData: AgentInfoDTO;
-    agentInfoListEmail: AgentInfoDTO;
-    OriginalTEmailOptions: TEmailOptions;
-    agentServerList: string[];
-    adminLoginId: string;
-    agentServer: string;
-    screenIsViewOnly: boolean;
+    recordEdited: boolean,
+    TEmailOptions: TEmailOptions,
+    queryData: AgentInfoDTO,
+    agentInfoListEmail: AgentInfoDTO,
+    OriginalTEmailOptions: TEmailOptions,
+    agentServerList: string[],
+    adminLoginId: string,
+    agentServer: string,
+    screenIsViewOnly: boolean,
     enableEmailAgent: boolean;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -148,7 +148,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             "interfaceType": "CRONS"
         };
         this.emailIntegrationSmtpConfigurationService.getAgentDetail(params).subscribe(data => {
-            let p = 1;
+            let p = 1,
             if (data.agentInfoList && data.agentInfoList.length > 0) {
                 this.agentInfoListEmail = lodash.cloneDeep(data.agentInfoList[0]);
                 this.userData = lodash.cloneDeep(data.agentInfoList[0]);

@@ -18,17 +18,17 @@ export type PartCriticalityCodeDomainEventType =
 })
 
 export class PartCriticalityCodeDomain extends EventQueueService<PartCriticalityCodeDomainEventType, any> implements DomainInterface {
-    recordEdited: boolean;
-    newRecord: boolean;
-    currentSelectedRecord: GPartCriticality;
-    originalGridData: (GPartCriticality)[];
-    originalGridDataResults: (GPartCriticality)[];
-    isScreenReadOnly: boolean;
+    recordEdited: boolean,
+    newRecord: boolean,
+    currentSelectedRecord: GPartCriticality,
+    originalGridData: (GPartCriticality)[],
+    originalGridDataResults: (GPartCriticality)[],
+    isScreenReadOnly: boolean,
     query: {active: boolean, usingChildren: boolean, partCriticalityCode: string, partCriticalityDesc: string };
-    currentRecordIndex: number;
-    businessUnit: string;
-    mapSource: DataSource;
-    dataGrid: GridComponent;
+    currentRecordIndex: number,
+    businessUnit: string,
+    mapSource: DataSource,
+    dataGrid: GridComponent,
     partCriticalityGridState: any;
     constructor () {
         super();

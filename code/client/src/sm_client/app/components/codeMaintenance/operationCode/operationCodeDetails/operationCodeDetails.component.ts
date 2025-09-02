@@ -54,57 +54,57 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         TipOperationUpdateFormComponent
     ],  })
 export class OperationCodeDetailsComponent extends OperationCodeCommonController implements OnInit, OnDestroy{
-    operationCodeDetailsService: OperationCodeDetailsService;
-    domain: OperationCodeDomain;
-    operationCodeAuditTrailListGridContainer: string;
-    operationCodeAuditTrailListGenericName: string;
-    operationCodeAuditTrailListGridData: any[];
-    routeCodeOrOpenWOUpdated: boolean;
-    findFormLoaded: any;
-    qyeryButton: boolean;
+    operationCodeDetailsService: OperationCodeDetailsService,
+    domain: OperationCodeDomain,
+    operationCodeAuditTrailListGridContainer: string,
+    operationCodeAuditTrailListGenericName: string,
+    operationCodeAuditTrailListGridData: any[],
+    routeCodeOrOpenWOUpdated: boolean,
+    findFormLoaded: any,
+    qyeryButton: boolean,
     toolNumberBtnDisable: { add: boolean; delete: boolean; save: boolean; cancel: boolean; };
-    searchOnAssetType: string;
-    customEditField: any;
-    requiredToolsEdit: boolean;
-    requiredToolsList: OpCritRequiredTools[];
-    requiredToolsGridContainer: string;
-    requiredToolsGenericName: string;
-    requiredToolsGridConfig: TipGridConfig<any>;
-    angularDataService: AngularDataService;
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
-    isDataModified: boolean;
+    searchOnAssetType: string,
+    customEditField: any,
+    requiredToolsEdit: boolean,
+    requiredToolsList: OpCritRequiredTools[],
+    requiredToolsGridContainer: string,
+    requiredToolsGenericName: string,
+    requiredToolsGridConfig: TipGridConfig<any>,
+    angularDataService: AngularDataService,
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain,
+    isDataModified: boolean,
     operationMethodList: { I: any; S: any; };
     reqSfeWitnessList: {id: string, name: string}[];
-    clonedRequiredToolList: OpCritRequiredTools[];
-    operationRecord: GOperation;
-    dateModified: any;
-    originalOperationRecord: GOperation;
-    screenIsViewOnly: boolean;
-    viewOnlyBasedOnBuOnly: boolean;
+    clonedRequiredToolList: OpCritRequiredTools[],
+    operationRecord: GOperation,
+    dateModified: any,
+    originalOperationRecord: GOperation,
+    screenIsViewOnly: boolean,
+    viewOnlyBasedOnBuOnly: boolean,
     dmTemplateAttachmentSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; useDmTemplate: boolean; excludeDocRev: boolean; };
-    isNew: boolean;
-    customDataCapture: CustomElementDTO[];
-    messageDialogBoxService : MessageDialogBoxService;
-    reToolsEditRowIndex: number;
-    assetRecordType: string;
-    isToolNumberDisable: boolean;
-    searchOnAssetNumber: boolean;
-    searchOnAssetFamily: boolean;
-    focusKey: string;
-    isPlanApproved: number | boolean | undefined;
-    approvalGrpField: any;
-    templateField: any;
+    isNew: boolean,
+    customDataCapture: CustomElementDTO[],
+    messageDialogBoxService : MessageDialogBoxService,
+    reToolsEditRowIndex: number,
+    assetRecordType: string,
+    isToolNumberDisable: boolean,
+    searchOnAssetNumber: boolean,
+    searchOnAssetFamily: boolean,
+    focusKey: string,
+    isPlanApproved: number | boolean | undefined,
+    approvalGrpField: any,
+    templateField: any,
     shouldIncludeActionItem: boolean;
    
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     gridKey: {assetName: any, assetRecordType: any, saveItem : true};
-    approvalOnly: boolean;
-    gridDataCopyBeforeInserting: any;
-    oldRecord: any;
-    selectedRelationKey: any;
+    approvalOnly: boolean,
+    gridDataCopyBeforeInserting: any,
+    oldRecord: any,
+    selectedRelationKey: any,
     requiredToolSelectedRecord: { assetName: any; assetType: any; };
-    requiredToolselectedIndex: number;
-    isCreatingNewRelation: boolean;
+    requiredToolselectedIndex: number,
+    isCreatingNewRelation: boolean,
     requiredToolselectedOriginalData: any;
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent)
     {
@@ -130,10 +130,10 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     @ViewChild("dmTemplateAttachments") dmTemplateAttachments: TipAttachmentBarComponent;
     @ViewChild('operationCodeAuditTrailListGrid') operationCodeAuditTrailListGrid: GridComponent;
     @ViewChild('operationCodeRequiredToolsGrid') operationCodeRequiredToolsGrid: GridComponent;
-    gridHelperAuditTrail: GridHelper;
-    gridHelperRequiredTools: GridHelper;
-    fromModule: string;
-    parentScope: OperationCodeDetailsComponent;
+    gridHelperAuditTrail: GridHelper,
+    gridHelperRequiredTools: GridHelper,
+    fromModule: string,
+    parentScope: OperationCodeDetailsComponent,
     moduleType: string;
 
     constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, 
@@ -352,7 +352,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 "moduleName": "SN",
             };
             this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body)).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.elements && data.elements.length > 0) {

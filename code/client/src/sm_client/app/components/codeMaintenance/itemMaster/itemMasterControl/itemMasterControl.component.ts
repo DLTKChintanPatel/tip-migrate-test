@@ -44,39 +44,39 @@ import {isNullOrEmpty, isObjectNullOrEmpty} from "src/sm_client/app/utils/object
     ]
 })
 export class ItemMasterControl extends ItemMasterCommonController implements OnInit, OnDestroy {
-    domain: ItemMasterDomain;
+    domain: ItemMasterDomain,
     itemMasterControlService: ItemMasterControlService
 
-    itemMasterControlListGridContainer: string;
-    itemMasterControlListGenericName: string;
-    itemMasterControlAuditListGridContainer: string;
-    itemMasterControlAuditListGenericName: string;
-    gridHelper: GridHelper;
-    auditTrailGridHelper: GridHelper;
-    itemMasterControlListGridConfig: TipGridConfig<GItemMasterHold>;
+    itemMasterControlListGridContainer: string,
+    itemMasterControlListGenericName: string,
+    itemMasterControlAuditListGridContainer: string,
+    itemMasterControlAuditListGenericName: string,
+    gridHelper: GridHelper,
+    auditTrailGridHelper: GridHelper,
+    itemMasterControlListGridConfig: TipGridConfig<GItemMasterHold>,
     itemMasterControlAuditListGridConfig: TipGridConfig<GItemMasterHoldAudit>;
 
-    currentRecord: GItemMasterHold;
-    isDataModified: boolean;
-    dataLoading: boolean;
-    isScreenReadOnly: boolean;
+    currentRecord: GItemMasterHold,
+    isDataModified: boolean,
+    dataLoading: boolean,
+    isScreenReadOnly: boolean,
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
-    itemHoldAuditAttachSettings: TipAttachmentSettings;
+    itemHoldAuditAttachSettings: TipAttachmentSettings,
     itemHoldAttachSettings: TipAttachmentSettings;
 
-    currentAuditRecord: GItemMasterHoldAudit;
+    currentAuditRecord: GItemMasterHoldAudit,
     reasonForHoldAudit: string;
 
-    dateReleased: string;
-    dateHeld: string;
-    dateModified: string;
+    dateReleased: string,
+    dateHeld: string,
+    dateModified: string,
     reasonForHold: string;
 
-    itemMasterControlList: GItemMasterHold[];
+    itemMasterControlList: GItemMasterHold[],
     itemMasterControlAuditList: GItemMasterHoldAudit[];
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    auditTrailGridSetting: any;
+    auditTrailGridSetting: any,
     itemMasterControlGridSetting: any;
 
     @ViewChild('itemMasterControlAuditModal', {static: false}) itemMasterControlAuditModal: ElementRef;
@@ -294,7 +294,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                 this.itemMasterControlService.getMemoText(memoRequestDto).subscribe(data => {
-                        this.reasonForHold = data.memoHtml;
+                        this.reasonForHold = data.memoHtml,
                     });
             } else {
                 this.reasonForHold = "";
@@ -358,7 +358,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                 this.itemMasterControlService.getMemoText(memoRequestDto).subscribe(data => {
-                        this.reasonForHoldAudit = data.memoHtml;
+                        this.reasonForHoldAudit = data.memoHtml,
                     });
             } else {
                 this.reasonForHoldAudit = "";

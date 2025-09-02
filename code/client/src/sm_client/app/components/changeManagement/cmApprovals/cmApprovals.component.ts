@@ -51,26 +51,26 @@ interface CmApprovalsData extends CmData {
     ],    
 })
 export class CmApprovalsComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmData: CmApprovalsData;
-    cmRecord: ExtendedCmRecord;
-    cmPwadmin: CmPwadmin;
-    currentRevision: string;
-    cmType: CmTypeHist;
-    isStatusViewOnly: boolean;
-    cmApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    cmApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    cmApprovalsGridHelper: GridHelper;
-    cmApprovalsGridConfig: TipGridConfig<CmAppr>;
-    cmApprovalsGridData: CmAppr[];
-    selectedRowData: CmAppr;
-    approvalGridFirstLoad: boolean;
-    commentsAttachSettings: TipAttachmentSettings;
-    updateCommentsAttachSettings: TipAttachmentSettings;
-    previousDescriptionText: string;
-    previousAttachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent;
-    ApprUserName: string;
-    ApprPassword: string;
-    addApprovalGrp: boolean;
+    cmData: CmApprovalsData,
+    cmRecord: ExtendedCmRecord,
+    cmPwadmin: CmPwadmin,
+    currentRevision: string,
+    cmType: CmTypeHist,
+    isStatusViewOnly: boolean,
+    cmApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    cmApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    cmApprovalsGridHelper: GridHelper,
+    cmApprovalsGridConfig: TipGridConfig<CmAppr>,
+    cmApprovalsGridData: CmAppr[],
+    selectedRowData: CmAppr,
+    approvalGridFirstLoad: boolean,
+    commentsAttachSettings: TipAttachmentSettings,
+    updateCommentsAttachSettings: TipAttachmentSettings,
+    previousDescriptionText: string,
+    previousAttachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent,
+    ApprUserName: string,
+    ApprPassword: string,
+    addApprovalGrp: boolean,
     thisContext: CmApprovalsComponent = this;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -231,7 +231,7 @@ export class CmApprovalsComponent extends ChangemanagementCommonController imple
     addRequirement(): void {
         this.lockCm(this.cmRecord.cmsn);
         this.reassignFindForm.loadComponent().then(element => {
-            this.addApprovalGrp = true;
+            this.addApprovalGrp = true,
             element.showPersonApprovalFindForm(false, null, true);
         });
     }

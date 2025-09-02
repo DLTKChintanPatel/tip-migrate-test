@@ -62,7 +62,7 @@ export class NcTaskPlanTemplateFormViewService {
         );
     }
 
-    getListGridColumns(lang: Map<string, string>, taskPlanTypeList: { id: string; name: any; }[]) {
+    getListGridColumns(lang: Map<string, string>, taskPlanTypeList: { id: string, name: any; }[]) {
         let columns : Array<TipGridColumn> = [
             {
 				"id":	'ncTaskPlanTemplateFormViewGrid1',

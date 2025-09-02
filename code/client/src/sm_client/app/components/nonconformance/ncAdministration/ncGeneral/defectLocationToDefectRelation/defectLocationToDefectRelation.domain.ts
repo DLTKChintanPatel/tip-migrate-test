@@ -16,21 +16,21 @@ export type DefectLocationToDefectRelationDomainEventTypes = DomainEventTypes | 
   providedIn: 'root',
 })
 export class DefectLocationToDefectRelationDomain extends EventQueueService<DefectLocationToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralDefectLocationDataDTO, DefectLocationToDefectRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (NcGeneralDefectLocationDataDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: NcGeneralDefectLocationDataDTO;
-    originalGridData: (NcGeneralDefectLocationDataDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (NcGeneralDefectLocationDataDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: NcGeneralDefectLocationDataDTO,
+    originalGridData: (NcGeneralDefectLocationDataDTO) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;}; //Add properties, or create a separate type for queryData
     userData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     defectLocationDefectData: DefectLocationDefectRelDTO[]
 
     constructor () {

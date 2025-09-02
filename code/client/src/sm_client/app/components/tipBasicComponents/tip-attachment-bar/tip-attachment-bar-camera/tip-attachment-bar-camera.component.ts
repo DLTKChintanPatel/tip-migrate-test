@@ -16,9 +16,9 @@ export type TipCameraAttachmentRef = {
 
 type TipCameraBarState = {
   useFallback: boolean
-  showVideo: boolean;
-  showImage: boolean;
-  recording: boolean;
+  showVideo: boolean,
+  showImage: boolean,
+  recording: boolean,
   captured: boolean;
 }
 
@@ -43,19 +43,19 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
 
   @ViewChild('cameraModal') cameraModal: TemplateRef<any>;
 
-  recordVideo: any;
-  previewVideo: any;
-  imageCanvas: any;
-  isCameraAvailable: boolean;
-  state: TipCameraBarState;
-  recordedUrl: string;
-  modalInput: string;
-  selectedDevice: any;
-  devices: any[];
-  recorder: any;
-  currentStream: any;
-  fileData: any;
-  restoreTabIndex: Function;
+  recordVideo: any,
+  previewVideo: any,
+  imageCanvas: any,
+  isCameraAvailable: boolean,
+  state: TipCameraBarState,
+  recordedUrl: string,
+  modalInput: string,
+  selectedDevice: any,
+  devices: any[],
+  recorder: any,
+  currentStream: any,
+  fileData: any,
+  restoreTabIndex: Function,
   modalRef: BsModalRef;
 
   constructor(private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
@@ -100,7 +100,7 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
   startRecordForFallback() {
     let fileElem = document.createElement("INPUT");
     fileElem.setAttribute('type', 'file');
-    fileElem.setAttribute('accept', 'video/*;capture=camcorder');
+    fileElem.setAttribute('accept', 'video/*,capture=camcorder');
     fileElem.addEventListener('change', (evt: any) => {
       fileElem.remove();
       const fileData = evt.target.files[0];

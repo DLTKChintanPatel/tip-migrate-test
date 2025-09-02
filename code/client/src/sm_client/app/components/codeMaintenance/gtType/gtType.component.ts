@@ -30,8 +30,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         TipAttachmentBarComponent
     ],  })
 export class GtType extends GtTypeCommonController implements OnInit, OnDestroy {
-    gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     useHistory: boolean;
 
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService, private router: Router) {
@@ -336,7 +336,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponent.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.gtType.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.gtType.gtype, null,
                 null, "Type Comments", null);

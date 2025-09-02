@@ -36,21 +36,21 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     ],    
   })
 export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService;
-    ncTypeSetupService: NcTypeSetupService;
-    ncTypeListGridContainer: string;
-    ncTypeListGenericName: string;
-    ncTypeSetupGridData: any[];
-    ncTypeGridDataSource: TipGridDataSource<any>;
-    domain: NcTypeSetupDomain;
-    ncTypeSetupListCurrentGridConfig: TipGridConfig<any>;
-    ncTypeGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService,
+    ncTypeSetupService: NcTypeSetupService,
+    ncTypeListGridContainer: string,
+    ncTypeListGenericName: string,
+    ncTypeSetupGridData: any[],
+    ncTypeGridDataSource: TipGridDataSource<any>,
+    domain: NcTypeSetupDomain,
+    ncTypeSetupListCurrentGridConfig: TipGridConfig<any>,
+    ncTypeGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    ncTypeListGridData: NcTypeListResponseDTO[];
+    ncTypeListGridData: NcTypeListResponseDTO[],
     ncTypeListGridConfig: TipGridConfig<any>;
 
     constructor(ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService, ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, private router: Router) {

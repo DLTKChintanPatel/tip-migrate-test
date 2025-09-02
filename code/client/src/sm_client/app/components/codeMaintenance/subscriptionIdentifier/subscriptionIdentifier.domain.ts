@@ -14,19 +14,19 @@ const AP = new WeakMap();
     providedIn: 'root',
 })
 export class SubscriptionIdentifierDomain extends EventQueueService<SubscriptionIdentifierDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    active: boolean;
+    businessUnit: string,
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    active: boolean,
     queryData: {includeChild: boolean, subscriptionIdent: string, subscriptionDesc: string};
     userData: {includeChild: boolean, subscriptionIdent: string, subscriptionDesc: string};
-    viewOnly: boolean;
-    originalGridData: GSubscriptionIdent [];
+    viewOnly: boolean,
+    originalGridData: GSubscriptionIdent [],
     gridSettings: {};
-    currentSubscriptionIdentifierGridResults: GSubscriptionIdent [];
-    currentRecordIndex: number;
-    currentSelectedRecord: GSubscriptionIdent;
+    currentSubscriptionIdentifierGridResults: GSubscriptionIdent [],
+    currentRecordIndex: number,
+    currentSelectedRecord: GSubscriptionIdent,
     dataGrid: GridComponent;
     
     constructor () {

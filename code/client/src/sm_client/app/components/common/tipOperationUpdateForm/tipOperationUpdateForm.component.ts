@@ -29,29 +29,29 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
   @ViewChild('updateOperationCodeModal', { static: false }) updateOperationCodeModal: ElementRef;
   @ViewChild('operationCodeNoChangesWarningModal', { static: false }) operationCodeNoChangesWarningModal: ElementRef;
   
-  angularDataService: AngularDataService;
-  enums: Enums;
-  warningMessage : string;
-  tipOperationUpdateFormService: TipOperationUpdateFormService;
-  isFromMfgPlan: boolean;
-  operationCode: string;
-  businessUnit: string; 
-  operationRecord: GOperation;
+  angularDataService: AngularDataService,
+  enums: Enums,
+  warningMessage : string,
+  tipOperationUpdateFormService: TipOperationUpdateFormService,
+  isFromMfgPlan: boolean,
+  operationCode: string,
+  businessUnit: string,
+  operationRecord: GOperation,
   routeCodeOrOpenWOUpdated: boolean;
 
-  openWorkOrderListGridConfig: any;
-  openWorkOrderListGridContainer:string;
-  openWorkOrderListGenericName: string;
-  openWorkOrderListGridCanEdit : boolean;
-  openWorkOrderGridHelper: GridHelper;
+  openWorkOrderListGridConfig: any,
+  openWorkOrderListGridContainer:string,
+  openWorkOrderListGenericName: string,
+  openWorkOrderListGridCanEdit : boolean,
+  openWorkOrderGridHelper: GridHelper,
   openWorkOrderListGridData: OpenWOWaitingOperationRoutingRecordResponseDTO[];
   @ViewChild(GridComponent) openWorkOrderDataGrid: GridComponent;
   
-  routeCodeTemplateListGridConfig: any;
-  routeCodeTemplateListGridContainer: string;
-  routeCodeTemplateListGenericName: string;
-  routeCodeTemplateListGridCanEdit: boolean;
-  routeCodeTemplateGridHelper: GridHelper;
+  routeCodeTemplateListGridConfig: any,
+  routeCodeTemplateListGridContainer: string,
+  routeCodeTemplateListGenericName: string,
+  routeCodeTemplateListGridCanEdit: boolean,
+  routeCodeTemplateGridHelper: GridHelper,
   routeCodeTemplateListGridData: RouteCodeTemplateResponseDTO[];
   @ViewChild(GridComponent) routeCodeTemplateDataGrid: GridComponent;
 
@@ -456,7 +456,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
   routeCodeTemplateSelectAll () {
     this.routeCodeTemplateListGridData.forEach( obj => {
-        obj.selected = "T";
+        obj.selected = "T",
     });
   }
 
@@ -474,7 +474,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         "operationRecord":       this.operationRecord
     };
     let []OfSelectedRowIndexes = [];
-    for ( let i = 0; i < this.routeCodeTemplateListGridData.length;i++ ) {
+    for ( let i = 0, i < this.routeCodeTemplateListGridData.length;i++ ) {
         if ( this.routeCodeTemplateListGridData[i].selected == "T") {
             params.routeCodeTemplateList.push( this.routeCodeTemplateListGridData[i] );
             []OfSelectedRowIndexes.push( i );
@@ -491,7 +491,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
                 if ( data.routeCodeTemplateList ) {
                     this.routeCodeTemplateListGridData = data.routeCodeTemplateList;
                     this.routeCodeOrOpenWOUpdated = true;
-                    for ( let i = 0 ;i < []OfSelectedRowIndexes.length;i++ ) {
+                    for ( let i = 0 ,i < []OfSelectedRowIndexes.length;i++ ) {
                         this.routeCodeTemplateListGridData[[]OfSelectedRowIndexes[i]].selected = "T";
                         this.routeCodeTemplateListGridData[[]OfSelectedRowIndexes[i]].updated = "T";
                     }
@@ -509,7 +509,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
   openWOSelectAll () {
     this.openWorkOrderListGridData.forEach( obj => {
-        obj.selected = "T";
+        obj.selected = "T",
     } );
   }
 
@@ -527,7 +527,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
           "operationRecord":                   this.operationRecord
       };
       let []OfSelectedRowIndexes = [];
-      for ( let i = 0; i < this.openWorkOrderListGridData.length;i++ ) {
+      for ( let i = 0, i < this.openWorkOrderListGridData.length;i++ ) {
           if ( ( this.openWorkOrderListGridData[i].selected == "T") && ( this.openWorkOrderListGridData[i].updated == "F") ) {
               params.openWOWaitingOperationRoutingList.push( this.openWorkOrderListGridData[i] );
               []OfSelectedRowIndexes.push( i );
@@ -544,7 +544,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
                   if ( data.openWOWaitingOperationRoutingList ) {
                       this.openWorkOrderListGridData = data.openWOWaitingOperationRoutingList;
                       this.routeCodeOrOpenWOUpdated = true;
-                      for ( let i = 0 ;i < []OfSelectedRowIndexes.length;i++ ) {
+                      for ( let i = 0 ,i < []OfSelectedRowIndexes.length;i++ ) {
                           this.openWorkOrderListGridData[[]OfSelectedRowIndexes[i]].selected = "T";
                           this.openWorkOrderListGridData[[]OfSelectedRowIndexes[i]].updated = "T";
                       }

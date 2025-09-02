@@ -32,31 +32,31 @@ import { OptionsService } from "./options.service";
     ],})
 export class OptionsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
-    queryData: any;
-    interfaceAgentOptionsData: any;
-    outboundAgentOptionsData: any;
-    currentBuRecord: BusinessUnitDTOExt;
-    mutateCurrentBuRecord: BusinessUnitDTOExt;
-    inboundOptionsDataKey: string;
-    outboundOptionsDataKey: string;
-    gridAgentWipOperationContainer: string;
-    sapVendorGridContainer: string;
-    activeDirectoryAgentDBMappingGridGenName: string;
-    activeDirectoryAgentDBMappingGridContainer: string;
-    updateSendComplete: boolean;
-    gridAgentWipOperationConfig: TipGridConfig<any>;
-    sapVendorGridConfig: TipGridConfig<any>;
-    activeDirectoryAgentDBMappingGridConfig: TipGridConfig<ActiveDirectoryAndDatabaseFieldMap>;
-    isOra: boolean;
-    StartDateForOra:  Date;
-    isDeltek: boolean;
-    StartDateForDeltek: Date;
-    origReceverOutTransactionOption: any;
-    sapVendorOptionAdd: boolean;
-    interfaceServer: string[];
-    sapVendorOptionEdit: boolean;
-    sapVendorOptionEditIndex: number;
-    activeDirectoryAttributesList: string[];
+    queryData: any,
+    interfaceAgentOptionsData: any,
+    outboundAgentOptionsData: any,
+    currentBuRecord: BusinessUnitDTOExt,
+    mutateCurrentBuRecord: BusinessUnitDTOExt,
+    inboundOptionsDataKey: string,
+    outboundOptionsDataKey: string,
+    gridAgentWipOperationContainer: string,
+    sapVendorGridContainer: string,
+    activeDirectoryAgentDBMappingGridGenName: string,
+    activeDirectoryAgentDBMappingGridContainer: string,
+    updateSendComplete: boolean,
+    gridAgentWipOperationConfig: TipGridConfig<any>,
+    sapVendorGridConfig: TipGridConfig<any>,
+    activeDirectoryAgentDBMappingGridConfig: TipGridConfig<ActiveDirectoryAndDatabaseFieldMap>,
+    isOra: boolean,
+    StartDateForOra:  Date,
+    isDeltek: boolean,
+    StartDateForDeltek: Date,
+    origReceverOutTransactionOption: any,
+    sapVendorOptionAdd: boolean,
+    interfaceServer: string[],
+    sapVendorOptionEdit: boolean,
+    sapVendorOptionEditIndex: number,
+    activeDirectoryAttributesList: string[],
     radioItems: {id: string, text: string}[];
 
     @ViewChild(GridComponent) gridAgentWipOperation: GridComponent;
@@ -335,7 +335,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
 
     mapToAllowedColumns(list, allowedColumns) {
         list = list.map(row => {
-            let newObj = {};
+            let newObj = {},
             allowedColumns.forEach(col => {
                 newObj[col] = row[col];
             });

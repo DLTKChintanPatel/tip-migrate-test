@@ -56,52 +56,52 @@ type selectType = {
         TipAttachmentBarComponent
     ],})
 export class DefaultCalibrationDetail extends DefaultCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    defaultCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    gdtPrimaryList: string[];
-    qtyTypeList: string[];
-    isDataModified: boolean;
-    critRecord: GtCalCriteriaExtendedType;
-    isToolNumberDisable: boolean;
-    specMinDisable: boolean;
-    specMaxDisable: boolean;
-    bilateralToleranceDisable: boolean;
-    targetDisable: boolean;
-    negativeToleranceDisable: boolean;
-    positiveToleranceDisable: boolean;
-    dataLoading: boolean;
-    methodDesc: string;
-    classificationCodeDesc: string;
-    inspectionLevelDesc: string;
-    skillLevelDesc: string;
-    numberRowsPerPiece: boolean;
-    getValue: Function;
+    defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    defaultCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    gdtPrimaryList: string[],
+    qtyTypeList: string[],
+    isDataModified: boolean,
+    critRecord: GtCalCriteriaExtendedType,
+    isToolNumberDisable: boolean,
+    specMinDisable: boolean,
+    specMaxDisable: boolean,
+    bilateralToleranceDisable: boolean,
+    targetDisable: boolean,
+    negativeToleranceDisable: boolean,
+    positiveToleranceDisable: boolean,
+    dataLoading: boolean,
+    methodDesc: string,
+    classificationCodeDesc: string,
+    inspectionLevelDesc: string,
+    skillLevelDesc: string,
+    numberRowsPerPiece: boolean,
+    getValue: Function,
     dmTemplateAttachmentSettings: TipAttachmentSettings
-    visibleAttachmentSettings: TipAttachmentSettings;
-    EnableDataCapture: Function;
-    specificCalibrationQueryWarningMessage: string;
-    preloadQtyType: boolean;
-    toleranceControlDisable: boolean;
-    measurementReqDisable: boolean;
-    measurementShowDisable: boolean;
-    critDate: Date;
-    skillLevelElementArrayList: SelectionViewType[];
-    skillLevelList: GInspSkillLevel[];
-    classCodeElementArrayList: selectType[];
-    classCodeList: GClassCode[];
-    defectLocationList: GDefectLocation[];
-    defectLocationElementArrayList: selectType[];
-    methodList: GSamplePlans[];
-    methodElementArrayList: selectType[];
-    levelList: GSampleLevels[];
-    inspectionLevelList: GSampleLevels[];
-    okExecute: string;
-    isScreenReadOnly: boolean;
-    htmlEditor: dxHtmlEditor;
-    expanded: boolean;
-    drawRedBorder: boolean;
-    isRequired: boolean;
-    defaultCalibrationGridHelper: GridHelper;
+    visibleAttachmentSettings: TipAttachmentSettings,
+    EnableDataCapture: Function,
+    specificCalibrationQueryWarningMessage: string,
+    preloadQtyType: boolean,
+    toleranceControlDisable: boolean,
+    measurementReqDisable: boolean,
+    measurementShowDisable: boolean,
+    critDate: Date,
+    skillLevelElementArrayList: SelectionViewType[],
+    skillLevelList: GInspSkillLevel[],
+    classCodeElementArrayList: selectType[],
+    classCodeList: GClassCode[],
+    defectLocationList: GDefectLocation[],
+    defectLocationElementArrayList: selectType[],
+    methodList: GSamplePlans[],
+    methodElementArrayList: selectType[],
+    levelList: GSampleLevels[],
+    inspectionLevelList: GSampleLevels[],
+    okExecute: string,
+    isScreenReadOnly: boolean,
+    htmlEditor: dxHtmlEditor,
+    expanded: boolean,
+    drawRedBorder: boolean,
+    isRequired: boolean,
+    defaultCalibrationGridHelper: GridHelper,
     defaultCalibrationGridConfig: TipGridConfig<GtCalCriteria>; 
 
     @ViewChild(GridComponent) defaultCalibrationDetailDataGrid: GridComponent;
@@ -387,7 +387,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
             resultElementArrayList.push( "" );
-            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+            for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
             resultElementArrayList.sort();
@@ -542,7 +542,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         //* Number(null) = Number("") = 0
         //* Empty field should not be replaced with 0.
         const processedValues = {
-            target              : isNullOrEmptyString(this.critRecord.target) ? NaN : Number(this.critRecord.target);
+            target              : isNullOrEmptyString(this.critRecord.target) ? NaN : Number(this.critRecord.target),
             bilateralTolerance  : isNullOrEmptyString(this.critRecord.bilateralTolerance) ? NaN : Number(this.critRecord.bilateralTolerance),
             negativeTolerance   : isNullOrEmptyString(this.critRecord.negativeTolerance) ? NaN : Number(this.critRecord.negativeTolerance),
             positiveTolerance   : isNullOrEmptyString(this.critRecord.positiveTolerance) ? NaN : Number(this.critRecord.positiveTolerance)

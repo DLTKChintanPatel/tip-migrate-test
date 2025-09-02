@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class ContractToLocationRelation extends ContractToLocationRelationCommonController implements OnInit, OnDestroy{
-    contractToLocationRelationService: ContractToLocationRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ContractToLocationRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    contractToLocationRelationService: ContractToLocationRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ContractToLocationRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(contractToLocationRelationService: ContractToLocationRelationService, angularDataService: AngularDataService,

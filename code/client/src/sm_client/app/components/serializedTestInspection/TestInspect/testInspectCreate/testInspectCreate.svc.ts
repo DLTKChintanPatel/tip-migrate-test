@@ -100,7 +100,7 @@ export class TestInspectCreateService {
         return columns;
     }
 
-    getMultDefectColumns(lang: any, dataObject: { defectCodeList?: any; snSetup?: any; }): TipGridColumn[] {
+    getMultDefectColumns(lang: any, dataObject: { defectCodeList?: any, snSetup?: any; }): TipGridColumn[] {
         let data = dataObject.defectCodeList;
         return [
             {
@@ -218,7 +218,7 @@ export class TestInspectCreateService {
         ];
     }
 
-    getStandardRemarkMemo(qryParms: { standardTextMtsn: any; businessUnit: any; }) {
+    getStandardRemarkMemo(qryParms: { standardTextMtsn: any, businessUnit: any; }) {
         let parms: MemoRequestDTO = {
             "rStatus":      'A',
             "mtsn":         qryParms.standardTextMtsn,
@@ -247,7 +247,7 @@ export class TestInspectCreateService {
         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = resultAttachSettings.attachmentGrp;
 
         this.angularDataService.copyAttachments(copyAttachmentsDTO).subscribe(result => {
-                resultAttachSettings.attachmentGrp = result;
+                resultAttachSettings.attachmentGrp = result,
             });
     }
 

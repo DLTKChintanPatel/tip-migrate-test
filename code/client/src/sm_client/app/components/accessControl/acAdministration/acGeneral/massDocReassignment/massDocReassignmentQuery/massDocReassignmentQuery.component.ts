@@ -34,15 +34,15 @@ import { CommonModule } from '@angular/common';
     
   })
 export class MassDocReassignmentQuery extends BaseComponentController implements OnInit, OnDestroy {
-    massDocReassignmentQueryService: MassDocReassignmentQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: MassDocReassignmentDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    massDocReassignmentQueryService: MassDocReassignmentQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: MassDocReassignmentDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     
-    moduleListForAssignedTo: any;
-    moduleListForAuthor: any;
+    moduleListForAssignedTo: any,
+    moduleListForAuthor: any,
     moduleListForSupervisor: any;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

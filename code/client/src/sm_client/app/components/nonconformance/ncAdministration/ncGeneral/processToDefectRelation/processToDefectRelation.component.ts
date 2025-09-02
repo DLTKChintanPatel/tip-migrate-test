@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class ProcessToDefectRelation extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy{
-    processToDefectRelationService: ProcessToDefectRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ProcessToDefectRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    processToDefectRelationService: ProcessToDefectRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ProcessToDefectRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

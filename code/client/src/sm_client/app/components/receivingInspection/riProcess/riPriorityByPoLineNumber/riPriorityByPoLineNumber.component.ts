@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class RiPriorityByPoLineNumber extends BaseComponentController implements OnInit, OnDestroy{
-    riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiPriorityByPoLineNumberDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiPriorityByPoLineNumberDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

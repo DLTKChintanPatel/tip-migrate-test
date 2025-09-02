@@ -17,8 +17,8 @@ export interface FmeTypeExtendedType extends Omit<FmeType, modifiedType> {
 }
 
 export class FmeTypeCommonController extends BaseComponentController {
-    templateList: GNotificationTemplate[];
-    record: FmeTypeExtendedType;
+    templateList: GNotificationTemplate[],
+    record: FmeTypeExtendedType,
     hasSavedAttachmentBars: boolean;
 
     constructor(public name: string, public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, private router: Router) {

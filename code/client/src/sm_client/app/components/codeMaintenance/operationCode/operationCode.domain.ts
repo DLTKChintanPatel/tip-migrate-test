@@ -31,28 +31,28 @@ const OC = new WeakMap();
     providedIn: 'root',
 })
 export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEventTypes, any> implements DomainInterface, RecordLock{
-    operationCodeGridData : GOperation[];
-    currentSelectedOperationRecord: GOperation;
-    currentRecordIndex: number;
-    currentOperationCodeGridResults: GOperation[];
-    firstLoad: boolean;
-    deleteDisable: boolean;
-    saveDataDisable: boolean;
-    accessType: string;
-    isNewOperationCodeMode: boolean;
-    showCurrentOperationSelected: boolean;
-    alwEditRouteInspStepOnly: boolean;
-    allowedOperationMethods: string[];
-    sfeSetup: SfePwadmin;
-    commonOperationCheckbox : boolean;
-    createNewDisable: boolean;
-    gridSettings: any;
-    recordAssetGroupsGridData: any;
+    operationCodeGridData : GOperation[],
+    currentSelectedOperationRecord: GOperation,
+    currentRecordIndex: number,
+    currentOperationCodeGridResults: GOperation[],
+    firstLoad: boolean,
+    deleteDisable: boolean,
+    saveDataDisable: boolean,
+    accessType: string,
+    isNewOperationCodeMode: boolean,
+    showCurrentOperationSelected: boolean,
+    alwEditRouteInspStepOnly: boolean,
+    allowedOperationMethods: string[],
+    sfeSetup: SfePwadmin,
+    commonOperationCheckbox : boolean,
+    createNewDisable: boolean,
+    gridSettings: any,
+    recordAssetGroupsGridData: any,
     riskAssessmentLevelList: any
-    dmTemplateAttachmentBarComponent: TipAttachmentBarComponent;
-    lockedSn: number;
-    recordLockStatusMessage: string;
-    lockedByOther: boolean;
+    dmTemplateAttachmentBarComponent: TipAttachmentBarComponent,
+    lockedSn: number,
+    recordLockStatusMessage: string,
+    lockedByOther: boolean,
     topicSubscribers: any[] = [];
     readonly recordLockModuleCode: string = MODULE_NAME.OP;
     usingChildren: boolean;

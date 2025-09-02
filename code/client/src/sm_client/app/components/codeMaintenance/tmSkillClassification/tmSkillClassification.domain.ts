@@ -15,20 +15,20 @@ export type TmSkillClassificationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class TmSkillClassificationDomain extends EventQueueService<TmSkillClassificationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GInspSkillClass, TmSkillClassificationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GInspSkillClass) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GInspSkillClass;
-    originalGridData: (GInspSkillClass) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GInspSkillClass) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GInspSkillClass,
+    originalGridData: (GInspSkillClass) [],
+    newRecord: boolean,
     queryData: QueryType; //Add properties, or create a separate type for queryData
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     usingChildren : boolean;
 
     constructor () {

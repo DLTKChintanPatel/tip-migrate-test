@@ -71,53 +71,53 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ],    
 })
 export class MaterialAllocation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    upperGridContainer: string;
-    lowerGridContainer: string;
-    upperGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    lowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    duplicateInventoryForMatAllocGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    duplicateInventoryForMatAllocGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    allocationStatusList: TCMAllocationStatus[];
-    filteredAllocationStatusList: TCMAllocationStatus[];
-    currentTransactionType: string;
-    duplicateInventoryModalWarningMessage: string;
-    duplicateInventoryModalGridData: DuplicateInventoryForSingleUseItemNumberResultDTO[];
-    workOrderMRUValues: string[];
-    findFormQueryInventoryActiveStatus: string;
-    submitData: any;
-    workingQty: number;
-    pnList: string[];
-    expireWarining: string;
-    lowerGridDataByInvItemNumber: ExtdAddMaterialAllocationToGridResponseDTO;
-    overrideComments: string;
-    drawRedBorder: boolean;
-    errorMessageShow: boolean;
-    supervisorLoginId: string;
-    supervisorPassword: string;
-    supervisorAuthenticateSuccess: boolean;
-    authenticateWarningMessage: string;
-    assigned: any;
-    unassigned: any;
-    scrapped: any;
-    lowerItemMaster: ItemMasterDTO;
-    resultsAttachSettings: TipAttachmentSettings;
-    messageDialogBoxService: MessageDialogBoxService;
-    tcmSetup: ImSetup;
-    suppressHostDeAllocation: string;
-    reasonCodeList: TCMAllocationStatusReasonCode[];
-    selectedReasonCode: string;
+    upperGridContainer: string,
+    lowerGridContainer: string,
+    upperGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    lowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    duplicateInventoryForMatAllocGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    duplicateInventoryForMatAllocGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    allocationStatusList: TCMAllocationStatus[],
+    filteredAllocationStatusList: TCMAllocationStatus[],
+    currentTransactionType: string,
+    duplicateInventoryModalWarningMessage: string,
+    duplicateInventoryModalGridData: DuplicateInventoryForSingleUseItemNumberResultDTO[],
+    workOrderMRUValues: string[],
+    findFormQueryInventoryActiveStatus: string,
+    submitData: any,
+    workingQty: number,
+    pnList: string[],
+    expireWarining: string,
+    lowerGridDataByInvItemNumber: ExtdAddMaterialAllocationToGridResponseDTO,
+    overrideComments: string,
+    drawRedBorder: boolean,
+    errorMessageShow: boolean,
+    supervisorLoginId: string,
+    supervisorPassword: string,
+    supervisorAuthenticateSuccess: boolean,
+    authenticateWarningMessage: string,
+    assigned: any,
+    unassigned: any,
+    scrapped: any,
+    lowerItemMaster: ItemMasterDTO,
+    resultsAttachSettings: TipAttachmentSettings,
+    messageDialogBoxService: MessageDialogBoxService,
+    tcmSetup: ImSetup,
+    suppressHostDeAllocation: string,
+    reasonCodeList: TCMAllocationStatusReasonCode[],
+    selectedReasonCode: string,
     hasNonOutMaterial: boolean;
 
-    dupliInvMatGridHelper: GridHelper;
-    upperGridHelper: GridHelper;
+    dupliInvMatGridHelper: GridHelper,
+    upperGridHelper: GridHelper,
     lowerGridHelper: GridHelper;
     @ViewChild('dupliInvForMatAllocGrid') dupliInvForMatAllocdataGrid: GridComponent;
     @ViewChild('upperListGrid') upperListdataGrid: GridComponent;
     @ViewChild('lowerListGrid') lowerListdataGrid: GridComponent;
     @ViewChild("resultsAttachments") resultsAttachments: TipAttachmentBarComponent;
     @ViewChild("overrideCommentsContainer") overrideCommentsContainer: DxHtmlEditorComponent;
-    duplicateInventoryModalGridConfig: TipGridConfig<DuplicateInventoryForSingleUseItemNumberResultDTO>;
-    upperGridConfig: TipGridConfig<ExtdMaterialAllocationWorkOrderDTO>;
+    duplicateInventoryModalGridConfig: TipGridConfig<DuplicateInventoryForSingleUseItemNumberResultDTO>,
+    upperGridConfig: TipGridConfig<ExtdMaterialAllocationWorkOrderDTO>,
     lowerGridConfig: TipGridConfig<ExtdMaterialAllocationDTO>;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -191,7 +191,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
             "businessUnit": this.userData.businessUnit
         };
         this.materialAllocationService.getTcmImSetup(params).subscribe(data => {
-            this.tcmSetup = data.imSetup || {};
+            this.tcmSetup = data.imSetup || {},
         });
     }
 
@@ -928,10 +928,10 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     readFromBarcode(barCodeString) {
         let inventoryItemNumberInput = document.getElementById('invItemNumberMaterialAllocation');
         if (inventoryItemNumberInput === document.activeElement && barCodeString.startsWith("PN:")) {
-            let codeEntries = barCodeString.split(';');
+            let codeEntries = barCodeString.split(',');
             (inventoryItemNumberInput as HTMLInputElement).value = null;
             let isCarriageReturn = barCodeString.slice(-1) === '\n';
-            for (let i = 0; i < codeEntries.length; i++) {
+            for (let i = 0, i < codeEntries.length; i++) {
                 if (codeEntries[i].startsWith('INV:') || codeEntries[i].startsWith(' INV:')) {
                     codeEntries[i] = codeEntries[i].trim();
                     (inventoryItemNumberInput as HTMLInputElement).value = codeEntries[i].substring(4);
@@ -1149,7 +1149,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 "partNumber":   partNumber
             };
             this.materialAllocationService.getItemMaster( params ).subscribe( result => {
-                    this.lowerItemMaster = result.itemMaster;
+                    this.lowerItemMaster = result.itemMaster,
                 });
         }
     }

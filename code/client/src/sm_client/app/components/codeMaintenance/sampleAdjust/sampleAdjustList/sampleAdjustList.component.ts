@@ -23,10 +23,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class SampleAdjustList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    sampleAdjustListService: SampleAdjustListService;
-    domain: SampleAdjustDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    sampleAdjustListService: SampleAdjustListService,
+    domain: SampleAdjustDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

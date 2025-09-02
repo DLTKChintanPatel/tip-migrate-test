@@ -15,20 +15,20 @@ export type AssetLimitationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class AssetLimitationDomain extends EventQueueService<AssetLimitationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, AssetLimitationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TempEmptyModel) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TempEmptyModel,
+    originalGridData: (TempEmptyModel) [],
+    newRecord: boolean,
     queryData: AssetLimitationQueryData; //Add properties, or create a separate type for queryData
-    userData: AssetLimitationQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    userData: AssetLimitationQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

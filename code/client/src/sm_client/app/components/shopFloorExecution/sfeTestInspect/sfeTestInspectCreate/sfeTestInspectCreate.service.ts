@@ -80,12 +80,12 @@ export class SfeTestInspectCreateService {
                     // Adding a value field to hold the input values for the custom popup screen.
                     if (tempResponseData.operationCustomPopup && tempResponseData.operationCustomPopup.numericFields) {
                         tempResponseData.operationCustomPopup.numericFields.forEach( item => {
-                            item.value = '';
+                            item.value = '',
                         });
                     }
                     if (tempResponseData.operationCustomPopup && tempResponseData.operationCustomPopup.textFields) {
                         tempResponseData.operationCustomPopup.textFields.forEach(item => {
-                            item.value = '';
+                            item.value = '',
                         });
                     }
 
@@ -97,7 +97,7 @@ export class SfeTestInspectCreateService {
         })
     }
 
-    getStandardRemarkMemo(qryParms: { standardTextMtsn: any; businessUnit: any; }) {
+    getStandardRemarkMemo(qryParms: { standardTextMtsn: any, businessUnit: any; }) {
         let parms: MemoRequestDTO = {
             "rStatus":      'A',
             "mtsn":         qryParms.standardTextMtsn,
@@ -126,7 +126,7 @@ export class SfeTestInspectCreateService {
         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = resultAttachSettings.attachmentGrp;
 
         this.angularDataService.copyAttachments(copyAttachmentsDTO).subscribe(result => {
-                resultAttachSettings.attachmentGrp = result;
+                resultAttachSettings.attachmentGrp = result,
             });
     }
 
@@ -230,7 +230,7 @@ export class SfeTestInspectCreateService {
             }
         ];
     }
-    getMultDefectColumns(lang: any, dataObject: { defectCodeList?: any; snSetup?: any; }): TipGridColumn[] {
+    getMultDefectColumns(lang: any, dataObject: { defectCodeList?: any, snSetup?: any; }): TipGridColumn[] {
         let data = dataObject.defectCodeList;
         return [
             {

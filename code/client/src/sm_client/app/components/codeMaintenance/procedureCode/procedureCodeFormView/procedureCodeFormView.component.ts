@@ -26,14 +26,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class ProcedureCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    procedureCodeFormViewService: ProcedureCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: ProcedureCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newProcedureCodeRecord: any;
-    record: any;
-    vari: any[];
+    procedureCodeFormViewService: ProcedureCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: ProcedureCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newProcedureCodeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

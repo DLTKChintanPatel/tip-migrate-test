@@ -50,26 +50,26 @@ export type changeApprType = {
     ]
 })
 export class DmApprovals extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateName: string;
-	dmApprovalsGridContainer: string;
-	todayDate: Date;
-	internalUser: boolean;
-	dmApprovalsgridCanEdit: boolean;
-	changeAppr: changeApprType;
-	nextOrder: number;
-	commentsAttachSettings: TipAttachmentSettings;
-	updatecommentsAttachSettings: TipAttachmentSettings;
-	isStatusViewOnly: boolean;
-	selectedRowData: DmAppr;
-	selectedRowIndex: number;
-	addApprovalGrp: boolean;
-	showInvalidLogin: boolean;
-	descriptionText: string;
-	memoChanged: boolean;
-	descriptionTextUpdate: string;
-	currentRevision: string;
-	dmApprovalsGridConfig: TipGridConfig<DmAppr>;
-    gridHelper: GridHelper;
+	stateName: string,
+	dmApprovalsGridContainer: string,
+	todayDate: Date,
+	internalUser: boolean,
+	dmApprovalsgridCanEdit: boolean,
+	changeAppr: changeApprType,
+	nextOrder: number,
+	commentsAttachSettings: TipAttachmentSettings,
+	updatecommentsAttachSettings: TipAttachmentSettings,
+	isStatusViewOnly: boolean,
+	selectedRowData: DmAppr,
+	selectedRowIndex: number,
+	addApprovalGrp: boolean,
+	showInvalidLogin: boolean,
+	descriptionText: string,
+	memoChanged: boolean,
+	descriptionTextUpdate: string,
+	currentRevision: string,
+	dmApprovalsGridConfig: TipGridConfig<DmAppr>,
+    gridHelper: GridHelper,
     previousMemoAttachement: number;
     @ViewChild('dmApprovalsGrid') dataGrid: GridComponent;
     @ViewChild("dmApprovalsAttachment") dmApprovalsAttachmentComponent: TipAttachmentBarComponent;
@@ -367,7 +367,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
                 } else if (data.message === "ASSIGN_LOGIN") {
                     this.forceLoginIdOpen(data.loginIdList).then(loginId => {
-                        params.reassignTo = loginId;
+                        params.reassignTo = loginId,
                         this.saveOrUpdateDmAppr(params);
                     });
                 } else {
@@ -639,7 +639,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         };
         if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
             this.dmApprovalsService.getMemoText( descriptionMemoReqDto ).subscribe( data => {
-                    this.descriptionText = data.text;
+                    this.descriptionText = data.text,
                 } );
         } else {
             this.descriptionText = '';
@@ -650,7 +650,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
     }
     assignOrder(): void {
-        for (let i = 0; i < this.domain.dmData.approvals.length; i++ ) {
+        for (let i = 0, i < this.domain.dmData.approvals.length; i++ ) {
             this.domain.dmData.approvals[i].asmntOrder = this.nextOrder;
             this.nextOrder++;
         }
@@ -778,7 +778,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     getCurruntRevision ( data: DmAppr[] ): void {
         if (data.length != 0 ) {
             let max_rev = data[0].docRev;
-            for (let i = 1; i < data.length; i++) {
+            for (let i = 1, i < data.length; i++) {
                 if (data[i].docRev > max_rev) {
                     max_rev = data[i].docRev;
                 }
@@ -791,7 +791,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         for (let record of dmApprovalsGridData) {
             if (record.approvalStatus == null || record.approvalStatus != 'ACC') {
                 let dataGrid = this.dataGrid.getGridInstance();
-                dataGrid.selectRows([record]; false);
+                dataGrid.selectRows([record], false);
                 dataGrid.refresh();
                 break;
             }

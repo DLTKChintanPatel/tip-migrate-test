@@ -29,8 +29,8 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     @Input() gridInfo: CodeMaintenanceGridInfo<any> = {};
     @Input() templates?: TipGridDxTemplates[];
 
-    gridDataSource: TipGridDataSource<any>;
-    gridHelper: GridHelper;
+    gridDataSource: TipGridDataSource<any>,
+    gridHelper: GridHelper,
     angularDataService: AngularDataService;
     
     @ViewChild(GridComponent) dataGrid: GridComponent;

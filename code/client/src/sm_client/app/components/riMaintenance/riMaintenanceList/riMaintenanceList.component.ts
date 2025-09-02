@@ -32,19 +32,19 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     selector: 'ri-maintenance-list'
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    stateInfoService: StateInfoService;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    stateInfoService: StateInfoService,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    navigationService: NavigationService;
-    riMaintenanceGridContainer: string;
-    riMaintenanceGenericName: string;
-    savedQuery: QueryBuilderQueryType;
-    qfQuery: QueryBuilderQueryType;
+    queryArg: QueryBuilderConfig,
+    navigationService: NavigationService,
+    riMaintenanceGridContainer: string,
+    riMaintenanceGenericName: string,
+    savedQuery: QueryBuilderQueryType,
+    qfQuery: QueryBuilderQueryType,
     riMaintenanceGridConfig: TipGridConfig<ReceivingInspectionRecordDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riMaintenanceListGridHelper: GridHelper;
+    riMaintenanceListGridHelper: GridHelper,
     doubleClickDelay: boolean;
     suppressSelectionEvent = false;
 

@@ -20,7 +20,7 @@ import { AmCommodityToCommonRelationService } from './amCommodityToCommonRelatio
     ]
 })
 export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy {
-    amCommodityToCommonRelationService: AmCommodityToCommonRelationService;
+    amCommodityToCommonRelationService: AmCommodityToCommonRelationService,
     domain: AmCommodityToCommonRealtionDomain;
 
     constructor (

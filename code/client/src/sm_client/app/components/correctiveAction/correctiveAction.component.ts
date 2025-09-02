@@ -86,41 +86,41 @@ type ProcessReportOption = {
 export class CorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	nextTaskAfterApprovalGroupFindFormClickOk: string;
 	findFormLoaded = { infoDrillDown: false, };
-	processReport: ProcessReportOption;
-	reportTypeList: CaTypeRptTypeRel[];
-    caProcessReport: CaProcessReport;
-	reportTypeDisable: boolean;
-	taskPlanningDisable: boolean;
-	requireGroupForProcess: boolean;
-	documentReversalCaStatus: string;
-	documentReversalCommentModel: string;
-	documentReversalAskComments: boolean;
-	caStatus: string | null;
-	casn: number;
-	canumber: string;
-	caWhoResp: string;
-	whoModified: string;
-	okAction: () => void;
-    caSubscriptionListGridConfig: TipGridConfig<unknown>;
+	processReport: ProcessReportOption,
+	reportTypeList: CaTypeRptTypeRel[],
+    caProcessReport: CaProcessReport,
+	reportTypeDisable: boolean,
+	taskPlanningDisable: boolean,
+	requireGroupForProcess: boolean,
+	documentReversalCaStatus: string,
+	documentReversalCommentModel: string,
+	documentReversalAskComments: boolean,
+	caStatus: string | null,
+	casn: number,
+	canumber: string,
+	caWhoResp: string,
+	whoModified: string,
+	okAction: () => void,
+    caSubscriptionListGridConfig: TipGridConfig<unknown>,
     caSubscriptionListGridHelper: GridHelper
-    caSubscriptionGridConfig: TipGridConfig<CaSubscriptionInfoDTO>;
-    caSubscriptionModified: boolean;
-    caSubscriptionSavedRow: any;
-    caSubscriptionGridData: CaSubscriptionInfoDTO[];
-    caSubscriptionModifiedRow: any;
-    caSubscriptionGridContainer: string;
-    caSubscriptionGridGenericName: string;
-    currentCaSubIndex: any;
-    addCaSubTemplate: boolean;
+    caSubscriptionGridConfig: TipGridConfig<CaSubscriptionInfoDTO>,
+    caSubscriptionModified: boolean,
+    caSubscriptionSavedRow: any,
+    caSubscriptionGridData: CaSubscriptionInfoDTO[],
+    caSubscriptionModifiedRow: any,
+    caSubscriptionGridContainer: string,
+    caSubscriptionGridGenericName: string,
+    currentCaSubIndex: any,
+    addCaSubTemplate: boolean,
     subscriptionIdentifiers: GSubscriptionIdent[];
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
-    thisContext: any;
-    loginIdRowIndex: any;
-    loginIdRecords: any[];
-    reassignmentSiteCode: string;
-    reassignmentSupplier: string;
-    isCreateApprovalGroup: boolean;
-    caTaskPlanGridData: CaTaskPlanDTO[];
+    thisContext: any,
+    loginIdRowIndex: any,
+    loginIdRecords: any[],
+    reassignmentSiteCode: string,
+    reassignmentSupplier: string,
+    isCreateApprovalGroup: boolean,
+    caTaskPlanGridData: CaTaskPlanDTO[],
     moduleName: string;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -943,7 +943,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         // };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
-                this.caSubscriptionModified = true;
+                this.caSubscriptionModified = true,
                 this.caSubscriptionModifiedRow = data;
             });
         };
@@ -1254,7 +1254,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             if (this.caSubscriptionModifiedRow.caSubscriptionRelationPk === 0) {
                 this.caSubscriptionGridData.splice(this.caSubscriptionGridData.length - 1, 1);
             } else if (this.caSubscriptionSavedRow) {
-                for (let i = 0; i < this.caSubscriptionGridData.length; i++) {
+                for (let i = 0, i < this.caSubscriptionGridData.length; i++) {
                     if (this.caSubscriptionGridData[i].caSubscriptionRelationPk === this.caSubscriptionSavedRow.caSubscriptionRelationPk) {
                         this.caSubscriptionGridData[i] = this.caSubscriptionSavedRow;
                     }
@@ -1340,7 +1340,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         showModal('#warningMessCa');
                         return;
                     } else {
-                        for (let i = 0; i < this.caSubscriptionGridData.length; i++) {
+                        for (let i = 0, i < this.caSubscriptionGridData.length; i++) {
                             if (this.caSubscriptionGridData[i].loginId == row.loginId) {
                                 this.caSubscriptionGridData.splice(i, 1);
                                 return;
@@ -1418,7 +1418,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             this.okAction = () => {
                 let rows = this.getFilteredCaSubscriptionData();
                 hideModal('#warningMessCa');
-                for (let i = 0; i < rows.length; i++) {
+                for (let i = 0, i < rows.length; i++) {
                     if (rows[i].caSubscriptionRelationPk === this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
                         this.caSubscriptionGrid?.getGridInstance().editCell(i, 'loginId');
                         break;
@@ -1469,7 +1469,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 showModal('#warningMessCa');
             } else {
                 if (data?.subscriptions && data.subscriptions.length > 0) {
-                    for (let i = 0; i < this.caSubscriptionGridData.length; i++) {
+                    for (let i = 0, i < this.caSubscriptionGridData.length; i++) {
                         if (this.caSubscriptionGridData[i].casn === data.subscriptions[0].casn &&
                             this.caSubscriptionGridData[i].loginId === data.subscriptions[0].loginId &&
                             this.caSubscriptionGridData[i].businessUnit === data.subscriptions[0].businessUnit) {
@@ -1527,7 +1527,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         if (rows.length > 0) {
             let dataGrid = this.caSubscriptionGrid.getGridInstance();
             dataGrid.byKey(dataGrid.getKeyByRowIndex(rowIndex)).then(data => {
-                for (let i = 0; i < this.caSubscriptionGridData.length; i++) {
+                for (let i = 0, i < this.caSubscriptionGridData.length; i++) {
                     if (this.caSubscriptionGridData[i].caSubscriptionRelationPk === data.caSubscriptionRelationPk) {
                         if (!this.caSubscriptionModifiedRow) {
                             this.caSubscriptionModified = true;
@@ -1619,7 +1619,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         if(!this.caType){
             this.caType = this.domain.getCaType();
         }
-        for (let i = 0; i < this.caTaskPlanGridData.length; i++) {
+        for (let i = 0, i < this.caTaskPlanGridData.length; i++) {
             if(((this.caRecord.caStatus == 'WCA' && this.caType.validateAssignedToDueDateWca == 'T') || (this.caRecord.caStatus == 'WFL' && this.caType.validateAssignedToDueDateWfl == 'T')) && (isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))){
                     if(isNullOrEmpty(this.caTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.caTaskPlanGridData[i].dateActionDue))
                     {

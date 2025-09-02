@@ -18,10 +18,10 @@ import { FormsModule } from '@angular/forms';
 })
 
 export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy{
-    inspectionLevelToLotQtyService: InspectionLevelToLotQtyService;
-    angularDataService: AngularDataService;
-    domain: InspectionLevelToLotQtyDomain;
-    navigationService: NavigationService;
+    inspectionLevelToLotQtyService: InspectionLevelToLotQtyService,
+    angularDataService: AngularDataService,
+    domain: InspectionLevelToLotQtyDomain,
+    navigationService: NavigationService,
     vari: any[];
 
     constructor(inspectionLevelToLotQtyService: InspectionLevelToLotQtyService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,

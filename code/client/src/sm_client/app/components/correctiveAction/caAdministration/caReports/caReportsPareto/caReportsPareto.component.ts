@@ -63,22 +63,22 @@ export class CaReportsPareto extends CaReportsCommonController implements OnInit
         department?: boolean;
         receiver?: boolean;
     } = {};
-    vari: any[];
-    domain: CaReportsDomain;
-    caNumberMRUValues: string[];
-    partNumberMRUValues: string[];
-    commodityCodeMRUValues: string[];
-    locationMRUValues: string[];
-    supplierMRUValues: string[];
-    customerNumberMRUValues: string[];
-    poNumberMRUValues: string[];
-    contractMRUValues: string[];
-    factoryCodeMRUValues: string[];
-    assignedToMRUValues: string[];
-    projectMRUValues: string[];
-    workCenterMRUValues: string[];
-    programCodeMRUValues: string[];
-    caTypes: string[];
+    vari: any[],
+    domain: CaReportsDomain,
+    caNumberMRUValues: string[],
+    partNumberMRUValues: string[],
+    commodityCodeMRUValues: string[],
+    locationMRUValues: string[],
+    supplierMRUValues: string[],
+    customerNumberMRUValues: string[],
+    poNumberMRUValues: string[],
+    contractMRUValues: string[],
+    factoryCodeMRUValues: string[],
+    assignedToMRUValues: string[],
+    projectMRUValues: string[],
+    workCenterMRUValues: string[],
+    programCodeMRUValues: string[],
+    caTypes: string[],
     record: QueryValues = {};
     caStatusList: (CaStatus) [];
 

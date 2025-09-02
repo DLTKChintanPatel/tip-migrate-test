@@ -63,7 +63,7 @@ export class RiCommonCriteriaDetailService {
         return columns;
     }
 
-    getCustomDataCalcGridColumns(lang: Map<string, string>, retrievalMethods: { method: string; }[]): TipGridColumn[] {
+    getCustomDataCalcGridColumns(lang: Map<string, string>, retrievalMethods: { method: string, }[]): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',

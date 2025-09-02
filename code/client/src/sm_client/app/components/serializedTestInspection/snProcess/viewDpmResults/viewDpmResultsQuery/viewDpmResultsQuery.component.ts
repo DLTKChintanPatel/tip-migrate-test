@@ -40,13 +40,13 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class ViewDpmResultsQuery extends BaseComponentController implements OnInit, OnDestroy {
-    viewDpmResultsQueryService: ViewDpmResultsQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ViewDpmResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    partNumberMRUValues: string[];
+    viewDpmResultsQueryService: ViewDpmResultsQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ViewDpmResultsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    partNumberMRUValues: string[],
     lookupParams: any;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

@@ -10,8 +10,8 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 
 export class DmTypeCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: DmTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: DmTypeDomain,
     dmTypeService: DmTypeService;
 
     constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService, private router: Router) {

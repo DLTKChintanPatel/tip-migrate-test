@@ -20,10 +20,10 @@ import { WorkCenterCommonController } from './workCenterCommon.controller';
         FormsModule
     ],  })
 export class WorkCenter extends WorkCenterCommonController implements OnInit, OnDestroy {
-    workCenterService: WorkCenterService;
-    dataSerice: AngularDataService;
-    domain: WorkCenterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    workCenterService: WorkCenterService,
+    dataSerice: AngularDataService,
+    domain: WorkCenterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     
     constructor(workCenterService: WorkCenterService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

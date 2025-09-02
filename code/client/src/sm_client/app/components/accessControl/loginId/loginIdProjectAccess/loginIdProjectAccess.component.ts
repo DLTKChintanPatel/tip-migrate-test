@@ -30,23 +30,23 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 })
 export class LoginIdProjectAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    loginIdProjectAccessGridContainer: string;
-    loginIdProjectAccessGenericName:  string;
-    loginIdProjectAccessGridData: ProjectAccessLoginIdDTO[];
-    projectHistoryGridContainer:  string;
-    projectHistoryGenericName:  string;
-    projectHistoryData:  any[];
-    allBusinessUnitsGridContainer:  string;
-    allBusinessUnitsGenericName:  string;
-    allBusinessUnitsData:  any[];
+    loginIdProjectAccessGridContainer: string,
+    loginIdProjectAccessGenericName:  string,
+    loginIdProjectAccessGridData: ProjectAccessLoginIdDTO[],
+    projectHistoryGridContainer:  string,
+    projectHistoryGenericName:  string,
+    projectHistoryData:  any[],
+    allBusinessUnitsGridContainer:  string,
+    allBusinessUnitsGenericName:  string,
+    allBusinessUnitsData:  any[],
     globalConfigList:  {};
-    loginIdProjectAccessGridCanEdit: boolean;
-    mapSource: DataSource;
-    loginIdProjectAccessGridConfig: TipGridConfig<any>;
-    loginIdProjectAccessGridHelper: GridHelper;
-    projectHistoryGridHelper: GridHelper;
-    projectHistoryGridConfig: TipGridConfig<any>;
-    allBusinessUnitsGridConfig: TipGridConfig<any>;
+    loginIdProjectAccessGridCanEdit: boolean,
+    mapSource: DataSource,
+    loginIdProjectAccessGridConfig: TipGridConfig<any>,
+    loginIdProjectAccessGridHelper: GridHelper,
+    projectHistoryGridHelper: GridHelper,
+    projectHistoryGridConfig: TipGridConfig<any>,
+    allBusinessUnitsGridConfig: TipGridConfig<any>,
     allBusinessUnitsGridHelper: GridHelper;
 
     @ViewChild(GridComponent) loginIdProjectAccessDataGrid: GridComponent;
@@ -326,7 +326,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
         };
         this.projectHistoryData = [];
         this.loginIdProjectAccessService.getLoginIdProjectAccessAuditTrail(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -354,7 +354,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
         };
         this.allBusinessUnitsData = [];
         this.loginIdProjectAccessService.getLoginIdProjectAccessAllBusinessUnits(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

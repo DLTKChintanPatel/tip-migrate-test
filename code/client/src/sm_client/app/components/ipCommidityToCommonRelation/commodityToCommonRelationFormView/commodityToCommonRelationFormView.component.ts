@@ -37,24 +37,24 @@ import { CommodityToCommonRelationService } from '../commodityToCommonRelation.s
     ],    
 })
 export class CommodityToCommonCriteria extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
-    commodityToCommonCriteriaService: CommodityToCommonCriteriaService;
-    angularDataService: AngularDataService;
-    domain: IpCommodityToCommonRelationDomain;
-    navigationService: NavigationService;
-    readOnly: boolean;
-    ipCommodityToCommonCriteriaGridData: IpCommodityToCommonCritResponseDTO[];
-    selectedRelation: IpCommodityToCommonCritResponseDTO;
-    selectedRelationCopy: IpCommodityToCommonCritResponseDTO;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteForIpCriteriaRel: boolean;
-    gridListHelper: GridHelper;
-    gridListConfig:  TipGridConfig<IpCommodityToCommonCritResponseDTO>;
-    gridListContainer: string;
-    gridListGenericName: string;
-    relationDataRecord: boolean;
-    ipCommodityToCommonCriteriaGridConfig: any;
-    fromGrid: boolean;
+    commodityToCommonCriteriaService: CommodityToCommonCriteriaService,
+    angularDataService: AngularDataService,
+    domain: IpCommodityToCommonRelationDomain,
+    navigationService: NavigationService,
+    readOnly: boolean,
+    ipCommodityToCommonCriteriaGridData: IpCommodityToCommonCritResponseDTO[],
+    selectedRelation: IpCommodityToCommonCritResponseDTO,
+    selectedRelationCopy: IpCommodityToCommonCritResponseDTO,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteForIpCriteriaRel: boolean,
+    gridListHelper: GridHelper,
+    gridListConfig:  TipGridConfig<IpCommodityToCommonCritResponseDTO>,
+    gridListContainer: string,
+    gridListGenericName: string,
+    relationDataRecord: boolean,
+    ipCommodityToCommonCriteriaGridConfig: any,
+    fromGrid: boolean,
     lookUpParams: any = {
         appliesTo: ['APPLIES_TO_IP']
     }
@@ -317,7 +317,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         let params = {
             "ipCommToCritList": []
         };
-        for ( let i = 0; i < data.length; i++ ) {
+        for ( let i = 0, i < data.length; i++ ) {
            
             let opToCrit = {
                 "commRefNum":   this.domain.currentSelectedRecord.commRefNum,

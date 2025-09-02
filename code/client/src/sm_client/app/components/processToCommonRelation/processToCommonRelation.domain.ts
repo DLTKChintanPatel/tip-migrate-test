@@ -15,23 +15,23 @@ export type ProcessToCommonRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GProcessCode, ProcessToCommonRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GProcessCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GProcessCode;
-    originalGridData: (GProcessCode) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GProcessCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GProcessCode,
+    originalGridData: (GProcessCode) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean, 
         process?: string, processDesc?: string; }; 
     userData: { active: boolean; usingChildren: boolean, 
         process?: string, processDesc?: string; };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     relationDataEdited: boolean;
 
     constructor () {

@@ -17,21 +17,21 @@ export type ApprRejectDomainEventTypes = 'SET_WARNING_MESS'
 })   
 export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTypes, any> implements DomainInterface {
    
-    mapSource: DataSource;
-    active: boolean;
-    queryData: Query;
-    userData: Query;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: (GApprReject)[];
-    currentGridDataResults: (GApprReject)[];
-    currentRecordIndex: number;
-    currentSelectedRecord: GApprReject;
-    businessUnit: string;
-    viewOnly: boolean;
-    apprRejectGridState: any;
-    dataGrid: any;
+    mapSource: DataSource,
+    active: boolean,
+    queryData: Query,
+    userData: Query,
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: (GApprReject)[],
+    currentGridDataResults: (GApprReject)[],
+    currentRecordIndex: number,
+    currentSelectedRecord: GApprReject,
+    businessUnit: string,
+    viewOnly: boolean,
+    apprRejectGridState: any,
+    dataGrid: any,
     booleanFields: (string)[];
 
     constructor () {

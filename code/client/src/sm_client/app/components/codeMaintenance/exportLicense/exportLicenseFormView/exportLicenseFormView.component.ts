@@ -55,10 +55,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
 })
 export class ExportLicenseFormView extends ExportLicenseCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    domain: ExportLicenseDomain;
-    navigationService: NavigationService;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: ExportLicenseDomain,
+    navigationService: NavigationService,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
@@ -72,40 +72,40 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     @ViewChild('auditLowerPartNumListGrid') dataGridLowerPartNumRel: GridComponent;
     @ViewChild('auditLoginIdRelListGrid') dataGridLoginIdRel: GridComponent;
     @ViewChild('auditCountryCodeRelListGrid') dataGridCountryCodeRel: GridComponent;
-    memoLoading: boolean;
-    commentAttachSettings: TipAttachmentSettings;
-    auditCommentAttachSettings: TipAttachmentSettings;
-    auditExportLicenseGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    auditExportLicenseGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES;
-    auditLoginIdRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    auditLoginIdRelationGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES;
-    auditCountryCodeRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    auditCountryCodeRelationGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES;
-    auditUpperPartNumRelListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    auditUpperLevelPartNumberGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES;
-    auditLowerPartNumRelListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    auditLowerLevelPartNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    auditMemoText: string;
-    auditExportLicenseListGridHelper: GridHelper;
-    auditLoginIdRelationListGridHelper: GridHelper;
-    auditCountryCodeListGridHelper: GridHelper;
-    auditUpperPartNumberListGridHelper: GridHelper;
-    auditLowerPartNumberListGridHelper: GridHelper;
-    auditExportLicenseGridConfig: TipGridConfig<AcExportLicense>;
-    auditExportLicenseGridData: AcExportLicenseAudit[];
-    auditLoginIdRelationListGridConfig: TipGridConfig<AcExportLicense>;
-    auditLoginIdRelationListGridData: AcExportLicenseDetailDTO[];
-    auditCountryCodeRelationListGridConfig: TipGridConfig<AcExportLicense>;
-    auditCountryCodeRelationList: AcExportLicenseDetailDTO[];
-    auditUpperPartNumRelListGridConfig: TipGridConfig<AcExportLicense>;
-    auditUpperPartNumRelList: AcExportLicenseDetailDTO[];
-    auditLowerPartNumRelListGridConfig: TipGridConfig<AcExportLicense>;
-    auditLowerPartNumRelList: AcExportLicenseDetailDTO[];
-    auditSubTabGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    auditExportLicenseRelations: AcExportLicenseDetailDTO[];
-    fromUS: boolean;
-    currentSelecteAuditExportLicenseRecord: AcExportLicenseAudit;
-    currentAuditExportLicenseRecordIndex: number;
+    memoLoading: boolean,
+    commentAttachSettings: TipAttachmentSettings,
+    auditCommentAttachSettings: TipAttachmentSettings,
+    auditExportLicenseGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    auditExportLicenseGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES,
+    auditLoginIdRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    auditLoginIdRelationGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES,
+    auditCountryCodeRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    auditCountryCodeRelationGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES,
+    auditUpperPartNumRelListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    auditUpperLevelPartNumberGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES,
+    auditLowerPartNumRelListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    auditLowerLevelPartNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    auditMemoText: string,
+    auditExportLicenseListGridHelper: GridHelper,
+    auditLoginIdRelationListGridHelper: GridHelper,
+    auditCountryCodeListGridHelper: GridHelper,
+    auditUpperPartNumberListGridHelper: GridHelper,
+    auditLowerPartNumberListGridHelper: GridHelper,
+    auditExportLicenseGridConfig: TipGridConfig<AcExportLicense>,
+    auditExportLicenseGridData: AcExportLicenseAudit[],
+    auditLoginIdRelationListGridConfig: TipGridConfig<AcExportLicense>,
+    auditLoginIdRelationListGridData: AcExportLicenseDetailDTO[],
+    auditCountryCodeRelationListGridConfig: TipGridConfig<AcExportLicense>,
+    auditCountryCodeRelationList: AcExportLicenseDetailDTO[],
+    auditUpperPartNumRelListGridConfig: TipGridConfig<AcExportLicense>,
+    auditUpperPartNumRelList: AcExportLicenseDetailDTO[],
+    auditLowerPartNumRelListGridConfig: TipGridConfig<AcExportLicense>,
+    auditLowerPartNumRelList: AcExportLicenseDetailDTO[],
+    auditSubTabGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    auditExportLicenseRelations: AcExportLicenseDetailDTO[],
+    fromUS: boolean,
+    currentSelecteAuditExportLicenseRecord: AcExportLicenseAudit,
+    currentAuditExportLicenseRecordIndex: number,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(private exportLicenseFormViewService: ExportLicenseFormViewService, exportLicenseDomain: ExportLicenseDomain, 
@@ -492,7 +492,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     getDuplicateRecords(list) {
         list.sort();
         let results = [];
-        for (let i = 0; i < list.length - 1; i++) {
+        for (let i = 0, i < list.length - 1; i++) {
             if (list[i + 1] == list[i]) {
                 results.push(list[i]);
             }

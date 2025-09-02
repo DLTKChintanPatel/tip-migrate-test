@@ -17,21 +17,21 @@ export type ProjectToProgramRelationDomainEventTypes = DomainEventTypes | "PROJE
   providedIn: 'root',
 })
 export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToProgramRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProjectToProgramRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (NcGeneralProjectDataDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: NcGeneralProjectDataDTO;
-    originalGridData: (NcGeneralProjectDataDTO) [];
-    newRecord: boolean;
-    queryData: QueryData;
-    userData: QueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (NcGeneralProjectDataDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: NcGeneralProjectDataDTO,
+    originalGridData: (NcGeneralProjectDataDTO) [],
+    newRecord: boolean,
+    queryData: QueryData,
+    userData: QueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     projectProgramData: (ProjectProgramRelDTO) [] = [];
 
     constructor () {
@@ -185,7 +185,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
 }
 
 export interface QueryData {
-    active: boolean; 
+    active: boolean,
     usingChildren: boolean;
     project?: string;
     projectDesc?: string;

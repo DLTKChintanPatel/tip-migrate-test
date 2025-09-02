@@ -26,8 +26,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ]
 })
 export class DefaultCalibration extends DefaultCalibrationCommonController implements OnInit, OnDestroy {
-    validData: boolean;
-    lookupObj: any;
+    validData: boolean,
+    lookupObj: any,
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
 
     constructor(domain: DefaultCalibrationDomain, public tipSharedService: TipSharedService, defaultCalibrationService: DefaultCalibrationService) {
@@ -183,7 +183,7 @@ export class DefaultCalibration extends DefaultCalibrationCommonController imple
             let dkey = "";
 
             Object.keys( errors ).forEach( key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if ( valType == 'V' || valType == 'N' ) {
                     this.validData = false;
                     ekey = errors[key][1];

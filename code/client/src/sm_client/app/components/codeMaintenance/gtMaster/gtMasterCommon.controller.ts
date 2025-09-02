@@ -40,23 +40,23 @@ import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_cli
 import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
 
 export class GtMasterCommonController extends BaseComponentController  {
-    gtType: GtType;
-    messageDialogBoxService: MessageDialogBoxService;
-    recalStatusList: string[];
-    focusId: string;
-    userAcceptedAllWarnings: boolean;
-    validData: boolean;
+    gtType: GtType,
+    messageDialogBoxService: MessageDialogBoxService,
+    recalStatusList: string[],
+    focusId: string,
+    userAcceptedAllWarnings: boolean,
+    validData: boolean,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    savedDataWarningMsgs: any[];
-    customElementData: any;
-    currentScreenName: string;
-    customElementMemoUpdating: boolean;
-    zoomElement: TipQaUiElement;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    isFromGtMasterUIConfig: boolean;
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    GTDrawerView: TipQaUiElement[] = [];
+    savedDataWarningMsgs: any[],
+    customElementData: any,
+    currentScreenName: string,
+    customElementMemoUpdating: boolean,
+    zoomElement: TipQaUiElement,
+    zoomMemoForm: TipZoomMemoFormComponent,
+    isFromGtMasterUIConfig: boolean,
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    GTDrawerView: TipQaUiElement[] = [],
     creationDisabled: boolean;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     recordLockIsProcessing: boolean = false;
@@ -345,7 +345,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             this.focusId = key;
             let notFoundFieldLabels: string[] = [];
             this.savedDataWarningMsgs.forEach(key => {
-                let displayId = key;
+                let displayId = key,
                 let lookUpElement = this.lookUpUIElementById ? this.lookUpUIElementById.get(key) : null;
                 if (lookUpElement) {
                     let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : lookUpElement.displayLabelID;
@@ -447,7 +447,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "GT"
-                };
+                },
                 element.showFindForm(findFormParams, false, false, false, true);
             });
     }
@@ -456,7 +456,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     let warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
@@ -591,7 +591,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                     "screenName":         this.currentScreenName
                 };
                 this.gtMasterService.saveCustomElementDataForGt(params).subscribe(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message) {
                         let warningMessage = this.vari[0][message] || message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -676,7 +676,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.gtMasterService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     let warningMessage = this.vari[0][message] || message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -684,7 +684,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
                             this.GTDrawerView.push(data.elements[i]);
@@ -723,7 +723,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                 "businessUnit": businessUnit
             };
             return this.gtMasterService.getSavedCustomElementDataForGt(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     let warningMessage = this.vari[0][message] || message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -737,7 +737,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     }
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList) {
-        for (let i = 0; i < elementIdList.length; i++) {
+        for (let i = 0, i < elementIdList.length; i++) {
             for (let key of this.lookUpUIElementById.keys()) {
                 if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
                     switch (this.lookUpUIElementById.get(key).elementType) {
@@ -777,7 +777,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement ( dataFromDb: GtCustomData[] ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
+            for ( let i = 0, i < dataFromDb.length; i++ ) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId ) {
                         switch ( this.lookUpUIElementById.get(key).elementType ) {
@@ -791,7 +791,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data;
+                                        this.customElementData[ dataFromDb[i].elementId ] = data,
                                         this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
@@ -845,7 +845,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                 "businessUnit":      this.userData.businessUnit
             };
             this.gtMasterService.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -887,7 +887,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     gtStatusCodeUpdated() {
         this.domain.gtMaster.gtStatusCodeUpdated = true;
         let result = this.domain.gtMaster.assetStatusList.filter(obj => {
-            return obj.gtStatusCode === this.domain.gtMaster.gtStatusCode;
+            return obj.gtStatusCode === this.domain.gtMaster.gtStatusCode,
         });
         let gtPwadmin = this.userData.gtData.gtPwadmin || {};
         if (result.length > 0 && (result[0].recalcCalDueChkOutEmp === "T" || result[0].recalcCalDueChkOutSup === "T" || result[0].recalcCalDueTransOut === "T")) {

@@ -27,9 +27,9 @@ import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/da
 export class WorkOrderOperationStepsFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FindFormGWorkOrderOperationStepsDTO[]>();
-    multiSelect: boolean = false;
-    findFormData: WorkOrderOperationStepsFindFormType;
-    userData: any;
+    multiSelect: boolean = false,
+    findFormData: WorkOrderOperationStepsFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<FindFormGWorkOrderOperationStepsDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

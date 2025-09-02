@@ -48,20 +48,20 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class RiMaintainLocByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiMaintainLocByInspectionDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiMaintainLocByInspectionDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    partNumberMRUValues: string[];
-    supplierMRUValues: string[];
-    poNumberMRUValues: string[];
-    locationMRUValues: string[];
-    warehouseMRUValues: string[];
-    factoryCodeMRUValues: string[];
-    receiverNumberMRUValues: string[];
+    partNumberMRUValues: string[],
+    supplierMRUValues: string[],
+    poNumberMRUValues: string[],
+    locationMRUValues: string[],
+    warehouseMRUValues: string[],
+    factoryCodeMRUValues: string[],
+    receiverNumberMRUValues: string[],
     siteCodes: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -176,7 +176,7 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
                 "supplier":     this.domain.userData.supplier
             };
             this.riMaintainLocByInspectionQueryService.getSupplierName(params).subscribe(data => {
-                this.siteCodes = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodes = data.siteCodeList ? data.siteCodeList : [],
                 if (this.siteCodes && this.domain?.userData?.siteCode && this.siteCodes.indexOf(this.domain.userData.siteCode) < 0) {
                     this.domain.userData.siteCode = "";
                 }

@@ -10,7 +10,7 @@ import { InterfaceOptions } from "src/sm_client/app/common/dataservice/domain/in
 
 export class ConfigurationInterfaceCommonController extends BaseComponentController {
 
-    screenIsViewOnly: boolean;
+    screenIsViewOnly: boolean,
     SapECCAgents: string[] = ['VendorApproval'];
 
     constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService, public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -177,7 +177,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
 
     setActiveAgentSliders() {
         if (!isNullOrEmpty(this.domain.originalGridData)) {
-            for (let i = 0; i < this.domain.originalGridData.length; ++i) {
+            for (let i = 0, i < this.domain.originalGridData.length; ++i) {
                 this.domain.originalGridData[i].agentStatusValue = 'Stopped';
                 if (this.domain.originalGridData[i].agentStatus == 'Active' || this.domain.originalGridData[i].agentStatus == 'Running') {
                     this.domain.originalGridData[i].agentStatusValue = 'Active';

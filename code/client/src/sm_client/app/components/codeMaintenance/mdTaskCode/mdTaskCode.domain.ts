@@ -15,20 +15,20 @@ export type MdTaskCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GTaskCode, MdTaskCodeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GTaskCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GTaskCode;
-    originalGridData: (GTaskCode) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GTaskCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GTaskCode,
+    originalGridData: (GTaskCode) [],
+    newRecord: boolean,
     queryData: queryDataType = {usingChildren: false}; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     // app.controller not migrated, hard coding to mock coming from DM until migration of app.controller is complete. MUST BE REMOVED UPON FULL MIGRATION.

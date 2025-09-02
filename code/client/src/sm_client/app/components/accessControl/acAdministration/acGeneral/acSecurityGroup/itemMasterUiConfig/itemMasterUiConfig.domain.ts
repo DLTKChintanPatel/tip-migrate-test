@@ -8,19 +8,19 @@ export type ItemMasterUiConfigTypes = 'UPDATE_LANG' | 'RECORD_CHANGED' | 'SAVE_D
     providedIn: 'root',
 })
 export class ItemMasterUiConfigDomain extends EventQueueService<ItemMasterUiConfigTypes, any> implements DomainInterface{
-    screenIsViewOnly: boolean;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    saveDataDisable: boolean;
-    uiConfig: any;
-    originalUiConfig: any;
-    editedUiConfig: any;
-    uiConfigHist: any;
-    uiConfigEdited: boolean;
-    uiConfigNameList: any[];
-    userData: any;
-    securityGroupRecord: any;
-    securityGroup: any;
+    screenIsViewOnly: boolean,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    saveDataDisable: boolean,
+    uiConfig: any,
+    originalUiConfig: any,
+    editedUiConfig: any,
+    uiConfigHist: any,
+    uiConfigEdited: boolean,
+    uiConfigNameList: any[],
+    userData: any,
+    securityGroupRecord: any,
+    securityGroup: any,
     viewOnly: any;
 
     constructor() {

@@ -28,17 +28,17 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
         GridComponent,        FormsModule
     ],  })
 export class CriteriaStatusList extends CriteriaStatusCommonController implements OnInit, OnDestroy, AfterViewInit {
-    criteriaStatusListService: CriteriaStatusListService;
-    criteriaStatusService: CriteriaStatusService;
-    criteriaStatusGridContainer: string;
-    criteriaStatusGridGenericName: string;
-    criteriaStatusGridData: any[];
-    criteriaStatusGridDataSource: TipGridDataSource<any>;
-    domain: CriteriaStatusDomain;
-    criteriaStatusGridConfig: TipGridConfig<any>;
-    criteriaStatusGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    criteriaStatusListService: CriteriaStatusListService,
+    criteriaStatusService: CriteriaStatusService,
+    criteriaStatusGridContainer: string,
+    criteriaStatusGridGenericName: string,
+    criteriaStatusGridData: any[],
+    criteriaStatusGridDataSource: TipGridDataSource<any>,
+    domain: CriteriaStatusDomain,
+    criteriaStatusGridConfig: TipGridConfig<any>,
+    criteriaStatusGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

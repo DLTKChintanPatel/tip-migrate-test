@@ -21,9 +21,9 @@ import { DocumentViewerListService } from 'src/sm_client/app/components/document
     ],    
 })
 export class GlobalProductParametersDmViewerListComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: GlobalProductParametersDomain;
-    dmViewerGridContainer: string;
-	dmViewerGridGridGenericName: string;
+    domain: GlobalProductParametersDomain,
+    dmViewerGridContainer: string,
+	dmViewerGridGridGenericName: string,
     dmViewerGridConfig: TipGridConfig<any>;
 	@ViewChild(GridComponent) dataGrid: GridComponent;
 

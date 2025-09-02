@@ -34,28 +34,28 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class AcSecurityGroupApprovalRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupApprovalRelService: AcSecurityGroupApprovalRelService;
-    angularDataService: AngularDataService;
-    secGrpToApprRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupApprovalRelService: AcSecurityGroupApprovalRelService,
+    angularDataService: AngularDataService,
+    secGrpToApprRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToApprRelationGridComponent') secGrpToApprRelationGridComponent:GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
-    selectedRelationCopy: any;
-    gridKey: any;
-    fromModuleScreen: string;
+    selectedRelationIndex: number,
+    selectedRelation: any,
+    selectedRelationCopy: any,
+    gridKey: any,
+    fromModuleScreen: string,
     thisContext: AcSecurityGroupApprovalRelComponent = this;
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
@@ -434,10 +434,10 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
             "businessUnit":        this.userData.businessUnit
         };
         var exists;
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].approvalGroup) {
                 exists = false;
-                for (var j = 0; j < this.secGrpToApprRelationGridData.length; j++) {
+                for (var j = 0, j < this.secGrpToApprRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectFindForm && this.gridDataCopyBeforeInserting[j].approvalGroup && (this.gridDataCopyBeforeInserting[j].approvalGroup == data[i].approvalGroup)) {

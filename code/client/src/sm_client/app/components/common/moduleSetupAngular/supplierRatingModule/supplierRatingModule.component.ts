@@ -22,12 +22,12 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 })
 export class SupplierRatingModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    securityGroup: string;
-    selectedModule: string;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    securityGroup: string,
+    selectedModule: string,
     supplierRating: SrPwadmin = {};
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('supplierRatingModule') supplierRatingModule: ElementRef;

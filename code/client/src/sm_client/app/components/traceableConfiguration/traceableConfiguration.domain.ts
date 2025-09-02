@@ -34,85 +34,85 @@ export interface ExtendedTcIndentureGrid extends Omit<TcIndentureGridDTO, TcInde
     providedIn: 'root'
   })
 export class TraceableConfigurationDomain extends EventQueueService<TraceableConfigurationDomainEventTypes, any>  implements DomainInterface {
-    memoMap: any;
-    viewOnly: boolean;
-    menuAccessKey: string;
-    manageIndenturedListsData: TraceableIndenturedListsResponseDTO;
-    isConfigUpdating: boolean;
-    manageIndenturedMemoText: MemoResponseDTO;
-    fullView: boolean;
-    showTraceCodes: boolean;
-    partNumberList: any[];
-    snPwadmin: SnPwadmin;
-    partList: any[];
-    tcLowerLevelListGridDataSource: TipGridDataSource<TcLowerLevel>;
-    snUpperLevel: SnUpperLevelDTO;
-    lockedSn: number;
-    currentGridResults: SnUpperLevelDTO[];
-    currentRowIndex: number;
+    memoMap: any,
+    viewOnly: boolean,
+    menuAccessKey: string,
+    manageIndenturedListsData: TraceableIndenturedListsResponseDTO,
+    isConfigUpdating: boolean,
+    manageIndenturedMemoText: MemoResponseDTO,
+    fullView: boolean,
+    showTraceCodes: boolean,
+    partNumberList: any[],
+    snPwadmin: SnPwadmin,
+    partList: any[],
+    tcLowerLevelListGridDataSource: TipGridDataSource<TcLowerLevel>,
+    snUpperLevel: SnUpperLevelDTO,
+    lockedSn: number,
+    currentGridResults: SnUpperLevelDTO[],
+    currentRowIndex: number,
     tcSelectedRow: SnUpperLevelDTO = {
         "deviceApproved": ""
     };
-    navigatingFromTcCompletionApprovalModal: boolean;
-    snUpperLevelFromModal: any;
-    allSelectedListRows: any[];
-    tcListLoadedFromSFE: boolean;
-    listRefreshForDetail: boolean;
-    allAttachmentBarComponent: TipAttachmentBarComponent;
-    allAttachmentBarSettings: TipAttachmentSettings[];
-    showEventIntervalSegments: boolean;
-    businessUnit: string;
-    userData: any;
-    isShopFloorTc: boolean;
-    reportTypeList: any[];
+    navigatingFromTcCompletionApprovalModal: boolean,
+    snUpperLevelFromModal: any,
+    allSelectedListRows: any[],
+    tcListLoadedFromSFE: boolean,
+    listRefreshForDetail: boolean,
+    allAttachmentBarComponent: TipAttachmentBarComponent,
+    allAttachmentBarSettings: TipAttachmentSettings[],
+    showEventIntervalSegments: boolean,
+    businessUnit: string,
+    userData: any,
+    isShopFloorTc: boolean,
+    reportTypeList: any[],
     snSetup: SnSetupDTO = {
         "snsetupSn": 0
     };
-    externalDomain: any;
-    sfeClockState: any;
-    test: any;
-    gtLocationList: any;
-    currentRecordIndex: number;
-    tcList: SnUpperLevelDTO[] = [];
-    accessType: string;
-    tcCompletionApprovalGridData: any[];
-    traceableConfigList: any[];
-    lastQuery: any;
-    listGridSettings: any;
-    detailGridSettings: any;
-    qfQuery: any;
-    tipDownloadFileComponent: TipDownloadFileComponent;
-    tcDetailListForUpperLevel: TcGetResponseDTO[];
-    deviceApprovalForCompletion: boolean;
-    isNewRow: boolean;
-    upperLevelComments: string;
-    lowerLevelComments: string;
-    stateToReturn: string;
-    finishedDeviceApproval: boolean;
-    lowerLevelCustomElementIds: number[];
-    lockedByOther: any;
-    manageIndenturedList: TraceableIndenturedViewResponseDTO;
-    attemptedUpperLevels: any;
-    upperLevelsToApprove: any;
-    recordLockStatusMessage: string;
-    upperLevelCustomElementIds: any;
-    uiLayout: any;
-    currentLowerRecord: TcLowerLevel;
-    currentLowerIndex: number;
-    lowerGridResults: TcLowerLevel[];
-    tcLowerLevelList: TcLowerLevel[];
-    tcLowerLevelListCopy: TcLowerLevel[];
+    externalDomain: any,
+    sfeClockState: any,
+    test: any,
+    gtLocationList: any,
+    currentRecordIndex: number,
+    tcList: SnUpperLevelDTO[] = [],
+    accessType: string,
+    tcCompletionApprovalGridData: any[],
+    traceableConfigList: any[],
+    lastQuery: any,
+    listGridSettings: any,
+    detailGridSettings: any,
+    qfQuery: any,
+    tipDownloadFileComponent: TipDownloadFileComponent,
+    tcDetailListForUpperLevel: TcGetResponseDTO[],
+    deviceApprovalForCompletion: boolean,
+    isNewRow: boolean,
+    upperLevelComments: string,
+    lowerLevelComments: string,
+    stateToReturn: string,
+    finishedDeviceApproval: boolean,
+    lowerLevelCustomElementIds: number[],
+    lockedByOther: any,
+    manageIndenturedList: TraceableIndenturedViewResponseDTO,
+    attemptedUpperLevels: any,
+    upperLevelsToApprove: any,
+    recordLockStatusMessage: string,
+    upperLevelCustomElementIds: any,
+    uiLayout: any,
+    currentLowerRecord: TcLowerLevel,
+    currentLowerIndex: number,
+    lowerGridResults: TcLowerLevel[],
+    tcLowerLevelList: TcLowerLevel[],
+    tcLowerLevelListCopy: TcLowerLevel[],
     allAttachmentBarComponents: TipAttachmentBarComponent[];
 
-    massEntryLowerLevelList: any[];
-    massEntrylowerGridResults: any[];
-    massEntrycurrentLowerRecord: any;
-    massEntrycurrentLowerIndex: number;
-    processReport: ElementRef;
-    shelfLifeUpdateModal: ElementRef;
-    stockRoomLocation: ElementRef;
-    manageIndenturedSelectedRow: TraceableIndenturedTreeView;
-    prevComboFilterAppliedOnLowerLevelGrid: boolean;
+    massEntryLowerLevelList: any[],
+    massEntrylowerGridResults: any[],
+    massEntrycurrentLowerRecord: any,
+    massEntrycurrentLowerIndex: number,
+    processReport: ElementRef,
+    shelfLifeUpdateModal: ElementRef,
+    stockRoomLocation: ElementRef,
+    manageIndenturedSelectedRow: TraceableIndenturedTreeView,
+    prevComboFilterAppliedOnLowerLevelGrid: boolean,
     tcLowerLevelGrid: GridComponent;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     

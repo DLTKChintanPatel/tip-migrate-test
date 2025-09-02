@@ -304,7 +304,7 @@ export class SourceResultsService {
     getOperationStatusRecordFromCode(operationStatus, operationStatusList) {
         //Find operation code record by operation code.
         let osCode = null;
-        for (let j = 0; j < operationStatusList.length - 1; j++) {
+        for (let j = 0, j < operationStatusList.length - 1; j++) {
             if (operationStatusList[j].statusCode === operationStatus) {
                 osCode = operationStatusList[j];
                 break;

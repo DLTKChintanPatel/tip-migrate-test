@@ -395,7 +395,7 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
 
 export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
     let editorConfig = {
-    license_key: 'gpl';
+    license_key: 'gpl',
         branding: false,
         elementpath: false,
         base_url: 'assets/tinymce', // Root for resources
@@ -490,7 +490,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                             // Fallback: find button by text content (OK, Update, etc.)
                             if (!updateButton) {
                                 const buttons = dialog.querySelectorAll('.tox-button');
-                                for (let i = 0; i < buttons.length; i++) {
+                                for (let i = 0, i < buttons.length; i++) {
                                     const btn = buttons[i];
                                     const text = btn.textContent?.toLowerCase();
                                     if (text?.includes('ok') || text?.includes('update') || text?.includes('save')) {

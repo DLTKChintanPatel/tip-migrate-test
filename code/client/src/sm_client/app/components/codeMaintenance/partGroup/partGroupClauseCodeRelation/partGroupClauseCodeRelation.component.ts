@@ -35,30 +35,30 @@ import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataser
 })
 
 export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{
-    partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService;
-    angularDataService: AngularDataService;
-    domain: PartGroupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    gridCanEdit: boolean;
-    clauseCodeAttachmentSettings: TipAttachmentSettings;
-    activeClauseList: string[];
-    partGroupClauseCodeRelationListGridContainer: string;
-    partGroupClauseCodeRelationListGenericName: string;
-    screenIsViewOnly: boolean;
-    newRelation: boolean;
-    memoLoading: boolean;
-    commentChanged: boolean;
-    warningMessage: string;
-    activeInactiveClauseList: string[];
-    clauseCode: string;
-    clauseCodeCommentsModel: string;
-    partGroupClauseCodeRelationDataGrid: any;
-    partGroupClauseCodeRelationGridHelper: GridHelper;
-    partGroupClauseCodeRelationListData: PartGroupClauseCodeRelationDTO[];
-    partGroupClauseCodeRelationListGridConfig: TipGridConfig<PartGroupClauseCodeRelationDTO>;
-    originalClauseCodeRelationData: PartGroupClauseCodeRelationDTO[];
+    partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService,
+    angularDataService: AngularDataService,
+    domain: PartGroupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    gridCanEdit: boolean,
+    clauseCodeAttachmentSettings: TipAttachmentSettings,
+    activeClauseList: string[],
+    partGroupClauseCodeRelationListGridContainer: string,
+    partGroupClauseCodeRelationListGenericName: string,
+    screenIsViewOnly: boolean,
+    newRelation: boolean,
+    memoLoading: boolean,
+    commentChanged: boolean,
+    warningMessage: string,
+    activeInactiveClauseList: string[],
+    clauseCode: string,
+    clauseCodeCommentsModel: string,
+    partGroupClauseCodeRelationDataGrid: any,
+    partGroupClauseCodeRelationGridHelper: GridHelper,
+    partGroupClauseCodeRelationListData: PartGroupClauseCodeRelationDTO[],
+    partGroupClauseCodeRelationListGridConfig: TipGridConfig<PartGroupClauseCodeRelationDTO>,
+    originalClauseCodeRelationData: PartGroupClauseCodeRelationDTO[],
     selectedRelationKey: PartGroupClauseCodeRelationDTO;
    
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -148,7 +148,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             "rStatus":            'A'
         };
         this.partGroupClauseCodeRelationService.getPurchasingDetailClauseList(params).subscribe(data => {
-            let message = data.length > 0 ?  data[0].message : "";
+            let message = data.length > 0 ?  data[0].message : "",
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -281,10 +281,10 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                         "rStatus":      "A",
                         "mtsn":         keyData.clauseMtsn,
                         "businessUnit": keyData.businessUnit
-                    };
+                    },
                     if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                         this.partGroupClauseCodeRelationService.getMemoText(memoRequestDto).subscribe(data => {
-                                this.clauseCodeCommentsModel = data.memoHtml;
+                                this.clauseCodeCommentsModel = data.memoHtml,
                             });
                     } else {
                         this.clauseCodeCommentsModel = "";
@@ -365,7 +365,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params: ClauseCodeListRequestDTO = {
                     "businessUnit": this.userData.businessUnit
-                };
+                },
                 this.partGroupClauseCodeRelationService.listClauseCodes(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

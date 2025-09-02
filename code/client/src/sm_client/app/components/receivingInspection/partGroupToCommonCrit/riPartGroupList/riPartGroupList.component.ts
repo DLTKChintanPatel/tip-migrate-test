@@ -26,14 +26,14 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
 })
 export class RiPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
 
-    angularDataService: AngularDataService;
-    riPartGroupListService: RiPartGroupListService;
-    domain: PartGroupToCommonRelationDomain;
-    gridcanedit: boolean;
-    riPartGroupGridContainer:string;
-    riPartGroupGridGenericName:string;
-    riPartGroupGridHelper: GridHelper;
-    riPartGroupListGridConfig: TipGridConfig<any>;
+    angularDataService: AngularDataService,
+    riPartGroupListService: RiPartGroupListService,
+    domain: PartGroupToCommonRelationDomain,
+    gridcanedit: boolean,
+    riPartGroupGridContainer:string,
+    riPartGroupGridGenericName:string,
+    riPartGroupGridHelper: GridHelper,
+    riPartGroupListGridConfig: TipGridConfig<any>,
     riPartGroupGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(riPartGroupListService: RiPartGroupListService, riPartGroupToCommonRelationDomain:PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, private router: Router) {

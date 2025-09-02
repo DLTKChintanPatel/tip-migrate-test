@@ -24,21 +24,21 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     imports: [QueryBuilderComponent, GridComponent]
 })
 export class FmeListComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    passedQuery: any;
-    fmeListGridContainer: string;
-    fmeListGenericName: string;
-    fmeListgridCanEdit: boolean;
-    firstLoad: boolean;
-    fmeListGridData: FmeListResultDTO[];
-    fmeMapSource: DataSource;
-    filter: any;
-    sortOptions: any;
-    autoload: boolean;
+    passedQuery: any,
+    fmeListGridContainer: string,
+    fmeListGenericName: string,
+    fmeListgridCanEdit: boolean,
+    firstLoad: boolean,
+    fmeListGridData: FmeListResultDTO[],
+    fmeMapSource: DataSource,
+    filter: any,
+    sortOptions: any,
+    autoload: boolean,
     addCol:  {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    fmeListGridConfig: TipGridConfig<FmeListResultDTO>;
-    clickTimer: any;
-    lastRowCLickedId: number;
+    queryArg: QueryBuilderConfig,
+    fmeListGridConfig: TipGridConfig<FmeListResultDTO>,
+    clickTimer: any,
+    lastRowCLickedId: number,
     fmeListGridHelper: GridHelper;
     @ViewChild(GridComponent) fmeListGridComponent: GridComponent;
 

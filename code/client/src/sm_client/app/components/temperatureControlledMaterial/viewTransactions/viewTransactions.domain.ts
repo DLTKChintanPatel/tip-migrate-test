@@ -10,17 +10,17 @@ export type ViewTransactionsDomainEventType = "RECORD_CHANGED" | "PRINT_LABEL" |
     providedIn: 'root'
 })
 export class ViewTransactionsDomain extends EventQueueService<ViewTransactionsDomainEventType, any> implements DomainInterface {
-    userData: any;
-    currentSelectedRecord: ViewTransactionDTO;
-    currentRecordIndex: number;
-    addCol: any;
-    isScreenReadOnly: boolean;
-    queryArg: QueryBuilderConfig;
-    qfQuery: QueryBuilderQueryType;
-    lastQuery: QueryBuilderQueryType;
-    viewTransactionsListGridData: ViewTransactionDTO[];       
-    viewTransactionsListGridDataResult: ViewTransactionDTO[]; 
-    gridSettings: any;
+    userData: any,
+    currentSelectedRecord: ViewTransactionDTO,
+    currentRecordIndex: number,
+    addCol: any,
+    isScreenReadOnly: boolean,
+    queryArg: QueryBuilderConfig,
+    qfQuery: QueryBuilderQueryType,
+    lastQuery: QueryBuilderQueryType,
+    viewTransactionsListGridData: ViewTransactionDTO[],
+    viewTransactionsListGridDataResult: ViewTransactionDTO[],
+    gridSettings: any,
     moduleSetup: boolean;
 
     constructor () {

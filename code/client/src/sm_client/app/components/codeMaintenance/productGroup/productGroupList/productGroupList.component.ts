@@ -31,15 +31,15 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 })
 export class ProductGroupList extends ProductGroupCommonController implements OnInit, OnDestroy {
 
-    productGroupListService: ProductGroupListService;
-    productGroupGridContainer: string;
-    productGroupListGridGenericName: string;
+    productGroupListService: ProductGroupListService,
+    productGroupGridContainer: string,
+    productGroupListGridGenericName: string,
     productGroupListGridData: ChProductGroup[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    productGroupGridConfig: TipGridConfig<any>;
-    productGroupGridHelper: GridHelper;
-    domain: ProductGroupDomain;
-    productGroupGridDataSource: any;
+    productGroupGridConfig: TipGridConfig<any>,
+    productGroupGridHelper: GridHelper,
+    domain: ProductGroupDomain,
+    productGroupGridDataSource: any,
     firstLoad: boolean;
 
     constructor(productGroupListService: ProductGroupListService, angularDataService: AngularDataService, productgroupdomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

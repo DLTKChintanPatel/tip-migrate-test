@@ -11,7 +11,7 @@ import { WoOpStepResultTextDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
-    pnData: GItemMaster;
+    pnData: GItemMaster,
     pnQueryRouteCode: string;
 
     //@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
@@ -173,7 +173,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                             params.routeCode = null;
                             params.routeNumber = null;
                             this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body)).subscribe(data2 => {
-                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList,
                                     this.proceedToNavigation();
                                 });
                         } else {
@@ -181,7 +181,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                             params.routeCode = selectedRecord.templateRouteCodeUsed;
                             params.routeNumber = selectedRecord.templateRouteNumberUsed;
                             this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body)).subscribe(data2 => {
-                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList,
                                     this.proceedToNavigation();
                                 });
                         }

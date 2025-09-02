@@ -24,15 +24,15 @@ import { map } from 'rxjs/operators';
     ],    
 })
 export class AcSecurityGroupLoginIdComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupLoginIdService: AcSecurityGroupLoginIdService;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    secGrpToLoginIdGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    gridListConfig: TipGridConfig<any>;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupLoginIdService: AcSecurityGroupLoginIdService,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    secGrpToLoginIdGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    gridListConfig: TipGridConfig<any>,
     acSecurityGroupComponent: AcSecurityGroupComponent;
     @ViewChild('secGrpToLoginIdComponent') secGrpToLoginIdComponent:GridComponent;
 

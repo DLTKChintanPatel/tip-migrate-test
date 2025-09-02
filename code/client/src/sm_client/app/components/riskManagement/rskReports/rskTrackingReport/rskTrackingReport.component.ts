@@ -86,9 +86,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class RskTrackingReport extends RskReportsCommonController implements OnInit, OnDestroy{
-    record: QueryValues;
-    rskTypes: string[] = [];
-    rskStatuses: (RskStatus)[] = [];
+    record: QueryValues,
+    rskTypes: string[] = [],
+    rskStatuses: (RskStatus)[] = [],
     siteCodeList: string[] = [];
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -294,7 +294,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
         ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null;
+            this.record[fieldName] = null,
         });
 
         this.record.groupBy = "rskType";
@@ -324,7 +324,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
             "supplier":     this.record.supplierNumber
         };
         this.rskTrackingReportService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
             this.siteCodeList.sort();
             if (this.siteCodeList && this.siteCodeList.length > 0) {
                 if (!isNullOrEmpty(this.record.siteCode) && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
@@ -501,7 +501,7 @@ export class RskTrackingReport extends RskReportsCommonController implements OnI
                 "businessUnit": this.userData.businessUnit
             };
            this.rskTrackingReportService.getItemMaster(params).subscribe(data => {
-                this.record.partBuyer = data?.itemMaster?.partBuyer;
+                this.record.partBuyer = data?.itemMaster?.partBuyer,
             });
         }
     }
@@ -538,6 +538,6 @@ type QueryValues = {
 }
 
 type RskStatus = {
-    value: string;
+    value: string,
     text: string;
 }

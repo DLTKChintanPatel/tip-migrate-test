@@ -27,16 +27,16 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
         FormsModule
     ],})
 export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestroy{
-    vmrQueryBuildService: VmrQueryBuildService;
-    angularDataService: AngularDataService;
-    domain: ViewMonthlyResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    partNumber: any;
-    supplierCategoryList: SrCategoryDTO[];
-    supplierTypeList: SrVendorType[];
-    isParentSupplier: boolean;
+    vmrQueryBuildService: VmrQueryBuildService,
+    angularDataService: AngularDataService,
+    domain: ViewMonthlyResultsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    partNumber: any,
+    supplierCategoryList: SrCategoryDTO[],
+    supplierTypeList: SrVendorType[],
+    isParentSupplier: boolean,
     supplierMRUValues: any
     viewMonthlyResultsService: ViewMonthlyResultsService
 

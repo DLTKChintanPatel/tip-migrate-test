@@ -16,9 +16,9 @@ import { map } from 'rxjs/operators';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
 
 export class OperationCodeCommonController extends  BaseComponentController  {
-    isFromMfgPlan: boolean;
-    mdManufacturingPlanDomain : MdManufacturingPlanDomain;
-    domain: OperationCodeDomain;
+    isFromMfgPlan: boolean,
+    mdManufacturingPlanDomain : MdManufacturingPlanDomain,
+    domain: OperationCodeDomain,
     messageDialogBoxService : MessageDialogBoxService;
     
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, operationcodedomain: OperationCodeDomain, tipSharedService: TipSharedService) {

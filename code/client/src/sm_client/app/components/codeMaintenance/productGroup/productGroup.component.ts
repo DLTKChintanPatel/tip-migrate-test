@@ -25,12 +25,12 @@ import * as lodash from 'lodash';
 })
 export class ProductGroup extends ProductGroupCommonController implements OnInit, OnDestroy {
     
-    domain: ProductGroupDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    userData: any;
+    domain: ProductGroupDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    userData: any,
     productGroupService: ProductGroupService;
    
     constructor(productGroupService: ProductGroupService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

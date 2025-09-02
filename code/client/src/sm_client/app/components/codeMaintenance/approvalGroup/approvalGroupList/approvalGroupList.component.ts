@@ -30,12 +30,12 @@ import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleType
 })
 export class ApprovalGroupListComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    approvalGroupListGridContainer: string;
-    approvalGroupListGenericName: string;
-    approvalGroupListGridCanEdit: boolean;
-    approvalGroupGridData: GApprGroups[];
-    mapSource: DataSource;
-    approvalGroupListGridConfig: TipGridConfig<GApprGroups>;
+    approvalGroupListGridContainer: string,
+    approvalGroupListGenericName: string,
+    approvalGroupListGridCanEdit: boolean,
+    approvalGroupGridData: GApprGroups[],
+    mapSource: DataSource,
+    approvalGroupListGridConfig: TipGridConfig<GApprGroups>,
     approvalGroupGridHelper: GridHelper;
 
     @ViewChild(GridComponent) gridComponent: GridComponent;

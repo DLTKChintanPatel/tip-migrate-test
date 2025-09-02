@@ -31,30 +31,30 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         RouterModule,        GridComponent,        FormsModule
     ],})
 export class MdRoutingComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
-    domain: MdRoutingDomain;
-    mdRoutingService: MdRoutingService;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    tipSharedService: TipSharedService;
-    selectFirstRouteHistory: boolean;
-    continueModelGen: any[];
-    isBUOracleERPIntegrated: Promise<boolean>;
-    newRouteCode: any;
-    newRouteCodeNumber: any;
-    copyRoute: any;
-    newRouteCodeDesc: any;
-    mrpRouteRev: any;
-    historyRouteCodeGridData: any[];
-    historyRouteCodeGridContainer: string;
-    historyRouteCodeGenericName: string;
-    historyRouteCodeGridConfig: TipGridConfig<any>;
-    historyOpStepsGridData: any[];
-    historyOpStepsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    historyOpStepsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    domain: MdRoutingDomain,
+    mdRoutingService: MdRoutingService,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    tipSharedService: TipSharedService,
+    selectFirstRouteHistory: boolean,
+    continueModelGen: any[],
+    isBUOracleERPIntegrated: Promise<boolean>,
+    newRouteCode: any,
+    newRouteCodeNumber: any,
+    copyRoute: any,
+    newRouteCodeDesc: any,
+    mrpRouteRev: any,
+    historyRouteCodeGridData: any[],
+    historyRouteCodeGridContainer: string,
+    historyRouteCodeGenericName: string,
+    historyRouteCodeGridConfig: TipGridConfig<any>,
+    historyOpStepsGridData: any[],
+    historyOpStepsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    historyOpStepsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     historyOpStepsGridConfig: TipGridConfig<any>;
     @ViewChild('historyRouteCodeGridComponent')  historyRouteCodeGridComponent: GridComponent;
     @ViewChild('historyOpStepGridComponent') historyOpStepGridComponent: GridComponent;
-    historyGridRouteHelper: GridHelper;
+    historyGridRouteHelper: GridHelper,
     historyGridOpStepHelper: GridHelper;
 
     constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute){
@@ -334,7 +334,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         let copyOperationSteps = lodash.cloneDeep(this.domain.routingData.operationSteps);
         if (copyOperationSteps != null && copyOperationSteps.length > 0) {
             copyOperationSteps.forEach(item => {
-                item.planNumber = null;
+                item.planNumber = null,
                 item.planRevision = null;
             });
         }

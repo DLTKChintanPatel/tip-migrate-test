@@ -26,18 +26,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ProductSubgroupList extends ProductSubgroupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    productSubgroupListService: ProductSubgroupListService;
-    angularDataService: AngularDataService;
-    domain: ProductSubgroupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    productSubgroupListService: ProductSubgroupListService,
+    angularDataService: AngularDataService,
+    domain: ProductSubgroupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
-    gridListGenericName: string;
-    gridListContainer: string;
+    gridListGenericName: string,
+    gridListContainer: string,
     gridListConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    productSubgroupGridHelper: GridHelper;
+    productSubgroupGridHelper: GridHelper,
     productSubgroupGridDataSource: TipGridDataSource<any>;
     constructor(productSubgroupListService: ProductSubgroupListService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {

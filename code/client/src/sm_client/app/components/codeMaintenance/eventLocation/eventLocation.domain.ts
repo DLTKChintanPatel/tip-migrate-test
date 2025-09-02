@@ -15,20 +15,20 @@ export type EventLocationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class EventLocationDomain extends EventQueueService<EventLocationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ChEventLocation, EventLocationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (ChEventLocation) [];
-    recordEdited: boolean;
-    currentSelectedRecord: ChEventLocation;
-    originalGridData: (ChEventLocation) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (ChEventLocation) [],
+    recordEdited: boolean,
+    currentSelectedRecord: ChEventLocation,
+    originalGridData: (ChEventLocation) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean;eventLocation: string;eventLocDesc: string;};
     userData: { active: boolean; usingChildren: boolean;eventLocation: string;eventLocDesc: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

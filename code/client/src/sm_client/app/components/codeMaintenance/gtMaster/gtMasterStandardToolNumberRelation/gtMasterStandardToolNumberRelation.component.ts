@@ -42,26 +42,26 @@ export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     ]
 })
 export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridStandardListContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    tabViewOnly: boolean;
-    gridStandardListConfig: TipGridConfig<GtStdUsedResponeDTO>;
-    gridCanEdit: boolean;
-    oldRecord: GtStdUsedResponeDTOExtendedType;    
-    useAsStandardToolNum: boolean;
-    relationDataEdited: boolean;
-    multiSelectProgramFindForm: boolean;
-    goingToStateWithoutSaving: string;
-    LocationGridkey: GtStdUsedResponeDTOExtendedType;     
-    currentRecordIndex: number;
-    disableDeleteButton: boolean;
-    gridStandardListGridHelper: GridHelper;
-    relationNewRecord: boolean;
-    standardToolNumListGridData: GtStdUsedResponeDTO[];
-    gridDataCopyBeforeInserting: GtStdUsedResponeDTO[];
-    stnCurrentSelectedRecord: GtStdUsedResponeDTOExtendedType;
-    stnCurrentSelectedRecordCopy: GtStdUsedResponeDTOExtendedType;
-    warningForAssetStandard: String;
+    gridStandardListContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    tabViewOnly: boolean,
+    gridStandardListConfig: TipGridConfig<GtStdUsedResponeDTO>,
+    gridCanEdit: boolean,
+    oldRecord: GtStdUsedResponeDTOExtendedType,
+    useAsStandardToolNum: boolean,
+    relationDataEdited: boolean,
+    multiSelectProgramFindForm: boolean,
+    goingToStateWithoutSaving: string,
+    LocationGridkey: GtStdUsedResponeDTOExtendedType,
+    currentRecordIndex: number,
+    disableDeleteButton: boolean,
+    gridStandardListGridHelper: GridHelper,
+    relationNewRecord: boolean,
+    standardToolNumListGridData: GtStdUsedResponeDTO[],
+    gridDataCopyBeforeInserting: GtStdUsedResponeDTO[],
+    stnCurrentSelectedRecord: GtStdUsedResponeDTOExtendedType,
+    stnCurrentSelectedRecordCopy: GtStdUsedResponeDTOExtendedType,
+    warningForAssetStandard: String,
     duplicateWarningMessage: String;
 
     @ViewChild(GridComponent) gridStandardListGridComponent: GridComponent;
@@ -333,7 +333,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         this.warningForAssetStandard = null;
         this.duplicateWarningMessage = null;
 
-        for (let i = 0; i < data.length; i++) {
+        for (let i = 0, i < data.length; i++) {
             if (this.multiSelectProgramFindForm) {
                 data[i].stdToolNum = lodash.cloneDeep(data[i].toolNum);
                 data[i].isNew = true;
@@ -346,7 +346,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 }
 
                 let exists = false;
-                for (let j = 0; j < this.standardToolNumListGridData.length; j++) {
+                for (let j = 0, j < this.standardToolNumListGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectProgramFindForm && data[i].isToolNumberUpdated && this.gridDataCopyBeforeInserting[j] && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].stdToolNum)) {
@@ -542,7 +542,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             } else {
                 if (selectedRows[0].toolNum) {
                     let exists = false;
-                    for (let j = 0; j < this.standardToolNumListGridData.length; j++) {
+                    for (let j = 0, j < this.standardToolNumListGridData.length; j++) {
                         if (this.standardToolNumListGridData[j].stdToolNum == selectedRows[0].toolNum) {
                             exists = true;
                             break;

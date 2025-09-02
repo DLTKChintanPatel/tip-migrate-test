@@ -24,9 +24,9 @@ import { CommonModule } from '@angular/common';
     
 })
 export class ImSetup extends ImSetupCommonController implements OnInit, OnDestroy {
-    imSetupService: ImSetupService;
-    domain: ImSetupDomain;
-    tipSharedService: TipSharedService;
+    imSetupService: ImSetupService,
+    domain: ImSetupDomain,
+    tipSharedService: TipSharedService,
     validStockRoomTypeCombination: boolean;
     
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -252,7 +252,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.commentsAttachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
                 null, "Parameters Comments", null);

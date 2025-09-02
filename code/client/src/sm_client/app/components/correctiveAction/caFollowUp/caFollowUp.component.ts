@@ -52,42 +52,42 @@ import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular
 export class CaFollowUpComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	caRecord: ExtendedCaRecord;
+	stateParams: any,
+	caRecord: ExtendedCaRecord,
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
-	canEditWithoutReverse: boolean = false;
-	canEditThisStatus: boolean = false;
-	defaultContacts: SupplierContactDTO[] = [];
-	userAcceptedAllWarnings: boolean = false;
-	deleteTaskplanData: boolean = false;
-	isCreateApprovalGroup: boolean = false;
-	userAcceptedClientWarnings: boolean = false;
-	disStdTextElement: any;
-	sortableOptionsFollowUpView: TipUiSortableOptions;
-	sortableOptionsReinspectionResultView: TipUiSortableOptions;
-	sortableOptionsEffectivityView: TipUiSortableOptions;
-	sortableOptionsD6PermanentCorrectiveView: TipUiSortableOptions;
-	sortableOptionsPopupView: TipUiSortableOptions;
-	standardTextGridContainer: string = 'standardTextGridContainer';
-	standardTextGridConfig: TipGridConfig<GStandardText>;
-	standardTextGridData: GStandardText[];
-	savedDataWarningMsgs: any[];
-	followupAttachSettings: TipAttachmentSettings;
-	standardTextAttachSettings: TipAttachmentSettings;
-	followUpView: TipQaUiElement[] = [];
-	reinspectionResultView: TipQaUiElement[] = [];
-	effectivityView: TipQaUiElement[] = [];
-	d6PermanentCorrectiveView: TipQaUiElement[] = [];
-	thisContext: any;
+	canEditWithoutReverse: boolean = false,
+	canEditThisStatus: boolean = false,
+	defaultContacts: SupplierContactDTO[] = [],
+	userAcceptedAllWarnings: boolean = false,
+	deleteTaskplanData: boolean = false,
+	isCreateApprovalGroup: boolean = false,
+	userAcceptedClientWarnings: boolean = false,
+	disStdTextElement: any,
+	sortableOptionsFollowUpView: TipUiSortableOptions,
+	sortableOptionsReinspectionResultView: TipUiSortableOptions,
+	sortableOptionsEffectivityView: TipUiSortableOptions,
+	sortableOptionsD6PermanentCorrectiveView: TipUiSortableOptions,
+	sortableOptionsPopupView: TipUiSortableOptions,
+	standardTextGridContainer: string = 'standardTextGridContainer',
+	standardTextGridConfig: TipGridConfig<GStandardText>,
+	standardTextGridData: GStandardText[],
+	savedDataWarningMsgs: any[],
+	followupAttachSettings: TipAttachmentSettings,
+	standardTextAttachSettings: TipAttachmentSettings,
+	followUpView: TipQaUiElement[] = [],
+	reinspectionResultView: TipQaUiElement[] = [],
+	effectivityView: TipQaUiElement[] = [],
+	d6PermanentCorrectiveView: TipQaUiElement[] = [],
+	thisContext: any,
 	lookUp: {};
-	folStdTextElement: any;
-	caFlwUpPrevStatus: any;
-	hasTaskPlans: boolean;
-	caRecordOrig: ExtendedCaRecord;
-	standardTextModalValue: string;
-    standardTextAttachTemplate: number;
-	continueWithoutSaving: boolean;
-	prevFollowUpAttachGrp: number;
+	folStdTextElement: any,
+	caFlwUpPrevStatus: any,
+	hasTaskPlans: boolean,
+	caRecordOrig: ExtendedCaRecord,
+	standardTextModalValue: string,
+    standardTextAttachTemplate: number,
+	continueWithoutSaving: boolean,
+	prevFollowUpAttachGrp: number,
     comingfromProcess: boolean = false;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -839,7 +839,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D') {
 			let alreadyHidden = false;
-			for (let i = 0; i < this.adminDrawerView.length; i++) {
+			for (let i = 0, i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
 					//Field is already in side drawer, then don't do anything
@@ -905,7 +905,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	showHideTaskPlanningButton(): void {
 		this.hasTaskPlans = false;
 		if (this.isFromCaUIConfig == false && this.caData.calineCaCo) {
-			for (let i = 0; i < this.caData.calineCaCo.length && !this.hasTaskPlans; i++) {
+			for (let i = 0, i < this.caData.calineCaCo.length && !this.hasTaskPlans; i++) {
 				this.hasTaskPlans = this.caData.calineCaCo[i].detailTaskPlanReq === 'T' ? true : false;
 			}
 		}
@@ -983,7 +983,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             "reassignTo":   reassignTo,
         };
 		this.correctiveActionService.processCa( params ).subscribe( data => {
-            let message = data.message;
+            let message = data.message,
 			if ( message ) {
 				if (message === "ASSIGN_LOGIN") {
 					this.forceLoginIdOpen(data.loginIdList);
@@ -1199,7 +1199,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                             return Promise.resolve();
                         } else {
                             return firstValueFrom(this.caFollowUpService.saveCaRecord( coRecordParams )).then(data => {
-                                    let message = data.message;
+                                    let message = data.message,
                                     if ( message ) {
                                         if (this.vari[0][message]) {
                                             this.warningMessage = this.vari[0][message];
@@ -1340,7 +1340,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 this.caRecord.followupText = followMemoText;
             } else {
                 this.caFollowUpService.getMemoText( followupMemoReqDto ).subscribe( data => {
-                        this.caRecord.followupText = data.text;
+                        this.caRecord.followupText = data.text,
                         this.domain.setMemoText( followupMemoReqDto.mtsn, data.text );
                     } );
             }
@@ -1361,7 +1361,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         let memoTextPromise = Promise.resolve();
         if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
             memoTextPromise = firstValueFrom(this.caFollowUpService.getMemoText( standardTextMemoReqDto )).then( data => {
-                    this.standardTextModalValue = data.text;
+                    this.standardTextModalValue = data.text,
                 } );
         } else {
             this.standardTextModalValue = '';
@@ -1404,7 +1404,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.followupAttachSettings.attachmentGrp;
 
             responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then( result => {
-                    this.caRecord.attachGrpFlw = this.followupAttachSettings.attachmentGrp = result;
+                    this.caRecord.attachGrpFlw = this.followupAttachSettings.attachmentGrp = result,
                     this.caRecord.isFollowupAttachmentRevised = 'T';
                 } );
         }

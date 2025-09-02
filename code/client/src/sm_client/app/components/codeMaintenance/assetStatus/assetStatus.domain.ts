@@ -15,12 +15,12 @@ export type AssetStatusDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AssetStatusResponseDTO, AssetStatusDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (AssetStatusResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: AssetStatusResponseDTO;
-    originalGridData: (AssetStatusResponseDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (AssetStatusResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: AssetStatusResponseDTO,
+    originalGridData: (AssetStatusResponseDTO) [],
+    newRecord: boolean,
     queryData: {
         active: boolean,
         usingChildren: boolean,
@@ -33,12 +33,12 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
         recalcCalDueTransOut: boolean,
         preventToolsFromReport: boolean,
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

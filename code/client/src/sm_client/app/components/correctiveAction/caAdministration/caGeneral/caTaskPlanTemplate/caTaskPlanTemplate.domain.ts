@@ -19,22 +19,22 @@ export type CaTaskPlanTemplateDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTemplateDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CaTaskPlanTemplateUpper, CaTaskPlanTemplateDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (CaTaskPlanTemplateUpper) [];
-    recordEdited: boolean;
-    currentSelectedRecord: CaTaskPlanTemplateUpper;
-    originalGridData: (CaTaskPlanTemplateUpper) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (CaTaskPlanTemplateUpper) [],
+    recordEdited: boolean,
+    currentSelectedRecord: CaTaskPlanTemplateUpper,
+    originalGridData: (CaTaskPlanTemplateUpper) [],
+    newRecord: boolean,
     queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData
     userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    lowerGridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    lowerGridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     caTaskPlanTemplateRelationList: CaTaskPlanTemplateLowerDTO[];
 
     constructor (private navigationService : NavigationService) {

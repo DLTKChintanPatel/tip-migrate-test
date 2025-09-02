@@ -22,8 +22,8 @@ import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-a
     ],    
   })
 export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDestroy {
-    domain: ChTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: ChTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     popupListforCa: {value,label}[];
     popupListforEval: {value,label}[];
     popupListforComplaint: {value,label}[];
@@ -121,7 +121,7 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
         if (popUpVal === 83) {
             this.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
-                    screenIsViewOnly: true;
+                    screenIsViewOnly: true,
                     isPreview:  true,
                     isRequired: (isRequired === 'T') ? true : false,
                 }

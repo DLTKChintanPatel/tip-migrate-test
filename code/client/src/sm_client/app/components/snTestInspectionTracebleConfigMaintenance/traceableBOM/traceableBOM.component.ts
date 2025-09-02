@@ -51,17 +51,17 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
     domain: TraceableBOMDomain
     traceableBOMService: TraceableBOMService
-    traceableBOMUpperHistoryGridContainer: string;
-    traceableBOMUpperHistoryGenericName: string;
-    traceableBOMLowerHistoryGridContainer: string;
-    traceableBOMLowerHistoryGenericName: string;
-    copyBomMemoText: string;
-    upperHistoryGridConfig: TipGridConfig<SnBomUpper>;
-    lowerHistoryGridConfig: TipGridConfig<SnBomLower>;
-    ulHistoryCommentsAttachSettings: TipAttachmentSettings;
+    traceableBOMUpperHistoryGridContainer: string,
+    traceableBOMUpperHistoryGenericName: string,
+    traceableBOMLowerHistoryGridContainer: string,
+    traceableBOMLowerHistoryGenericName: string,
+    copyBomMemoText: string,
+    upperHistoryGridConfig: TipGridConfig<SnBomUpper>,
+    lowerHistoryGridConfig: TipGridConfig<SnBomLower>,
+    ulHistoryCommentsAttachSettings: TipAttachmentSettings,
     llHistoryCommentsAttachSettings: TipAttachmentSettings;
 
-    traceableBOMUppderHistoryGridHelper: GridHelper;
+    traceableBOMUppderHistoryGridHelper: GridHelper,
     traceableBOMLowerHistoryGridHelper: GridHelper;
     @ViewChild(GridComponent) traceableBOMUppderHistoryDataGrid: GridComponent;
     @ViewChild(GridComponent)  traceableBOMLowerHistoryDataGrid: GridComponent;
@@ -246,7 +246,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         this.traceableBOMLowerHistoryData = [];
 
         this.traceableBOMService.getTraceableBOMAuditList(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -621,7 +621,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                             this.domain.traceableBOMUpperListGridData.splice(index, 1, this.domain.currentSelectedRecord);
                         } else {
                             let index = this.domain.traceableBOMUpperListGridData.findIndex(item => {
-                                return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+                                return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.businessUnit == this.domain.currentSelectedRecord.businessUnit,
                             });
                             if (index != -1) {
                                 this.domain.traceableBOMUpperListGridData.splice(index, 1, this.domain.currentSelectedRecord);
@@ -630,7 +630,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                             }
                         }
                         this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.findIndex(item => {
-                            return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+                            return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.businessUnit == this.domain.currentSelectedRecord.businessUnit,
                         });
                         if (this.domain.currentRecordIndex != -1) {
                             this.domain.traceableBOMUpperGridResults.splice(this.domain.currentRecordIndex, 1, this.domain.currentSelectedRecord);
@@ -767,7 +767,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                         moduleType:    this.domain.lowerRelAttachmentBarComponent.settings.moduleType,
                         businessUnit:  this.domain.lowerRelAttachmentBarComponent.settings.businessUnit,
                         partAssetNum:  savedBOMLower.llPartNumber,
-                        attachBarName: "BOM Lower Level Comments";
+                        attachBarName: "BOM Lower Level Comments",
                     });
                 }
             }

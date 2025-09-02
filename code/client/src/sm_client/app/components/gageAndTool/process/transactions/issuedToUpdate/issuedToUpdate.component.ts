@@ -49,20 +49,20 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 })
 
 export class IssuedToUpdate extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    issuedToUpdateService: IssuedToUpdateService;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    domain: any;
-    record: any[];
-    viewOnly: Boolean;
-    selectTool: Boolean;
-    invalidHeader: Boolean;
-    requestingEmployee: any;
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
-    fieldLabels: any;
+    issuedToUpdateService: IssuedToUpdateService,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    domain: any,
+    record: any[],
+    viewOnly: Boolean,
+    selectTool: Boolean,
+    invalidHeader: Boolean,
+    requestingEmployee: any,
+    workOrderMRUValues: string[],
+    workCenterMRUValues: string[],
+    fieldLabels: any,
     loginIdFindFormClicked: boolean = false;
 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;

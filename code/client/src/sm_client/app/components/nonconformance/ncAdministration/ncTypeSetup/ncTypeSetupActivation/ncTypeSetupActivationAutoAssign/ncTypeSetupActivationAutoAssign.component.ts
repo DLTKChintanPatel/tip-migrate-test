@@ -26,11 +26,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ],    
   })
 export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain;
-    findFormField: string;
-    screenIsViewOnly: boolean;
-    reassignFindFormSettings: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: NcTypeSetupDomain,
+    findFormField: string,
+    screenIsViewOnly: boolean,
+    reassignFindFormSettings: any,
+    messageDialogBoxService: MessageDialogBoxService,
     warningOkAction: Function;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;

@@ -28,27 +28,27 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupAmTypeRelService: AcSecurityGroupAmTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToAmTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    activeAuditTypeList: any[];
-    activeInactiveAuditTypeList: any[];
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupAmTypeRelService: AcSecurityGroupAmTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToAmTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    activeAuditTypeList: any[],
+    activeInactiveAuditTypeList: any[],
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToAmTypeGridComponent') secGrpToAmTypeGridComponent:GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupAmTypeRelService : AcSecurityGroupAmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -407,7 +407,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
     }
 
     updateDesc(row) {
-        for (var i = 0; i < this.activeAuditTypeList.length ; i++) {
+        for (var i = 0, i < this.activeAuditTypeList.length ; i++) {
             if (row.auditTypeCode == this.activeAuditTypeList[i].auditTypeCode) {
                 row.amTypeDesc = this.activeAuditTypeList[i].typeDesc;
                 break;
@@ -426,10 +426,10 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
             "businessUnit":          this.userData.businessUnit
         };
         var exists;
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].auditTypeCode) {
                 exists = false;
-                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].auditTypeCode && (this.gridDataCopyBeforeInserting[j].auditTypeCode == data[i].auditTypeCode) && this.relationNewRecord) {
@@ -501,7 +501,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.activeAuditTypeList = result.objectList.map(item => {
-                        return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.typeDesc };
+                        return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.typeDesc },
                     });
                     this.activeAuditTypeList.sort((a, b) => (a.auditTypeCode > b.auditTypeCode) ? 1 : -1);
                     this.updateActiveInactiveAuditTypeList();
@@ -522,10 +522,10 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
 
     updateActiveInactiveAuditTypeList() {
         let list = this.activeAuditTypeList.map(item => {
-            return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.typeDesc };
+            return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.typeDesc },
         });
         list = list.concat(this.secGrpToAmTypeRelationGridData.map(item => {
-            return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.amTypeDesc };
+            return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.amTypeDesc },
         });
         this.activeInactiveAuditTypeList = list.filter((item, index) => {
             return list.map(item => item.auditTypeCode).indexOf(item.auditTypeCode) == index;

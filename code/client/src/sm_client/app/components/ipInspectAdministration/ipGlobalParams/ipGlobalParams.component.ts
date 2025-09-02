@@ -21,7 +21,7 @@ import { DownloadModuleTypeSettingsComponent } from "../../downloadModuleTypeSet
 })
 export class IpGlobalParams extends IpGlobalParamsController implements OnInit, OnDestroy {
 
-    domain: IpGlobalParamsDomain;
+    domain: IpGlobalParamsDomain,
     ipGlobalParamsService: IpGlobalParamsService;
     
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

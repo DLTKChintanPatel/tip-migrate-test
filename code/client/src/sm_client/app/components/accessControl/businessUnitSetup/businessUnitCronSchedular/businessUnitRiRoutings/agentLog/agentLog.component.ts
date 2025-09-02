@@ -38,12 +38,12 @@ const AGENT_STATUS_OPTIONS = {
 })
 export class AgentLogComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    agentLogList: AgentLogDTO[];
-    gridAgentLogContainer: string;
-    gridAgentLogGenericName: string;
-    customStore: CustomStore;
-    agentLogGridHelper: GridHelper;
-    gridAgentLogConfig: TipGridConfig<AgentLogDTO>;
+    agentLogList: AgentLogDTO[],
+    gridAgentLogContainer: string,
+    gridAgentLogGenericName: string,
+    customStore: CustomStore,
+    agentLogGridHelper: GridHelper,
+    gridAgentLogConfig: TipGridConfig<AgentLogDTO>,
     isExporting: boolean = false;
 
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;

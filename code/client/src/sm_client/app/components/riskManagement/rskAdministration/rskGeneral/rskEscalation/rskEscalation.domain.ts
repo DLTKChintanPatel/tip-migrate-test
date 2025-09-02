@@ -16,20 +16,20 @@ export type RskEscalationDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_
   providedIn: 'root',
 })
 export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskRecord, RskEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RskRecord) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RskRecord;
-    originalGridData: (RskRecord) [];
-    newRecord: boolean;
-    queryData: queryDataType;
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (RskRecord) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RskRecord,
+    originalGridData: (RskRecord) [],
+    newRecord: boolean,
+    queryData: queryDataType,
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
     numberOfRecords?: number;
 

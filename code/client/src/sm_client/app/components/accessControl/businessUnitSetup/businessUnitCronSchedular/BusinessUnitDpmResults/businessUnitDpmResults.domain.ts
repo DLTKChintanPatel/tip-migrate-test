@@ -10,7 +10,7 @@ type BusinessUnitDpmResultsEvent =  "INITIALIZE_DPM_RESULTS_CRON" |
 })
 export class BusinessUnitDpmResultsDomain extends EventQueueService<BusinessUnitDpmResultsEvent,any> implements DomainInterface {
 
-    recordEdited: boolean;
+    recordEdited: boolean,
     agentData: AgentInfoDTO;
 
     constructor() {

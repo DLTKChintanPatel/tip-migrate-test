@@ -35,23 +35,23 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class AllocationStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
-    allocationStatusFormViewService: AllocationStatusFormViewService;
-    angularDataService: AngularDataService;
-    domain: AllocationStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newAllocationStatusRecord: any;
-    record: any;
-    vari: any[];
+    allocationStatusFormViewService: AllocationStatusFormViewService,
+    angularDataService: AngularDataService,
+    domain: AllocationStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newAllocationStatusRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
     reasonCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.REASON_CODE_GRID_CONTAINER;
 	reasonCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.REASON_CODE_GRID_GENERIC_NAME;
-    reasonCodeGridConfig: TipGridConfig<any>;
-    reasonCodeGridHelper: GridHelper;
-    reasonCodeGridData: TCMAllocationStatusReasonCode[] = [];
-	reasonCodeGridDataOrig: TCMAllocationStatusReasonCode[];
-	reasonCodeModified: boolean = false;
-	selectedReasonCodeRecord: TCMAllocationStatusReasonCode;
+    reasonCodeGridConfig: TipGridConfig<any>,
+    reasonCodeGridHelper: GridHelper,
+    reasonCodeGridData: TCMAllocationStatusReasonCode[] = [],
+	reasonCodeGridDataOrig: TCMAllocationStatusReasonCode[],
+	reasonCodeModified: boolean = false,
+	selectedReasonCodeRecord: TCMAllocationStatusReasonCode,
     selectedDataIndex: number;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -320,7 +320,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
             if (this.record.allocStatus && this.selectedReasonCodeRecord.reasonCode && this.selectedReasonCodeRecord.reasonCode.trim().length > 0) {
                 var exists = false;
                 var existsCount = 0;
-                for (var i = 0; i < this.reasonCodeGridData.length; i++) {
+                for (var i = 0, i < this.reasonCodeGridData.length; i++) {
                     exists = false;
                     if (this.reasonCodeGridData[i].reasonCode && (this.reasonCodeGridData[i].reasonCode.toUpperCase() == this.selectedReasonCodeRecord.reasonCode.toUpperCase())) {
                         existsCount++;

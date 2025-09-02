@@ -31,12 +31,12 @@ export class DefectLocationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<DefectLocationFindFormEvent>();
-    multiSelect: boolean = false;
-    findFormData: DefectLocationFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    defectLocationMRUValues: string[];
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: DefectLocationFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    defectLocationMRUValues: string[],
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GDefectLocation> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

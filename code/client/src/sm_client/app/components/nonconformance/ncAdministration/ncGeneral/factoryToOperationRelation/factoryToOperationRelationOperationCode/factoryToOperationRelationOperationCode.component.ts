@@ -36,33 +36,33 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     
 })
 export class FactoryToOperationRelationOperationCode extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService;
-    angularDataService: AngularDataService;
-    domain: FactoryToOperationRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newFactoryToOperationRelationRecord: FactoryOperationRelDTO;
-    record: any;
-    vari: any[];
+    factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService,
+    angularDataService: AngularDataService,
+    domain: FactoryToOperationRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newFactoryToOperationRelationRecord: FactoryOperationRelDTO,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListConfig: TipGridConfig<FactoryOperationRelDTO>;
-    gridListHelper: GridHelper;
-    factoryToOperationRelationGridData: FactoryOperationRelDTO[];
-    gridDataCopyBeforeInserting: FactoryOperationRelDTO[];
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectOperationFindForm: boolean;
-    multiSelectProgramFindForm: boolean;
-    oldRecord: FactoryOperationRelDTO;
-    selectedRelation: FactoryOperationRelDTO;
-    selectedRelationCopy: FactoryOperationRelDTO;
-    selectedRelationIndex: number;
-    defectGridkey: any;
-    newRec: number;
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridListConfig: TipGridConfig<FactoryOperationRelDTO>,
+    gridListHelper: GridHelper,
+    factoryToOperationRelationGridData: FactoryOperationRelDTO[],
+    gridDataCopyBeforeInserting: FactoryOperationRelDTO[],
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectOperationFindForm: boolean,
+    multiSelectProgramFindForm: boolean,
+    oldRecord: FactoryOperationRelDTO,
+    selectedRelation: FactoryOperationRelDTO,
+    selectedRelationCopy: FactoryOperationRelDTO,
+    selectedRelationIndex: number,
+    defectGridkey: any,
+    newRec: number,
     OperationGridkey: any;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -115,7 +115,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         this.domain.recordEdited = true;
         this.relationNewRecord = true;
         let params = {
-            origBusinessUnit:       this.userData.businessUnit;
+            origBusinessUnit:       this.userData.businessUnit,
             businessUnit:           this.userData.businessUnit,
             gfactoryOperationRelPk: 0,
         };
@@ -202,10 +202,10 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
 
         let exists = false;
 
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].operationCode) {
                 exists = false;
-                for (var j = 0; j < this.factoryToOperationRelationGridData.length; j++) {
+                for (var j = 0, j < this.factoryToOperationRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectOperationFindForm && this.gridDataCopyBeforeInserting[j].operationCode && (this.gridDataCopyBeforeInserting[j].operationCode == data[i].operationCode)) {
@@ -218,7 +218,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                 }
                 if (!exists) {
                     var FactoryOperationRel = {
-                        gfactoryOperationRelPk: data[i].gfactoryOperationRelPk ? data[i].gfactoryOperationRelPk : 0;
+                        gfactoryOperationRelPk: data[i].gfactoryOperationRelPk ? data[i].gfactoryOperationRelPk : 0,
                         factoryCode:            this.domain.currentSelectedRecord.factoryCode,
                         operationCode:          data[i].operationCode,
                         whoModified:            this.userData.loginId,

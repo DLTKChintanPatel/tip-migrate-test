@@ -28,16 +28,16 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
     ],    
   })
 export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: NcTypeSetupDomain;
-    screenIsViewOnly: boolean;
-    messageDialogBoxService: MessageDialogBoxService;
-    popupListforWD: GDllForms[];
-    popupListforWPD: GDllForms[];
-    popupListforCLS: GDllForms[];
-    popupListforCA: GDllForms[];
-    popupListforPur : GDllForms[];
-    fiveWhyPopUpTitle: string;
-    popUp75SerialNumGridConfig: TipGridConfig<any>;
+    domain: NcTypeSetupDomain,
+    screenIsViewOnly: boolean,
+    messageDialogBoxService: MessageDialogBoxService,
+    popupListforWD: GDllForms[],
+    popupListforWPD: GDllForms[],
+    popupListforCLS: GDllForms[],
+    popupListforCA: GDllForms[],
+    popupListforPur : GDllForms[],
+    fiveWhyPopUpTitle: string,
+    popUp75SerialNumGridConfig: TipGridConfig<any>,
     popUp75PnGridConfig: TipGridConfig<any>;
 
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
@@ -184,7 +184,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         if (typePopup === 84) {
             this.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
-                    screenIsViewOnly: true;
+                    screenIsViewOnly: true,
                     isPreview:  true,
                     isRequired: (isRequired === 'T') ? true : false,
                 }

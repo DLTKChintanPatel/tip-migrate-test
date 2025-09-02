@@ -14,20 +14,20 @@ export type AssetCategoryDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCategoryResponseDTO, AssetCategoryDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtCategoryResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtCategoryResponseDTO;
-    originalGridData: (GtCategoryResponseDTO) [];
-    newRecord: boolean;
-    queryData: AssetCategoryQueryData;
-    userData: AssetCategoryQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GtCategoryResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtCategoryResponseDTO,
+    originalGridData: (GtCategoryResponseDTO) [],
+    newRecord: boolean,
+    queryData: AssetCategoryQueryData,
+    userData: AssetCategoryQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

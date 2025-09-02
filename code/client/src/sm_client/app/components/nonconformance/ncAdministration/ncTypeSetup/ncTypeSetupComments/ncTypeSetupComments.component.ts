@@ -26,13 +26,13 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     ],    
   })
 export class NcTypeSetupComments extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: NcTypeSetupDomain;
-    screenIsViewOnly: boolean;
-    messageDialogBoxService: MessageDialogBoxService;
-    suppressSave: boolean;
-    hasSavedAttachmentBars: boolean;
-    commentAttachmentSetting: TipAttachmentSettings;
-    commentsForType: string;
+    domain: NcTypeSetupDomain,
+    screenIsViewOnly: boolean,
+    messageDialogBoxService: MessageDialogBoxService,
+    suppressSave: boolean,
+    hasSavedAttachmentBars: boolean,
+    commentAttachmentSetting: TipAttachmentSettings,
+    commentsForType: string,
     navigationService: NavigationService;
     @ViewChild("ncTypeCommentsEditor") ncTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("ncTypeCommentsAttachments") ncTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
@@ -122,7 +122,7 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.ncTypeSetupCommentsService.getMemo( memoRequestDto ).subscribe( data => {
-                        this.commentsForType = data.memoHtml;
+                        this.commentsForType = data.memoHtml,
                         setTimeout(() => {
                         }, 300);
                     } );

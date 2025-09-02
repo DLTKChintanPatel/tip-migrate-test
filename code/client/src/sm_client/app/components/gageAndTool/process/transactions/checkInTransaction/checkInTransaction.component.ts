@@ -57,21 +57,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],    
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
-    preventDefaultGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    preventDefaultGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    preventDefaultGridConfig: TipGridConfig<GtType>;
-    transactionDate: Date;
-    customerTabIsDisabled: boolean;
-    employeeTabIsDisabled: boolean;
-    supplierTabIsDisabled: boolean;
-    transferTabIsDisabled: boolean;
+    messageDialogBoxService: MessageDialogBoxService,
+    preventDefaultGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    preventDefaultGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    preventDefaultGridConfig: TipGridConfig<GtType>,
+    transactionDate: Date,
+    customerTabIsDisabled: boolean,
+    employeeTabIsDisabled: boolean,
+    supplierTabIsDisabled: boolean,
+    transferTabIsDisabled: boolean,
     gridHelper: TipPivotGridHelper;
     @ViewChild(GridComponent) preventDefaultGridComponent: GridComponent;
     fieldLabels: FieldLabels;
     @ViewChild("checkOutTransactionMemoContainer") checkOutTransactionMemoContainerComponent: DxHtmlEditorComponent;
     @ViewChild("checkInTransactionMemoContainer") checkInTransactionMemoContainerComponent: DxHtmlEditorComponent;
-    checkOutTransactionMemoAttachmentSettings: TipAttachmentSettings;
+    checkOutTransactionMemoAttachmentSettings: TipAttachmentSettings,
     checkInTransactionMemoAttachmentSettings: TipAttachmentSettings;
     @ViewChild("checkOutTransactionMemoAttachment") checkOutTransactionMemoAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("checkInTransactionMemoAttachment") checkInTransactionMemoAttachmentComponent: TipAttachmentBarComponent;
@@ -201,7 +201,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             "gtType":       this.userData.gtData.gtype
         };
         this.checkInTransactionService.getGtType(params).subscribe(data => {
-            this.domain.gtSetup = data.gtType;
+            this.domain.gtSetup = data.gtType,
         });
     }
 
@@ -460,7 +460,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             let message: string = "";
              let hasInvalidData: boolean = false;
     
-            for(let i = 0; i < this.domain.selectedRows.length; i++) {
+            for(let i = 0, i < this.domain.selectedRows.length; i++) {
                 if((this.domain.gtSetup.calDueReq == 'P' || this.domain.gtSetup.calDueReq == 'M') && !this.domain.selectedRows[i].calDueDate) {
                     message += '\n' + this.domain.selectedRows[i].toolNum + ' - ' + this.domain.selectedRows[i].toolNumDesc + '\n';
                     hasInvalidData = true;
@@ -494,7 +494,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             let message: string = "";
             let hasInvalidData: boolean = false;
     
-            for(let i = 0; i < this.domain.selectedRows.length; i++) {
+            for(let i = 0, i < this.domain.selectedRows.length; i++) {
                 if((this.domain.gtSetup.certificateReq == 'P' || this.domain.gtSetup.certificateReq == 'M') && !this.domain.selectedRows[i].certificateNum) {
                     message += '\n' + this.domain.selectedRows[i].toolNum + ' - ' + this.domain.selectedRows[i].toolNumDesc + '\n';
                     hasInvalidData = true;
@@ -553,7 +553,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
             let commentsText: string = this.domain.commentsInMemoText;
             this.domain.selectedRows = this.domain.selectedRows.map(item => {
-                item.commentInText = commentsText;
+                item.commentInText = commentsText,
                 item.inDate = this.transactionDate;
                 return item;
             });
@@ -667,10 +667,10 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             let message: string = '' + this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_BASE') + "\n\n";
             for (const [ key, value ] of Object.entries(calDueDate)) {
                 message = message + this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_END') + '\n\n';
-                message = message.replace('%1%', key).replace("%2%", value['calDueDate']['toolNumDesc'] || "").replace("%3%"; value['calDueDate']['calDueDate'] ? dateToFrmtDate(value['calDueDate']['calDueDate']) : '' );
+                message = message.replace('%1%', key).replace("%2%", value['calDueDate']['toolNumDesc'] || "").replace("%3%", value['calDueDate']['calDueDate'] ? dateToFrmtDate(value['calDueDate']['calDueDate']) : '' );
             }
             for (const [ key, value ] of Object.entries(pmDueDate)) {
-                for (let i: number = 0; i < lodash.size(value.pmDueDate['pmList']); i++) {
+                for (let i: number = 0, i < lodash.size(value.pmDueDate['pmList']); i++) {
                     message = message + this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_PM_END') + '\n\n';
                     message = message.replace('%1%', key).replace("%2%", value['pmDueDate']['toolNumDesc'] || "").replace("%3%", value.pmDueDate['pmList'][i].pmType || "" ).replace("%4%", value.pmDueDate['pmList'][i].pmDueDate ? dateToFrmtDate(value.pmDueDate['pmList'][i].pmDueDate) : '' );
                 }

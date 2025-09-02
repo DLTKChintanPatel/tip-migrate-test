@@ -24,10 +24,10 @@ import { DxRadioGroupModule } from 'devextreme-angular/ui/radio-group';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, DxRadioGroupModule]
   })
 export class MdTaskCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    mdTaskCodeListService: MdTaskCodeListService;
-    domain: MdTaskCodeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    mdTaskCodeListService: MdTaskCodeListService,
+    domain: MdTaskCodeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GTaskCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     taskPlanCompletionRadioItems: BasicDropdownElement[];

@@ -57,45 +57,45 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     //
     @ViewChild("receivingInspectionGrid") dataGrid: GridComponent;
     @ViewChild("riAssigneeGrid") riAssigneeGrid: GridComponent;
-    receivingInspectionGridHelper: GridHelper;
-    savedQuery: QueryBuilderQueryType;
-    qfQuery: QueryBuilderQueryType;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    stateInfoService: StateInfoService;
+    receivingInspectionGridHelper: GridHelper,
+    savedQuery: QueryBuilderQueryType,
+    qfQuery: QueryBuilderQueryType,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    stateInfoService: StateInfoService,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    navigationService: NavigationService;
-    passedQuery: any;
-    receivingInspectionGridContainer: string;
-    receivingInspectionGenericName: string;
-    riAssigneeGridContainer: string;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    autoLoad: boolean;
-    receivingInspectionGridConfig: TipGridConfig<any>;
-    mapSource: DataSource;
-    assigneeChanged: boolean;
-    shouldPreventStateChange: boolean;
+    queryArg: QueryBuilderConfig,
+    navigationService: NavigationService,
+    passedQuery: any,
+    receivingInspectionGridContainer: string,
+    receivingInspectionGenericName: string,
+    riAssigneeGridContainer: string,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
+    autoLoad: boolean,
+    receivingInspectionGridConfig: TipGridConfig<any>,
+    mapSource: DataSource,
+    assigneeChanged: boolean,
+    shouldPreventStateChange: boolean,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
-    filter: any = null;
-    sortOptions: any = null;
-    assignee: string;
-    riAssigneeListData: any[];
-    riListGridCustomStore: CustomStore;
+    pivotGridHelper: TipPivotGridHelper,
+    pivotDataSource: PivotGridDataSource,
+    filter: any = null,
+    sortOptions: any = null,
+    assignee: string,
+    riAssigneeListData: any[],
+    riListGridCustomStore: CustomStore,
     isGridContentReadyExecuted: boolean = false;
   
     @ViewChild(ReassigneeFindFormComponent) reAssigneeFindForm: ReassigneeFindFormComponent;
     @ViewChild('massReassign') massReassign: ElementRef;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    selectedAssigneeRows: any[];
-    isFieldsReadOnly: boolean;
-    riAssigneeGridConfig: any;
-    fromModuleScreen: string;
-    parentType: ReceivingInspectionList;
-    thisContext: ReceivingInspectionList = this;
+    selectedAssigneeRows: any[],
+    isFieldsReadOnly: boolean,
+    riAssigneeGridConfig: any,
+    fromModuleScreen: string,
+    parentType: ReceivingInspectionList,
+    thisContext: ReceivingInspectionList = this,
     doubleClicked: boolean;
 
     constructor(public domain: ReceivingInspectionDomain, public receivingInspectionListService: ReceivingInspectionListService, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, private router: Router) {
@@ -418,7 +418,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         // TODO: Fix hlog usage - $log.info("assignAll");
         let dataGrid = this.riAssigneeGrid.getGridInstance();
         let selected = dataGrid.getSelectedRowsData();
-        for (let i = 0; i < selected.length; i++) {
+        for (let i = 0, i < selected.length; i++) {
             let orig = selected[i].whoResp;
             selected[i].whoResp = this.assignee;
             if (orig != this.assignee) {
@@ -715,7 +715,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.assignee = null;
         let dataGrid = this.dataGrid.getGridInstance();
         let data = dataGrid.getSelectedRowsData();
-        for (let i = 0; i < data.length; i++) {
+        for (let i = 0, i < data.length; i++) {
             this.riAssigneeListData.push(lodash.cloneDeep(data[i]));
         }
         if (this.riAssigneeListData.length) {
@@ -742,7 +742,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             let receiverList = [];
             let selectedRows = dataGrid.getSelectedRowKeys();
             if (selectedRows && selectedRows.length > 0) {
-                for (let i = 0;i < selectedRows.length ; i++) {
+                for (let i = 0,i < selectedRows.length ; i++) {
                     receiverList.push(selectedRows[i].receiverNum);
                 }
             }
@@ -825,7 +825,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             let dkey = "";
 
             Object.keys(errors).forEach(key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if (valType == 'V' || valType == 'N') {
                     self.validData = false;
                     ekey = errors[key][1];

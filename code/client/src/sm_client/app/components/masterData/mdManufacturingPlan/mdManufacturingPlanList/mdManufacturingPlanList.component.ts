@@ -26,20 +26,20 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     imports: [QueryBuilderComponent, GridComponent]
 })
 export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy  {
-    domain: MdManufacturingPlanDomain;
-    mdManufacturingPlanListService: MdManufacturingPlanListService;
-    angularDataService: AngularDataService;
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListConfig: any;
-    queryArg: any;
-    valsrc: any;
-    colsrc: any;
+    domain: MdManufacturingPlanDomain,
+    mdManufacturingPlanListService: MdManufacturingPlanListService,
+    angularDataService: AngularDataService,
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridListConfig: any,
+    queryArg: any,
+    valsrc: any,
+    colsrc: any,
     mfgPlanGridListHelper: GridHelper;
     @ViewChild('mfgPlanListGrid') mfgPlanListGrid: GridComponent;
-    mdManufacturingPlanComponent : MdManufacturingPlanComponent;
-    mapSource: DataSource;
-    filter: any = null;
+    mdManufacturingPlanComponent : MdManufacturingPlanComponent,
+    mapSource: DataSource,
+    filter: any = null,
     sortOptions: any = null;
 
     constructor(mdManufacturingPlanService : MdManufacturingPlanListService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, private router: Router, private activatedRoute: ActivatedRoute, navigationService: NavigationService) {
@@ -164,7 +164,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let tempData = data.manufacturingPlanList.map(item => {
-                    item.priorPlanOnHoldValue = item.priorPlanOnHold === 'T' ? true : false;
+                    item.priorPlanOnHoldValue = item.priorPlanOnHold === 'T' ? true : false,
                     return item;
                 });
                 this.domain.manufacturingPlanListGridData = tempData;

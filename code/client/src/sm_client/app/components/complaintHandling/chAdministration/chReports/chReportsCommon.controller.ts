@@ -11,7 +11,7 @@ import { ChReportsService } from "./chReports.service";
 
 export class ChReportsCommonController extends BaseComponentController {
 
-    domain: ChReportsDomain;
+    domain: ChReportsDomain,
     chReportsService: ChReportsService;
 
     constructor(name: string, angularDataService: AngularDataService, chReportsService: ChReportsService, navigationService: NavigationService, chReportsDomain: ChReportsDomain, tipSharedService: TipSharedService) {

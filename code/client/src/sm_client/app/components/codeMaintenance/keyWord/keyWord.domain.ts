@@ -15,20 +15,20 @@ export type KeyWordDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GKeyword, KeyWordDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GKeyword) array;
-    recordEdited: boolean;
-    currentSelectedRecord: GKeyword;
-    originalGridData: (GKeyword) array;
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GKeyword) array,
+    recordEdited: boolean,
+    currentSelectedRecord: GKeyword,
+    originalGridData: (GKeyword) array,
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean; keyword: string;};
     userData: { active: boolean; usingChildren: boolean; keyword: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfoarray;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfoarray,
     viewOnly: boolean;
 
     constructor () {

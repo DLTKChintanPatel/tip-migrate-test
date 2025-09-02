@@ -30,13 +30,13 @@ interface CaLetterRecordType extends CaLetterDTO {
     ],    
 })
 export class CaLetter extends BaseComponentController implements OnInit, OnDestroy {
-  closeLoading: boolean;
-  introLoading: boolean;
+  closeLoading: boolean,
+  introLoading: boolean,
   complimentaryCloseList: string[] = [ 'Sincerely', 'Respectfully' ];
   currentSelectedRecord: CaLetterRecordType = {};
-  recordEdited: boolean;
-  isScreenReadOnly: boolean;
-  caLetterList: CaLetterRecordType[] = [];
+  recordEdited: boolean,
+  isScreenReadOnly: boolean,
+  caLetterList: CaLetterRecordType[] = [],
   currentSelectedRecordIndex: number;
 
   @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;

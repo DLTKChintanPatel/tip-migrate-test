@@ -93,72 +93,72 @@ type SetParamsType = {
     ],})
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    auditParams: any;
-    auditamsn: string;
-    showRecordLinkData: boolean;
-    auditIdentificationData: AuditIdentificationResponseDTOModified;
-    params: AuditListResultDTO;
-    processCodeListData: AmAuditToProc[];
-    partGroupListData: AmAuditToPgrp[];
-    commodityCodeListData: AmAuditToComm[];
-    partNumberListData: AmAuditToPn[];
-    isRecordLocked: boolean;
-    isFromPreview: boolean;
-    isFromInitiate: boolean;
-    isFromAmUIConfig: boolean;
-    commCodeTabVisible: boolean;
-    partGroupTabVisible: boolean;
-    partNumTabVisible: boolean;
-    procCodeTabVisible: boolean;
-    fromAssignedTo: boolean;
-    fromToBeAudited: boolean;
-    supplierMRUValues: string[];
-    amsn: number;
-    standardAuditObjectiveAttachSettings: TipAttachmentSettings;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    receiving: boolean;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
-    sortableOptionsStandardView: TipUiSortableOptions;
-    standardView: TipQaUiElement[];
+    stateParams: any,
+    auditParams: any,
+    auditamsn: string,
+    showRecordLinkData: boolean,
+    auditIdentificationData: AuditIdentificationResponseDTOModified,
+    params: AuditListResultDTO,
+    processCodeListData: AmAuditToProc[],
+    partGroupListData: AmAuditToPgrp[],
+    commodityCodeListData: AmAuditToComm[],
+    partNumberListData: AmAuditToPn[],
+    isRecordLocked: boolean,
+    isFromPreview: boolean,
+    isFromInitiate: boolean,
+    isFromAmUIConfig: boolean,
+    commCodeTabVisible: boolean,
+    partGroupTabVisible: boolean,
+    partNumTabVisible: boolean,
+    procCodeTabVisible: boolean,
+    fromAssignedTo: boolean,
+    fromToBeAudited: boolean,
+    supplierMRUValues: string[],
+    amsn: number,
+    standardAuditObjectiveAttachSettings: TipAttachmentSettings,
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    receiving: boolean,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    criticalView: TipQaUiElement[],
+    sortableOptionsStandardView: TipUiSortableOptions,
+    standardView: TipQaUiElement[],
     setParams: SetParamsType = {};
-    previewSiteCodeList: string[];
-    dataChanged: boolean;
-    goingToStateWithoutSaving: string;
-    amRecord: AmRecordAndDescriptionDTOModified;
-    amTypeData: AmType;
-    gridContainerForProcessCodeList: string;
-    processCodeListGenericName: string;
-    gridConfigForProcessCodeList: TipGridConfig<AmAuditToProc>;
-    gridContainerForCommodityCodeList: string;
-    commodityCodeListGenericName: string;
-    gridConfigForCommodityCodeList: TipGridConfig<AmAuditToComm>;
-    gridContainerForPartGroupList: string;
-    partGroupListGenericName: string;
-    gridConfigForPartGroupList: TipGridConfig<AmAuditToPgrp>;
-    gridContainerForPartNumberList: string;
-    partNumberListGenericName: string;
-    gridConfigForPartNumberList: TipGridConfig<AmAuditToPn>;
-    isNcViewOnly: boolean;
-    isLocationCodeReq: boolean;
-    isSupplierReq: boolean;
-    isFactoryCodeReq: boolean;
-    isProjectReq: boolean;
-    isSiteCodeReq: boolean;
-    isStatusViewOnly: boolean;
-    canEditWithoutReverse: boolean;
-    previewCritGridContainer: string;
-    previewCritGridConfig: TipGridConfig<CriteriaDetailsResponseDTO>;
-    focusId: string;
-    validData: boolean;
-    savedDataWarningMsgs: string[];
-    processCodeListGridHelper: GridHelper;
-    commodityCodeListGridHelper: GridHelper;
-    partGroupListGridHelper: GridHelper;
-    partNumberListGridHelper: GridHelper;
-    reassignmentSiteCode: string;
-    reassignmentSupplier: string;
+    previewSiteCodeList: string[],
+    dataChanged: boolean,
+    goingToStateWithoutSaving: string,
+    amRecord: AmRecordAndDescriptionDTOModified,
+    amTypeData: AmType,
+    gridContainerForProcessCodeList: string,
+    processCodeListGenericName: string,
+    gridConfigForProcessCodeList: TipGridConfig<AmAuditToProc>,
+    gridContainerForCommodityCodeList: string,
+    commodityCodeListGenericName: string,
+    gridConfigForCommodityCodeList: TipGridConfig<AmAuditToComm>,
+    gridContainerForPartGroupList: string,
+    partGroupListGenericName: string,
+    gridConfigForPartGroupList: TipGridConfig<AmAuditToPgrp>,
+    gridContainerForPartNumberList: string,
+    partNumberListGenericName: string,
+    gridConfigForPartNumberList: TipGridConfig<AmAuditToPn>,
+    isNcViewOnly: boolean,
+    isLocationCodeReq: boolean,
+    isSupplierReq: boolean,
+    isFactoryCodeReq: boolean,
+    isProjectReq: boolean,
+    isSiteCodeReq: boolean,
+    isStatusViewOnly: boolean,
+    canEditWithoutReverse: boolean,
+    previewCritGridContainer: string,
+    previewCritGridConfig: TipGridConfig<CriteriaDetailsResponseDTO>,
+    focusId: string,
+    validData: boolean,
+    savedDataWarningMsgs: string[],
+    processCodeListGridHelper: GridHelper,
+    commodityCodeListGridHelper: GridHelper,
+    partGroupListGridHelper: GridHelper,
+    partNumberListGridHelper: GridHelper,
+    reassignmentSiteCode: string,
+    reassignmentSupplier: string,
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -665,7 +665,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     populateSiteCodes() {
         this.auditIdentificationData.amRecord.supplierList = [];
         if (this.userData.suppliers) {
-            for (var i = 0; i < this.userData.suppliers.length; i++) {
+            for (var i = 0, i < this.userData.suppliers.length; i++) {
                 this.auditIdentificationData.amRecord.supplierList.push(this.userData.suppliers[i]);
             }
         }
@@ -717,7 +717,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "supplier":     supplier
             };
             this.auditIdentificationService.validateSupplier(params).subscribe(data=>{
-                let currentSiteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                let currentSiteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 if (!this.isFromPreview && !this.isFromInitiate) {
                     this.auditIdentificationData.amRecord.siteCodeList = currentSiteCodeList;
                     this.auditIdentificationData.amRecord.vname = data.supplierName;
@@ -1513,7 +1513,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 loadDataPromise = getCustomerName(data.amRecord.customerNumber, this.userData.businessUnit, this.angularDataService);
             }
             loadDataPromise.then(customerName => {
-                data.amRecord.customerName = customerName;
+                data.amRecord.customerName = customerName,
                 this.bindDataToScreen(data, true);
                 if (auditParams.isNew) {
                     this.dataUpdated();
@@ -1993,8 +1993,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (selectedRows) {
             let isCommodityExist = false;
             let duplicateCode = "";
-            parentLoop: for (let j = 0; j < selectedRows.length; j++) {
-                for (let i = 0; i < this.commodityCodeListData.length; i++) {
+            parentLoop: for (let j = 0, j < selectedRows.length; j++) {
+                for (let i = 0, i < this.commodityCodeListData.length; i++) {
                     if (selectedRows[j].commRefNum == this.commodityCodeListData[i].commRefNum) {
                         isCommodityExist = true;
                         duplicateCode = selectedRows[j].commRefNum;
@@ -2008,7 +2008,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // save grid data
-                for (let i = 0; i < selectedRows.length; i++) {
+                for (let i = 0, i < selectedRows.length; i++) {
                     let element = {
                         "commRefNum":       selectedRows[i].commRefNum,
                         "description":      selectedRows[i].commDesc,
@@ -2092,8 +2092,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (selectedRows) {
             let isPartNumberExist = false;
             let duplicatePn = "";
-            parentLoop: for (let j = 0;j < selectedRows.length ;j++) {
-                for (let i = 0;i < this.partNumberListData.length; i++) {
+            parentLoop: for (let j = 0,j < selectedRows.length ;j++) {
+                for (let i = 0,i < this.partNumberListData.length; i++) {
                     if (selectedRows[j].partNumber == this.partNumberListData[i].partNumber) {
                         isPartNumberExist = true;
                         duplicatePn = selectedRows[j].partNumber;
@@ -2107,7 +2107,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // save grid data
-                for (let i = 0;i < selectedRows.length;i++) {
+                for (let i = 0,i < selectedRows.length;i++) {
                     let element = {
                         "partNumber":       selectedRows[i].partNumber,
                         "description":      selectedRows[i].partDesc,
@@ -2189,8 +2189,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (selectedRows) {
             let isPartGroupExist = false;
             let duplicateGroup = "";
-            parentLoop: for (let j = 0;j < selectedRows.length;j++) {
-                for (let i = 0;i < this.partGroupListData.length; i++) {
+            parentLoop: for (let j = 0,j < selectedRows.length;j++) {
+                for (let i = 0,i < this.partGroupListData.length; i++) {
                     if (selectedRows[j].partGroup == this.partGroupListData[i].partGroup) {
                         isPartGroupExist = true;
                         duplicateGroup = selectedRows[j].partGroup;
@@ -2204,7 +2204,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 //save grid data
-                for (let i = 0;i < selectedRows.length;i++) {
+                for (let i = 0,i < selectedRows.length;i++) {
                     let element = {
                         "amsn":             this.auditIdentificationData.amRecord.amsn,
                         "partGroup":        selectedRows[i].partGroup,
@@ -2273,8 +2273,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (selectedRows) {
             let isProcessCodeExist = false;
             let duplicateGroup = "";
-            parentLoop: for (let j = 0;j < selectedRows.length;j++) {
-                for (let i = 0;i < this.processCodeListData.length; i++) {
+            parentLoop: for (let j = 0,j < selectedRows.length;j++) {
+                for (let i = 0,i < this.processCodeListData.length; i++) {
                     if (selectedRows[j].processCode == this.processCodeListData[i].processCode) {
                         isProcessCodeExist = true;
                         duplicateGroup = selectedRows[j].processCode;
@@ -2288,7 +2288,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 //save grid data
-                for (let i = 0;i < selectedRows.length;i++) {
+                for (let i = 0,i < selectedRows.length;i++) {
                     let element = {
                         "amsn":             this.auditIdentificationData.amRecord.amsn,
                         "processCode":      selectedRows[i].processCode,
@@ -2806,7 +2806,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.locationFindForm.loadComponent().then(component => {
             let findFormParams = {
                 moduleType: "AM"
-            };
+            },
             component.showFindForm(findFormParams);
         });
     }
@@ -2927,7 +2927,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
+            for (let i = 0, i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -3108,7 +3108,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let str = "";
             let errorMsg = "";
 
-            for (let i = 0; i < errors.length; i++) {
+            for (let i = 0, i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     this.validData = false;
 

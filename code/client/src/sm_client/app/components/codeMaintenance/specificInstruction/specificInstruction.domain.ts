@@ -13,7 +13,7 @@ export type SpecificInstructionEventTypes = 'HIDE_HEADER' | 'MANUFACTURING_PLAN_
 const OC = new WeakMap();
 
 export type PartitionedHtmlStringsAndSpanIds = {
-    instructionStringsPartionedBySpan: string[];
+    instructionStringsPartionedBySpan: string[],
     customElementSpanIds: number[];
 }
 
@@ -21,53 +21,53 @@ export type PartitionedHtmlStringsAndSpanIds = {
     providedIn: 'root',
 })
 export class SpecificInstructionDomain extends EventQueueService<SpecificInstructionEventTypes, any> implements DomainInterface, RecordLock{
-    specificInstructionGridData: any[];
-    firstLoad: boolean;
-    currentRecordIndex: number;
-    currentSelectedSpecificInstructionRecord: any;
-    currentSpecificInstructionGridResults: any[];
-    saveDataDisable: boolean;
-    isDataModified: boolean;
-    deleteDisable: boolean;
-    createNewDisable: boolean;
-    isCopyHeaderDisable: boolean;
-    reactivateDisable: boolean;
-    auditTrailDisable: boolean;
-    isCreatingNewSpecificInstruction: boolean;
-    specificInstructionQuery: any;
-    snSetupObj: any;
-    selectedStep: any;
-    showCurrentOperationSelected: boolean;
-    reloadOpSteps: boolean;
-    syncOperationStepSelection: boolean;
-    goToFormViewWithSingleInst: boolean;
-    activeRecords: boolean;
-    syncSpecificInstructionSelection: boolean;
-    isListCreatedOutsideOfPlan: boolean;
-    operationStepsLoaded: boolean;
-    allAttachmentBarSettings: TipAttachmentSettings[];
-    alwEditRouteInspStepOnly: boolean;
-    allowedOpMethods: string[];
-    usingChildren: boolean;
-    accessType: string;
-    isNew: boolean;
-    hideField: any;
-    sfeSetup: SfePwadmin ;
-    isSpecficInstructionAddToPlan: boolean;
-    operationStepsGridData: any;
-    userData: any;
-    screenIsViewOnly: boolean;
-    operationCodeToUse: any;
-    createNewRecord: boolean;
-    specificInstructionListRefresh: boolean;
-    recreateDisable: any;
-    recordAssetGroupsGridData: any;
-    originalSpecificInstructionData: any;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    operationStepsGridComponent: GridComponent;
-    lockedSn: number;
-    recordLockStatusMessage: string;
-    lockedByOther: boolean;
+    specificInstructionGridData: any[],
+    firstLoad: boolean,
+    currentRecordIndex: number,
+    currentSelectedSpecificInstructionRecord: any,
+    currentSpecificInstructionGridResults: any[],
+    saveDataDisable: boolean,
+    isDataModified: boolean,
+    deleteDisable: boolean,
+    createNewDisable: boolean,
+    isCopyHeaderDisable: boolean,
+    reactivateDisable: boolean,
+    auditTrailDisable: boolean,
+    isCreatingNewSpecificInstruction: boolean,
+    specificInstructionQuery: any,
+    snSetupObj: any,
+    selectedStep: any,
+    showCurrentOperationSelected: boolean,
+    reloadOpSteps: boolean,
+    syncOperationStepSelection: boolean,
+    goToFormViewWithSingleInst: boolean,
+    activeRecords: boolean,
+    syncSpecificInstructionSelection: boolean,
+    isListCreatedOutsideOfPlan: boolean,
+    operationStepsLoaded: boolean,
+    allAttachmentBarSettings: TipAttachmentSettings[],
+    alwEditRouteInspStepOnly: boolean,
+    allowedOpMethods: string[],
+    usingChildren: boolean,
+    accessType: string,
+    isNew: boolean,
+    hideField: any,
+    sfeSetup: SfePwadmin ,
+    isSpecficInstructionAddToPlan: boolean,
+    operationStepsGridData: any,
+    userData: any,
+    screenIsViewOnly: boolean,
+    operationCodeToUse: any,
+    createNewRecord: boolean,
+    specificInstructionListRefresh: boolean,
+    recreateDisable: any,
+    recordAssetGroupsGridData: any,
+    originalSpecificInstructionData: any,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    operationStepsGridComponent: GridComponent,
+    lockedSn: number,
+    recordLockStatusMessage: string,
+    lockedByOther: boolean,
     topicSubscribers: any[] = [];
     readonly recordLockModuleCode: string = MODULE_NAME.SN;
 

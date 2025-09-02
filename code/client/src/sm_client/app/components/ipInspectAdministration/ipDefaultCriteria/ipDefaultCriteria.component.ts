@@ -40,52 +40,52 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {
 
-    ipDefaultCriteriaService: IpDefaultCriteriaService;
-    ipDefaultCriteriaDomain: IpDefaultCriteriaDomain;
-    isScreenReadOnly: boolean;
-    critRecord: IpCriteriaMod;
-    recordEdited: boolean;
-    dataLoading: boolean;
-    dmTemplateAttachmentSettings: TipAttachmentSettings;
-    visibleAttachmentSettings: TipAttachmentSettings;
-    instructionAttachSettings: TipAttachmentSettings;
-    gdtPrimaryList: string[];
-    dateApproved: Date;
-    dateCompleted: Date;
-    dateNextLoad: Date;
-    hostLastImportDate: Date;
-    critDate: Date;
-    dateExpires: Date;
-    instructionMemoText: string;
-    skillLevelElementArrayList: string[];
-    skillLevelList: GInspSkillLevel[];
-    classCodeElementArrayList: string[];
-    classCodeList: GClassCode[];
-    defectLocationList: GDefectLocation[];
-    defectLocationElementArrayList: GSamplePlans[];
-    methodList: GSamplePlans[];
-    methodElementArrayList: string[];
-    levelList: GSampleLevels[];
-    levelElementArrayList: elementType[];
-    okExecute: string;
-    aqlArrayList: aqlType[] = [];
-    aqlDisable : boolean;
-    inspectionLevelDisable : boolean;
-    percentageQtyDisable : boolean;
-    aql: aqlType;
-    measurementReqDisable: boolean;
-    specMinDisable: boolean;
-    specMaxDisable: boolean;
-    bilateralToleranceDisable: boolean;
-    positiveToleranceDisable: boolean;
-    negativeToleranceDisable: boolean;
-    targetDisable : boolean;
-    htmlEditor: dxHtmlEditor;
-    expanded: boolean;
-    methodDesc: string;
-    classificationCodeDesc: string;
-    skillLevelDesc: string;
-    inspectionLevelDesc: string;
+    ipDefaultCriteriaService: IpDefaultCriteriaService,
+    ipDefaultCriteriaDomain: IpDefaultCriteriaDomain,
+    isScreenReadOnly: boolean,
+    critRecord: IpCriteriaMod,
+    recordEdited: boolean,
+    dataLoading: boolean,
+    dmTemplateAttachmentSettings: TipAttachmentSettings,
+    visibleAttachmentSettings: TipAttachmentSettings,
+    instructionAttachSettings: TipAttachmentSettings,
+    gdtPrimaryList: string[],
+    dateApproved: Date,
+    dateCompleted: Date,
+    dateNextLoad: Date,
+    hostLastImportDate: Date,
+    critDate: Date,
+    dateExpires: Date,
+    instructionMemoText: string,
+    skillLevelElementArrayList: string[],
+    skillLevelList: GInspSkillLevel[],
+    classCodeElementArrayList: string[],
+    classCodeList: GClassCode[],
+    defectLocationList: GDefectLocation[],
+    defectLocationElementArrayList: GSamplePlans[],
+    methodList: GSamplePlans[],
+    methodElementArrayList: string[],
+    levelList: GSampleLevels[],
+    levelElementArrayList: elementType[],
+    okExecute: string,
+    aqlArrayList: aqlType[] = [],
+    aqlDisable : boolean,
+    inspectionLevelDisable : boolean,
+    percentageQtyDisable : boolean,
+    aql: aqlType,
+    measurementReqDisable: boolean,
+    specMinDisable: boolean,
+    specMaxDisable: boolean,
+    bilateralToleranceDisable: boolean,
+    positiveToleranceDisable: boolean,
+    negativeToleranceDisable: boolean,
+    targetDisable : boolean,
+    htmlEditor: dxHtmlEditor,
+    expanded: boolean,
+    methodDesc: string,
+    classificationCodeDesc: string,
+    skillLevelDesc: string,
+    inspectionLevelDesc: string,
     toleranceControlDisable: boolean;
    
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -488,7 +488,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                 if (includeBlank) {
                     resultElementArrayList.push({ "value": '', "label": '' });
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
@@ -500,7 +500,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                 if (includeBlank) {
                     resultElementArrayList.push( "" );
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
                 resultElementArrayList.sort();
@@ -905,7 +905,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
 
     updateDmWhereUsedList(): void {
         this.ipDefaultCriteriaDomain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.critRecord.critCode, "Criteria Instructions", null);

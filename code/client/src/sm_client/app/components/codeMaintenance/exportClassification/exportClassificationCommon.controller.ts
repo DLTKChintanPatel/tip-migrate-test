@@ -9,7 +9,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 
 export class ExportClassificationCommonController extends BaseComponentController {
-    navigationService: NavigationService;
+    navigationService: NavigationService,
     domain: ExportClassificationDomain;
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, exportClassificationDomain, tipSharedService);

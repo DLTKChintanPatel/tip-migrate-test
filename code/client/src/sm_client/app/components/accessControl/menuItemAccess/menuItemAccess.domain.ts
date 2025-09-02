@@ -20,30 +20,30 @@ export type MenuItemAccessDomainEventTypes = "MODULE_TYPE_CHANGED"
   providedIn: 'root',
 })
 export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomainEventTypes, any> implements DomainInterface {
-    buIndependent: boolean;
-    currentRecordIndex: number;
-    currentSelectedSecurityGroupRecord: AcSecurityGroupDTO;
-    originalSecurityGroupRecord: AcSecurityGroupDTO;
-    currentSecurityGroupGridResults: AcSecurityGroupDTO[];
-    securityGroupGridData: AcSecurityGroupDTO[];
-    securityGroupGridDataSource: TipGridDataSource<AcSecurityGroupDTO>; 
-    gridSettings: any;
-    saveDataDisable: boolean;
-    isDataModified: boolean;
-    deleteDisable: boolean;
-    createNewDisable: boolean;
-    isCopyHeaderDisable: boolean;
-    reactivateDisable: boolean;
-    auditTrailDisable: boolean;
-    isCreatingNewSpecificInstruction: boolean;
-    moduleList: string[];
-    currentSelectedModule: string;
-    accessTypeChanged: boolean;
-    businessUnit: string;
-    securityGroupListGenericName: boolean;
-    isCreatingNewSecurityGroup: boolean;
-    dataGrid: GridComponent;
-    viewOnlyUser: boolean;
+    buIndependent: boolean,
+    currentRecordIndex: number,
+    currentSelectedSecurityGroupRecord: AcSecurityGroupDTO,
+    originalSecurityGroupRecord: AcSecurityGroupDTO,
+    currentSecurityGroupGridResults: AcSecurityGroupDTO[],
+    securityGroupGridData: AcSecurityGroupDTO[],
+    securityGroupGridDataSource: TipGridDataSource<AcSecurityGroupDTO>,
+    gridSettings: any,
+    saveDataDisable: boolean,
+    isDataModified: boolean,
+    deleteDisable: boolean,
+    createNewDisable: boolean,
+    isCopyHeaderDisable: boolean,
+    reactivateDisable: boolean,
+    auditTrailDisable: boolean,
+    isCreatingNewSpecificInstruction: boolean,
+    moduleList: string[],
+    currentSelectedModule: string,
+    accessTypeChanged: boolean,
+    businessUnit: string,
+    securityGroupListGenericName: boolean,
+    isCreatingNewSecurityGroup: boolean,
+    dataGrid: GridComponent,
+    viewOnlyUser: boolean,
     firstLoad: boolean;
     
     gtTool: MenuItemAccessGtToolType;

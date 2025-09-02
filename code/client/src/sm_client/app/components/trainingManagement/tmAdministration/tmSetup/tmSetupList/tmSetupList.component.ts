@@ -15,21 +15,21 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
     selector: 'tm-setup-list',
     templateUrl: './tmSetupList.html',
     standalone: true,
-    imports: [;
+    imports: [,
         CommonModule,
         GridComponent,        FormsModule
     ],    
 })
 
 export class TmSetupList extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmSetupListService: TmSetupListService;
-    domain: TmSetupDomain;
-    gridListContainer: string;
-    gridListGenericName: string;
-    listGridData: ExtendedTmSetup[];
-    stateParams: any;
-    gridListConfig: TipGridConfig<any>;
-    gridHelper: GridHelper;
+    tmSetupListService: TmSetupListService,
+    domain: TmSetupDomain,
+    gridListContainer: string,
+    gridListGenericName: string,
+    listGridData: ExtendedTmSetup[],
+    stateParams: any,
+    gridListConfig: TipGridConfig<any>,
+    gridHelper: GridHelper,
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent), dataGrid: GridComponent;
 

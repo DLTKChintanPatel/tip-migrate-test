@@ -34,19 +34,19 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],  })
 
   export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDestroy {
-    apqVoidFormService: ApqVoidFormService;
-    angularDataService: AngularDataService;
-    domain: ApqVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: any;
-    vari: anyarray;
-    readOnly: boolean;
-    segmentRecord: any;
-    viewOnly: boolean;
-    dataChanged: boolean;
-    userData: any;
-    query: any;
+    apqVoidFormService: ApqVoidFormService,
+    angularDataService: AngularDataService,
+    domain: ApqVoidDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: any,
+    vari: anyarray,
+    readOnly: boolean,
+    segmentRecord: any,
+    viewOnly: boolean,
+    dataChanged: boolean,
+    userData: any,
+    query: any,
     criticalView: TipQaUiElementarray;
     commentsAttachSettings?: TipAttachmentSettings;
     apqType?: ApqTypeHist;
@@ -88,7 +88,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         }
 
         this.apqVoidFormService.getApqTypeHist(params).subscribe(data => {
-            this.apqType = data.apqTypeHist;
+            this.apqType = data.apqTypeHist,
         });
     }
 

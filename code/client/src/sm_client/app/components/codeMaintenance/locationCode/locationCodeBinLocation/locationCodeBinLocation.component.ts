@@ -32,22 +32,22 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class LocationCodeBinLocation extends BaseComponentController implements OnInit, OnDestroy {
-    locationCodeBinLocationService: LocationCodeBinLocationService;
-    angularDataService: AngularDataService;
-    domain: LocationCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    readOnly: boolean;
-    gridListContainer: string;
-    gridListGenericName: string;
-    screenIsViewOnly: boolean;
-    locationCodeBinLocationListData: LocCodeBinRelDTO[];
-    originalBinRelationData: LocCodeBinRelDTO[];
-    binKey: LocCodeBinRelDTO;
-    selectedRelation: LocCodeBinRelDTO;
-    gridListHelper: GridHelper;
-    gridListConfig: TipGridConfig<LocCodeBinRelDTO>;
+    locationCodeBinLocationService: LocationCodeBinLocationService,
+    angularDataService: AngularDataService,
+    domain: LocationCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    readOnly: boolean,
+    gridListContainer: string,
+    gridListGenericName: string,
+    screenIsViewOnly: boolean,
+    locationCodeBinLocationListData: LocCodeBinRelDTO[],
+    originalBinRelationData: LocCodeBinRelDTO[],
+    binKey: LocCodeBinRelDTO,
+    selectedRelation: LocCodeBinRelDTO,
+    gridListHelper: GridHelper,
+    gridListConfig: TipGridConfig<LocCodeBinRelDTO>,
     relationDataEdited: boolean;
     
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -277,7 +277,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
 
     checkDuplicateRecord(): number {
         let repeatCount = 0;
-        for (let i = 0; i < this.locationCodeBinLocationListData.length; i++) {
+        for (let i = 0, i < this.locationCodeBinLocationListData.length; i++) {
             if (lodash.toUpper(this.locationCodeBinLocationListData[i].binLocationCode.trim()) == lodash.toUpper(this.selectedRelation.binLocationCode.trim())) {
                 repeatCount++;
             }

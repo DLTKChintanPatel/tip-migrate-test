@@ -27,20 +27,20 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class MachineCodeList extends MachineCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    machineCodeListService: MachineCodeListService;
-    angularDataService: AngularDataService;
-    domain: MachineCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    machineCodeListService: MachineCodeListService,
+    angularDataService: AngularDataService,
+    domain: MachineCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     
-    machineCodeRowData: any;
-    machineCodeGridData: any[];
-    machineCodeGridConfig: TipGridConfig<any>;
-    machineCodeGridContainer: string;
+    machineCodeRowData: any,
+    machineCodeGridData: any[],
+    machineCodeGridConfig: TipGridConfig<any>,
+    machineCodeGridContainer: string,
     machineCodeGridGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    machineCodeGridHelper: GridHelper;
+    machineCodeGridHelper: GridHelper,
     machineCodeGridDataSource: TipGridDataSource<any>;
     constructor(machineCodeListService: MachineCodeListService, angularDataService: AngularDataService, machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
             super('machineCodeList', angularDataService, navigationService, machineCodeDomain, tipSharedService)

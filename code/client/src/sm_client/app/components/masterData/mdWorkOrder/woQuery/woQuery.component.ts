@@ -38,15 +38,15 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,        DxCheckBoxModule,        FormsModule
     ],})
 export class  WOQueryComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    customerNumberMRUValues: string[];
-    allOpenStatusSelected: boolean;
-    toggleBtn: string;
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    customerNumberMRUValues: string[],
+    allOpenStatusSelected: boolean,
+    toggleBtn: string,
     dataObject: QueryType = {};
-    selectedWOStatusList: string[];
-    workOrderQueryResult: WorkOrderQueryResult[];
-    woFindField: string;
+    selectedWOStatusList: string[],
+    workOrderQueryResult: WorkOrderQueryResult[],
+    woFindField: string,
     workOrderStatusList: WoStatusType[];
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -208,13 +208,13 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
                     let gFracasIdentifierList = [];
                     let gWarehouseList = [];
                     if (data.gFracasIdentifierList) {
-                        for (let i = 0; i < data.gFracasIdentifierList.length; i++) {
+                        for (let i = 0, i < data.gFracasIdentifierList.length; i++) {
                             gFracasIdentifierList.push(data.gFracasIdentifierList[i].fracasIdentifier);
                         }
                         this.domain.fracasIdentifierList = gFracasIdentifierList;
                     }
                     if (data.gWarehouseList) {
-                        for (let i = 0; i < data.gWarehouseList.length; i++) {
+                        for (let i = 0, i < data.gWarehouseList.length; i++) {
                             gWarehouseList.push(data.gWarehouseList[i].warehouse);
                         }
                         this.domain.gWarehouseList = gWarehouseList;

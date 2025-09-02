@@ -18,23 +18,23 @@ export interface ExtendedTmSetup extends TmSetup {
 })
 
 export class TmSetupDomain extends EventQueueService<TmSetupDomainEventTypes, any> implements DomainInterface{
-    saveDataDisable: boolean;
-    dataChanged: boolean;
-    currentSelectedRecord: ExtendedTmSetup;
+    saveDataDisable: boolean,
+    dataChanged: boolean,
+    currentSelectedRecord: ExtendedTmSetup,
     originalRecord: ExtendedTmSetup;
     // Keeps the very first original record for edge cases where multiple cancellations occur
-    savedOriginalRecord: ExtendedTmSetup;
-    currentRecordIndex: number;
-    recordNotEditing: boolean;
-    firstLoad: boolean;
-    allAttachmentBarComponent: TipAttachmentBarComponent[];
-    accessType: string;
-    businessUnit: string;
-    originalSelectedRecord: ExtendedTmSetup;
-    originalGridData: ExtendedTmSetup[];
-    mappedGridData: ExtendedTmSetup[];
-    gridSettings: any;
-    module: string;
+    savedOriginalRecord: ExtendedTmSetup,
+    currentRecordIndex: number,
+    recordNotEditing: boolean,
+    firstLoad: boolean,
+    allAttachmentBarComponent: TipAttachmentBarComponent[],
+    accessType: string,
+    businessUnit: string,
+    originalSelectedRecord: ExtendedTmSetup,
+    originalGridData: ExtendedTmSetup[],
+    mappedGridData: ExtendedTmSetup[],
+    gridSettings: any,
+    module: string,
     dataGrid: GridComponent;
     latestTmSetupSn?: number;
 

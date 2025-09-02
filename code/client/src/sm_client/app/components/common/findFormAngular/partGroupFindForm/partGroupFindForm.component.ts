@@ -29,9 +29,9 @@ export class PartGroupFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<PartGroupFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
-    multiSelect: boolean = false;
-    findFormData: PartGroupFindFormType;
-    userData: any;
+    multiSelect: boolean = false,
+    findFormData: PartGroupFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<GPartGroup> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

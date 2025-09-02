@@ -36,16 +36,16 @@ export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTyp
         moduleCode: string,
         lockedForOffline: string,
     };
-    recordEdited: boolean;
-    saveDataDisable: boolean;
-    originalGridData: (GLockFile)[];
-    currentRecordLockGridResults: (GLockFile)[];
-    moduleList: string[];
-    businessUnit: string;
-    currentSelectedRecord: GLockFile;
-    currentRecordIndex: number;
-    gridSettings: any;
-    dataGrid: GridComponent;
+    recordEdited: boolean,
+    saveDataDisable: boolean,
+    originalGridData: (GLockFile)[],
+    currentRecordLockGridResults: (GLockFile)[],
+    moduleList: string[],
+    businessUnit: string,
+    currentSelectedRecord: GLockFile,
+    currentRecordIndex: number,
+    gridSettings: any,
+    dataGrid: GridComponent,
     readOnly: boolean;
 
     constructor () {

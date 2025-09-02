@@ -18,7 +18,7 @@ import { IpGlobalParamsDefaultService } from "./ipGlobalParamsDefault.service";
 })
 export class IpGlobalParamsDefault extends IpGlobalParamsController implements OnInit, OnDestroy {
 
-  ipGlobalParamsDefaultService: IpGlobalParamsDefaultService;
+  ipGlobalParamsDefaultService: IpGlobalParamsDefaultService,
   domain: IpGlobalParamsDomain;
 
   constructor(ipGlobalParamsCriteriaService: IpGlobalParamsDefaultService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {

@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class ChVoidComplaint extends BaseComponentController {
-    chVoidComplaintService: ChVoidComplaintService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChVoidComplaintDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    chVoidComplaintService: ChVoidComplaintService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChVoidComplaintDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

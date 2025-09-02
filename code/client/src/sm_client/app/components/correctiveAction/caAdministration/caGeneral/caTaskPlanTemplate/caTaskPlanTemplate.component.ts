@@ -24,8 +24,8 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class CaTaskPlanTemplate extends BaseComponentController {
-    angularDataService: AngularDataService;
-    vari: any[];
+    angularDataService: AngularDataService,
+    vari: any[],
     domain: CaTaskPlanTemplateDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

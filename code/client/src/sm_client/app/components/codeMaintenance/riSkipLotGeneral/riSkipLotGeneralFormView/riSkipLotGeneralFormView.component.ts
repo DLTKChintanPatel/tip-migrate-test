@@ -26,14 +26,14 @@ import { FormsModule } from '@angular/forms';
   ]
 })
 export class RiSkipLotGeneralFormView extends BaseComponentController implements OnInit, OnDestroy {
-    riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService;
-    angularDataService: AngularDataService;
-    domain: RiSkipLotGeneralDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newRiSkipLotGeneralRecord: any;
-    record: RiSkipLotTmpl;
-    vari: any[];
+    riSkipLotGeneralFormViewService: RiSkipLotGeneralFormViewService,
+    angularDataService: AngularDataService,
+    domain: RiSkipLotGeneralDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newRiSkipLotGeneralRecord: any,
+    record: RiSkipLotTmpl,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

@@ -33,9 +33,9 @@ import {Column} from "devextreme/ui/data_grid";
 })
 
 export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
-    logEventsLogEventService : LogEventsLogEventService;
-    domain : LogEventsDomain;
-    vari: any[];
+    logEventsLogEventService : LogEventsLogEventService,
+    domain : LogEventsDomain,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<SnLogEventDTO> = {};
     logEventsGridSettings: any;
 
@@ -136,7 +136,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             if (row1) {
                 row1.customDataSegments.forEach(customDataSegment => {
                     this.createCustomDataSegmentEntry(customDataSegment, gUiElementsMap.get(`${customDataSegment.elementId}`)).then(data => {
-                        row[`${customDataSegment.elementId}`] = data;
+                        row[`${customDataSegment.elementId}`] = data,
                     });
                 });
             }

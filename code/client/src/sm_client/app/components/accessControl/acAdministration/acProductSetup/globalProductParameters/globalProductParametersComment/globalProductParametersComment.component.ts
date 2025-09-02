@@ -26,9 +26,9 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ],    
 })
 export class GlobalProductParametersCommentComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: GlobalProductParametersDomain;
-    globalParamsAttachmentSettings: TipAttachmentSettings;
-    globalProductParametersCommentService: GlobalProductParametersCommentService;
+    domain: GlobalProductParametersDomain,
+    globalParamsAttachmentSettings: TipAttachmentSettings,
+    globalProductParametersCommentService: GlobalProductParametersCommentService,
     commentsText: string;
 
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
@@ -127,7 +127,7 @@ export class GlobalProductParametersCommentComponent extends GlobalProductParame
                 "rStatus": "A"
             };
             this.globalProductParametersCommentService.getMemoText(params).subscribe(data => {
-                this.domain.currentSelectedRecord.isCommentsUpdating = false;
+                this.domain.currentSelectedRecord.isCommentsUpdating = false,
                 this.domain.currentSelectedRecord.commentsText = data.memoHtml;
                 this.domain.currentSelectedRecordOriginal.commentsText = data.memoHtml;
             });

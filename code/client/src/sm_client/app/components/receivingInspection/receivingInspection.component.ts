@@ -78,30 +78,30 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    findFormLoaded:any;
-    RIPurchasingDetailsGridContainer: string;
-    keyDataGridContainer: string;
-    inspectionTypeList:any;
-    resolveInventoryPromise: any;
-    invalidInventoryListGridContainer:string;
-    isModifyKeyDataOkClicked: boolean;
-    skipUsingSourceInspection: boolean;
-    skipUsingCertifiedSupPart: boolean;
-    sourceInspectionUsed: string;
-    keyDataGridDataSource: TipGridDataSource<RiTransactDTO>;
-    purchaseDetailsGridDataSource: TipGridDataSource<any>;
-    keyDataGridData: RiTransactDTO[];
-    keyDataModified: boolean;
-    keyDataModifiedRow: any;
-    keyDataSavedRow: any;
-    keyDataGridConfig: TipGridConfig<RiTransactDTO>;
-    thisContext: any;
-    receivingInspectionModifyKeyResultRowData: any[];
-    documentReversalAskComments: boolean;
-    documentReversalCommentModel: string;
-    documentEditClosedCommentModel: string;
-    documentReversalWarning: string;
-    inspectionRequiredModalWarning: string;
+    findFormLoaded:any,
+    RIPurchasingDetailsGridContainer: string,
+    keyDataGridContainer: string,
+    inspectionTypeList:any,
+    resolveInventoryPromise: any,
+    invalidInventoryListGridContainer:string,
+    isModifyKeyDataOkClicked: boolean,
+    skipUsingSourceInspection: boolean,
+    skipUsingCertifiedSupPart: boolean,
+    sourceInspectionUsed: string,
+    keyDataGridDataSource: TipGridDataSource<RiTransactDTO>,
+    purchaseDetailsGridDataSource: TipGridDataSource<any>,
+    keyDataGridData: RiTransactDTO[],
+    keyDataModified: boolean,
+    keyDataModifiedRow: any,
+    keyDataSavedRow: any,
+    keyDataGridConfig: TipGridConfig<RiTransactDTO>,
+    thisContext: any,
+    receivingInspectionModifyKeyResultRowData: any[],
+    documentReversalAskComments: boolean,
+    documentReversalCommentModel: string,
+    documentEditClosedCommentModel: string,
+    documentReversalWarning: string,
+    inspectionRequiredModalWarning: string,
     deltekUnitOfMeasure:boolean = false;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
@@ -420,7 +420,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             
             // Call the existing reverseRiRecord API
             let params = {
-                risn: this.domain.modifiedRiIdentRec.riRecord.risn;
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
                 businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 revertInitiatedStatus: true  // New flag to indicate this is an initiation reversal
             };
@@ -582,7 +582,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         let lessInventoryWarning = false;
 
         transactList.forEach(transact => {
-            let currentTransact = transact;
+            let currentTransact = transact,
             const firstIndex = lodash.findIndex(sortedInventories, [ 'lotCode', transact.lotCode ]);
             const lastIndex = lodash.findLastIndex(sortedInventories, [ 'lotCode', transact.lotCode ]);
             const inventoriesToTake = lastIndex - firstIndex + 1;
@@ -642,7 +642,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 };
                 self.receivingInspectionService.updateAssociatedInventories(params).subscribe(data=> {
                     //For fetching updated RI transacts
-                    let paramsForRefetchingRiIdent: any = {};
+                    let paramsForRefetchingRiIdent: any = {},
                     paramsForRefetchingRiIdent.risn = self.domain.currentSelectedRI.risn;
                     paramsForRefetchingRiIdent.businessUnit = self.userData.businessUnit;
                     self.receivingInspectionService.getRIIdent(paramsForRefetchingRiIdent).subscribe(data => {
@@ -870,10 +870,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             let params1 = {
                 "businessUnit": this.userData.businessUnit,
                 "risn":         this.selectedSIRecord.risn
-            };
+            },
             // We are reloading this as there appears to be issues with the output of getRiCriteriaList() on initiation.
             return firstValueFrom(this.receivingInspectionService.getRiCriteriaList(params1)).then(result => result).then(data1 => {
-                let criteria = data.riCriteriaRecords;
+                let criteria = data.riCriteriaRecords,
                 let siCriteria = new Map();
                 for (let row of data1.riCriteriaRecords) {
                     siCriteria.set(`${row.critCode}:${row.critRev}`, { "passQty": row.passQty, "failQty": row.failQty, 'attribute': row.attribute });
@@ -927,7 +927,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             "isBlankInstRevised":           false,
             "isSuppressedCriteriaClearing": false
         };
-        for (let i = 0; i < rowData.length; i++) {
+        for (let i = 0, i < rowData.length; i++) {
             if (rowData[i]) {
                 rowData[i].isNewCriteriaRow = false;
                 rowData[i].isNewMeasurement = false;
@@ -936,7 +936,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 rowData[i].isSuppressedCriteriaClearing = false;
             }
         }
-        for (let i = 0; i < rowData.length; i++) {
+        for (let i = 0, i < rowData.length; i++) {
             if (rowData[i]) {
                 saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
                 saveInspectionRowRequestDTO.riCriteriaRecords.push(lodash.merge({}, saveChecks, rowData[i]));
@@ -1937,7 +1937,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         if (siRecord) {
             if (this.domain.riSetup.autofillRcvrCrit == 'M') {
                 this.tipShardService.messageDialogBoxService.show(this.getVariMessage('AUTOFILL_RI_CRITERIA_WITH_SI_CRITERIA'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                    this.autoFillWithSelectedSI = choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                    this.autoFillWithSelectedSI = choice == this.enums.MESSAGE_DIALOG_BOX.YES,
                 });
             } else if (this.domain.riSetup.autofillRcvrCrit == 'A') {
                 this.autoFillWithSelectedSI = true;

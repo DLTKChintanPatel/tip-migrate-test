@@ -32,19 +32,19 @@ import { CalculateSrService } from "./calculateSr.service";
 })
 export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, AfterViewInit, OnDestroy {
    
-    queryData: AgentInfoDTO;
-    TSrMonthlyResultOptions: TSRMonthlyResultOptions;
-    CalcTypeSet: string;
-    isBySupplier: boolean;
-    isByPartNumber: boolean;
-    isByCommodityCode: boolean;
-    startYYYY: number;
-    startMM: number; 
-    periodPerRun: number;
-    endYYYY: number;
-    endMM: number;
-    srCategoryList: SrCategoryDTO[];
-    interfaceDBType: string[];
+    queryData: AgentInfoDTO,
+    TSrMonthlyResultOptions: TSRMonthlyResultOptions,
+    CalcTypeSet: string,
+    isBySupplier: boolean,
+    isByPartNumber: boolean,
+    isByCommodityCode: boolean,
+    startYYYY: number,
+    startMM: number,
+    periodPerRun: number,
+    endYYYY: number,
+    endMM: number,
+    srCategoryList: SrCategoryDTO[],
+    interfaceDBType: string[],
     recordIsEdited: boolean;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -291,7 +291,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
                 "businessUnit": this.userData.businessUnit
             };
             this.calculateSrService.findSupplierList(params).subscribe(data =>{
-                let supplierList = data.gVendorDataList;
+                let supplierList = data.gVendorDataList,
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

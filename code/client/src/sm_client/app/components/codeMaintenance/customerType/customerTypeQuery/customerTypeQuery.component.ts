@@ -25,11 +25,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class CustomerTypeQuery extends CustomerTypeCommonController implements OnInit, OnDestroy {
-    customerTypeQueryService: CustomerTypeQueryService;
-    angularDataService: AngularDataService;
-    domain: CustomerTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    customerTypeQueryService: CustomerTypeQueryService,
+    angularDataService: AngularDataService,
+    domain: CustomerTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(customerTypeQueryService: CustomerTypeQueryService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('customerTypeQuery', angularDataService, navigationService, customerTypeDomain, tipSharedService);

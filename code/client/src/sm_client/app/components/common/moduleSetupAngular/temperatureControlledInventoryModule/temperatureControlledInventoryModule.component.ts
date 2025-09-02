@@ -24,12 +24,12 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 })
 export class TemperatureControlledInventoryModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    securityGroup: string;
-    selectedModule: string;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    securityGroup: string,
+    selectedModule: string,
     tcmPwadmin: TcmPwadmin = {};
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('tcmPwadminModule') tcmPwadminModule: ElementRef;

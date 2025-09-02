@@ -9,7 +9,7 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 import { ViewMonthlyResultsService } from "./viewMonthlyResults.service";
 
 export class ViewMonthlyResultsCommonController extends BaseComponentController {
-    domain: ViewMonthlyResultsDomain;
+    domain: ViewMonthlyResultsDomain,
     viewMonthlyResultsService: ViewMonthlyResultsService;
 
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService, private router: Router) {

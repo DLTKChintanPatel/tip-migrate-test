@@ -27,26 +27,26 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupNcTypeRelService: AcSecurityGroupNcTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToNcTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    ncTypeList: any[];
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupNcTypeRelService: AcSecurityGroupNcTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToNcTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    ncTypeList: any[],
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToNcTypeGridComponent') secGrpToNcTypeGridComponent: GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
     selectedRelationCopy: any;
     
     constructor(acSecurityGroupNcTypeRelService : AcSecurityGroupNcTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -408,7 +408,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
     }
 
     updateDesc(row) {
-        for (var i = 0; i < this.ncTypeList.length ; i++) {
+        for (var i = 0, i < this.ncTypeList.length ; i++) {
             if (row.ncType == this.ncTypeList[i].typeCode) {
                 row.ncTypeDesc = this.ncTypeList[i].typeDesc;
                 break;
@@ -427,10 +427,10 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
             "businessUnit":          this.userData.businessUnit
         };
         var exists;
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].ncType) {
                  exists = false;
-                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].ncType && (this.gridDataCopyBeforeInserting[j].ncType == data[i].ncType) && this.relationNewRecord) {
@@ -520,7 +520,7 @@ export class AcSecurityGroupNcTypeRelComponent extends BaseComponentController i
     changeAccessType() {
         if(this.domain.currentSelectedRecord.allowDenyNcType == 'D') {
             this.secGrpToNcTypeRelationGridData.forEach(row => {
-                row.allowCreate = 'F';
+                row.allowCreate = 'F',
                 row.allowClose = 'F';
                 row.allowView = 'F';   
                 row.allowEdit = 'F'; 

@@ -34,15 +34,15 @@ import { CommonModule } from '@angular/common';
     
 })
 export class ChVoidComplaintFormView extends BaseComponentController {
-    chVoidComplaintFormViewService: ChVoidComplaintFormViewService;
-    angularDataService: AngularDataService;
-    domain: ChVoidComplaintDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newChVoidComplaintRecord: any;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
+    chVoidComplaintFormViewService: ChVoidComplaintFormViewService,
+    angularDataService: AngularDataService,
+    domain: ChVoidComplaintDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newChVoidComplaintRecord: any,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
     partNumberMRUValues: string[];
     commentsAttachSettings?: TipAttachmentSettings;
     chDateAware?: string;

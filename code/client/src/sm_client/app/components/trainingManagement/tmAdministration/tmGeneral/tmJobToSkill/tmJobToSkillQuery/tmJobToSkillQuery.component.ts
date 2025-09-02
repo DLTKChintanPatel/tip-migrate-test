@@ -27,10 +27,10 @@ import { FormsModule } from '@angular/forms';
     ]    
   })
 export class TmJobToSkillQuery extends BaseComponentController implements OnInit, OnDestroy {
-    tmJobToSkillQueryService: TmJobToSkillQueryService;
-    vari: any[];
-    domain: TmJobToSkillDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    tmJobToSkillQueryService: TmJobToSkillQueryService,
+    vari: any[],
+    domain: TmJobToSkillDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent), queryComponent: GenericCodeMaintenanceQueryComponent;

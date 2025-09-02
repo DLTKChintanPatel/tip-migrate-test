@@ -24,8 +24,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 export class BinLocationQuery extends BinLocationCommonController implements OnInit, OnDestroy {
    
-    binLocationQueryService: BinLocationQueryService;
-    domain: BinLocationDomain;
+    binLocationQueryService: BinLocationQueryService,
+    domain: BinLocationDomain,
     messageDialogBoxService: MessageDialogBoxService;
    
     constructor(binLocationQueryService: BinLocationQueryService , angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

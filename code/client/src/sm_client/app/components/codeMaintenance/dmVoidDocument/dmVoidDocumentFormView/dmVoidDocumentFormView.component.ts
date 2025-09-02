@@ -30,14 +30,14 @@ import { FormsModule } from '@angular/forms';
   ]
 })
 export class DmVoidDocumentFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmVoidDocumentFormViewService: DmVoidDocumentFormViewService;
-    angularDataService: AngularDataService;
-    domain: DmVoidDocumentDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newDmVoidDocumentRecord: any;
-    record: any;
-    vari: any[];
+    dmVoidDocumentFormViewService: DmVoidDocumentFormViewService,
+    angularDataService: AngularDataService,
+    domain: DmVoidDocumentDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newDmVoidDocumentRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
     commentText?: string;
     commentsAttachSettings?: TipAttachmentSettings;

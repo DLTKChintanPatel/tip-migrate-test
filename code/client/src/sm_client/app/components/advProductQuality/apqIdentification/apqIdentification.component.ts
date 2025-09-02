@@ -77,16 +77,16 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
     ]
 })
 export class ApqIdentificationComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqsn: number;
-    apqRecord: ApqIdentificationApqRecord;
-    criticalView: TipQaUiElement[] = [];
-    partView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
-    receiving: boolean;
-    updating: boolean;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsPartView: TipUiSortableOptions;
+    apqsn: number,
+    apqRecord: ApqIdentificationApqRecord,
+    criticalView: TipQaUiElement[] = [],
+    partView: TipQaUiElement[] = [],
+    standardView: TipQaUiElement[] = [],
+    receiving: boolean,
+    updating: boolean,
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsPartView: TipUiSortableOptions,
     sortableOptionsStandardView: TipUiSortableOptions;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -295,7 +295,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             let uiElementsToEnableDisableFields = this.getUiElementsToApqTypeValidationFields();
             let uiElementsKey = Object.keys(uiElementsToEnableDisableFields);
             uiElementsKey.forEach(elementId => {
-                let lockAndValidationField = uiElementsToEnableDisableFields[elementId];
+                let lockAndValidationField = uiElementsToEnableDisableFields[elementId],
                 let lockFieldValue = this.domain.getApqType()[lockAndValidationField.lockField];
                 let validateFieldValue = this.domain.getApqType()[lockAndValidationField.validationField] ?
                     this.domain.getApqType()[lockAndValidationField.validationField] : "O";
@@ -364,7 +364,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             let uiElementsToApqTypeValidationFields = this.getUiElementsToApqTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToApqTypeValidationFields);
             uiElementsForValidation.forEach(elementId => {
-                let validationFields = uiElementsToApqTypeValidationFields[elementId];
+                let validationFields = uiElementsToApqTypeValidationFields[elementId],
                 if (validationFields.lockField) {
                     this.domain.getApqType()[validationFields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
@@ -687,7 +687,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             };
             firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params)).then(result => result.body);
                 .then(data => {
-                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                     if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
                         this.apqRecord.siteCode = "";
                     }
@@ -1010,7 +1010,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                         "drilldownValue2": fieldData2,
                         "businessUnit":    this.userData.businessUnit,
                         "drilldownType":   type
-                    };
+                    },
                     element.showInfoDrilldown(caption, params);
                 });
         }

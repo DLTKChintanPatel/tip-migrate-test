@@ -23,16 +23,16 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
         FormsModule
     ],  })
 export class PlanningTypeFormView extends PlanningTypeCommonController implements OnInit, OnDestroy {
-    planningTypeFormViewService: PlanningTypeFormViewService;
-    domain: PlanningTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
-    segmentRecord: any;
-    viewOnly: boolean;
-    dataChanged: boolean;
+    planningTypeFormViewService: PlanningTypeFormViewService,
+    domain: PlanningTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
+    segmentRecord: any,
+    viewOnly: boolean,
+    dataChanged: boolean,
     isDefault: boolean;
     constructor(planningTypeFormViewService: PlanningTypeFormViewService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,

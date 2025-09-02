@@ -23,9 +23,9 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class CommodityToCommonList extends IpCommodityToCommonRelationController implements OnInit, OnDestroy, AfterViewInit {
-    commodityToCommonListService: CommodityToCommonListService;
-    domain: IpCommodityToCommonRelationDomain;
-    angularDataService: AngularDataService;
+    commodityToCommonListService: CommodityToCommonListService,
+    domain: IpCommodityToCommonRelationDomain,
+    angularDataService: AngularDataService,
     gridInfo: CodeMaintenanceGridInfo<GCommCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

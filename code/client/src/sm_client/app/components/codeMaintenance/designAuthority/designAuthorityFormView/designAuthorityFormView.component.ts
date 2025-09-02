@@ -26,14 +26,14 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
     ]
 })
 export class DesignAuthorityFormView extends DesignAuthorityCommonController implements OnInit, OnDestroy {
-    designAuthorityFormViewService: DesignAuthorityFormViewService;
-    angularDataService: AngularDataService;
-    domain: DesignAuthorityDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    record: GDesignAuthority;
-    newRecord: GDesignAuthority;
+    designAuthorityFormViewService: DesignAuthorityFormViewService,
+    angularDataService: AngularDataService,
+    domain: DesignAuthorityDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    record: GDesignAuthority,
+    newRecord: GDesignAuthority,
     readOnly: boolean;
 
     constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

@@ -28,26 +28,26 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupCaTypeRelService: AcSecurityGroupCaTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToCaTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    caTypeList: any[];
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupCaTypeRelService: AcSecurityGroupCaTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToCaTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    caTypeList: any[],
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToCaTypeGridComponent') secGrpToCaTypeGridComponent: GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupCaTypeRelService : AcSecurityGroupCaTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -403,7 +403,7 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
     }
 
     updateDesc(row) {
-        for (var i = 0; i < this.caTypeList.length ; i++) {
+        for (var i = 0, i < this.caTypeList.length ; i++) {
             if (row.caType == this.caTypeList[i].type) {
                 row.caTypeDesc = this.caTypeList[i].typeDesc;
                 break;
@@ -422,10 +422,10 @@ export class AcSecurityGroupCaTypeRelComponent extends BaseComponentController i
             "businessUnit":          this.userData.businessUnit
         };
         var exists;
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].caType) {
                  exists = false;
-                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].caType && (this.gridDataCopyBeforeInserting[j].caType == data[i].caType) && this.relationNewRecord) {

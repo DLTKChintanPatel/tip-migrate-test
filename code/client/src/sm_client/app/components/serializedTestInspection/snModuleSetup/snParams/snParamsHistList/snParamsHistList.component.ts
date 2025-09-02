@@ -28,14 +28,14 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 })
 export class SnParamsHistList extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	snParamsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-	snParamsListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-	snParamsListGridConfig: TipGridConfig<ExtendedSnSetupDTO>;
+	stateParams: any,
+	snParamsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+	snParamsListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+	snParamsListGridConfig: TipGridConfig<ExtendedSnSetupDTO>,
 	snParamsListGridData: ExtendedSnSetupDTO[];
 	@ViewChild("snParamsListDataGrid") dataGrid: GridComponent;
-    gridHelper: GridHelper;
-    gridDataSource: TipGridDataSource<ExtendedSnSetupDTO>;
+    gridHelper: GridHelper,
+    gridDataSource: TipGridDataSource<ExtendedSnSetupDTO>,
 	screenIsViewOnly: boolean;
 	
     constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, private snParamsHistListService: SnParamsHistListService, snParamsService: SnParamsService, private router: Router) {

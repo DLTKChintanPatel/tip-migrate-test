@@ -15,8 +15,8 @@ import { FactoryToDefectRelationService } from './factoryToDefectRelation.servic
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
  
 export class FactoryToDefectRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    factoryToDefectRelationService: FactoryToDefectRelationService;
+    messageDialogBoxService: MessageDialogBoxService,
+    factoryToDefectRelationService: FactoryToDefectRelationService,
     domain: FactoryToDefectRelationDomain;
 
     constructor(name: string, factoryToDefectRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 

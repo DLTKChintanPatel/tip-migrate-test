@@ -20,10 +20,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class IpMasterRelationList extends IpMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    ipMasterRelationListService: IpMasterRelationListService;
-    domain: IpMasterRelationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    ipMasterRelationListService: IpMasterRelationListService,
+    domain: IpMasterRelationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<IpMaster> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

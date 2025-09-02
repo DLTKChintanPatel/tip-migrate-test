@@ -27,11 +27,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 })
 
 export class AssetRepair extends BaseComponentController implements OnInit, OnDestroy{
-    assetRepairService: AssetRepairService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetRepairDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    assetRepairService: AssetRepairService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetRepairDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -119,7 +119,7 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
             "gtType":       this.userData.gtData.gtype
         };
         this.assetRepairService.getGtType(params).subscribe(result => {
-            this.domain.gtSetup = result.gtType;
+            this.domain.gtSetup = result.gtType,
         });
     }
 }

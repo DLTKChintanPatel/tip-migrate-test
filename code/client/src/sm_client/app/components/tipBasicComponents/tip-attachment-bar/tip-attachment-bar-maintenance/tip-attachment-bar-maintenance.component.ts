@@ -36,11 +36,11 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @ViewChild(TipAttachmentBarFileInsertComponent) fileInsertComponent: TipAttachmentBarFileInsertComponent;
   @ViewChild(TipAttachmentBarLinkUrlComponent) urlModal: TipAttachmentBarLinkUrlComponent;
   @ViewChild(TipAttachmentBarDmInsertComponent) dmInsertComponent: TipAttachmentBarDmInsertComponent;
-  maintenanceVisible: boolean = false;
-  popOverPosition: PositionConfig;
-  showDelete: boolean = false;
-  maintenanceType: TipAttachmentMaintenanceType;
-  userData: any;
+  maintenanceVisible: boolean = false,
+  popOverPosition: PositionConfig,
+  showDelete: boolean = false,
+  maintenanceType: TipAttachmentMaintenanceType,
+  userData: any,
   businessUnitObj: any;
   selectedAttachment?: ExtendedTipAttachment;
   forFileUrl: boolean= false;
@@ -108,7 +108,7 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
     params.moduleType = this.settings.moduleType;
     this.closeMaintenanceMenu();
     this.attachmentService.updateAttachment(params).subscribe(response => {
-        params.attachmentGrp = response.body.attachmentGrp;
+        params.attachmentGrp = response.body.attachmentGrp,
         this.selectedAttachment = null;
         this.deleteAttachment.emit(this.attachmentService.convertUploadRequestToExtendedAttachment(params));
       });

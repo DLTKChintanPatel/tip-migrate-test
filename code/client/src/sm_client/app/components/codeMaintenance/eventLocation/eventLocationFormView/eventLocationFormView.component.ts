@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class EventLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    eventLocationFormViewService: EventLocationFormViewService;
-    angularDataService: AngularDataService;
-    domain: EventLocationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newEventLocationRecord: any;
-    record: any;
-    vari: any[];
+    eventLocationFormViewService: EventLocationFormViewService,
+    angularDataService: AngularDataService,
+    domain: EventLocationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newEventLocationRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

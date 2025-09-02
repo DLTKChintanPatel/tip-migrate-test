@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class CountryCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    countryCodeListService: CountryCodeListService;
-    domain: CountryCodeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    countryCodeListService: CountryCodeListService,
+    domain: CountryCodeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GCountryCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

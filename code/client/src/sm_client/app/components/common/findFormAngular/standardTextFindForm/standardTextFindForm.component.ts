@@ -40,16 +40,16 @@ export class StandardTextFindFormComponent implements OnInit {
     @Input() businessUnit: string;
     @Input() module: string;
     @Output() onOkClicked= new EventEmitter<StandardTextFindFormOkClickEvent>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: UserData;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: UserData,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<StandardRemarkDTO> = {};
-    editorConfig: Properties;
-    attachmentSettings: TipAttachmentSettings;
-    memoText: string;
-    copyToAttachmentDTO: AttachmentRequestDTO;
+    editorConfig: Properties,
+    attachmentSettings: TipAttachmentSettings,
+    memoText: string,
+    copyToAttachmentDTO: AttachmentRequestDTO,
     attachmentGrpTemplate: number;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -214,7 +214,7 @@ type FindFormDataType = {
 }
 
 export type StandardTextFindFormOkClickEvent = {
-    memoText: string;
-    attachmentGrp: number;
+    memoText: string,
+    attachmentGrp: number,
     attachmentGrpUpdated: boolean;
 }// Missing CommonModule export

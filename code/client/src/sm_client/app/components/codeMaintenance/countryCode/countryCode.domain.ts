@@ -15,20 +15,20 @@ export type CountryCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCountryCode, CountryCodeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GCountryCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GCountryCode;
-    originalGridData: (GCountryCode) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GCountryCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GCountryCode,
+    originalGridData: (GCountryCode) [],
+    newRecord: boolean,
     queryData: { active: boolean; countryName: string; countryCode: string};
     userData: { active: boolean; countryName: string; countryCode: string; rstatus?: string};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

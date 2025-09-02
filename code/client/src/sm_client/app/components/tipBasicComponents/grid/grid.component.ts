@@ -201,7 +201,7 @@ export class GridComponent implements OnInit, OnChanges {
 				columns.sort(function (column1, column2) {
 					return column1.visibleIndex - column2.visibleIndex;
 				});
-				for (let i = 0; i < columns.length; i++) {
+				for (let i = 0, i < columns.length; i++) {
 					(columns[i] as any).index = columns[i].visibleIndex;
 				}
 			},
@@ -968,7 +968,7 @@ export function gridCellDoubleClick(e) {
 
 export function isGridInGroupMode(dataGrid) {
 	var colCount = 0, colNames = [];
-	for (let i = 0; i < dataGrid.columnCount(); i++) {
+	for (let i = 0, i < dataGrid.columnCount(); i++) {
 		if (dataGrid.columnOption(i, "groupIndex") > -1) {
 			colCount++;
 			colNames.push(dataGrid.columnOption(i, "dataField"));

@@ -37,7 +37,7 @@ export function upload(start: number, end: number, temp_end: number, content: st
                 if (e.target.readyState == 2) {
                     var bytes = new Uint8Array(e.target.result as ArrayBuffer);
                     var len = bytes.byteLength;
-                    for ( var i = 0; i < len; i++ ) {
+                    for ( var i = 0, i < len; i++ ) {
                         content += String.fromCharCode( bytes[i] );
                     }
                     start = temp_end;

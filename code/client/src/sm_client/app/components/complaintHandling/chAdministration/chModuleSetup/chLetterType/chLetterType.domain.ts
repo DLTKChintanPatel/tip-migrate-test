@@ -15,30 +15,30 @@ const AP = new WeakMap();
 })
 
 export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string;
-    mapSource: any[];
-    customTabSettings: CustomTabInfoListSettings;
-    tabInfoList: TabInfo[];
-    newRecord: boolean;
-    screenReadOnly: boolean;
-    recordEdited: boolean;
-    loadGrid: boolean;
-    loadIntroductionMemo: boolean;
-    saveDataDisable: boolean;
-    loadClosingMemo: boolean;
-    originalIntroductionText: string;
-    originalClosingText: string;
-    modifiedIntroductionText: string;
-    modifiedClosingText: string;
-    userData: any;
+    businessUnit: string,
+    mapSource: any[],
+    customTabSettings: CustomTabInfoListSettings,
+    tabInfoList: TabInfo[],
+    newRecord: boolean,
+    screenReadOnly: boolean,
+    recordEdited: boolean,
+    loadGrid: boolean,
+    loadIntroductionMemo: boolean,
+    saveDataDisable: boolean,
+    loadClosingMemo: boolean,
+    originalIntroductionText: string,
+    originalClosingText: string,
+    modifiedIntroductionText: string,
+    modifiedClosingText: string,
+    userData: any,
     active: boolean;
 
-    originalGridData: ChStandardLetter[];
-    gridSettings: any;
-    modifiedRecord: ChStandardLetter;
-    dataGrid: GridComponent;
-    gridDataResults: ChStandardLetter[];
-    currentRecordIndex: number;
+    originalGridData: ChStandardLetter[],
+    gridSettings: any,
+    modifiedRecord: ChStandardLetter,
+    dataGrid: GridComponent,
+    gridDataResults: ChStandardLetter[],
+    currentRecordIndex: number,
     currentSelectedRecord: ChStandardLetter;
     
     constructor() {

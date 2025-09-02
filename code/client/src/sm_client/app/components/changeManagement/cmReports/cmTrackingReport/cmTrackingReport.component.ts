@@ -81,12 +81,12 @@ import { TipProcessSubscriptionComponent } from "src/sm_client/app/components/ti
 })
 
 export class CmTrackingReport extends CmReportsCommonController implements OnInit, OnDestroy{
-    record: QueryValues;
-    cmTypes: string[] = [];
-    cmStatuses: (CmStatus)[] = [];
-    siteCodeList: string[] = [];
-    changeClassificationList: string[] = [];
-    changeDispositionList: string[] = [];
+    record: QueryValues,
+    cmTypes: string[] = [],
+    cmStatuses: (CmStatus)[] = [],
+    siteCodeList: string[] = [],
+    changeClassificationList: string[] = [],
+    changeDispositionList: string[] = [],
     changePriorityList: string[] = [];
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -286,7 +286,7 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
         ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null;
+            this.record[fieldName] = null,
         });
 
         this.record.groupBy = "cmType";
@@ -316,7 +316,7 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
             "supplier":     this.record.supplierNumber
         };
         this.cmTrackingReportService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
             this.siteCodeList.sort();
             if (this.siteCodeList && this.siteCodeList.length > 0) {
                 if (!isNullOrEmpty(this.record.siteCode) && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
@@ -510,7 +510,7 @@ export class CmTrackingReport extends CmReportsCommonController implements OnIni
                 "businessUnit": this.userData.businessUnit
             };
            this.cmTrackingReportService.getItemMaster(params).subscribe(data => {
-                this.record.partBuyer = data?.itemMaster?.partBuyer;
+                this.record.partBuyer = data?.itemMaster?.partBuyer,
             });
         }
     }
@@ -550,6 +550,6 @@ type QueryValues = {
 }
 
 type CmStatus = {
-    value: string;
+    value: string,
     text: string;
 }

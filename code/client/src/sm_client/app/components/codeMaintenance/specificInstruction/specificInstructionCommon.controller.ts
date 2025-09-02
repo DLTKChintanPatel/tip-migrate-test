@@ -18,18 +18,18 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 
 export class SpecificInstructionCommonController extends BaseComponentController {
 
-    domain: SpecificInstructionDomain;
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
-    tipSharedService: TipSharedService;
-    messageDialogBoxService: any;
-    isFromMfgPlan: boolean;
-    urlNavigateToDetails: any;
-    urlNavigateToQuery: any;
-    urlNavigateToList: any;
-    operationStepsGridContainer: string;
-    operationStepsGridGenericName: string;
-    operationStepsGridConfig: any;
-    specificInstructionListService: SpecificInstructionListService;
+    domain: SpecificInstructionDomain,
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain,
+    tipSharedService: TipSharedService,
+    messageDialogBoxService: any,
+    isFromMfgPlan: boolean,
+    urlNavigateToDetails: any,
+    urlNavigateToQuery: any,
+    urlNavigateToList: any,
+    operationStepsGridContainer: string,
+    operationStepsGridGenericName: string,
+    operationStepsGridConfig: any,
+    specificInstructionListService: SpecificInstructionListService,
     mapSource: DataSource;
 
     constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService, private router: Router){

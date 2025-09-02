@@ -31,12 +31,12 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class RiPriorityByProjectQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByProjectQueryService: RiPriorityByProjectQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiPriorityByProjectDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    riPriorityByProjectQueryService: RiPriorityByProjectQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiPriorityByProjectDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     projectMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

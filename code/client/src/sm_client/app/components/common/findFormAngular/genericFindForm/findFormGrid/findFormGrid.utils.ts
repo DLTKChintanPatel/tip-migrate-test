@@ -7,8 +7,8 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { Enums } from "../../../enums-angular";
 
 export class FindFormGridUtils {
-    clickTimer: Date = null;
-    currentTimer: Date = null;
+    clickTimer: Date = null,
+    currentTimer: Date = null,
     lastRowCLickedId: number = null;
     constructor() {
 

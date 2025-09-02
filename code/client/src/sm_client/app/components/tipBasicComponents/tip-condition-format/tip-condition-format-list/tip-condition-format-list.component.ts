@@ -29,7 +29,7 @@ export class TipConditionFormatListComponent {
     @Output() enable = new EventEmitter<ConditionalFormatItem>();
     @Output() onConditionUpdated = new EventEmitter<ConditionFormatEvent>();
 
-    savedConditions: ConditionalFormatItem[] = [];
+    savedConditions: ConditionalFormatItem[] = [],
     currentCondition: ConditionalFormatItem = null;
     
     constructor(private tipSharedService: TipSharedService) {
@@ -93,7 +93,7 @@ export class TipConditionFormatListComponent {
         this.enable.emit(condition);
         // clear other checks
         if (condition.enabled == 'T') {
-            for (let i = 0 ; i < this.savedConditions.length; i++) {
+            for (let i = 0 , i < this.savedConditions.length; i++) {
                 if (index != i && this.savedConditions[i].enabled == 'T') {
                     this.savedConditions[i].enabled = 'F';
                 }

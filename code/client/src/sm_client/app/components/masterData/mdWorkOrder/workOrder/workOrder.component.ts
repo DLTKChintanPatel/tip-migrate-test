@@ -53,34 +53,34 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],})
 export class WorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
-    workOrderData: WorkOrderQueryResultMod;
-    partNumberMRUValues: string[]; 
-    customerNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    isDataLoading: boolean;
-    pnChanged: boolean;
-    isPnMessageFromSave: boolean;
-    skipPartValidation: boolean;
-    duplicateWO : boolean;
-    isOrderQtyBlank : boolean;
-    skipSpecificRouting: boolean;
-    mfgPlan: WorkOrderManufacturingDTO;
-    workOrderStatusList: StatusType[];
-    fracasIdentifierList: string[];
-    gWarehouseList: string[];
-    typeList: TypeList[];
-    specificRoutingInit: boolean; 
-    opStepListGridData: WoOpStepResultTextDTO[];
-    viewOnlyState: boolean;
-    woStatusReadOnly: boolean;
-    useWorkOrderRouting: boolean;
-    useRoutingTemp: boolean;
-    useRoutingTemplate: boolean;
-    useWORouting: boolean;
-    queryWO: boolean;
-    queryWOTemplateUsed: boolean;
-    dateModifiedRouting: string;
-    orderCloseValidationResultsList: string[];
+    workOrderData: WorkOrderQueryResultMod,
+    partNumberMRUValues: string[],
+    customerNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    isDataLoading: boolean,
+    pnChanged: boolean,
+    isPnMessageFromSave: boolean,
+    skipPartValidation: boolean,
+    duplicateWO : boolean,
+    isOrderQtyBlank : boolean,
+    skipSpecificRouting: boolean,
+    mfgPlan: WorkOrderManufacturingDTO,
+    workOrderStatusList: StatusType[],
+    fracasIdentifierList: string[],
+    gWarehouseList: string[],
+    typeList: TypeList[],
+    specificRoutingInit: boolean,
+    opStepListGridData: WoOpStepResultTextDTO[],
+    viewOnlyState: boolean,
+    woStatusReadOnly: boolean,
+    useWorkOrderRouting: boolean,
+    useRoutingTemp: boolean,
+    useRoutingTemplate: boolean,
+    useWORouting: boolean,
+    queryWO: boolean,
+    queryWOTemplateUsed: boolean,
+    dateModifiedRouting: string,
+    orderCloseValidationResultsList: string[],
     woCanClose: string;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -233,13 +233,13 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                 let gFracasIdentifierList = [];
                 let gWarehouseList = [];
                 if (data.gFracasIdentifierList) {
-                    for (let i = 0; i < data.gFracasIdentifierList.length; i++) {
+                    for (let i = 0, i < data.gFracasIdentifierList.length; i++) {
                         gFracasIdentifierList.push(data.gFracasIdentifierList[i].fracasIdentifier);
                     }
                     this.fracasIdentifierList = gFracasIdentifierList;
                 }
                 if (data.gWarehouseList) {
-                    for (let i = 0; i < data.gWarehouseList.length; i++) {
+                    for (let i = 0, i < data.gWarehouseList.length; i++) {
                         gWarehouseList.push(data.gWarehouseList[i].warehouse);
                     }
                     this.gWarehouseList = gWarehouseList;
@@ -746,9 +746,9 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         };
         this.nonconformanceService.getNcRecordList(request)
             .subscribe(data => {
-                let doesNcExist = false;
+                let doesNcExist = false,
                 if(!data.message) {
-                    for(var i = 0;i < data.ncList.length; i++) {
+                    for(var i = 0,i < data.ncList.length; i++) {
                         if(data.ncList[i].ncStatus != 'VD') {
                             doesNcExist = true;
                         }
@@ -852,7 +852,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                     if (this.woCanClose == "N" &&  this.orderCloseValidationResultsList.length > 0) {
                         let message;
                         let finalMessage = "";
-                        for (let i = 0; i < this.orderCloseValidationResultsList.length; i++) {
+                        for (let i = 0, i < this.orderCloseValidationResultsList.length; i++) {
                             message = this.orderCloseValidationResultsList[i];
                             finalMessage = finalMessage + "\n" + message;
                         }

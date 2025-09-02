@@ -34,29 +34,29 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
     ]
 })
 export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
-	siRecordData: any;
-	serialNums: any;
-	sourceNcGridContainer: string;
-	ncTypeListGridContainer: string;
-	hasSelected: boolean;
-	sourceNcgridCanEdit: boolean;
-	isSerialized: any;
-	sourceNCGenericName: string;
-	gridConfiguration: TipGridConfig<any>;
-	ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
-	isNcCreating: boolean;
-	ncRecord: Nonconform;
-	ncLineItem: Ncline;
-	ncRecordParams: NcCreateAndUpdateRequestDTO;
-	ncType: any;
-	serialMaster: any[];
-	defectList: any[];
-	entryStateParams: any;
-	ncTypeListGridData: NcTypeExtDTO[];
-	validData: boolean;
+	siRecordData: any,
+	serialNums: any,
+	sourceNcGridContainer: string,
+	ncTypeListGridContainer: string,
+	hasSelected: boolean,
+	sourceNcgridCanEdit: boolean,
+	isSerialized: any,
+	sourceNCGenericName: string,
+	gridConfiguration: TipGridConfig<any>,
+	ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
+	isNcCreating: boolean,
+	ncRecord: Nonconform,
+	ncLineItem: Ncline,
+	ncRecordParams: NcCreateAndUpdateRequestDTO,
+	ncType: any,
+	serialMaster: any[],
+	defectList: any[],
+	entryStateParams: any,
+	ncTypeListGridData: NcTypeExtDTO[],
+	validData: boolean,
 	warningYesNoMessage: any;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
+    stateParams: any,
 	ncdefects: { ncsn: any; defectCode: any; modLinkFrom: string; modLinkSn: number; };
     defects: any[];
     @ViewChild('ncTypeListGrid') ncTypeListDataGrid: GridComponent;
@@ -141,7 +141,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 "lineQty":         (this.serialNums && this.serialNums.length > 0) ? 1 : this.siRecordData.ncQtyNc
             };
             if (this.serialNums && this.serialNums.length > 0) {
-                for (let i = 0; i < this.serialNums.length; i++) {
+                for (let i = 0, i < this.serialNums.length; i++) {
                     let tempParam = lodash.cloneDeep(param);
                     tempParam.serial = this.serialNums[i];
                     this.defectList.push(tempParam);
@@ -296,7 +296,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         }
         this.ncRecordParams.ncLineList = [];
         //this.ncLineCritQtyCalc();
-        for (let i = 0; i < this.defects.length; i++) {
+        for (let i = 0, i < this.defects.length; i++) {
             this.createNcLine(i);
         }
         this.ncRecordParams.nonconformance = lodash.cloneDeep(this.ncRecord);
@@ -319,7 +319,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         }
         this.ncRecordParams.serialCreate = [];
         this.ncRecordParams.defects = [];
-        for (let i = 0; i < this.defectList.length; i++) {
+        for (let i = 0, i < this.defectList.length; i++) {
             this.serialCreateList(i);
             this.createNcDefects(i);
         }
@@ -405,7 +405,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             let errorMsg: string = "";
 
             Object.keys( errors ).forEach( key => {
-                let valType: string = errors[key][0];
+                let valType: string = errors[key][0],
                 if ( valType == 'V' || valType == 'N' ) {
                      this.validData = false;
                     str =  this.vari[0].ENTER_VALID_VARIABLE;

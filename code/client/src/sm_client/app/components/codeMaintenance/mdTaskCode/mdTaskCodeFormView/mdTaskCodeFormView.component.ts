@@ -38,14 +38,14 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
   ]
 })
 export class MdTaskCodeFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    mdTaskCodeFormViewService: MdTaskCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: MdTaskCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newMdTaskCodeRecord: any;
-    record: GTaskCode;
-    vari: any[];
+    mdTaskCodeFormViewService: MdTaskCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: MdTaskCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newMdTaskCodeRecord: any,
+    record: GTaskCode,
+    vari: any[],
     readOnly: boolean;
     tasksAttachSettings?: TipAttachmentSettings;
 
@@ -56,8 +56,8 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     memoText?: string;
     dateModified: Date;
     prevMemoText?: string;
-    memoTextEdited: boolean;
-    memoLoading: boolean;
+    memoTextEdited: boolean,
+    memoLoading: boolean,
     commentChanged: boolean;
     constructor(mdTaskCodeFormViewService: MdTaskCodeFormViewService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService,

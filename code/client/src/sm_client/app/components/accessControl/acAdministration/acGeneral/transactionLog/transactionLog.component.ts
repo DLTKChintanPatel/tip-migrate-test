@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class TransactionLog extends BaseComponentController implements OnInit, OnDestroy{
-    transactionLogService: TransactionLogService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TransactionLogDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    transactionLogService: TransactionLogService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TransactionLogDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

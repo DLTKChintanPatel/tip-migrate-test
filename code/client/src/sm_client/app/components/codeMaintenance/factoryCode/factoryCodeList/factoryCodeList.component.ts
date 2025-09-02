@@ -26,17 +26,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class FactoryCodeList extends FactoryCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    factoryCodeListService: FactoryCodeListService;
-    angularDataService: AngularDataService;
-    domain: FactoryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    factoryCodeGridContainer: string;
-    factoryCodeGridGenericName: string;
-    factoryCodeGridData: any[];
-    factoryCodeGridConfig: TipGridConfig<any>;
-    factoryCodeGridDataSource: TipGridDataSource<any>;
+    factoryCodeListService: FactoryCodeListService,
+    angularDataService: AngularDataService,
+    domain: FactoryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    factoryCodeGridContainer: string,
+    factoryCodeGridGenericName: string,
+    factoryCodeGridData: any[],
+    factoryCodeGridConfig: TipGridConfig<any>,
+    factoryCodeGridDataSource: TipGridDataSource<any>,
     factoryCodeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(factoryCodeListService: FactoryCodeListService, angularDataService: AngularDataService,

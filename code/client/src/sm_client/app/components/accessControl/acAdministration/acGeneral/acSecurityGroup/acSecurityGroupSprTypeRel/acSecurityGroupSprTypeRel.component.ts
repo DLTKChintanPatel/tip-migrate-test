@@ -28,27 +28,27 @@ import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
     ],    
 })
 export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupSprTypeRelService: AcSecurityGroupSprTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToSprTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    gridListConfig: TipGridConfig<any>;
-    sprTypeList: any[];
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupSprTypeRelService: AcSecurityGroupSprTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToSprTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    gridListConfig: TipGridConfig<any>,
+    sprTypeList: any[],
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    messageDialogBoxService: MessageDialogBoxService,
     acSecurityGroupComponent: AcSecurityGroupComponent;
     @ViewChild('secGrpToSprTypeGridComponent') secGrpToSprTypeGridComponent: GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
-    selectedRelationCopy: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
+    selectedRelationCopy: any,
     selectedRow: any;
 
     constructor(acSecurityGroupSprTypeRelService : AcSecurityGroupSprTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -378,7 +378,7 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
     }
 
     updateDesc(row) {
-        for (var i = 0; i < this.sprTypeList.length ; i++) {
+        for (var i = 0, i < this.sprTypeList.length ; i++) {
             if (row.sprType == this.sprTypeList[i].typeCode) {
                 row.sprTypeDesc = this.sprTypeList[i].typeDesc;
                 break;
@@ -397,10 +397,10 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
             "businessUnit":           this.userData.businessUnit
         };
         var exists = true;
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].sprType) {
                  exists = false;
-                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].sprType && (this.gridDataCopyBeforeInserting[j].sprType == data[i].sprType) && this.relationNewRecord) {

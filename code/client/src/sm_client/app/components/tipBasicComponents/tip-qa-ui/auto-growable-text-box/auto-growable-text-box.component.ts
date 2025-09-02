@@ -21,11 +21,11 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
 
     @ViewChild('textAreaElement', { static: false }) textAreaElement: ElementRef;
 
-    previousParentWidth : number = 0;
-    inputMaxWidth: number;
-    inputMinWidth: number;
-    testSubject: any;
-    input: any;
+    previousParentWidth : number = 0,
+    inputMaxWidth: number,
+    inputMinWidth: number,
+    testSubject: any,
+    input: any,
     observer: ResizeObserver;
 
     constructor() {
@@ -146,10 +146,10 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
             this.textValue = val;
         }
         // Enter new content into testSubject
-        let escaped = val.replace(/&/g, '&amp;')
-            .replace(/\s/g, '&nbsp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
+        let escaped = val.replace(/&/g, '&amp,')
+            .replace(/\s/g, '&nbsp,')
+            .replace(/</g, '&lt,')
+            .replace(/>/g, '&gt,');
         this.testSubject.html(escaped);
         // Calculate new width + whether to change
         const existingPadding = input.innerWidth() - input.width();

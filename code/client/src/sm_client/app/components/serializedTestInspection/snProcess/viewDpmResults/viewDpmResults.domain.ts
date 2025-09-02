@@ -15,21 +15,21 @@ export type ViewDpmResultsDomainEventTypes = DomainEventTypes | '';
   providedIn: 'root',
 })
 export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ViewDpmResultsResponse, ViewDpmResultsDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (ViewDpmResultsResponse) [];
-    recordEdited: boolean;
-    currentSelectedRecord: ViewDpmResultsResponse;
-    originalGridData: (ViewDpmResultsResponse) [];
-    newRecord: boolean;
-    queryData: any;
-    userData: any;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (ViewDpmResultsResponse) [],
+    recordEdited: boolean,
+    currentSelectedRecord: ViewDpmResultsResponse,
+    originalGridData: (ViewDpmResultsResponse) [],
+    newRecord: boolean,
+    queryData: any,
+    userData: any,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     accessType: string;
 
     constructor () {

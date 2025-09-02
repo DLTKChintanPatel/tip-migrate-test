@@ -15,20 +15,20 @@ export type SfeWorkOrderPriorityDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPriorityDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SfeWorkOrderPriority, SfeWorkOrderPriorityDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (SfeWorkOrderPriority) [];
-    recordEdited: boolean;
-    currentSelectedRecord: SfeWorkOrderPriority;
-    originalGridData: (SfeWorkOrderPriority) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (SfeWorkOrderPriority) [],
+    recordEdited: boolean,
+    currentSelectedRecord: SfeWorkOrderPriority,
+    originalGridData: (SfeWorkOrderPriority) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

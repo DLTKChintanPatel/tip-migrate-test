@@ -19,11 +19,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent]
   })
 export class ViewDpmResults extends BaseComponentController implements OnInit, OnDestroy{
-    viewDpmResultsService: ViewDpmResultsService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ViewDpmResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    viewDpmResultsService: ViewDpmResultsService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ViewDpmResultsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -11,10 +11,10 @@ import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class RskProcessReportTypeCommonController extends BaseComponentController {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RskProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RskProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(name, angularDataService: AngularDataService, rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {

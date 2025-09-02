@@ -53,7 +53,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     @ViewChild(SupplierMasterAuditTrailComponent) set auditTrailModalInit(element: SupplierMasterAuditTrailComponent) {
         this.auditTrailModal.componentSetter(element);
     }
-    processReport: ProcessReportOption;
+    processReport: ProcessReportOption,
     smListForReport: SupplierListResultDTO[];
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: SupplierMasterService, private router: Router) {
@@ -285,7 +285,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         } else if (params.reportOption == reportOptionEnum.LIST_OF_ALL_SM) {
             const smDetailList = lodash.uniqBy(
                 this.smListForReport.map(s => ({
-                    supplier:       s.supplier;
+                    supplier:       s.supplier,
                     supplierName:   s.supplierName,
                     supplierStatus: s.supplierStatus,
                     siteCode:       s.siteCode,

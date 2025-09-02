@@ -15,19 +15,19 @@ export type SurveyApprovalDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GAppClass, SurveyApprovalDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GAppClass) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GAppClass;
-    originalGridData: (GAppClass) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GAppClass) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GAppClass,
+    originalGridData: (GAppClass) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean; appClass:string; appDescription: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

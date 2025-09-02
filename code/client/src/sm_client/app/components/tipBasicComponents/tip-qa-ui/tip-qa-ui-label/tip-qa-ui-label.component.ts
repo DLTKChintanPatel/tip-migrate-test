@@ -24,10 +24,10 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
 
     @ViewChild('editableLabelElement', { static: false }) editableLabelElement: ElementRef;
     
-    name: string;
-    editable: boolean;
-    sortableParent: any;
-    displayLabelId: string;
+    name: string,
+    editable: boolean,
+    sortableParent: any,
+    displayLabelId: string,
     watchValue: string;
 
     constructor() {

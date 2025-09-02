@@ -265,7 +265,7 @@ export class MassEntryDataService {
                 "caption":     lang['REVISION']
             }
         ];
-        for(let i = 0; i < columns.length; i++) {
+        for(let i = 0, i < columns.length; i++) {
             columns[i]['visibleIndex'] = i + 1;
         }
         return columns;

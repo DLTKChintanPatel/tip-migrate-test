@@ -25,18 +25,18 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
         GridComponent,        FormsModule
     ],})
 export class SupplierGridView extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
-    supplierGridViewService: SupplierGridViewService;
-    angularDataService: AngularDataService;
+    supplierGridViewService: SupplierGridViewService,
+    angularDataService: AngularDataService,
     domain: ViewMonthlyResultsDomain;
 
-    navigationService: NavigationService;
-    vari: any[];
+    navigationService: NavigationService,
+    vari: any[],
     gridContainer: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper;
-    supplierViewMonthListGenericName: string;
-    mapSource: any;
-    gridConfig: TipGridConfig<SupplierMonthlyResult>;
+    gridHelper: GridHelper,
+    supplierViewMonthListGenericName: string,
+    mapSource: any,
+    gridConfig: TipGridConfig<SupplierMonthlyResult>,
     viewMonthlyResultsService: ViewMonthlyResultsService
     fromName: string;
 

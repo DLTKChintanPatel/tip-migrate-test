@@ -44,7 +44,7 @@ type ProcessReportOption = {
 })
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, DoCheck {
     processReport: ProcessReportOption = {};
-    watchValue: string;
+    watchValue: string,
     isCopyWizardToolNumEditable: boolean;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -207,7 +207,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
         if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.gtmaster.gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
             toolNums = this.domain.multipleSelectedRecords.map(gtMasterRecord => {
-                return gtMasterRecord.toolNum;
+                return gtMasterRecord.toolNum,
             });
         }
         let params: GtMasterDeleteReactivetDTO = {
@@ -255,7 +255,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
         if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.gtmaster.gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
             toolNums = this.domain.multipleSelectedRecords.map(gtMasterRecord => {
-                return gtMasterRecord.toolNum;
+                return gtMasterRecord.toolNum,
             });
         }
         let params: GtMasterDeleteReactivetDTO = {
@@ -481,7 +481,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                 this.gtMasterService.saveCopyWizardGtMasterRecords(params).subscribe(result => {
-                    let data = result as any;
+                    let data = result as any,
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -490,7 +490,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                             let message = this.vari[0].COPY_STATUS + "\n";
                             // let errorMsg = JSON.parse(data.message);
                             data.responseMessages.forEach(response => {
-                                message += "\n" + this.vari[0].TOOL_NUMBER;
+                                message += "\n" + this.vari[0].TOOL_NUMBER,
                                 message += ": " + response.toolNum;
                                 message += "  Status: ";
                                 message += response.message ? this.vari[0].FAIL : this.vari[0].PASS;

@@ -40,12 +40,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
-    skillLevelMRUValues: string[];
-    defectLocationMRUValues: string[];
-    ipCommonCriteriaDomain: IpCommonCriteriaDomain;
-    ipCommonCriteriaQueryService: IpCommonCriteriaQueryService;
-    critStatusArray: string[];
-    accountabilityArray: string[];
+    skillLevelMRUValues: string[],
+    defectLocationMRUValues: string[],
+    ipCommonCriteriaDomain: IpCommonCriteriaDomain,
+    ipCommonCriteriaQueryService: IpCommonCriteriaQueryService,
+    critStatusArray: string[],
+    accountabilityArray: string[],
     fieldToUpdate: string;
 
     defectLocationFindForm = new LazyLoadedChildHelper<DefectLocationFindFormComponent>();

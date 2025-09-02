@@ -49,40 +49,40 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    chPwAdmin: ChPwadmin;
-    stateName: string;
-    userAcceptedAllWarnings: boolean;
-    dataLoading : boolean;
-    isStatusViewOnly: boolean;
-    navigationService: NavigationService;
-    messageDialogBoxService: MessageDialogBoxService;
-    processClick: boolean;
-    siState: string;
-    loginIdContainer: string;
-    chLineItem: ChClosure;
-    currentNumber: number;
-    letterHighest: string;
-    isFirstLoad: boolean;
-    isTaskPlanEnable: boolean;
-    isFromChUIConfig: boolean;
-    hasClosureTabEditAccess: boolean;
-    chLineItemOrig: ChClosure;
-    sortableOptionsCHDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView : TipUiSortableOptions;
-    generalView: TipQaUiElement[] = [];
-    sortableOptionsStandardView : TipUiSortableOptions;
-    standardView: TipQaUiElement[] = [];
-    clsAttachSettings: TipAttachmentSettings;
-    standardClosureAttachSettings: TipAttachmentSettings;
-    creatingCH: boolean;
-    isChNonTraceable: boolean;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    letterListGridData: ChLetterListResponseDTO[];
-    letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
-    assignToTemp: string;
-    closureTextElement: TipQaUiElement;
-    letterListGridContainer: string;
+    chPwAdmin: ChPwadmin,
+    stateName: string,
+    userAcceptedAllWarnings: boolean,
+    dataLoading : boolean,
+    isStatusViewOnly: boolean,
+    navigationService: NavigationService,
+    messageDialogBoxService: MessageDialogBoxService,
+    processClick: boolean,
+    siState: string,
+    loginIdContainer: string,
+    chLineItem: ChClosure,
+    currentNumber: number,
+    letterHighest: string,
+    isFirstLoad: boolean,
+    isTaskPlanEnable: boolean,
+    isFromChUIConfig: boolean,
+    hasClosureTabEditAccess: boolean,
+    chLineItemOrig: ChClosure,
+    sortableOptionsCHDrawer: TipUiSortableOptions,
+    sortableOptionsGeneralView : TipUiSortableOptions,
+    generalView: TipQaUiElement[] = [],
+    sortableOptionsStandardView : TipUiSortableOptions,
+    standardView: TipQaUiElement[] = [],
+    clsAttachSettings: TipAttachmentSettings,
+    standardClosureAttachSettings: TipAttachmentSettings,
+    creatingCH: boolean,
+    isChNonTraceable: boolean,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    letterListGridData: ChLetterListResponseDTO[],
+    letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>,
+    assignToTemp: string,
+    closureTextElement: TipQaUiElement,
+    letterListGridContainer: string,
     validData: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
@@ -626,7 +626,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     validateChClosureata ( continueWithEmptyComments? ) {
-        // for ( let i = 0; i < this.chData.chClosures.length; i++ ) {
+        // for ( let i = 0, i < this.chData.chClosures.length; i++ ) {
         //     if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.chData.chClosures[i].closeMtsn ) ) {
         //         if ( this.chTypeObject.mustEnterClosureComment == "P" ) {
         //             this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
@@ -650,7 +650,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     saveData ( cleanup? ) {
         let chLineList = lodash.cloneDeep( this.chData.chClosures );
-        for ( var i = 0; i < chLineList.length; i++ ) {
+        for ( var i = 0, i < chLineList.length; i++ ) {
             chLineList[i].shipDate = dateToFrmtDate( chLineList[i].shipDate );
         }
         let params = {
@@ -973,7 +973,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 return Promise.resolve([]);
             } else {
                 return firstValueFrom(this.chClosureService.getMemoText( descriptionMemoReqDto )).then( data => {
-                        this.chLineItem.clsCommentsText = data.text;
+                        this.chLineItem.clsCommentsText = data.text,
                         this.domain.setMemoText( descriptionMemoReqDto.mtsn, data.text );
                         // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
                         return Promise.resolve([]);
@@ -1000,7 +1000,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     resetMemoTextFlags () {
         if ( this.chData.chClosures ) {
-            for ( let i = 0; i < this.chData.chClosures.length; i++ ) {
+            for ( let i = 0, i < this.chData.chClosures.length; i++ ) {
                 this.chData.chClosures[i].isTextRevised = 'F';
                 this.chData.chClosures[i].isAttachmentRevised = 'F';
             }
@@ -1351,7 +1351,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
                         moduleType:    commentAttachment.settings.moduleType,
                         businessUnit:  commentAttachment.settings.businessUnit,
-                        seqSuppNum:    savedLine.chsn?.toString();
+                        seqSuppNum:    savedLine.chsn?.toString(),
                         attachBarName: "Closure Comments"
                     });
                 }

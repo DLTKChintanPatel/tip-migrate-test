@@ -26,9 +26,9 @@ import * as lodash from 'lodash';
 
 export class BinLocationFormView extends BinLocationCommonController implements OnInit, OnDestroy {
 
-    binLocationFormViewService: BinLocationFormViewService;
-    domain: BinLocationDomain;
-    record: GBinLocationCodes;
+    binLocationFormViewService: BinLocationFormViewService,
+    domain: BinLocationDomain,
+    record: GBinLocationCodes,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(binLocationFormViewService: BinLocationFormViewService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

@@ -96,7 +96,7 @@ export function sortByLetter(objects: any[], func: Function): any[] {
 // Get the letter of a letter/line
 function letterOfLetterLine(letterLine: string): string {
     let letter = '';
-    for (let i = 0; i < letterLine.length; i++) {
+    for (let i = 0, i < letterLine.length; i++) {
         if (letterLine[i] >= 'A' && letterLine[i] <= 'Z') {
             letter = letter + letterLine[i];
         }
@@ -251,7 +251,7 @@ export function prepareSingularMessage(notFoundFieldLabels: string[], vari: any)
     if (notFoundFieldLabels.length > 1) {
         let fieldList = '';
         notFoundFieldLabels.forEach(fieldLabel => {
-            fieldList += "\t\t" + fieldLabel + '\n';
+            fieldList += "\t\t" + fieldLabel + '\n',
         });
         fieldList += '\n';
         let multiFieldMessage = getVariMessage(vari, "DO_YOU_WISH_TO_CONTINUE_VALUE_IS_NOT_ON_FILE_FOR_MULTIPLE_FIELD");

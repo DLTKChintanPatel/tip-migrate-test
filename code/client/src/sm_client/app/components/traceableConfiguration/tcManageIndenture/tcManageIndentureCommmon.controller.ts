@@ -6,7 +6,7 @@ import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.s
 import {TraceableConfigurationDomain} from "../traceableConfiguration.domain";
 
 export class TcManageIndentureCommmonController extends BaseComponentController {
-    domain: TraceableConfigurationDomain;
+    domain: TraceableConfigurationDomain,
     navigationService: NavigationService;
 
     constructor(name: string, traceableConfigurationDomain: TraceableConfigurationDomain, tipSharedService: TipSharedService, private router: Router) {

@@ -41,24 +41,24 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 })
 
 export class RecordToolUsage extends BaseComponentController implements OnInit, OnDestroy{
-    recordToolUsageService: RecordToolUsageService;
-    domain: RecordToolUsageDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    recordToolUsageGridContainer: string;
-	recordToolUsageGridGenericName: string;
-    isCreatingNewRecordTool: Boolean;
-    selectMultipleRecordTool: Boolean;
-    recordToolIsScreenReadOnly: Boolean;
-    disableDeleteButton: Boolean;
-    gridData: any[];
-    selectedRecordTool: any;
-    selectedRecordToolOriginalData: any;
-    findFormLoaded: any;
-    gridAssetList: string[];
-    recordToolUsageGridConfig: TipGridConfig<any>;
-    recordToolUsageGridHelper: GridHelper;
+    recordToolUsageService: RecordToolUsageService,
+    domain: RecordToolUsageDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    recordToolUsageGridContainer: string,
+	recordToolUsageGridGenericName: string,
+    isCreatingNewRecordTool: Boolean,
+    selectMultipleRecordTool: Boolean,
+    recordToolIsScreenReadOnly: Boolean,
+    disableDeleteButton: Boolean,
+    gridData: any[],
+    selectedRecordTool: any,
+    selectedRecordToolOriginalData: any,
+    findFormLoaded: any,
+    gridAssetList: string[],
+    recordToolUsageGridConfig: TipGridConfig<any>,
+    recordToolUsageGridHelper: GridHelper,
     lookupParams: any = {};
 
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;

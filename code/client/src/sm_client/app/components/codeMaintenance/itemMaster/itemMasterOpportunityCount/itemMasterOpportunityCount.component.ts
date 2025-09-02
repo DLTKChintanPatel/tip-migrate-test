@@ -41,28 +41,28 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class ItemMasterOpportunityCount extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ItemMasterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: ItemMasterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     itemMasterOpportunityCountService: ItemMasterOpportunityCountService;
 
-    opportunityCountListGridContainer: string;
-    opportunityCountListGenericName: string;
-    gridHelper: GridHelper;
-    opportunityCountListGridConfig: TipGridConfig<GPnToOperation>;
-    itemMasterRecord: GetItemMasterQueryResponseObject;
-    opportunityCountList: GPnToOperation[];
-    orignalGridData: GPnToOperation[];
-    selectedRelation: GPnToOperation;
-    newRecIndex: number;
-    selectedRelationIndex: number;
+    opportunityCountListGridContainer: string,
+    opportunityCountListGenericName: string,
+    gridHelper: GridHelper,
+    opportunityCountListGridConfig: TipGridConfig<GPnToOperation>,
+    itemMasterRecord: GetItemMasterQueryResponseObject,
+    opportunityCountList: GPnToOperation[],
+    orignalGridData: GPnToOperation[],
+    selectedRelation: GPnToOperation,
+    newRecIndex: number,
+    selectedRelationIndex: number,
     gridDataKey: any;
 
-    isScreenReadOnly: boolean;
-    disableDeleteButton: boolean;
-    isDataModified: boolean;
-    dataLoading: boolean;
-    gridCanEdit: boolean;
-    focusId: string;
+    isScreenReadOnly: boolean,
+    disableDeleteButton: boolean,
+    isDataModified: boolean,
+    dataLoading: boolean,
+    gridCanEdit: boolean,
+    focusId: string,
     oppertunityCountGridSetting: any
 
     locationCodeParams = {
@@ -367,7 +367,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
 
     saveData(): void {
         let error = false;
-        for (let i = 0; i < this.opportunityCountList.length; i++) {
+        for (let i = 0, i < this.opportunityCountList.length; i++) {
             if (!this.opportunityCountList[i].operationCode) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                 this.showWarningMessage(this.warningMessage);
@@ -376,8 +376,8 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
             }
         }
         if (!error) {
-            for (let i = 0; i < this.opportunityCountList.length && !error; i++) {
-                for (let j = 0; j < this.orignalGridData.length && this.opportunityCountList[i].isNew && !error; j++) {
+            for (let i = 0, i < this.opportunityCountList.length && !error; i++) {
+                for (let j = 0, j < this.orignalGridData.length && this.opportunityCountList[i].isNew && !error; j++) {
                     if (this.orignalGridData[j].operationCode == this.opportunityCountList[i].operationCode && this.orignalGridData[j].processCode == this.opportunityCountList[i].processCode) {
                         this.warningMessage = this.vari[0].DUPLICATE_RECORD_EXIST;
                         this.showWarningMessage(this.warningMessage);

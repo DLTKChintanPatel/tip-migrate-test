@@ -32,16 +32,16 @@ export class ConsumableInventoryFindFormComponent implements OnInit {
 	@Input() lang: any;
 	@Input() qtyOnHand?: boolean;
     @Output() onOkClicked= new EventEmitter<GtInventory[]>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
-    qtyOnHandGreaterThanZero: boolean;
+    qtyOnHandGreaterThanZero: boolean,
     consumableInventoryMRUList: string[];
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}

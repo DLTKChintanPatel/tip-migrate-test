@@ -27,18 +27,18 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
     ],})
 
 export class WorkShiftList extends WorkShiftCommonController implements OnInit, OnDestroy, AfterViewInit {
-    workShiftListService: WorkShiftListService;
-    angularDataService: AngularDataService;
-	domain: WorkShiftDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    workShiftListService: WorkShiftListService,
+    angularDataService: AngularDataService,
+	domain: WorkShiftDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
-    workShiftGridContainer: string;
-    workShiftGenericName: string;
+    workShiftGridContainer: string,
+    workShiftGenericName: string,
     workShiftGridConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    workShiftGridHelper: GridHelper;
+    workShiftGridHelper: GridHelper,
     workShiftGridDataSource: TipGridDataSource<any>;
 
     constructor(workShiftListService : WorkShiftListService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, private router: Router) {

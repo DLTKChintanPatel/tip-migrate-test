@@ -26,12 +26,12 @@ import {SrVendorLetter} from "src/sm_client/app/common/dataservice/domain/srVend
         GridComponent,        FormsModule
     ],})
 export class LetterList extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
-    supplierCommAdminListService: LetterListService;
-    domain: SupplierCommAdminDomain;
-    gridContainer: string;
-    gridGenericName: string;
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<SrVendorLetter>;
+    supplierCommAdminListService: LetterListService,
+    domain: SupplierCommAdminDomain,
+    gridContainer: string,
+    gridGenericName: string,
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<SrVendorLetter>,
     gridDataSource: TipGridDataSource<SrVendorLetter>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

@@ -244,7 +244,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData("SN", null,
                 null, "Parameter Comments", null);

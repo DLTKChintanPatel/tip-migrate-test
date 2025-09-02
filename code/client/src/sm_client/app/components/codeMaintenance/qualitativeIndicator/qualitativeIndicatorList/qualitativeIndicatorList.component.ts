@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class QualitativeIndicatorList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    qualitativeIndicatorListService: QualitativeIndicatorListService;
-    domain: QualitativeIndicatorDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    qualitativeIndicatorListService: QualitativeIndicatorListService,
+    domain: QualitativeIndicatorDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<SrQICCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

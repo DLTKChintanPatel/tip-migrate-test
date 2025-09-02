@@ -74,9 +74,9 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     @ViewChild("resultsAttachment") resultsAttachment: TipAttachmentBarComponent;
     @ViewChild("dmTaskPlanCode") dmTaskPlanCode: TipAttachmentBarComponent;
     @ViewChild("dmTaskTemplateCodeAttachment") dmTaskTemplateCodeAttachment: TipAttachmentBarComponent;
-	dispoTaskInsAttachSettings: TipAttachmentSettings;
-	taskResultsAttachSettings: TipAttachmentSettings;
-	dmTaskPlanCodeAttachSettings: TipAttachmentSettings;
+	dispoTaskInsAttachSettings: TipAttachmentSettings,
+	taskResultsAttachSettings: TipAttachmentSettings,
+	dmTaskPlanCodeAttachSettings: TipAttachmentSettings,
 	dmTaskTemplateCodeAttachSettings: TipAttachmentSettings;
 
     @ViewChild("taskPlanComments") taskPlanComments: DxHtmlEditorComponent;
@@ -94,48 +94,48 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         this.taskPlanCommon.componentSetter(element);
     }
 
-	fromState: string;
-	dmTaskPlanGridContainer: string = 'dmTaskPlanGridContainer';
-	dmTaskCodesGridContainer: string = 'dmTaskCodesGridContainer';
-	taskPlanTemplateUpperGridContainer: string = 'taskPlanTemplateUpperGridContainer';
-	taskPlanTemplateLowerGridContainer: string = 'taskPlanTemplateLowerGridContainer';
-	dmTaskPlanGridGenericName: string = 'dmtaskplan';
-	canCompleteReopen: boolean = true;
-	recordIsViewOnly: boolean;
-	gridCanEdit: boolean;
-	isRowUpdated: boolean = false;
-	currentRowIsReadOnly: boolean = false;
-	selectTask: boolean = false;
-	addDeleteDisable: boolean = false;
-	reSeqDisable: boolean = false;
-	dmRecordLocked: boolean = false;
-	taskElement: TipQaUiElement;
-	taskResultElement: TipQaUiElement;
-	dmData: ExtendedDmData;
-	dmPwAdmin: DmPwadmin;
-	dmType: DmType;
-	dmTaskCodeList: GTaskCode[];
-	dmTaskPlanGridConfig: TipGridConfig<GTaskPlanDTO>;
-	dmTaskPlanGridData: GTaskPlanDTO[] = [];
-	selectedRowIndex: number;
-	taskPlanText: string;
-	resultsText: string;
-    taskPlanTemplates: GTaskPlanTemplateDTO[];
-    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[];
-    dmTaskCodesGridData: GTaskCode[];
-    dmTaskCodesGridConfig: TipGridConfig<GTaskCode>;
-    dmTaskCodeText: string;
-    taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>;
-    taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
-    dmTaskTemplateCodeText: string;
-    zoomElement: TipQaUiElement;
-    gridKey: GTaskPlanDTO;
-    taskPlanGridDataCopy: GTaskPlanDTO[];
-    dateExtendedRecordIndex: number;
-    reasonDateExtended: string;
-    isSaveButtonClicked: boolean;
-    isRowFocusedAfterWarning: boolean = false;
-    islastSelectedTypeOpen: boolean;
+	fromState: string,
+	dmTaskPlanGridContainer: string = 'dmTaskPlanGridContainer',
+	dmTaskCodesGridContainer: string = 'dmTaskCodesGridContainer',
+	taskPlanTemplateUpperGridContainer: string = 'taskPlanTemplateUpperGridContainer',
+	taskPlanTemplateLowerGridContainer: string = 'taskPlanTemplateLowerGridContainer',
+	dmTaskPlanGridGenericName: string = 'dmtaskplan',
+	canCompleteReopen: boolean = true,
+	recordIsViewOnly: boolean,
+	gridCanEdit: boolean,
+	isRowUpdated: boolean = false,
+	currentRowIsReadOnly: boolean = false,
+	selectTask: boolean = false,
+	addDeleteDisable: boolean = false,
+	reSeqDisable: boolean = false,
+	dmRecordLocked: boolean = false,
+	taskElement: TipQaUiElement,
+	taskResultElement: TipQaUiElement,
+	dmData: ExtendedDmData,
+	dmPwAdmin: DmPwadmin,
+	dmType: DmType,
+	dmTaskCodeList: GTaskCode[],
+	dmTaskPlanGridConfig: TipGridConfig<GTaskPlanDTO>,
+	dmTaskPlanGridData: GTaskPlanDTO[] = [],
+	selectedRowIndex: number,
+	taskPlanText: string,
+	resultsText: string,
+    taskPlanTemplates: GTaskPlanTemplateDTO[],
+    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[],
+    dmTaskCodesGridData: GTaskCode[],
+    dmTaskCodesGridConfig: TipGridConfig<GTaskCode>,
+    dmTaskCodeText: string,
+    taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>,
+    taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>,
+    dmTaskTemplateCodeText: string,
+    zoomElement: TipQaUiElement,
+    gridKey: GTaskPlanDTO,
+    taskPlanGridDataCopy: GTaskPlanDTO[],
+    dateExtendedRecordIndex: number,
+    reasonDateExtended: string,
+    isSaveButtonClicked: boolean,
+    isRowFocusedAfterWarning: boolean = false,
+    islastSelectedTypeOpen: boolean,
     editableColumns: string[] = [];
 
 	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, private router: Router) {
@@ -212,7 +212,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
 		}
         this.dmTaskPlanService.getDmTaskCodeList(params).subscribe(data => {
-            this.dmTaskCodeList = data.dmTaskCodeList;
+            this.dmTaskCodeList = data.dmTaskCodeList,
         });
         if (this.domain.dmData.dmRecord) { 
             if (!this.gridCanEdit || this.domain.dmData.dmRecord.dmStatus == 'REL' || this.domain.dmData.dmRecord.dmStatus == 'WA' || this.domain.screenViewOnly) {
@@ -574,7 +574,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         };
         if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
             this.dmTaskPlanService.getMemoText(taskPlanTextReqDto).subscribe(data => {
-                    this.taskPlanText = data.text;
+                    this.taskPlanText = data.text,
                 });
         } else {
             this.taskPlanText = '';
@@ -588,7 +588,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         };
         if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
             this.dmTaskPlanService.getMemoText(resultTextReqDto).subscribe(data => {
-                    this.resultsText = data.text;
+                    this.resultsText = data.text,
                 });
         } else {
             this.resultsText = '';
@@ -646,7 +646,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     dateExtendedValidation (): Promise<boolean> {
         let isDateExtendedUpdated = false;
         let index = -1;
-        for (let i = 0;i < this.dmTaskPlanGridData.length;i++) {
+        for (let i = 0,i < this.dmTaskPlanGridData.length;i++) {
             if ( this.dmTaskPlanGridData[i].dateExtended && this.dmTaskPlanGridData[i].dateActionDue ) {
                 let dateExtended = frmtDateToDate( lodash.clone( this.dmTaskPlanGridData[i].dateExtended ) );
                 let dateActionDue = frmtDateToDate( lodash.clone( this.dmTaskPlanGridData[i].dateActionDue ) );
@@ -758,7 +758,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             this.dmTaskPlanGridData = lodash.sortBy(this.dmTaskPlanGridData, 'taskSequence');
         }
 
-        for (var i = 0; this.dmTaskPlanGridData && i < this.dmTaskPlanGridData.length; i++) {
+        for (var i = 0, this.dmTaskPlanGridData && i < this.dmTaskPlanGridData.length; i++) {
             this.dmTaskPlanGridData[i].isTaskPlanTextRevised = 'F';
             this.dmTaskPlanGridData[i].isTaskResultTextRevised = 'F';
         }
@@ -798,7 +798,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         this.dmRecordLocked = true;
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        for (let dataIndex = 0; dataIndex < selectedRows.length; dataIndex++) {
+        for (let dataIndex = 0, dataIndex < selectedRows.length; dataIndex++) {
             let selectedRowIndex = this.dmTaskPlanGridData.indexOf(selectedRows[dataIndex]);
             this.dmTaskPlanGridData.splice(selectedRowIndex, 1);
         }
@@ -826,7 +826,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 };
 
                 this.dmTaskPlanService.completeOrReopenTasks(request).subscribe(data => {
-                        let message = data.message;
+                        let message = data.message,
                         if (message) {
 							this.showWarningMessage(message);
                         } else {
@@ -874,7 +874,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             return;
         }
 
-        for (var i = 0; i < selectedRows.length; i++) {
+        for (var i = 0, i < selectedRows.length; i++) {
             // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject = {
@@ -933,7 +933,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
                 let promise = firstValueFrom(this.dmTaskPlanService.copyAttachments(copyAttachmentsDTO)).then(result => {
-                        rowData.attachGrpTaskPlan = result;
+                        rowData.attachGrpTaskPlan = result,
                     });
                 promiseList.push(promise);
             }
@@ -948,7 +948,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 };
                 if (dmTaskCodeTextReqDto.mtsn != null && dmTaskCodeTextReqDto.mtsn != 0) {
                     let promise = firstValueFrom(this.dmTaskPlanService.getMemoText(dmTaskCodeTextReqDto)).then(data => {
-                            rowData.dmTaskCodeText = data.text;
+                            rowData.dmTaskCodeText = data.text,
                         });
                     promiseList.push(promise);
                 } else {
@@ -1014,7 +1014,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             };
             if (dmTaskCodeTextReqDto.mtsn != null && dmTaskCodeTextReqDto.mtsn != 0) {
                 this.dmTaskPlanService.getMemoText(dmTaskCodeTextReqDto).subscribe(data => {
-                        this.dmTaskCodeText = data.text;
+                        this.dmTaskCodeText = data.text,
                     });
             } else {
                 this.dmTaskCodeText = '';
@@ -1026,7 +1026,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         let sequences: number[] = [];
         let lastSequenceNumber: number = 0;
         if (this.dmTaskPlanGridData) {
-            for (var i = 0; i < this.dmTaskPlanGridData.length; i++) {
+            for (var i = 0, i < this.dmTaskPlanGridData.length; i++) {
                 sequences.push(this.dmTaskPlanGridData[i].taskSequence);
             }
             if (sequences.length > 0) {
@@ -1109,7 +1109,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             };
             if (dmTaskTemplateCodeTextReqDto.mtsn != null && dmTaskTemplateCodeTextReqDto.mtsn != 0) {
                 this.dmTaskPlanService.getMemoText(dmTaskTemplateCodeTextReqDto).subscribe(data => {
-                        rowData.dmTaskCodeText = data.text;
+                        rowData.dmTaskCodeText = data.text,
                         this.dmTaskTemplateCodeText = data.text;
                     });
             } else {
@@ -1282,7 +1282,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     whereUsedModule: MODULE_NAME.DM,
                     businessUnit:    this.resultsAttachment.settings.businessUnit,
                     critTaskSerial:  savedRow.taskCode,
-                    attachBarName:   "Disposition Task Instructions";
+                    attachBarName:   "Disposition Task Instructions",
                     seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString();
                 });
             }

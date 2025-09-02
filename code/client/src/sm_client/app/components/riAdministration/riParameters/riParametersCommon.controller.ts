@@ -17,13 +17,13 @@ import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice
 import { RiParametersService } from './riParameters.service';
 
 export class RiParametersCommonController extends BaseComponentController {
-    riParametersService: RiParametersService;
-    angularDataService: AngularDataService;
-    domain: RiParametersDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    hasSavedAttachmentBars: boolean;
-    dfltCritStatusOptions: any;
+    riParametersService: RiParametersService,
+    angularDataService: AngularDataService,
+    domain: RiParametersDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    hasSavedAttachmentBars: boolean,
+    dfltCritStatusOptions: any,
     confirmMessage: string;
 
     constructor(name: string,riParametersService: RiParametersService,  riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService) {
@@ -160,7 +160,7 @@ export class RiParametersCommonController extends BaseComponentController {
             let max: number = 0;
             if (this.domain.revisionHistoryData && this.domain.revisionHistoryData.length) {
                 this.domain.revisionHistoryData.forEach(revision => {
-                    max = max > revision.risetupSn ? max : revision.risetupSn;
+                    max = max > revision.risetupSn ? max : revision.risetupSn,
                 });
                 if (this.domain.currentSelectedRevision.risetupSn < max) {
                     this.showCreateConfirmModal(max + 1);
@@ -405,7 +405,7 @@ export class RiParametersCommonController extends BaseComponentController {
             this.domain.currentSelectedRevision.commentsText = (res) as string;
             this.domain.actualCommentsText = (res) as string;
         }).catch(err => {
-            this.warningMessage = err;
+            this.warningMessage = err,
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         });
     }
@@ -415,7 +415,7 @@ export class RiParametersCommonController extends BaseComponentController {
             this.domain.currentSelectedRevision.pageHeaderText = (res) as string;
             this.domain.actualPageHeaderText = (res) as string;
         }).catch(err => {
-            this.warningMessage = err;
+            this.warningMessage = err,
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         });
     }
@@ -425,7 +425,7 @@ export class RiParametersCommonController extends BaseComponentController {
             this.domain.currentSelectedRevision.pageFooterText = (res) as string;
             this.domain.actualPageFooterText = (res) as string;
         }).catch(err => {
-            this.warningMessage = err;
+            this.warningMessage = err,
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         });
     }

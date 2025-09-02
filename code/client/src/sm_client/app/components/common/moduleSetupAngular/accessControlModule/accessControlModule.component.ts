@@ -21,15 +21,15 @@ import { AccessControlModuleService } from "./accessControlModule.service";
 })
 export class AccessControlModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    accessControl: acPwadminExtended;
-    name: string;
-    parantScope: any;
-    accessControlModuleService: AccessControlModuleService;
-    angularDataService: AngularDataService;
-    securityGroup: string;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    accessControl: acPwadminExtended,
+    name: string,
+    parantScope: any,
+    accessControlModuleService: AccessControlModuleService,
+    angularDataService: AngularDataService,
+    securityGroup: string,
     selectedModule: string;
 
     constructor(accessControlModuleService: AccessControlModuleService, 

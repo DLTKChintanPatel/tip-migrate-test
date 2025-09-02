@@ -42,42 +42,42 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<any[]>();
     @Output() onCancelClicked = new EventEmitter<any[]>();
-    name: string;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    documentsListContainer: string;
-    userData: any;
-    vari: any;
-    documentsListData: any[];
-    documentsListGridConfig: TipGridConfig<any>;
-    massCommentHeader: string;
-    moduleDescLable : string;
-    defaultAllAssignedToLbl: string;
-    clearCommentLbl: string;
-    actionHistText: string;
-    descText: string;
-    defaultAssignedTo: string;
-    tagType : string;
-    moduleType : string;
-    isFromDefault: boolean;
-    doNotValidate: boolean;
-    approvalLoginIdsListGridContainer: string;
-    approvalLoginIdsListGridConfig: TipGridConfig<any>;
-    approvalLoginIdsListGridData: any[];
-    warningMessage: string;
-    enums: Enums;
-    gridKey: any;
-    thisScope: MassReassCommForNcCaComponent;
-    fromModuleScreen: string;
-    appGroup: GApprGroups;
-    assigneeRowData: any;
-    massProcessing: boolean;
-    massReversing: boolean;
-    validationReportGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    validationReportHeader: string;
-    validationReporTitle: string;
-    validationReportGridConfig: TipGridConfig<ExtendedValidationReportDTO>;
-    validationReportGridData: ExtendedValidationReportDTO[];
+    name: string,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    documentsListContainer: string,
+    userData: any,
+    vari: any,
+    documentsListData: any[],
+    documentsListGridConfig: TipGridConfig<any>,
+    massCommentHeader: string,
+    moduleDescLable : string,
+    defaultAllAssignedToLbl: string,
+    clearCommentLbl: string,
+    actionHistText: string,
+    descText: string,
+    defaultAssignedTo: string,
+    tagType : string,
+    moduleType : string,
+    isFromDefault: boolean,
+    doNotValidate: boolean,
+    approvalLoginIdsListGridContainer: string,
+    approvalLoginIdsListGridConfig: TipGridConfig<any>,
+    approvalLoginIdsListGridData: any[],
+    warningMessage: string,
+    enums: Enums,
+    gridKey: any,
+    thisScope: MassReassCommForNcCaComponent,
+    fromModuleScreen: string,
+    appGroup: GApprGroups,
+    assigneeRowData: any,
+    massProcessing: boolean,
+    massReversing: boolean,
+    validationReportGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    validationReportHeader: string,
+    validationReporTitle: string,
+    validationReportGridConfig: TipGridConfig<ExtendedValidationReportDTO>,
+    validationReportGridData: ExtendedValidationReportDTO[],
     updatedNcList: NonconformanceDTO[];
     @ViewChild('validationReport') validationReport: ElementRef;
     @ViewChild('massReassCommModal') massReassCommModal: ElementRef;
@@ -304,7 +304,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                 if (lodash.size(data.validationReportList)) {
                     this.validationReportGridData = data.validationReportList;
                     this.validationReportGridData.forEach(record => {
-                        record.continue = false;
+                        record.continue = false,
                         record.message = this.lang[record.message] ? this.lang[record.message] : record.message;
                     });
                     showModal(this.validationReport.nativeElement);

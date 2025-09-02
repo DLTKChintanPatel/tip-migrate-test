@@ -30,9 +30,9 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ],    
   })
 export class IpTypeParams extends IpTypeParamsCommonController implements OnInit, OnDestroy {
-    domain: IpTypeParamsDomain;
-    navigationService: NavigationService;
-    angularDataService: AngularDataService;
+    domain: IpTypeParamsDomain,
+    navigationService: NavigationService,
+    angularDataService: AngularDataService,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -288,7 +288,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                         this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] = data.ipTypeRecord;
 
                         let rowIndex = -1;
-                        for (let i = 0; i < this.domain.ipTypeParamsGridData.length; ++i) {
+                        for (let i = 0, i < this.domain.ipTypeParamsGridData.length; ++i) {
                             if (this.domain.ipTypeParamsGridData[i].typeCode == data.ipTypeRecord.typeCode) {
                                 rowIndex = i;
                                 break;
@@ -530,7 +530,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBars.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.selectedListRow.typeCode, null, null, "Type Comments", null);
         });

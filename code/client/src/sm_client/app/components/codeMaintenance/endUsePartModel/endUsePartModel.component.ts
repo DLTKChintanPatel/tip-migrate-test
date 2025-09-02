@@ -24,9 +24,9 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
         FormsModule
     ],  })
 export class EndUsePartModel extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    endUsePartModelService: EndUsePartModelService;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
+    endUsePartModelService: EndUsePartModelService,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService, endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {

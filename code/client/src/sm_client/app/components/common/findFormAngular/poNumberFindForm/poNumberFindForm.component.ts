@@ -31,27 +31,27 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 export class PoNumberFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<PoNumberFindFormEvent>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    poCustomStore: CustomStore;
+    poCustomStore: CustomStore,
     isExporting: boolean = false;
 
-    poNumberMRUValues: string[] = [];
-    releaseNumberMRUValues: string[] = [];
-    poLineNumberMRUValues: string[] = [];
-    partNumberMRUValues: string[] = [];
-    supplierMRUValues: string[] = [];
-    partGroupMRUValues: string[] = [];
-    commodityCodeMRUValues: string[] = [];
-    siteCodeMRUValues: string[] = [];
-    readOnlySupplierAndSite: boolean;
-    isSupplierSiteReadOnly: boolean;
+    poNumberMRUValues: string[] = [],
+    releaseNumberMRUValues: string[] = [],
+    poLineNumberMRUValues: string[] = [],
+    partNumberMRUValues: string[] = [],
+    supplierMRUValues: string[] = [],
+    partGroupMRUValues: string[] = [],
+    commodityCodeMRUValues: string[] = [],
+    siteCodeMRUValues: string[] = [],
+    readOnlySupplierAndSite: boolean,
+    isSupplierSiteReadOnly: boolean,
     auxillaryDataLoaded: boolean = false;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -89,7 +89,7 @@ export class PoNumberFindFormComponent implements AfterViewInit {
     }
     
     getGridConfig(gridContainer: string): TipGridConfig<RiPoLineItemDTO> {
-        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid;
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
             this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickOK.bind(this));
      
         return gridConfig;

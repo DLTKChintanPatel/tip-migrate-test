@@ -15,20 +15,20 @@ export type ConsumableInventoryDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class ConsumableInventoryDomain extends EventQueueService<ConsumableInventoryDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtInventory, ConsumableInventoryDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtInventory) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtInventory;
-    originalGridData: (GtInventory) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GtInventory) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtInventory,
+    originalGridData: (GtInventory) [],
+    newRecord: boolean,
     queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -172,7 +172,7 @@ export class ConsumableInventoryDomain extends EventQueueService<ConsumableInven
 }
 
 type queryDataType = {
-    active: boolean;
+    active: boolean,
     usingChildren: boolean;
     [key: string]: any;
 }

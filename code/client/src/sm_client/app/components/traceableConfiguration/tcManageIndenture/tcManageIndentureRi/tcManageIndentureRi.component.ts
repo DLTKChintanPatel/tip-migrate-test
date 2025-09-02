@@ -22,12 +22,12 @@ import {RiRecord} from "src/sm_client/app/common/dataservice/domain/riRecord.mod
     ],})
 
 export class TcManageIndentureRiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
-    tcManageIndentureRiService : TcManageIndentureRiService;
-    domain : TraceableConfigurationDomain;
-    gridContainer: string;
-    gridGenericName: string;
-    gridConfig: TipGridConfig<RiRecord>;
-    gridHelper: GridHelper;
+    tcManageIndentureRiService : TcManageIndentureRiService,
+    domain : TraceableConfigurationDomain,
+    gridContainer: string,
+    gridGenericName: string,
+    gridConfig: TipGridConfig<RiRecord>,
+    gridHelper: GridHelper,
     traceableConfigRiList: RiRecord[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

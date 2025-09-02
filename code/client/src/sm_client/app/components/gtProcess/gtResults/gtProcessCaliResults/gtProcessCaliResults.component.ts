@@ -77,21 +77,21 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 })
 
 export class GtProcessCaliResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
-    historyList: StandardToolUsedHistoryObj[];
+    messageDialogBoxService: MessageDialogBoxService,
+    historyList: StandardToolUsedHistoryObj[],
     loadDataFlag: boolean;
     @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
-    savedDataWarningMsgs: string[];
-    userAcceptedAllWarnings: boolean;
-    skipPassFailValidation: boolean;
-    toolValidWarningAccepted: boolean;
-    calibResultDataModified: boolean;
-    completeLabel: string;
-    inspectorsRemarksSettings: TipAttachmentSettings;
-    orignalCalibRec: GtUpdateCaliResultsRequestObj;
-    gtMaster: GtMaster;
-    lookUpUIElementById: any[];
-    downloadOptions: DropDownType[];
+    savedDataWarningMsgs: string[],
+    userAcceptedAllWarnings: boolean,
+    skipPassFailValidation: boolean,
+    toolValidWarningAccepted: boolean,
+    calibResultDataModified: boolean,
+    completeLabel: string,
+    inspectorsRemarksSettings: TipAttachmentSettings,
+    orignalCalibRec: GtUpdateCaliResultsRequestObj,
+    gtMaster: GtMaster,
+    lookUpUIElementById: any[],
+    downloadOptions: DropDownType[],
     reportType: DropDownType;
     @ViewChild("inspectorRemarks") inspectorRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     generalFields: TipQaUiElement[];
@@ -105,15 +105,15 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     remarkText: string;
     @ViewChild('stdToolNumHistory') stdToolNumHistoryDataGrid: GridComponent;
-    warningYesNoMessage: string;
-    critCodeString: string;
-    focusId: string;
-    warningYesNoMessage2: string;
-    validData: boolean;
-    gridKey: any;
-    selectedRelationIndex: number;
-    API_BASE_URL: string;
-    labelType: string;
+    warningYesNoMessage: string,
+    critCodeString: string,
+    focusId: string,
+    warningYesNoMessage2: string,
+    validData: boolean,
+    gridKey: any,
+    selectedRelationIndex: number,
+    API_BASE_URL: string,
+    labelType: string,
     prevAttachGrp: number;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(SupplierFindFormComponent) set supplierindFormInit(component: SupplierFindFormComponent) {
@@ -346,7 +346,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let self = this;
         this.currentCalibRec.isRemarkRevised = 'F';
         this.getMemoText(this.currentCalibRec.calRecMtsn).then(data => {
-            self.currentCalibRec.remarkText = data;
+            self.currentCalibRec.remarkText = data,
             self.orignalCalibRec.remarkText = data;
         }).catch(err => {
             this.warningMessage = this.getVariMessage(err);
@@ -837,7 +837,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     normalizeAllReqAsset(gtCritRequiredToolsData: any[]): void {
         gtCritRequiredToolsData.forEach(item => {
-            item.req_satisfied = false;
+            item.req_satisfied = false,
         });
     }
 
@@ -1179,13 +1179,13 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
         let evaluations: any[] = [];
         let promises: Promise<void>[] = [];
-        for (let i = 0; i < this.gtCalResultList.length; i++) {
+        for (let i = 0, i < this.gtCalResultList.length; i++) {
             if (this.gtCalResultList[i].passFail == 'F') {
                 promises.push(this.getResultsText(this.gtCalResultList[i]));
             }
         }
         Promise.all(promises).then( () => {
-            for (let i = 0; i < this.gtCalResultList.length; i++) {
+            for (let i = 0, i < this.gtCalResultList.length; i++) {
                 if (this.gtCalResultList[i].passFail == 'F') {
                     evaluations.push({
                         "letter":     this.getLetterFromNumber(i),
@@ -1264,7 +1264,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): void {
         if (response.multiSelect && lodash.size(response.selectedRows) > 0) {
-            for (let i = 0;i < response.selectedRows.length;i++) {
+            for (let i = 0,i < response.selectedRows.length;i++) {
                 let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
                 let gtRecord : any = response.selectedRows[i];
                 if (existingTools.includes(response.selectedRows[i].toolNum)) {
@@ -1371,7 +1371,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     validateSavingToolData(): boolean {
         if (this.stdToolNumGridData) {
-            for (let i = 0; i < this.stdToolNumGridData.length;i++) {
+            for (let i = 0, i < this.stdToolNumGridData.length;i++) {
                 if (!this.stdToolNumGridData[i].toolNum) {
                     this.warningMessage = this.getVariMessage('PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI');
                     showModal("#gtCalibResultsWarningModal");

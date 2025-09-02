@@ -68,7 +68,7 @@ export type QueryBuilderRowType = {
 }
 
 export type QueryParamsType = {
-    params: QueryBuilderQueryType;
+    params: QueryBuilderQueryType,
     querySource: QuerySourceType;
 }
 

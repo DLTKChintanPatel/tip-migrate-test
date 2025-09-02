@@ -5,7 +5,7 @@ import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepa
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils'; 
  
 export class RepairOrderCommonController extends BaseComponentController {
-    domain: RepairOrderDomain;
+    domain: RepairOrderDomain,
     dateTypes: string[];
 
     constructor(name: string, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {

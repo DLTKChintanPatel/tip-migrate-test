@@ -35,16 +35,16 @@ export class ProjectFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ProjectFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     auxillaryDataLoaded = false;
-    projectFindFormCustomStore: CustomStore;
+    projectFindFormCustomStore: CustomStore,
     isExporting: boolean = false;
     private readonly FIND_FORM_GRID_ROW_KEY: string = "project";
     additionalParams: any;
@@ -72,7 +72,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
     getGridConfig(gridContainer: string): TipGridConfig<GProject> {
           const gridConfig = new FindFormGridUtils()
               .getDefaultGridConfigWithPagination(
-                    this.findFormGridComponent.dataGrid;
+                    this.findFormGridComponent.dataGrid,
                     this.prepareGetGridConfigParams(gridContainer),
                     this.getGridColumns(),
                     this.multiSelect,
@@ -160,7 +160,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
 
       getCustomStoreForProjectQuery(params: FindFormProjectListRequestDTO): CustomStore {
           const customStore = this.findFormGridComponent.dataGrid.setupCustomStoreForQuery(
-              this.FIND_FORM_GRID_ROW_KEY;
+              this.FIND_FORM_GRID_ROW_KEY,
               params,
               (params) => this.performProjectQuery(params)
           );

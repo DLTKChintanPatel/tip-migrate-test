@@ -35,8 +35,8 @@ import dxDataGrid from "devextreme/ui/data_grid";
 })
 export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    interfaceServer: string[] = [];
-    queryData: AgentInfoDTO;
+    interfaceServer: string[] = [],
+    queryData: AgentInfoDTO,
     agentGrids: {grid: string}[] = [];
     agentMaintenanceGrid: Map<string,any>;
     mapOfGridColumns: Map<string,any>;
@@ -45,20 +45,20 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     editedGridRows: Map<string, number>;
     gridAgentMaintenanceContainer: Map<string, string>;
     gridAgentMaintenanceConfig: Map<string, TipGridConfig<any>>;
-    boundType: string;
+    boundType: string,
     gridLabel: Map<string, string>;
-    basicGridContainerName: string;
-    showPendingRecords: boolean;
-    showSentRecords: boolean;
-    showTimeoutsRecords: boolean;
-    showErrorRecords: boolean;
-    showAllRecords: boolean;
+    basicGridContainerName: string,
+    showPendingRecords: boolean,
+    showSentRecords: boolean,
+    showTimeoutsRecords: boolean,
+    showErrorRecords: boolean,
+    showAllRecords: boolean,
     agentStatFilter: {fieldName: string, fieldType: string}[] = [];
-    agentStatSort: any;
+    agentStatSort: any,
     totalCountList: Map<string, number>;
-    allSelected: boolean;
-    gridHelperList: GridHelper[];
-    editedNow: boolean;
+    allSelected: boolean,
+    gridHelperList: GridHelper[],
+    editedNow: boolean,
     isExporting: boolean = false;
 
     @ViewChildren(GridComponent) gridComponents: QueryList<GridComponent>;
@@ -126,16 +126,16 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         };
       
         this.maintainenceService.getAgentMaintenanceGridColumns(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.columns && data.columns.length > 0) {
                     let agentClasses = data.columns;
                     if (this.agentGrids.length == agentClasses.length) {
-                        for (let i = 0; i < agentClasses.length; i++) {
+                        for (let i = 0, i < agentClasses.length; i++) {
                             agentClasses[i].forEach(column => {
-                                let columnJson: any = {};
+                                let columnJson: any = {},
                                 columnJson.dataField = column.columnName;
                                 columnJson.dataType = column.dataType;
                                 columnJson.allowEditing = column.isEditable ? true : false;
@@ -301,7 +301,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     }
 
     getAgentMaintenanceGridConfigs() {
-        for (let i = 0; i < this.agentGrids.length; i++) {
+        for (let i = 0, i < this.agentGrids.length; i++) {
             this.gridAgentMaintenanceConfig[this.agentGrids[i].grid] = this.getGridMaintenanceConfig(this.mapOfGridColumns[this.agentGrids[i].grid], this.agentGrids[i].grid);
         }
     }
@@ -319,7 +319,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         };
 
         this.maintainenceService.saveAgentMaintenanceGridData(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -337,7 +337,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     disableResendSelected() {
         if(!this.gridComponents) return ;
         let disableFlag = true;
-        for (let i = 0; i < this.agentGrids.length; i++) {
+        for (let i = 0, i < this.agentGrids.length; i++) {
             let container = this.gridAgentMaintenanceContainer[this.agentGrids[i].grid];
             
             let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
@@ -361,7 +361,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     disablePurgeSelected() {
         if(!this.gridComponents) return ;
         let disableFlag = true;
-        for (let i = 0; i < this.agentGrids.length; i++) {
+        for (let i = 0, i < this.agentGrids.length; i++) {
             
             let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
@@ -428,7 +428,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         if (row.length <= 0) {
             return null;
         }
-        for (let j = 0; j < row.length; j++) {
+        for (let j = 0, j < row.length; j++) {
             if (row[j].rStatus) {
                 if (!validRStatus.includes(row[j].rStatus)) {
                     return {
@@ -452,7 +452,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                     $clonedRow = ui.helper;
                 var $originalRowCells = $originalRow.children(),
                     $clonedRowCells = $clonedRow.children();
-                for (var i = 0; i < $originalRowCells.length; i++) {
+                for (var i = 0, i < $originalRowCells.length; i++) {
                     $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
                 }
                 $clonedRow
@@ -479,7 +479,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                 targetIndex = targetRowKey;
                 var draggingDirection = (targetColumn.visibleIndex < dragginColumn.visibleIndex) ? 1 : -1;
                 var moveTo = lodash.cloneDeep(visibleColumns[targetColumn.visibleIndex]);
-                for (var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++) {
+                for (var dataIndex = 0, dataIndex < visibleColumns.length; dataIndex++) {
                     if ((visibleColumns[dataIndex].visibleIndex > Math.min(targetColumn.visibleIndex, dragginColumn.visibleIndex)) && (visibleColumns[dataIndex].visibleIndex < Math.max(targetColumn.visibleIndex, dragginColumn.visibleIndex))) {
                         let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
                         visibleColumns[dataIndex].visibleIndex = updatedIndex;
@@ -500,7 +500,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     }
 
     getColumnIndex(columns: any, dataIndex: any) {
-        for (let i = 0; i < columns.length; i++) {
+        for (let i = 0, i < columns.length; i++) {
             if (columns[i].index == dataIndex) {
                 return i;
             }
@@ -531,7 +531,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
     initializeGridPaginatedDataSource() {
        
-        for (let i = 0; i < this.agentParentGrids.length; i++) {
+        for (let i = 0, i < this.agentParentGrids.length; i++) {
             this.paginatedGridDataSource[this.agentParentGrids[i].grid] = new CustomStore({
                 "load": (loadOptions: LoadOptions) => {
                     if (objectIsEmpty(this.userData)) {
@@ -606,7 +606,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
             "businessUnit":     this.userData.businessUnit
         };
         return firstValueFrom(this.maintainenceService.getAgentMaintenanceGridData(params)).then(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return Promise.resolve({
@@ -655,7 +655,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
         let dataGrid = this.gridComponents.toArray()[0].getGridInstance();
         if (gridFilters[0] === "!") {
             if (gridFilters[1][1] === "or") {
-                for (let i = 0; i < gridFilters[1].length; i = i + 2) {
+                for (let i = 0, i < gridFilters[1].length; i = i + 2) {
                     gridFilters[1][i][1] = "<>";
                 }
             } else {
@@ -716,7 +716,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     }
 
     refreshGrids() {
-        for (let i = 0; i < this.agentParentGrids.length; i++) {
+        for (let i = 0, i < this.agentParentGrids.length; i++) {
             this.gridComponents.toArray()[i].getGridInstance().refresh();
         }
     }
@@ -781,7 +781,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
     getToBeSavedOrUpdatedRows(fromResend: boolean, fromPurge: boolean) {
         let toBeSavedOrUpdatedRows = [];
-        for (let i = 0; i < this.agentGrids.length; i++) {
+        for (let i = 0, i < this.agentGrids.length; i++) {
             // let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]); // tod do
             let dataGrid = this.gridComponents.toArray()[i].getGridInstance();
             let rows = dataGrid.getSelectedRowsData();
@@ -795,7 +795,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
             }
             if (fromResend || fromPurge) {
                 let updatedRows = [];
-                for (let j = 0; j < rows.length; j++) {
+                for (let j = 0, j < rows.length; j++) {
                     if (fromResend && rows[j].rStatus == 'T') {
                         rows[j].rStatus = 'A';
                         updatedRows.push(rows[j]);

@@ -74,24 +74,24 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
   })
 export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy, AfterViewInit{
     
-    workOrderMRUValues: any;
-    routeCodeMRUValues: any;
-    partNumberMRUValues: any;
-    planApprovalTypes: GPlanningApprovalTypeListRequestDTO | undefined[] | string[];
-    messageDialogBoxService: any;
-    travelerReportSelectedSteps: WorkInstChangeEventResponseDTO | undefined[];
-    opGridData: any;
-    pnQueryRouteCode: string;
-    pnData: GItemMaster;
-    queryData: any;
-    dataObject: DataObject;
-    changeEventMassUpdateData: ChangeEventMassUpdateDTO;
-    approvalTypeChanged: boolean;
-    opGridContainer: string;
-    sfeOperationsGenericName: string;
-    travelerReportGridConfig: any;
-    travelerReportGridHelper: GridHelper;
-    printOneReportForEachSerial: boolean;
+    workOrderMRUValues: any,
+    routeCodeMRUValues: any,
+    partNumberMRUValues: any,
+    planApprovalTypes: GPlanningApprovalTypeListRequestDTO | undefined[] | string[],
+    messageDialogBoxService: any,
+    travelerReportSelectedSteps: WorkInstChangeEventResponseDTO | undefined[],
+    opGridData: any,
+    pnQueryRouteCode: string,
+    pnData: GItemMaster,
+    queryData: any,
+    dataObject: DataObject,
+    changeEventMassUpdateData: ChangeEventMassUpdateDTO,
+    approvalTypeChanged: boolean,
+    opGridContainer: string,
+    sfeOperationsGenericName: string,
+    travelerReportGridConfig: any,
+    travelerReportGridHelper: GridHelper,
+    printOneReportForEachSerial: boolean,
     isChangeCommentsEdited: boolean;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
@@ -582,7 +582,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "qryResult":    this.domain.workInstructions.selectedWo
         };
         this.angularDataService.workInstCancelEvent( params ).pipe(map(res => res.body)).subscribe( data => {
-                data = data.data;
+                data = data.data,
                 // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -612,7 +612,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     changeReport() {
         // this.changeEventReportNumList = [];
-        // for (var i = 0;i <= this.domain.workInstructions.selectedWo.changeEventNum; i++) {
+        // for (var i = 0,i <= this.domain.workInstructions.selectedWo.changeEventNum; i++) {
         //     this.changeEventReportNumList.push(i);
         // }
         // this.changeEventReportNum = lodash.cloneDeep(this.domain.workInstructions.selectedWo.changeEventNum);
@@ -821,7 +821,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 "qryResult":    this.domain.workInstructions.selectedWo
             };
             this.angularDataService.workOrderPlanApprovalUpdate( params ).pipe(map(res => res.body)).subscribe( data => {
-                    data = data.data;
+                    data = data.data,
                     // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                     if ( data && data.message ) {
                         this.warningMessage = data.message;

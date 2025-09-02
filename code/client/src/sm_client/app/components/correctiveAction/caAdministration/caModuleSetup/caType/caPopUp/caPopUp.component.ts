@@ -49,23 +49,23 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     
   })
 export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {
-    caTypeCaPopUpService: CaTypeCaPopUpService;
-    caTypeService: CaTypeService;
-    domain: CaTypeDomain;
-    angularDataService: AngularDataService;
-    caSupplierRecoveryContainer: string;
-    ca6mPopUpGridContainer: string;
-	caSupplierRecoveryGenericName: string;
-	caSupplierRecoveryGridConfig: TipGridConfig<any>;
+    caTypeCaPopUpService: CaTypeCaPopUpService,
+    caTypeService: CaTypeService,
+    domain: CaTypeDomain,
+    angularDataService: AngularDataService,
+    caSupplierRecoveryContainer: string,
+    ca6mPopUpGridContainer: string,
+	caSupplierRecoveryGenericName: string,
+	caSupplierRecoveryGridConfig: TipGridConfig<any>,
     ca6mPopUpGridConfig: TipTreeListConfig<any>
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
-    identPopUps: GDllForms[];
-    dispPopUps: GDllForms[];
-    caCoPopUps: GDllForms[];
-    flwPopUps: GDllForms[];
-    vari: any;
-    remarksAttachmentSettings: TipAttachmentSettings;
-    fiveWhyPopUpTitle: string;
+    identPopUps: GDllForms[],
+    dispPopUps: GDllForms[],
+    caCoPopUps: GDllForms[],
+    flwPopUps: GDllForms[],
+    vari: any,
+    remarksAttachmentSettings: TipAttachmentSettings,
+    fiveWhyPopUpTitle: string,
     popupCodeSetupData: PopupSetupResponseDTO;
 
     @ViewChild("remarksAttachment") remarksAttachmentBar: TipAttachmentBarComponent;
@@ -145,7 +145,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             } else  if (typePopup === 82) {
                 this.popup5WhyComponent.loadComponent().then((element) => {
                     let params = {
-                        screenIsViewOnly: true;
+                        screenIsViewOnly: true,
                         isPreview:  true,
                         isRequired: (isRequired === 'T') ? true : false,
                     }

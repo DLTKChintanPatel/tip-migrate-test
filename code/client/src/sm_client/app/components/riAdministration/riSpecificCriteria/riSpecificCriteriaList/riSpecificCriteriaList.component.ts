@@ -20,10 +20,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    riSpecificCriteriaListService: RiSpecificCriteriaListService;
-    domain: RiSpecificCriteriaDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    riSpecificCriteriaListService: RiSpecificCriteriaListService,
+    domain: RiSpecificCriteriaDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<RiCriteria> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

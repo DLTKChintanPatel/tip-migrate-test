@@ -26,8 +26,8 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
         FormsModule
     ],})
 export class OfflineAuditComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
-    isRecordViewOnly: boolean;
-    amsn: number;
+    isRecordViewOnly: boolean,
+    amsn: number,
     indexedDB: any;
 
     constructor(private offlineAuditService: OfflineAuditService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedSevice: TipSharedService, public notificationService: NotificationService, private renderer2: Renderer2, private router: Router) {
@@ -159,7 +159,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
             var getCriteria = store.get("criteria");
 
             getCriteria.onsuccess = (c) => {
-                for (let i = 0;i < getCriteria.result.criteriaDetailsResponseListDTO.length;i++) {
+                for (let i = 0,i < getCriteria.result.criteriaDetailsResponseListDTO.length;i++) {
                     let params: UpdateCriteriaRequestDTO = {
                         "amsn":                getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.amsn,
                         "critSn":              getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critSn,
@@ -250,7 +250,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
 
             getCriteria.onsuccess = () => {
                 let q = 0;
-                for (let i = 0; i < getCriteria.result.criteriaDetailsResponseListDTO.length; i++) {
+                for (let i = 0, i < getCriteria.result.criteriaDetailsResponseListDTO.length; i++) {
                     //get updated Memo
                     let resultMemoReqDto: MemoRequestDTO = {
                         "mtsn":         getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultMtsn,
@@ -258,7 +258,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                     };
                     if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
                         _this.offlineAuditService.getMemoText(resultMemoReqDto).subscribe(data => {
-                                let appendedMemo = data.text;
+                                let appendedMemo = data.text,
                                 let timestamp = "<" + _this.userData.loginId + "> on " + Date();
                                 appendedMemo = timestamp + "\n" + getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultText + "\n---\n" + appendedMemo;
 

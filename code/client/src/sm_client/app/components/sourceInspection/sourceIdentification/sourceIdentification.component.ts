@@ -35,32 +35,32 @@ import { DxChartModule } from 'devextreme-angular/ui/chart';
     ]
 })
 export class SourceIdentificationComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
-    fromState: string;
-    internalUser: boolean;
-    siIdentificationData: any;
-    siConfigData: any;
-    siResultsData: any;
-    recordIsViewOnly: boolean;
-    invalidInput: boolean;
-    sourceIdentificationGridContainer: string;
-    siRecord: RiRecordExt;
-    selectedRowData: any;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
-    sortableOptionsQuantityView: TipUiSortableOptions;
-    quantityView: TipQaUiElement[];
-    dataResponseDue: boolean;
-    serialsList: string[] = [];
-    siResultData: SiInitiateResponseDTO;
-    serialPattern: string;
-    startSerialNum: string;
-    endSerialNum: string;
-    invalidSerialRange: boolean;
-    invalidSerialRangeMessage: string;
-    infoMessage: string;
-    canInitiateRecord: boolean;
-    errorMessage: string;
-    stateName: string;
+    fromState: string,
+    internalUser: boolean,
+    siIdentificationData: any,
+    siConfigData: any,
+    siResultsData: any,
+    recordIsViewOnly: boolean,
+    invalidInput: boolean,
+    sourceIdentificationGridContainer: string,
+    siRecord: RiRecordExt,
+    selectedRowData: any,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    criticalView: TipQaUiElement[],
+    sortableOptionsQuantityView: TipUiSortableOptions,
+    quantityView: TipQaUiElement[],
+    dataResponseDue: boolean,
+    serialsList: string[] = [],
+    siResultData: SiInitiateResponseDTO,
+    serialPattern: string,
+    startSerialNum: string,
+    endSerialNum: string,
+    invalidSerialRange: boolean,
+    invalidSerialRangeMessage: string,
+    infoMessage: string,
+    canInitiateRecord: boolean,
+    errorMessage: string,
+    stateName: string,
     numberOfSn: any;
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
@@ -584,7 +584,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         };
 
         this.sourceIdentificationService.getSerialNumberRange( params ).subscribe( data =>{
-            this.invalidSerialRange = false;
+            this.invalidSerialRange = false,
             this.invalidSerialRangeMessage = '';
 
             if ( data.message ) {

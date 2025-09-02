@@ -27,11 +27,11 @@ import {
   ]
 })
 export class CmProcessReportTypeBodyAndClosing extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmProcessReportTypeBodyAndClosingService: CmProcessReportTypeBodyAndClosingService;
-    angularDataService: AngularDataService;
-    domain: CmProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    cmProcessReportTypeBodyAndClosingService: CmProcessReportTypeBodyAndClosingService,
+    angularDataService: AngularDataService,
+    domain: CmProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;

@@ -31,21 +31,21 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCategoryCdRelDTO, CaTypeDomain, CaTypeRelCategoryCodeService> {
 
-	domain: CaTypeDomain;
-	relationService: CaTypeRelCategoryCodeService;
-	fromModule: string;
-	selectedRelationIndex: number;
-	selectedRelation: CaTypeCategoryCdRelDTO;
-	selectedRelationOriginalData: CaTypeCategoryCdRelDTO;
-	relationIsScreenReadOnly: boolean;
-	isCreatingNewRelation: boolean;
-	disableDeleteButton: boolean;
-	selectMultipleRelation: boolean;
-	gridData: CaTypeCategoryCdRelDTO[];
-	gridHelper: GridHelper;
-	gridConfig: TipGridConfig<CaTypeCategoryCdRelDTO>;
-	gridContainer: string;
-	gridContainerGenericName: string;
+	domain: CaTypeDomain,
+	relationService: CaTypeRelCategoryCodeService,
+	fromModule: string,
+	selectedRelationIndex: number,
+	selectedRelation: CaTypeCategoryCdRelDTO,
+	selectedRelationOriginalData: CaTypeCategoryCdRelDTO,
+	relationIsScreenReadOnly: boolean,
+	isCreatingNewRelation: boolean,
+	disableDeleteButton: boolean,
+	selectMultipleRelation: boolean,
+	gridData: CaTypeCategoryCdRelDTO[],
+	gridHelper: GridHelper,
+	gridConfig: TipGridConfig<CaTypeCategoryCdRelDTO>,
+	gridContainer: string,
+	gridContainerGenericName: string,
 	parentScope: CaTypeRelCategoryCode;
 
 	@ViewChild("caTypeRelCategoryCodeGrid") dataGrid: GridComponent;

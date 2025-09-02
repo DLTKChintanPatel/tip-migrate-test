@@ -21,10 +21,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class DmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dmEscalationListService: DmEscalationListService;
-    domain: DmEscalationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    dmEscalationListService: DmEscalationListService,
+    domain: DmEscalationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<DmDocument> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

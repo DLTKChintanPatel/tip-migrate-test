@@ -11,7 +11,7 @@ import { MdRoutingDomain } from './mdRouting.domain';
 import { RoutingDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataRequestDTO.model';
 
 export class MdRoutingCommonController extends  BaseComponentController  {
-    domain: MdRoutingDomain;
+    domain: MdRoutingDomain,
     messageDialogBoxService : MessageDialogBoxService;
 
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, mdRoutingDomain: MdRoutingDomain, tipSharedService: TipSharedService) {

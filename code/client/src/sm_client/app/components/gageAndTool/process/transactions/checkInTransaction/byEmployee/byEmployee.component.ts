@@ -37,8 +37,8 @@ import { CommonModule } from '@angular/common';
 })
 export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit{
 
-    priorityList: number[];
-    assetStatusList: GtStatus[];
+    priorityList: number[],
+    assetStatusList: GtStatus[],
     assetStatusCodeList: string[];
     assetCriticalityFindFormComponent = new LazyLoadedChildHelper<AssetCriticalityFindFormComponent>();
     stockRoomFindFormComponent = new LazyLoadedChildHelper<StockRoomFindFormComponent>();
@@ -173,7 +173,7 @@ export class CheckInTransactionByEmployeeComponent extends CheckInTransactionCom
         gridRow.priority = this.domain.currentSelectedRecord.priority;
         gridRow.maintenanceDetailsUpdated = true;
         this.domain.selectedRows.forEach(row => {
-            row.location = this.domain.currentSelectedRecord.location;
+            row.location = this.domain.currentSelectedRecord.location,
             row.inLocation = this.domain.currentSelectedRecord.location;
             this.loadStockRoomLocation(row);
         });

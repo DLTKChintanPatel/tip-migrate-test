@@ -17,9 +17,9 @@ import { GtTypeService } from '../gtType.service';
         FormsModule
     ],  })
 export class GtTypeValidation extends GtTypeCommonController implements OnInit, OnDestroy  {
-    validationTypes: string[];
-    screenIsViewOnly: boolean;
-    cdbOptions: string[];
+    validationTypes: string[],
+    screenIsViewOnly: boolean,
+    cdbOptions: string[],
     validationTypes2: { id: string; name: string; }[];
     nmpOptions: { id: string; name: string; }[];
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 

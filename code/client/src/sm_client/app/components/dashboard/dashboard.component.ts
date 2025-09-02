@@ -77,72 +77,72 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 export class DashboardComponent
     extends BaseComponentController
     implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    previousStateName: string;
-    userSupervisedBy: string;
-    actionCountGridContainter: string;
-    actionCountGridGenericName: string;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    previousStateName: string,
+    userSupervisedBy: string,
+    actionCountGridContainter: string,
+    actionCountGridGenericName: string,
     actionCountGridCanEdit: boolean;
 
-    approvalGroupAssginedGridContainter: string;
+    approvalGroupAssginedGridContainter: string,
     approvalGroupAssginedGridGenericName: string;
 
-    trendGridContainter: string;
+    trendGridContainter: string,
     trendGridGenericName: string;
 
-    selectDashboardConfigGridContainer: string;
+    selectDashboardConfigGridContainer: string,
     selectDashboardConfigGridGenericName: string;
 
-    trendDrillDownGridContainer: string;
-    trendDrillDownGridGenericName: string;
+    trendDrillDownGridContainer: string,
+    trendDrillDownGridGenericName: string,
     trendDrillDownGridData: Map<string, Object>[];
     showTrendDrillDownGrid: boolean;
 
-    workOrderCallBoardGridContainer: string;
+    workOrderCallBoardGridContainer: string,
     workOrderCallBoardGridGenericName: string;
 
-    sfeDashboardGridContainer: string;
+    sfeDashboardGridContainer: string,
     sfeDashboardGridGenericName: string;
 
-    sfeDashboardGridCanEdit: boolean;
-    sfeDashboardGridCanDelete: boolean;
+    sfeDashboardGridCanEdit: boolean,
+    sfeDashboardGridCanDelete: boolean,
     currentSelectedActionCountGridRow: DashboardActionCountDTO = {};
-    reqLoginId: string;
-    viewSupervised: boolean;
-    approvalGroupAssginedGridData: DashboardApprGrpCountDTO[];
-    workOrderCallBoardGridData: DashboardCallBoardCountDTO[];
-    totalDashboardAssingedRecord: any;
+    reqLoginId: string,
+    viewSupervised: boolean,
+    approvalGroupAssginedGridData: DashboardApprGrpCountDTO[],
+    workOrderCallBoardGridData: DashboardCallBoardCountDTO[],
+    totalDashboardAssingedRecord: any,
     mappingValue: Map<string,any>;
-    columnsForCountTotalAssigned: string[];
-    addChart: any;
-    currentUserType: string;
-    allChartsData: any;
-    supplierPerformanceChartDataSource: any;
-    supplierPerformanceQualityChartDataSource: any;
-    supplierPerformanceDeliveryChartDataSource: any;
-    showDeliveryChart: boolean;
-    showQualityChart: boolean;
-    allSupplierCharts: DashboardSummaryBySupplierDTO[];
-    sfeDashboardGridData: any[];
-    sfeDashboardGridConfig: TipGridConfig<any>;
-    actionCountGridConfig: TipGridConfig<DashboardActionCountDTO>;
-    approvalGroupAssginedGridConfig: TipGridConfig<DashboardApprGrpCountDTO>;
-    workOrderCallBoardGridConfig: TipGridConfig<DashboardCallBoardCountDTO>;
-    trendGridConfig: TipGridConfig<DashboardTrendDataDTO>;
-    trendDrillDownGridConfig: TipGridConfig<any>;
-    selectDashboardConfigGridConfig: TipGridConfig<GDashboardConfigListForCreateDTO>;
-    mdSetup: MdPwadmin;
-    actionCountGridData: DashboardActionCountDTO[];
-    trendGridData: DashboardTrendDataDTO[];
+    columnsForCountTotalAssigned: string[],
+    addChart: any,
+    currentUserType: string,
+    allChartsData: any,
+    supplierPerformanceChartDataSource: any,
+    supplierPerformanceQualityChartDataSource: any,
+    supplierPerformanceDeliveryChartDataSource: any,
+    showDeliveryChart: boolean,
+    showQualityChart: boolean,
+    allSupplierCharts: DashboardSummaryBySupplierDTO[],
+    sfeDashboardGridData: any[],
+    sfeDashboardGridConfig: TipGridConfig<any>,
+    actionCountGridConfig: TipGridConfig<DashboardActionCountDTO>,
+    approvalGroupAssginedGridConfig: TipGridConfig<DashboardApprGrpCountDTO>,
+    workOrderCallBoardGridConfig: TipGridConfig<DashboardCallBoardCountDTO>,
+    trendGridConfig: TipGridConfig<DashboardTrendDataDTO>,
+    trendDrillDownGridConfig: TipGridConfig<any>,
+    selectDashboardConfigGridConfig: TipGridConfig<GDashboardConfigListForCreateDTO>,
+    mdSetup: MdPwadmin,
+    actionCountGridData: DashboardActionCountDTO[],
+    trendGridData: DashboardTrendDataDTO[],
     drilldownTable: any = {};
-    header: string;
-    newChartId: number;
-    allChartsAvailable: any[] = [];
-    selectDashboardConfigGridData: GDashboardConfigListForCreateDTO[] = [];
-    emailOnAlertHighCheckBoxValue: string;
-    emailOnAlertLowCheckBoxValue: string;
-    trendDrillDownHeader: string;
+    header: string,
+    newChartId: number,
+    allChartsAvailable: any[] = [],
+    selectDashboardConfigGridData: GDashboardConfigListForCreateDTO[] = [],
+    emailOnAlertHighCheckBoxValue: string,
+    emailOnAlertLowCheckBoxValue: string,
+    trendDrillDownHeader: string,
     noEmailCheckBoxValue: string;
     @ViewChild("actionCountGrid") actionCountGrid: GridComponent;
     @ViewChild("sfeDashboardGrid") sfeDashboardGrid: GridComponent;
@@ -153,13 +153,13 @@ export class DashboardComponent
     @ViewChild("selectDashboardConfigGrid")
     selectDashboardConfigGrid: GridComponent;
     @ViewChild("trendDrillDownGrid") trendDrillDownGrid: GridComponent;
-    actionCountGridHelper: GridHelper;
-    sfeDashboardGridHelper: GridHelper;
-    approvalGroupAssginedGridHelper: GridHelper;
-    workOrderCallBoardGridHelper: GridHelper;
-    trendGridHelper: GridHelper;
-    allAvailableDashboardLayouts: any;
-    dashboardLayout: any = [];
+    actionCountGridHelper: GridHelper,
+    sfeDashboardGridHelper: GridHelper,
+    approvalGroupAssginedGridHelper: GridHelper,
+    workOrderCallBoardGridHelper: GridHelper,
+    trendGridHelper: GridHelper,
+    allAvailableDashboardLayouts: any,
+    dashboardLayout: any = [],
     currChartToBeRemoved: number;
     @ViewChild("addChartToDashboardModal") addChartToDashboardModal: ElementRef;
     @ViewChild("duplicateChartModal") duplicateChartModal: ElementRef;
@@ -186,7 +186,7 @@ export class DashboardComponent
     deliveryChartOptionsMap: Map<any,any> = new Map<any, any>();
     @ViewChildren(DxChartComponent) chartComponentList!: QueryList<DxChartComponent>;
     @ViewChildren(DxCircularGaugeComponent) gaugeComponentList!: QueryList<DxCircularGaugeComponent>;
-    lastClickedChart: any;
+    lastClickedChart: any,
     miniChartOptions: any = {};
     
     constructor(public domain: DashboardDomain, public tipSharedService: TipSharedService, public dashboardService: DashboardService, private router: Router) {
@@ -371,7 +371,7 @@ export class DashboardComponent
         );
         this.getMdSetup();
         let params = {
-            loginid: this.userData.loginId;
+            loginid: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
         };
         this.loadActionCountAndApprovalGroupGridData(params);
@@ -491,7 +491,7 @@ export class DashboardComponent
     }
     getMdSetup() {
         let params = {
-            moduleType: "MD";
+            moduleType: "MD",
             businessUnit: this.userData.businessUnit,
         };
         return this.dashboardService
@@ -644,7 +644,7 @@ export class DashboardComponent
 
     loadSupplierPerformanceDashboard() {
         let params = {
-            loginId: this.userData.loginId;
+            loginId: this.userData.loginId,
             businessUnit: this.userData.businessUnit,
             activateSupplierBySiteCode:
                 this.userData.businessUnitObj.activateSupplierBySiteCode == "T"
@@ -660,7 +660,7 @@ export class DashboardComponent
             this.showDeliveryChart =
                 data.showDeliveryChart == "T" ? true : false;
             let months = {
-                Jan: 1;
+                Jan: 1,
                 Feb: 2,
                 Mar: 3,
                 Apr: 4,
@@ -753,7 +753,7 @@ export class DashboardComponent
         let fieldName =
             typeOfChart == "quality" ? "qualityRating" : "deliveryRating";
         let barChartOptions = {
-            dataSource: (typeOfChart == 'quality' ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]: this.supplierPerformanceDeliveryChartDataSource['chart' + chartId]);
+            dataSource: (typeOfChart == 'quality' ? this.supplierPerformanceQualityChartDataSource['chart' + chartId]: this.supplierPerformanceDeliveryChartDataSource['chart' + chartId]),
             bindingOptions: {
                 dataSource:
                     typeOfChart == "quality"
@@ -798,7 +798,7 @@ export class DashboardComponent
     testNC() {
         let ncsn = 10;
         let params = {
-            ncsn: ncsn;
+            ncsn: ncsn,
             ncType: null,
         };
         this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: params
@@ -866,7 +866,7 @@ export class DashboardComponent
             return;
         }
         let chartDetails = {
-            chartId: selectedChart["chartId"];
+            chartId: selectedChart["chartId"],
             chartName: selectedChart["chartName"],
             chartType: selectedChart["chartType"],
             chartPointsToPlot: selectedChart["chartPointsToPlot"],
@@ -903,13 +903,13 @@ export class DashboardComponent
         }
         let dashboardLayout = this.dashboardLayout.map(item => {
             return {
-                chartId: item.chartType;
+                chartId: item.chartType,
                 queryId: item.queryId,
                 title: item.title
             };
         });
         let params = {
-            userType: this.getCurrentView();
+            userType: this.getCurrentView(),
             prefDetails: JSON.stringify(dashboardLayout)
         };
         // TODO: save dashboard pref
@@ -1151,7 +1151,7 @@ export class DashboardComponent
         }
         let gaugeOptions = {
             scale: {
-                startValue: startValue;
+                startValue: startValue,
                 endValue: endValue,
                 tickInterval: 10,
                 label: {
@@ -1413,7 +1413,7 @@ export class DashboardComponent
         };
 
         let zoomChartOptions = {
-            title: chartDetails.title || "RI QUALITY";
+            title: chartDetails.title || "RI QUALITY",
             dataSource: zoomDataSource,
             commonSeriesSettings: {
                 type: "candleStick"
@@ -1453,7 +1453,7 @@ export class DashboardComponent
     /* getBubbleChartOptions(chartDetails) {
         let bubbleDataSource = [
             {
-                total1: 9.5;
+                total1: 9.5,
                 total2: 168.8,
                 total3: 127.2,
                 older1: 2.4,
@@ -1543,7 +1543,7 @@ export class DashboardComponent
         ];
 
         let bubbleChartOptions = {
-            dataSource: bubbleDataSource;
+            dataSource: bubbleDataSource,
             commonSeriesSettings: {
                 type: 'bubble'
             },
@@ -1627,7 +1627,7 @@ export class DashboardComponent
     /* getPieChartOptions(chartDetails) {
         let chartDataSource = [
             {
-                country: "BROKEN";
+                country: "BROKEN",
                 medals: 110
             }, {
                 country: "MISSING",
@@ -1669,7 +1669,7 @@ export class DashboardComponent
         ];
 
         let chartOptions = {
-            palette: "bright";
+            palette: "bright",
             dataSource: chartDataSource,
             title: chartDetails.title || "NON-CONFORMANCE BY DEFECT",
             margin: {
@@ -1711,7 +1711,7 @@ export class DashboardComponent
             .dashboardService
             .getAllChartsForUserType({ "userType" :  userType })
             .then(data => {
-                this.allCharts = data.data;
+                this.allCharts = data.data,
             });
     } */
 
@@ -1745,7 +1745,7 @@ export class DashboardComponent
 
     refreshGridsForUser() {
         let actionCountGridParams = {
-            loginid: this.reqLoginId;
+            loginid: this.reqLoginId,
             viewSupervised: this.viewSupervised,
             businessUnit: this.userData.businessUnit,
         };
@@ -2032,7 +2032,7 @@ export class DashboardComponent
             dataGrid.selectRows([findRow], false);
         } else {
             let params = {
-                loginid: this.reqLoginId;
+                loginid: this.reqLoginId,
                 businessUnit: this.userData.businessUnit,
                 displayOrder: this.trendGridData.length + 1,
                 itemId: selectedRow.itemId,
@@ -2155,7 +2155,7 @@ export class DashboardComponent
         }
         refreshedList.forEach((itemId) => {
             let params = {
-                loginid: this.userData.loginId;
+                loginid: this.userData.loginId,
                 itemId: itemId,
             };
             let self = this;
@@ -2172,7 +2172,7 @@ export class DashboardComponent
                     } else {
                         let updatedTrendData = result.trendDataList[0];
                         let updatedIdx = -1;
-                        for (let i = 0; i < self.trendGridData.length; i++) {
+                        for (let i = 0, i < self.trendGridData.length; i++) {
                             if (
                                 self.trendGridData[i].itemId ===
                                 updatedTrendData.itemId
@@ -2202,7 +2202,7 @@ export class DashboardComponent
                         queryType: uniqueColumnNavigateInfo.queryType,
                     };
                     let cond = {
-                        relation: "AND";
+                        relation: "AND",
                         conditions: [
                             {
                                 columnValue: uniqueColumnNavigateInfo.id,

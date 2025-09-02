@@ -53,10 +53,10 @@ let inputElem = null;
     ]
 })
 export class SpecificCriteria extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
-    angularDataService: AngularDataService;
-    vari: anyarray;
-    domain: SpecificCriteriaDomain;
-    specificCriteriaService: SpecificCriteriaService;
+    angularDataService: AngularDataService,
+    vari: anyarray,
+    domain: SpecificCriteriaDomain,
+    specificCriteriaService: SpecificCriteriaService,
     navigationService: NavigationService;
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
@@ -78,24 +78,24 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     @ViewChild('specCritWizDataGrid') specCritWizDataGrid: GridComponent;
     @ViewChild('newSpecCritWizDataGrid') newSpecCritWizDataGrid: GridComponent;
     @ViewChild('prevSpecCritWizDataGrid') prevSpecCritWizDataGrid: GridComponent;
-    findFormTarget: string;
-    specCritWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specCritWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    newSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    newSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    prevSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    prevSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specCritWizList: IpCriteriaarray;
-    specCritWizListGridConfig: TipGridConfig<IpCriteria>;
-    specCritWizDataGridHelper: GridHelper;
-    newSpecCritWizDataGridHelper: GridHelper;
-    prevSpecCritWizDataGridHelper: GridHelper;
-    newSpecCritGridConfig: TipGridConfig<IpCriteria>;
-    prevSpecCritGridConfig: TipGridConfig<IpCriteria>;
-    selectedCritCopyFromList: IpCriteriaarray;
-    prevSpecCritList: IpCriteriaarray;
-    showError: boolean;
-    uploadedCritRecord: IpCriteria;
+    findFormTarget: string,
+    specCritWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specCritWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    newSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    newSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    prevSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    prevSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specCritWizList: IpCriteriaarray,
+    specCritWizListGridConfig: TipGridConfig<IpCriteria>,
+    specCritWizDataGridHelper: GridHelper,
+    newSpecCritWizDataGridHelper: GridHelper,
+    prevSpecCritWizDataGridHelper: GridHelper,
+    newSpecCritGridConfig: TipGridConfig<IpCriteria>,
+    prevSpecCritGridConfig: TipGridConfig<IpCriteria>,
+    selectedCritCopyFromList: IpCriteriaarray,
+    prevSpecCritList: IpCriteriaarray,
+    showError: boolean,
+    uploadedCritRecord: IpCriteria,
     tabUrlMap: Map<string, string> = new Map();
 
     constructor(specificCriteriaService: SpecificCriteriaService,
@@ -457,7 +457,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     mergeNewHeaderWithSelectedCritRows() {
         if (this.selectedCritCopyFromList) {
-            for (let i = 0;i < this.selectedCritCopyFromList.length;i++) {
+            for (let i = 0,i < this.selectedCritCopyFromList.length;i++) {
                 this.selectedCritCopyFromList[i].partNumber = this.domain.newHeaderObj.partNumber ? this.domain.newHeaderObj.partNumber : this.selectedCritCopyFromList[i].partNumber;
                 this.selectedCritCopyFromList[i].operationCode = this.domain.newHeaderObj.operationCode ? this.domain.newHeaderObj.operationCode : this.selectedCritCopyFromList[i].operationCode;
                 this.selectedCritCopyFromList[i].partRevision = this.domain.newHeaderObj.partRevision ? this.domain.newHeaderObj.partRevision : this.selectedCritCopyFromList[i].partRevision;
@@ -517,7 +517,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
             inputElem.setAttribute( "ngModelChange", "uploadCriteriaFile()" );
             inputElem.setAttribute( "accept", ".qif, .xml" );
 
-            inputElem.addEventListener( 'change', (evt: { target: { files: Blob; value: any; }; }) => {
+            inputElem.addEventListener( 'change', (evt: { target: { files: Blob, value: any; }; }) => {
                 let selectedFiles = evt.target.files;
                 let fileRef = selectedFiles[0];
                 this.uploadCriteriaFile(fileRef);

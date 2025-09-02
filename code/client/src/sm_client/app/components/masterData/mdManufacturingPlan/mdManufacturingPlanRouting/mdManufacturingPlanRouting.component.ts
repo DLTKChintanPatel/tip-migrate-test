@@ -44,35 +44,35 @@ import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPla
         MassUpdateWorkOrderComponent
     ],  })
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
-    mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;
-    continueModelGen: any[];
-    selectRouteStepsGridContainer: string;
-    domain: MdManufacturingPlanDomain;
-    planAccessType: string;
-    isBUOracleERPIntegrated: any;
-    angularDataservice: AngularDataService;
-    tipSharedService : TipSharedService;
-    messageDialogBoxService: MessageDialogBoxService;
-    selectFirstRouteHistory: boolean;
-    historyRouteCodeGridData: GRouteCode[];
-    historyRouteCodeGridContainer: string;
-    historyRouteCodeGridConfig: any;
-    historyOpStepsGridData: any[];
-    historyOpStepsGridContainer: string;
-    historyOpStepsGridConfig: any;
-    fromCopyPlan: boolean;
-    currentSelectedIndex: any;
-    defaultSelectAll: boolean;
-    launchExternalTypeList: string[] | null;
-    selectRouteStepsGridData: any;
-    originalSelectCopySteps: any;
-    saveCopyStepsGridData: any;
-    selectRouteStepsGridConfig: any;
-    hasEditedSelectedStep: boolean;
-    currentSelectedStep: any;
-    enableEditOption: boolean;
-    selectRouteStepsGridGenericName: string;
-    selectRouteStepGridHelper: GridHelper;
+    mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService,
+    continueModelGen: any[],
+    selectRouteStepsGridContainer: string,
+    domain: MdManufacturingPlanDomain,
+    planAccessType: string,
+    isBUOracleERPIntegrated: any,
+    angularDataservice: AngularDataService,
+    tipSharedService : TipSharedService,
+    messageDialogBoxService: MessageDialogBoxService,
+    selectFirstRouteHistory: boolean,
+    historyRouteCodeGridData: GRouteCode[],
+    historyRouteCodeGridContainer: string,
+    historyRouteCodeGridConfig: any,
+    historyOpStepsGridData: any[],
+    historyOpStepsGridContainer: string,
+    historyOpStepsGridConfig: any,
+    fromCopyPlan: boolean,
+    currentSelectedIndex: any,
+    defaultSelectAll: boolean,
+    launchExternalTypeList: string[] | null,
+    selectRouteStepsGridData: any,
+    originalSelectCopySteps: any,
+    saveCopyStepsGridData: any,
+    selectRouteStepsGridConfig: any,
+    hasEditedSelectedStep: boolean,
+    currentSelectedStep: any,
+    enableEditOption: boolean,
+    selectRouteStepsGridGenericName: string,
+    selectRouteStepGridHelper: GridHelper,
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
 
     @ViewChild('selectRouteStepGrid') selectRouteStepGrid: GridComponent;
@@ -130,7 +130,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         }
 
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
-            this.isBUOracleERPIntegrated = data;
+            this.isBUOracleERPIntegrated = data,
         });
         //marker
         if (this.tipSharedService.stateInfoService.getPreviousState() != "app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting") {
@@ -655,7 +655,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         if (updatedPlan) {
             const fields = [ "routeNumber", "mrpRouteRev" ];
             fields.forEach(field => {
-                this.domain.currentSelectedRecord[field] = updatedPlan[field];
+                this.domain.currentSelectedRecord[field] = updatedPlan[field],
                 this.domain.currentSelectedRecordOriginalData[field] = updatedPlan[field];
             });
         }
@@ -778,10 +778,10 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         if (routeSteps.length) {
             let hasDup = false;
             let res;
-            for (let i = 0; i < routeSteps.length; i++) {
+            for (let i = 0, i < routeSteps.length; i++) {
                 let step = routeSteps[i];
                  res = this.domain?.routingData?.operationSteps?.find( item => {
-                    return item.stepOrder == step.stepOrder && item.stepOrderSub == step.stepOrderSub;
+                    return item.stepOrder == step.stepOrder && item.stepOrderSub == step.stepOrderSub,
                 });
                 if ( res ) {
                     hasDup = true;

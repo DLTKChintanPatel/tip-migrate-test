@@ -22,14 +22,14 @@ import DataSource from 'devextreme/data/data_source';
     ],    
 })
 export class MotdList extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit {
-    motdListService: MotdListService;
-    motdListGridContainer: string;
-    motdListGridGenericName: string;
+    motdListService: MotdListService,
+    motdListGridContainer: string,
+    motdListGridGenericName: string,
     motdListGridData: any[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper;
-    gridDataSource: TipGridDataSource<any>;
+    gridHelper: GridHelper,
+    gridDataSource: TipGridDataSource<any>,
     motdGridConfig: TipGridConfig<any>;
 
     constructor(motdListService: MotdListService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
@@ -117,7 +117,7 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
             };
 
             this.motdListService.getMemoText( motdTextParams ).subscribe( data => {
-                    this.domain.selectedRow.motdTextUpdated = false;
+                    this.domain.selectedRow.motdTextUpdated = false,
                     this.domain.selectedRow.motdCommentText = data.text;
                 } );
         }

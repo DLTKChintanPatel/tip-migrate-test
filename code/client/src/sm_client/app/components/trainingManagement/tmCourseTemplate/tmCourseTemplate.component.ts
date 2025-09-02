@@ -259,7 +259,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponent.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, "Course Purpose", this.domain.currentSelectedRecord.courseId);
         });

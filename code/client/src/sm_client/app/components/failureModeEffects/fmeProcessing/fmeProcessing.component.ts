@@ -45,12 +45,12 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ]
 })
 export class FmeProcessingComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeRecord: ExtendedFmeRecord;
-    processingCommentAttachSettings: TipAttachmentSettings;
-    receiving: boolean;
-    updating: boolean;
-    standardView: TipQaUiElement[];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    fmeRecord: ExtendedFmeRecord,
+    processingCommentAttachSettings: TipAttachmentSettings,
+    receiving: boolean,
+    updating: boolean,
+    standardView: TipQaUiElement[],
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
     sortableOptionsStandardView: TipUiSortableOptions;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -397,7 +397,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     loadMemoTextOfProcessingTab() {
         this.fmeRecord.processingComment = null;
         this.getMemoTextByMtsn(this.fmeRecord.processingMtsn).then(data => {
-            this.fmeRecord.processingComment = data.text;
+            this.fmeRecord.processingComment = data.text,
         });
     }
 
@@ -545,7 +545,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             "businessUnit": this.fmeRecord.businessUnit
         };
         return firstValueFrom(this.fmeProcessingService.getFmeTaskPlanList(params)).then(data => {
-            return data.fmeTaskPlanList ? data.fmeTaskPlanList : [];
+            return data.fmeTaskPlanList ? data.fmeTaskPlanList : [],
         });
     }
 
@@ -756,7 +756,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.fmeRecord.fmePn, 
                 null, "Processing Comments", this.fmeRecord.fmesn);
         });

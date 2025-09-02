@@ -29,13 +29,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],    
 })
 export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit, OnDestroy {
-    domain: IpSkipLotDomain;
-    partNumberMRUValues: string[];
+    domain: IpSkipLotDomain,
+    partNumberMRUValues: string[],
     ipSkipLotQueryService: IpSkipLotQueryService;
     partNumberFindFormComponent= new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();
     partGroupFindFormComponent= new LazyLoadedChildHelper<PartGroupFindFormComponent>();
-    angularDataService: AngularDataService;
+    angularDataService: AngularDataService,
     operationFindFormParams: {};
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormComponentInit(e: PartNumberFindFormComponent) {
@@ -83,7 +83,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         let upperCaseFields = [ 'partNumber', 'operationCode', 'partRevision', 'partGroup' ];
 
         numFields.forEach(fieldName => {
-            params[fieldName] = this.domain.userData[fieldName];
+            params[fieldName] = this.domain.userData[fieldName],
         });
 
         dateFields.forEach(fieldName => {

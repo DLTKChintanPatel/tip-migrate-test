@@ -33,20 +33,20 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeFactoryCdRelDTO, CaTypeDomain, CaTypeRelFactoryCodeService> {
 
-    domain: CaTypeDomain;
-    relationService: CaTypeRelFactoryCodeService;
-    selectedRelationIndex: number;
-    selectedRelation: CaTypeFactoryCdRelDTO;
-    selectedRelationOriginalData: CaTypeFactoryCdRelDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: CaTypeFactoryCdRelDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<CaTypeFactoryCdRelDTO>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    domain: CaTypeDomain,
+    relationService: CaTypeRelFactoryCodeService,
+    selectedRelationIndex: number,
+    selectedRelation: CaTypeFactoryCdRelDTO,
+    selectedRelationOriginalData: CaTypeFactoryCdRelDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: CaTypeFactoryCdRelDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<CaTypeFactoryCdRelDTO>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     parentScope: CaTypeRelFactoryCode;
 
     @ViewChild("caTypeRelFactoryCodeGrid") dataGrid: GridComponent;

@@ -33,12 +33,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDownloadFileComponent
     ],  })
 export class GtOverdueAssets extends BaseComponentController implements OnInit, OnDestroy {
-    vari: any[];
-    siteCodeList: string[];
-    workCenterMRUValues: string[];
-    supplierMRUValues: string[];
+    vari: any[],
+    siteCodeList: string[],
+    workCenterMRUValues: string[],
+    supplierMRUValues: string[],
     record: QueryValues = {};
-    screenIsViewOnly: boolean;
+    screenIsViewOnly: boolean,
     reportType: ReportType = {};
 
     stockRoomLocFindForm = new LazyLoadedChildHelper<StockRoomLocFindFormComponent>();

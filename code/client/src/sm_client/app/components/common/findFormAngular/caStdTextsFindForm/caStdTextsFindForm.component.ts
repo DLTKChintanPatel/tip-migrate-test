@@ -32,19 +32,19 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
 export class CaStdTextsFindFormComponent implements OnInit{
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GStandardText[]>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     editorConfig: Properties;
     @ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    currentStdTextCode: string;
-    caStdTextCommentsModel: string;
+    currentStdTextCode: string,
+    caStdTextCommentsModel: string,
     caStdTextAttachmentSettings: TipAttachmentSettings;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -133,7 +133,7 @@ export class CaStdTextsFindFormComponent implements OnInit{
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 data.standardTextList.forEach(row => {
-                    row['messagenum'] = row.shortDesc;
+                    row['messagenum'] = row.shortDesc,
                     row['standMessMtsn'] = row.standardTextMtsn;
                 });
                 this.gridInfo.gridData = data.standardTextList;

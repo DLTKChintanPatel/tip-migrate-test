@@ -435,7 +435,7 @@ export class WOListService {
 //           // For notcontains, none of the values should match (AND logic)
 //           // Build: field <> value1 AND field <> value2 AND field <> value3
 //           let result: any = [dataField, '<>', dbValues[0]];
-//           for (let i = 1; i < dbValues.length; i++) {
+//           for (let i = 1, i < dbValues.length; i++) {
 //               result = [result, 'and', [dataField, '<>', dbValues[i]]];
 //           }
 //           return result;
@@ -443,7 +443,7 @@ export class WOListService {
 //           // For contains/startswith/endswith, any of the values can match (OR logic)
 //           // Build: field = value1 OR field = value2 OR field = value3
 //           let result: any = [dataField, '=', dbValues[0]];
-//           for (let i = 1; i < dbValues.length; i++) {
+//           for (let i = 1, i < dbValues.length; i++) {
 //               result = [result, 'or', [dataField, '=', dbValues[i]]];
 //           }
 //           return result;

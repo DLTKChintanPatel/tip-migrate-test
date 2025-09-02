@@ -44,9 +44,9 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class AmSpecificCriteria extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AmSpecificCriteriaDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AmSpecificCriteriaDomain,
     navigationService: NavigationService;
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(e: ProcessFindFormComponent) {
@@ -128,7 +128,7 @@ export class AmSpecificCriteria extends AmSpecificCriteriaCommonController imple
         };
         this.amSpecificCriteriaService.getSupplierName(params)
             .subscribe(data => {
-                this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 if (this.domain.siteCodeList && this.domain.currentSelectedRecord.siteCode && this.domain.siteCodeList.indexOf(this.domain.currentSelectedRecord.siteCode) < 0) {
                     this.domain.record.siteCode = "";
                 }

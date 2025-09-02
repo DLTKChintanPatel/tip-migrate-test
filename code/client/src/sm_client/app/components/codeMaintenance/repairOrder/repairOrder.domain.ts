@@ -17,28 +17,28 @@ export type RepairOrderDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GRepairOrders, RepairOrderDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GRepairOrders) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GRepairOrders;
-    record: GRepairOrders;
-    originalGridData: (GRepairOrders) [];
-    newRecord: boolean;
-    queryData: RepairOrderQueryData;
-    userData: RepairOrderQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    partNumberMRUValues: string[];
-    customerNumberMRUValues: string[];
-    customTabSettings: CustomTabInfoListSettings;
-    workOrderGridState: any;
-    originalWorkOrdersGridData: GWorkOrders[];
-    currentSelectedWorkOrderRecord: GWorkOrders;
+    currentRecordIndex: number,
+    currentGridResults: (GRepairOrders) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GRepairOrders,
+    record: GRepairOrders,
+    originalGridData: (GRepairOrders) [],
+    newRecord: boolean,
+    queryData: RepairOrderQueryData,
+    userData: RepairOrderQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    partNumberMRUValues: string[],
+    customerNumberMRUValues: string[],
+    customTabSettings: CustomTabInfoListSettings,
+    workOrderGridState: any,
+    originalWorkOrdersGridData: GWorkOrders[],
+    currentSelectedWorkOrderRecord: GWorkOrders,
     currentWorkOrderRecordIndex: Number;
 
     constructor () {

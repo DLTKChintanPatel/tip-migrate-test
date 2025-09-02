@@ -17,7 +17,7 @@ export class CaClosureService {
 
     saveCaRecord ( caRecord: CaCreateOrUpdateRequestDTO ) {
         return this.angularDataService.saveCaIdentification( caRecord ).pipe(map(result => {
-            let data = result.body;
+            let data = result.body,
             if(data.caRecord) {
                 data.caRecord.isFollowupTextRevised = 'F';
                 data.caRecord.isFollowupAttachmentRevised = 'F';

@@ -55,83 +55,83 @@ import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 })
 export class IpCommonCriteriaDetail extends IpCommonCriteriaController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedIpCommCrit> {
 
-    ipCommonCriteriaDetailService : IpCommonCriteriaDetailService;
-    ipCommonCriteriaDomain : IpCommonCriteriaDomain;
-    gdtPrimaryList: string[];
-    searchOnAssetType: string;
-    reqToolsDuplicateWarning: string;
-    requiredToolsEdit: boolean;
-    customEditField: customEditFieldType;
-    toolNumberBtnDisable: toolNumberBtnDisableType;
-    isToleranceTypeCustom: boolean;
-    requiredToolsGridConfig: TipGridConfig<any>;
-    dataLoading: boolean;
-    accountabilityValues: selectType[];
-    critRecord: any;
-    isToolNumberDisable: boolean;
-    isScreenReadOnly: boolean;
-    assetRecordType: string;
-    reToolsEditRowIndex: number;
-    measurementReqDisable: boolean;
-    toleranceControlDisable: boolean;
-    skillLevelElementArrayList: selectType[];
-    skillLevelList: GInspSkillLevel[];
-    classCodeElementArrayList: selectType[];
-    classCodeList: GClassCode[];
-    defectLocationList: GDefectLocation[];
-    defectLocationElementArrayList: selectType[];
-    methodList: GSamplePlans[];
-    methodElementArrayList: selectType[];
-    levelList: GSampleLevels[];
-    levelElementArrayList: selectType[];
-    aqlDisable : boolean;
-    inspectionLevelDisable : boolean;
-    percentQtyDisable : boolean;
-    instructionMemoText: string;
-    aqlArrayList: aqlType[];
-    isDataModified: boolean;
-    specMinDisable : boolean;
-    specMaxDisable : boolean;
-    bilateralToleranceDisable : boolean;
-    positiveToleranceDisable : boolean;
-    negativeToleranceDisable : boolean;
-    targetDisable : boolean;
-    methodDesc : string;
-    classificationCodeDesc : string;
-    skillLevelDesc : string;
-    inspectionLevelDesc : string;
-    okExecute: string;
-    customDataCalcGridData : any[];
-    customDataCalcGridContainer: string;
-    customDataCalcGridGenericName: string;
-    editCustomDataRow: boolean;
-    customDataCalcGridConfig: any;
-    currentCustomGrid : any;
-    retrievalMethods: retrievalMethodsType[];
-    customDataCaptureView: any;
-    newCustomRowData: any;
-    expanded: boolean;
-    ipCommonCriteriaHistoryList: IpCommCritHist[];
-    ipCommonCriteriaHistoryListGridConfig: TipGridConfig<IpCommCritHist>;
+    ipCommonCriteriaDetailService : IpCommonCriteriaDetailService,
+    ipCommonCriteriaDomain : IpCommonCriteriaDomain,
+    gdtPrimaryList: string[],
+    searchOnAssetType: string,
+    reqToolsDuplicateWarning: string,
+    requiredToolsEdit: boolean,
+    customEditField: customEditFieldType,
+    toolNumberBtnDisable: toolNumberBtnDisableType,
+    isToleranceTypeCustom: boolean,
+    requiredToolsGridConfig: TipGridConfig<any>,
+    dataLoading: boolean,
+    accountabilityValues: selectType[],
+    critRecord: any,
+    isToolNumberDisable: boolean,
+    isScreenReadOnly: boolean,
+    assetRecordType: string,
+    reToolsEditRowIndex: number,
+    measurementReqDisable: boolean,
+    toleranceControlDisable: boolean,
+    skillLevelElementArrayList: selectType[],
+    skillLevelList: GInspSkillLevel[],
+    classCodeElementArrayList: selectType[],
+    classCodeList: GClassCode[],
+    defectLocationList: GDefectLocation[],
+    defectLocationElementArrayList: selectType[],
+    methodList: GSamplePlans[],
+    methodElementArrayList: selectType[],
+    levelList: GSampleLevels[],
+    levelElementArrayList: selectType[],
+    aqlDisable : boolean,
+    inspectionLevelDisable : boolean,
+    percentQtyDisable : boolean,
+    instructionMemoText: string,
+    aqlArrayList: aqlType[],
+    isDataModified: boolean,
+    specMinDisable : boolean,
+    specMaxDisable : boolean,
+    bilateralToleranceDisable : boolean,
+    positiveToleranceDisable : boolean,
+    negativeToleranceDisable : boolean,
+    targetDisable : boolean,
+    methodDesc : string,
+    classificationCodeDesc : string,
+    skillLevelDesc : string,
+    inspectionLevelDesc : string,
+    okExecute: string,
+    customDataCalcGridData : any[],
+    customDataCalcGridContainer: string,
+    customDataCalcGridGenericName: string,
+    editCustomDataRow: boolean,
+    customDataCalcGridConfig: any,
+    currentCustomGrid : any,
+    retrievalMethods: retrievalMethodsType[],
+    customDataCaptureView: any,
+    newCustomRowData: any,
+    expanded: boolean,
+    ipCommonCriteriaHistoryList: IpCommCritHist[],
+    ipCommonCriteriaHistoryListGridConfig: TipGridConfig<IpCommCritHist>,
     dmTemplateAttachmentSettings: TipAttachmentSettings
-    visibleAttachmentSettings: TipAttachmentSettings;
-    instructionAttachSettings: TipAttachmentSettings;
-    auditTrailAttachmentSettings: TipAttachmentSettings;
-    currentCommCritHistRecord: IpCommCritHist;
-    ipCritInst: string;
-    htmlEditor: dxHtmlEditor;
+    visibleAttachmentSettings: TipAttachmentSettings,
+    instructionAttachSettings: TipAttachmentSettings,
+    auditTrailAttachmentSettings: TipAttachmentSettings,
+    currentCommCritHistRecord: IpCommCritHist,
+    ipCritInst: string,
+    htmlEditor: dxHtmlEditor,
     searchOnAssetNumber : boolean
-    searchOnAssetFamily : boolean;
-    drawRedBorder: boolean;
-    isRequired: boolean;
+    searchOnAssetFamily : boolean,
+    drawRedBorder: boolean,
+    isRequired: boolean,
     qtyTypeList: string[];
 
-    ipCommonCriteriaHistoryListGridContainer: string;
-    ipCommonCriteriaHistoryListGenericName: string;
-    requiredToolsGridContainer: string;
-    requiredToolsGenericName: string;
-    ipCommonCritHistGridHelper: GridHelper;
-    requiredToolsGridHelper: GridHelper;
+    ipCommonCriteriaHistoryListGridContainer: string,
+    ipCommonCriteriaHistoryListGenericName: string,
+    requiredToolsGridContainer: string,
+    requiredToolsGenericName: string,
+    ipCommonCritHistGridHelper: GridHelper,
+    requiredToolsGridHelper: GridHelper,
     customDataCalcGridHelper: GridHelper;
     @ViewChild('ipCommonCritHistDataGrid') ipCommonCritHistDataGrid: GridComponent;
     @ViewChild('requiredToolsDataGrid') requiredToolsDataGrid: GridComponent;
@@ -447,7 +447,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     checkAssetName(value: string) {
         let index = lodash.findIndex(this.ipCommonCriteriaDomain.requiredToolsList, (data => {
-            return data.assetName === value;
+            return data.assetName === value,
         });
 
         return index != -1;
@@ -861,7 +861,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 if (includeBlank) {
                     resultElementArrayList.push({ "value": '', "label": '' });
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
                         "label": lodash.get(objectArrayToBeConverted[i], fieldName,"") + ' - ' + lodash.get(objectArrayToBeConverted[i], fieldDesc, "");
@@ -873,7 +873,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 if (includeBlank) {
                     resultElementArrayList.push( "" );
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
                 resultElementArrayList.sort();
@@ -1558,7 +1558,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             let customAttributes: any = {};
             if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {
                 let index = 0;
-                for (; index < this.customDataCalcGridData.length ;) {
+                for (, index < this.customDataCalcGridData.length ;) {
                     let row = this.customDataCalcGridData[index];
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
                         let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;

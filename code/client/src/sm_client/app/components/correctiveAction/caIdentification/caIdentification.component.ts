@@ -110,76 +110,76 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 })
 export class CaIdentificationComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-	criticalView: TipQaUiElement[] = [];
-	partView: TipQaUiElement[] = [];
-	standardView: TipQaUiElement[] = [];
-	quantityView: TipQaUiElement[] = [];
-	sortableOptionsCriticalView: TipUiSortableOptions;
-	sortableOptionsQuantityView: TipUiSortableOptions;
-	sortableOptionsPartView: TipUiSortableOptions;
-	sortableOptionsStandardView: TipUiSortableOptions;
-	sortableOptionsPopupView: TipUiSortableOptions;
-	associatedNcLetterListGridContainer: string = "associatedNcLetterListGridContainer";
-	associatedNcLetterListConfigGenericName: string = 'ncletterlist';
-	associatedPartNumbersListConfigGenericName: string = "associatedPartList";
-	caTypeListGridContainer: string = "caTypeListGridContainer";
-	caTypeListConfigGenericName: string = 'catypelist';
-	associatedPartNumbersListContainer: string = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER;
+	criticalView: TipQaUiElement[] = [],
+	partView: TipQaUiElement[] = [],
+	standardView: TipQaUiElement[] = [],
+	quantityView: TipQaUiElement[] = [],
+	sortableOptionsCriticalView: TipUiSortableOptions,
+	sortableOptionsQuantityView: TipUiSortableOptions,
+	sortableOptionsPartView: TipUiSortableOptions,
+	sortableOptionsStandardView: TipUiSortableOptions,
+	sortableOptionsPopupView: TipUiSortableOptions,
+	associatedNcLetterListGridContainer: string = "associatedNcLetterListGridContainer",
+	associatedNcLetterListConfigGenericName: string = 'ncletterlist',
+	associatedPartNumbersListConfigGenericName: string = "associatedPartList",
+	caTypeListGridContainer: string = "caTypeListGridContainer",
+	caTypeListConfigGenericName: string = 'catypelist',
+	associatedPartNumbersListContainer: string = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER,
 	associatedPartNumbersListGenericName: string = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME;
 	caLinkedDocumentGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_LINKED_DOCUMENT_GRID_CONTAINER;
 	caLinkedDocumentGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME;
-	associatedPartNumbersList: CaAssociatedPartsDTO[] = [];
-	associatedPartNumbersListBeforeInsert: CaAssociatedPartsDTO[] = [];
-	associatedPartNumbersListResult: CaAssociatedPartsDTO[];
-	associatedPartNumbersGridConfig: TipGridConfig<CaAssociatedPartsDTO>;
-	associatedNcLetterListGridData: NonconformanceDTO[] = [];
-	caLinkedDocumentGridConfig: TipGridConfig<ExtendedCaLinkedDocuments>;
-	caLinkedDocumentGridHelper: GridHelper;
-	caTypeListGridHelper: GridHelper;
-	associatedPartNumbersGridHelper: GridHelper;
-	associatedNcLetterListGridHelper: GridHelper;
-	associatedNcLetterListGridConfig: TipGridConfig<CaType>;
-	caTypeListGridConfig: TipGridConfig<CaType>;
-	caTypeListGridData: CaType[] = [];
-	caLinkedDocumentGridData: ExtendedCaLinkedDocuments[] = [];
-	caLinkedDocumentGridDataOrig: ExtendedCaLinkedDocuments[];
-	caLinkedDocumentLocallySavedGridData: ExtendedCaLinkedDocuments[];
-	caLinkedDocumentGridDataDeleteData: CaLinkedDocuments[] = [];
+	associatedPartNumbersList: CaAssociatedPartsDTO[] = [],
+	associatedPartNumbersListBeforeInsert: CaAssociatedPartsDTO[] = [],
+	associatedPartNumbersListResult: CaAssociatedPartsDTO[],
+	associatedPartNumbersGridConfig: TipGridConfig<CaAssociatedPartsDTO>,
+	associatedNcLetterListGridData: NonconformanceDTO[] = [],
+	caLinkedDocumentGridConfig: TipGridConfig<ExtendedCaLinkedDocuments>,
+	caLinkedDocumentGridHelper: GridHelper,
+	caTypeListGridHelper: GridHelper,
+	associatedPartNumbersGridHelper: GridHelper,
+	associatedNcLetterListGridHelper: GridHelper,
+	associatedNcLetterListGridConfig: TipGridConfig<CaType>,
+	caTypeListGridConfig: TipGridConfig<CaType>,
+	caTypeListGridData: CaType[] = [],
+	caLinkedDocumentGridData: ExtendedCaLinkedDocuments[] = [],
+	caLinkedDocumentGridDataOrig: ExtendedCaLinkedDocuments[],
+	caLinkedDocumentLocallySavedGridData: ExtendedCaLinkedDocuments[],
+	caLinkedDocumentGridDataDeleteData: CaLinkedDocuments[] = [],
 	casn: number;ExtendedCaLinkedDocuments
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	goToApprovals: boolean;
+	stateParams: any,
+	goToApprovals: boolean,
 	supportedModules: { modLinkFrom: string; }[];
-	caData: CaData;
-	caRecord: ExtendedCaRecord;
-	conditionalModules: string[];
-	continueWithoutSaving: boolean = false;
-	isPoValid: boolean = true;
-	isOwnerValid: boolean = true;
-	canEditThisStatus: boolean = false;
-	savedDataWarningMsgs: string[] = [];
-	userAcceptedAllWarnings: boolean = false;
-	userAcceptedClientWarnings: boolean = false;
-	canEditWithoutReverse: boolean = false;
-	caLinkedDocumentModified: boolean = false;
-	caLinkedDocToBeSaved: boolean = false;
-	defaultContacts: SupplierContactDTO[] = [];
+	caData: CaData,
+	caRecord: ExtendedCaRecord,
+	conditionalModules: string[],
+	continueWithoutSaving: boolean = false,
+	isPoValid: boolean = true,
+	isOwnerValid: boolean = true,
+	canEditThisStatus: boolean = false,
+	savedDataWarningMsgs: string[] = [],
+	userAcceptedAllWarnings: boolean = false,
+	userAcceptedClientWarnings: boolean = false,
+	canEditWithoutReverse: boolean = false,
+	caLinkedDocumentModified: boolean = false,
+	caLinkedDocToBeSaved: boolean = false,
+	defaultContacts: SupplierContactDTO[] = [],
 	lookUp: {};
-	caPwadmin: CaPwadmin;
-	loadCustomDataFromOtherModule: boolean;
-	caRecordOrig: ExtendedCaRecord;
-	loginIdFormType: string;
-	addingAssociatedPN: boolean;
-	selectedAssociatedPN: CaAssociatedPartsDTO;
-	origSelectedAssocPn: CaAssociatedPartsDTO;
-	associatedPNRowIndex: number;
-	selectedRelationIndex: number;
-	dateExtendedComments: string;
-	validData: boolean;
-	ncData: NonconformanceDTO;
-	chData: any;
-	findFormRowIndex: number;
-	newMaster: ExtendedCaLinkedDocuments;
+	caPwadmin: CaPwadmin,
+	loadCustomDataFromOtherModule: boolean,
+	caRecordOrig: ExtendedCaRecord,
+	loginIdFormType: string,
+	addingAssociatedPN: boolean,
+	selectedAssociatedPN: CaAssociatedPartsDTO,
+	origSelectedAssocPn: CaAssociatedPartsDTO,
+	associatedPNRowIndex: number,
+	selectedRelationIndex: number,
+	dateExtendedComments: string,
+	validData: boolean,
+	ncData: NonconformanceDTO,
+	chData: any,
+	findFormRowIndex: number,
+	newMaster: ExtendedCaLinkedDocuments,
 	linkedDocPkForLinkNcLetter: any;
 	currentDateExtended?: string;
 	linkedDocTempPk?: number = -1;
@@ -1027,7 +1027,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D' && !(element == "fracasIdentifier" && this.domain.getCaPwadmin()?.allowFracasReporting != 'T')) {
 			let alreadyHidden = false;
-			for (let i = 0; i < this.adminDrawerView.length; i++) {
+			for (let i = 0, i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
 					//Field is already in side drawer, then don't do anything
@@ -1137,7 +1137,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.caRecord.supplierList = [];
 			this.caRecord.siteCodeList = [];
 			if (this.userData.suppliers) {
-				for (var i = 0; i < this.userData.suppliers.length; i++) {
+				for (var i = 0, i < this.userData.suppliers.length; i++) {
 					this.caRecord.supplierList.push(this.userData.suppliers[i]);
 				}
 
@@ -1223,7 +1223,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 		let edited = false;
 
-		for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
+		for (let i = 0, i < this.caLinkedDocumentGridData.length; i++) {
 			const curData = this.caLinkedDocumentGridData[i];
 			const originalData = this.caLinkedDocumentGridDataOrig.find(orig => orig.caLinkedDocumentsPk === curData.caLinkedDocumentsPk);
 
@@ -1661,7 +1661,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "loginId":      this.userData.loginId
         };
         this.correctiveActionService.processCa(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -1718,7 +1718,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
-                this.caLinkedDocumentModified = true;
+                this.caLinkedDocumentModified = true,
             });
         };
 
@@ -2992,7 +2992,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0)) {
 			this.caIdentificationService.validatePO(params)
 				.subscribe(data => {
-					let message = data.message;
+					let message = data.message,
 					if (message) {
 						if (message.indexOf("exception") >= 0) {
 							this.warningMessage = message;
@@ -3186,7 +3186,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.locationFindForm.loadComponent().then(element => {
 			let findFormParams = {
 				"moduleType": "CA",
-			};
+			},
 			element.showFindForm(findFormParams);
 		});
 	}
@@ -3390,8 +3390,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openProgramFindForm(): void {
 		this.programFindForm.loadComponent().then(element => {
-			let findFormParams: any = {};
-			findFormParams.moduleType = "CA";
+			let findFormParams: any = {},
+			findFormParams.moduleType = "CA",
 			findFormParams.useContractToProgram = "F";
 			findFormParams.contract = "";
 			findFormParams.useProjectToProgram = this.caType.useProjectToProgram;
@@ -3608,7 +3608,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	updateModLinkNumForFindForm(modLinkNum, modLinkSn): void {
 		let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
 		dataGrid.byKey(dataGrid.getKeyByRowIndex(this.findFormRowIndex)).then(data => {
-			this.caLinkedDocumentModified = true;
+			this.caLinkedDocumentModified = true,
 			data.modLinkNum = modLinkNum;
 			data.modLinkSn = modLinkSn;
 		});
@@ -3981,7 +3981,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			} else {
 				this.caIdentificationService.getCaFactoryCodes(params)
 					.subscribe(data => {
-						let message = data.message;
+						let message = data.message,
 						if (message) {
 							if (message.indexOf("exception") >= 0) {
 								this.warningMessage = message;
@@ -4062,7 +4062,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				"supplier": this.caRecord.caSupplier
 			};
 			this.caIdentificationService.validateSupplier(params).subscribe(data => {
-				this.caRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+				this.caRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
 				if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
 					this.caRecord.siteCode = "";
 				}
@@ -4219,8 +4219,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         let parentLines = this.stateParams.caDataInfo.parentLines;
         let caType = this.domain.getCaType();
         let caLineDList: CalineD[] = [];
-        for (let j = 0; j < parentLines.length; j++) {
-            for (let i = 0; i < selectedLetters.length; i++) {
+        for (let j = 0, j < parentLines.length; j++) {
+            for (let i = 0, i < selectedLetters.length; i++) {
                 if (parentLines[j][letterFieldName] == selectedLetters[i][letterFieldName]) {
                     // parentLines[j].canumber = data.caResults.canumber;
                     let calineD = this.getCaLineItem(caRecord.casn, i, this.userData.businessUnit, parentLines[j].processCode, parentLines[j].defectLocation, caType);
@@ -4284,7 +4284,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	updateContainementDate(dateContainmentDue, caLineDList) {
-        for (let i = 0; i < caLineDList.length; i++) {
+        for (let i = 0, i < caLineDList.length; i++) {
             caLineDList[i].dateContainmentDue = dateContainmentDue;
         }
     }
@@ -4418,8 +4418,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	createLinkedCaFromNCCallback(caRecord, selectedLetters) {
         let parentLines = this.stateParams.caDataInfo.parentLines;
-        for (let j = 0; j < parentLines.length; j++) {
-            for (let i = 0; i < selectedLetters.length; i++) {
+        for (let j = 0, j < parentLines.length; j++) {
+            for (let i = 0, i < selectedLetters.length; i++) {
                 if (parentLines[j].ncLetter == selectedLetters[i].ncLetter) {
                     parentLines[j].isTextRevised = "F";
                     parentLines[j].isInvestTextRevised = "F";
@@ -4456,8 +4456,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         if (this.complainthandlingdomain) {
             this.chData = this.complainthandlingdomain.getChData();
             let chProductComplaint = this.chData.chProductComplaint;
-            for (let j = 0; j < chProductComplaint.length; j++) {
-                for (let i = 0; i < selectedLetters.length; i++) {
+            for (let j = 0, j < chProductComplaint.length; j++) {
+                for (let i = 0, i < selectedLetters.length; i++) {
                     if (chProductComplaint[j].product.chLetter == selectedLetters[i].chLetter) {
                         chProductComplaint[j].product.casn = caRecord.casn;
                     }
@@ -4638,7 +4638,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 let row = rows[rowIndex];
                 row.rStatus = "I";
                 this.caLinkedDocumentGridDataDeleteData.push(row);
-                for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
+                for (let i = 0, i < this.caLinkedDocumentGridData.length; i++) {
                     if (this.caLinkedDocumentGridData[i].casn == row.casn &&
                                    this.caLinkedDocumentGridData[i].modLinkFrom == row.modLinkFrom &&
                                    this.caLinkedDocumentGridData[i].modLinkSn == row.modLinkSn &&
@@ -4819,7 +4819,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	validateMaster(): boolean {
         let masterCount = 0;
-        for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
+        for (let i = 0, i < this.caLinkedDocumentGridData.length; i++) {
             if (this.caLinkedDocumentGridData[i].ismaster == 'T') {
                 masterCount++;
             }
@@ -4832,7 +4832,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	parseSerialNumber(number) {
-		for (let i = 0; i < number.length; i++) {
+		for (let i = 0, i < number.length; i++) {
 			switch (number.substring(i, i + 1)) {
 				case '0':
 				case '1':
@@ -4903,9 +4903,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	cancelCaLinkedDocumentChanges (): void {
         if (this.canCancelCaLinkedDocument()) {
             if (this.caLinkedDocumentModified) {
-                for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
+                for (let i = 0, i < this.caLinkedDocumentGridData.length; i++) {
 					const rowPk = this.caLinkedDocumentGridData[i].caLinkedDocumentsPk;
-                    for (let a = 0; a < this.caLinkedDocumentLocallySavedGridData.length; a++) {
+                    for (let a = 0, a < this.caLinkedDocumentLocallySavedGridData.length; a++) {
 						if (this.caLinkedDocumentLocallySavedGridData[a].caLinkedDocumentsPk === rowPk) {
 							this.caLinkedDocumentGridData[i] = lodash.clone(this.caLinkedDocumentLocallySavedGridData[a]);
 						}
@@ -5046,7 +5046,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.caRecord.salesOrderLineNumber = data.nonconformanceList[0].salesOrderLineNumber;
                 this.caRecord.workSupervisor =    data.nonconformanceList[0].workSupervisor;
 				getCustomerName(this.caRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
-                    this.caRecord.customerName = customerName;
+                    this.caRecord.customerName = customerName,
 					this.lookupPartNumber();
 					this.onSupplierChange();
                 })
@@ -5104,7 +5104,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 this.caRecord.salesOrderLineNumber = data.correctiveActionList[0].salesOrderLineNumber;
                 this.caRecord.workSupervisor =    data.correctiveActionList[0].workSupervisor;
                 getCustomerName(this.caRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
-                    this.caRecord.customerName = customerName;
+                    this.caRecord.customerName = customerName,
 					this.lookupPartNumber();
 					this.onSupplierChange();
                 })
@@ -5125,10 +5125,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             if (data?.complaintList && data?.complaintList.length == 1 && data?.complaintList[0]) {
                 this.caRecord.customerNumber = data.complaintList[0].customerNumber;
 				getCustomerName(this.caRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
-                    this.caRecord.customerName = customerName;
+                    this.caRecord.customerName = customerName,
                 })
                 .catch(error => {
-					this.caRecord.customername = "";
+					this.caRecord.customername = "",
                 });
             }
         });

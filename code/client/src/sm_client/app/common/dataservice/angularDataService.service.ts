@@ -2927,47 +2927,47 @@ import { CaTypesRequestDTO } from './dto/caTypesRequestDTO.model';
 })
 
 export class AngularDataService {
-    serverIpAddress: string;
+    serverIpAddress: string,
     gridLayoutConfigCache: any = {};
-    xhr: number = 0;
-    startMs: number;
+    xhr: number = 0,
+    startMs: number,
     chData: ComplaintHandlingDTO = {};
-    mruMapLoaded: boolean = false;
+    mruMapLoaded: boolean = false,
     mruMap: Map<string, string[]> = new Map();
-    selectedWorkOrderData: ShopFloorWorkOrderItem;
-    ncData: NonconformanceDTO;
-    currentOperationInfo: ShopFloorOperationInfo;
-    originalOperationGridData: ShopFloorWorkOrderStep[];
+    selectedWorkOrderData: ShopFloorWorkOrderItem,
+    ncData: NonconformanceDTO,
+    currentOperationInfo: ShopFloorOperationInfo,
+    originalOperationGridData: ShopFloorWorkOrderStep[],
     sfeOperationQuickGridData: ShopFloorWorkOrderStep[];
 
-    customElementIdCache: any;
+    customElementIdCache: any,
     systemDelimiter: string;
 
-    deleteOnUnload: boolean;
+    deleteOnUnload: boolean,
     languageObject: any;
 
-    loadingVisible: boolean;
-    pollForLoggedInUsersTimeout: any;
-    lastUserActivity: number;
-    API_BASE_URL: string;
-    sessionTimeout: any;
-    dateCalibration: number;
-    user: User;
-    directoryHandle: any;
-    savedFiles: any[] = [];
-    editedFiles: any[] = [];
-    lastUserActivityUpdated: number;
-    vari: any;
+    loadingVisible: boolean,
+    pollForLoggedInUsersTimeout: any,
+    lastUserActivity: number,
+    API_BASE_URL: string,
+    sessionTimeout: any,
+    dateCalibration: number,
+    user: User,
+    directoryHandle: any,
+    savedFiles: any[] = [],
+    editedFiles: any[] = [],
+    lastUserActivityUpdated: number,
+    vari: any,
     listDelimiters: any = ',';
-    caReturning: boolean;
-    nonconformSavedData: any;
-    specificInstructionScopeForRenderingDS: any;
-    shadingColor: string;
-    showIndicator: boolean;
-    showPane: boolean;
-    shading: boolean;
-    messageOfLoad: string;
-    lastApiCallTimeInMs: number;
+    caReturning: boolean,
+    nonconformSavedData: any,
+    specificInstructionScopeForRenderingDS: any,
+    shadingColor: string,
+    showIndicator: boolean,
+    showPane: boolean,
+    shading: boolean,
+    messageOfLoad: string,
+    lastApiCallTimeInMs: number,
     LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
 
     constructor(private http: HttpClient, private restService: RestService, private modalService: ModalService) {
@@ -3475,7 +3475,7 @@ export class AngularDataService {
             let queryJson = JSON.stringify(params);
             const putObservable = this.http.put<LoggedInUsersResponseDTO>(url, queryJson, { observe: 'response'});
             return firstValueFrom(this.processPutResponse(putObservable, false, true, false, () => {}).pipe(map(response => response.body))).then(data => {
-                let actualLastActive: number = this.lastUserActivity;
+                let actualLastActive: number = this.lastUserActivity,
                 data.loggedInUsersList.forEach(item => {
                     if (item.loginId == this.getUser().getUserData().loginId) {
                         let lastActive = new Date(item.lastActive).getTime();
@@ -4910,7 +4910,7 @@ export class AngularDataService {
                 return Promise.resolve(lodash.cloneDeep(this.gridLayoutConfigCache[key]));
             } else {
                 return firstValueFrom(this.doPut<GridConfigListDTO>('getGridConfigList', params, true).pipe(map(response => response.body))).then(result => {
-                    this.gridLayoutConfigCache[key] = result.gridConfigs;
+                    this.gridLayoutConfigCache[key] = result.gridConfigs,
                     return lodash.cloneDeep(result.gridConfigs);
                 });
             }
@@ -9802,7 +9802,7 @@ export class AngularDataService {
                         this.addToArray(rmap, entry, 10);
                     }
                     for (let entry of copy) {
-                        this.addToArray(rmap, entry; 10);
+                        this.addToArray(rmap, entry, 10);
                     }
                 }
             }
@@ -13274,7 +13274,7 @@ saveOrUpdateAccessControlModule(params) {
                 delete gridSettingDeepCopy.filterValue;
             }
             if (gridSettingDeepCopy.columns) {
-                for (let i = 0; i < gridSettingDeepCopy.columns.length; i++) {
+                for (let i = 0, i < gridSettingDeepCopy.columns.length; i++) {
                     if (gridSettingDeepCopy.columns[i].filterValues) {
                         delete gridSettingDeepCopy.columns[i].filterValues;
                     }

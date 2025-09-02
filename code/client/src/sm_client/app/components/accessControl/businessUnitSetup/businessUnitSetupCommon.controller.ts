@@ -16,14 +16,14 @@ import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils"
 
 export class BusinessUnitSetupCommonController extends BaseComponentController {
 
-    softWarningMessageClickYes: Function;
-    softWarningMessageClickNo: Function;
-    alreadyEnabledWarehouseItemRel: boolean;
-    parentBuList: string[];
+    softWarningMessageClickYes: Function,
+    softWarningMessageClickNo: Function,
+    alreadyEnabledWarehouseItemRel: boolean,
+    parentBuList: string[],
     addBusinessUnit: BusinessUnitDTOExt = {};
-    createToolSelect: GtType[];
-    gridGtContainer: string;
-    gridGtConfig: TipGridConfig<any>;
+    createToolSelect: GtType[],
+    gridGtContainer: string,
+    gridGtConfig: TipGridConfig<any>,
     interfaceTabEnabled: boolean;
 
     constructor(name: string, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, public businessUnitSetupService: BusinessUnitSetupService, private router: Router) {
@@ -259,7 +259,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                         if (this.domain.isControlInspectionsAtMbuModified && this.domain.currentBuRecord.buIsMasterBu == "T") {
                             let childBuList = this.domain.businessUnitList.filter(bu => bu.parentBu == this.domain.currentBuRecord.businessUnit);
                             childBuList.forEach(bu => {
-                                bu.controlInspectionsAtMbu = this.domain.currentBuRecord.controlInspectionsAtMbu;
+                                bu.controlInspectionsAtMbu = this.domain.currentBuRecord.controlInspectionsAtMbu,
                             });
                             this.domain.isControlInspectionsAtMbuModified = false;
                         }
@@ -286,7 +286,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
 
     createTrigger() {
         this.parentBuList = [];
-        for (var i = 0; i < this.domain.businessUnitList.length; i++) {
+        for (var i = 0, i < this.domain.businessUnitList.length; i++) {
             if (this.domain.businessUnitList[i].buIsMasterBu == "T") {
                 this.parentBuList.push(this.domain.businessUnitList[i].businessUnit);
             }

@@ -34,27 +34,27 @@ import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class RiPartGroupToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
 
-    domain : PartGroupToCommonRelationDomain;
-    angularDataService : AngularDataService;
-    riPartGroupToCommonCritListGridContainer:string;
-    riPartGroupToCommonCritListGenericName:string;
-    queryInactiveCriterias:boolean;
-    isScreenReadOnly:boolean;
-    riPartGroupToCommonCritService: RiPartGroupToCommonCritService;
-    originalGridData: RiPgrpToComCritDTO[];
-    relationDataEdited:boolean;
-    gridcanupdate:boolean;
-    relationNewRecord:boolean;
-    commonCritDescription:string;
-    commonCritCode:string;
-    multiSelectCommonCritFindForm:boolean;
-    oldData: RiPgrpToComCritDTO;
-    commonCritListGridContainer:string;
-    riPGCritGridDataSource: TipGridDataSource<any>;
-    riPGCritGridHelper:GridHelper;
-    riPartGroupToCommonCritListGridConfig: TipGridConfig<any>;
-    gridDataCopyBeforeInserting: RiPgrpToComCritDTO[];
-    locationGridKey: RiPgrpToComCritDTO;
+    domain : PartGroupToCommonRelationDomain,
+    angularDataService : AngularDataService,
+    riPartGroupToCommonCritListGridContainer:string,
+    riPartGroupToCommonCritListGenericName:string,
+    queryInactiveCriterias:boolean,
+    isScreenReadOnly:boolean,
+    riPartGroupToCommonCritService: RiPartGroupToCommonCritService,
+    originalGridData: RiPgrpToComCritDTO[],
+    relationDataEdited:boolean,
+    gridcanupdate:boolean,
+    relationNewRecord:boolean,
+    commonCritDescription:string,
+    commonCritCode:string,
+    multiSelectCommonCritFindForm:boolean,
+    oldData: RiPgrpToComCritDTO,
+    commonCritListGridContainer:string,
+    riPGCritGridDataSource: TipGridDataSource<any>,
+    riPGCritGridHelper:GridHelper,
+    riPartGroupToCommonCritListGridConfig: TipGridConfig<any>,
+    gridDataCopyBeforeInserting: RiPgrpToComCritDTO[],
+    locationGridKey: RiPgrpToComCritDTO,
     oldRecord: RiPgrpToComCritDTO;
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
@@ -266,7 +266,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         let targetSequence = targetRowKey.critCodeOrder;
         let draggingDirection = ( targetSequence < draggingSequence ) ? 1 : -1;
         let moveTo = lodash.cloneDeep( targetRowKey );
-        for (let dataIndex = 0; dataIndex < this.domain.riPartGroupToCommonCritListGridData.length; dataIndex++) {
+        for (let dataIndex = 0, dataIndex < this.domain.riPartGroupToCommonCritListGridData.length; dataIndex++) {
             if ((this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
                 this.domain.riPartGroupToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
                 changedCriterias.push(this.domain.riPartGroupToCommonCritListGridData[dataIndex]);
@@ -328,7 +328,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
                 this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
-                for (let i = 0;i < selectedCriterias.length ; i++) {
+                for (let i = 0,i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
                         "critCode":         selectedCriterias[i].critCode,
                         "critDesc":         selectedCriterias[i].critDesc,
@@ -383,7 +383,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
 
         selectedCriteriaRelationToBeDeactivated.forEach(crit => {
-            crit.isDeleting = true;
+            crit.isDeleting = true,
         });
         if (selectedCriteriaRelationToBeDeactivated &&  selectedCriteriaRelationToBeDeactivated.length > 0 && selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit) {
             let params = {

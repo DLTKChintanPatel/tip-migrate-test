@@ -41,61 +41,61 @@ export type GtCalResultExt = GtCalResult & {
 })
 export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes, any>{
     memoMap: Map<any, any>;
-    isStateFromGtUIConfig: boolean;
-    gtSelectRow: any;
-    gtProcessListGridData: GtProcessItemDTO[];
-    flagChange: boolean;
-    gtMapSource: any;
-    recordEdited: boolean;
-    newRecord: boolean;
-    selectedGtProcessData: GtProcessResponseDTO;
-    toolCriteria: gtToolCriteriaDTO[];
-    lockedSn: number;
-    gtCritRequiredTools: GtCritRequiredTools[];
-    gtToolUsageData: GtResultToolUsage[];
-    allSelectedListRows: any[];
-    listOfPreventStatusCode: string[];
-    statusList:  GtStatus[];
-    currentGtGridResults: GtProcessItemDTO[];
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    isStateFromGtUIConfig: boolean,
+    gtSelectRow: any,
+    gtProcessListGridData: GtProcessItemDTO[],
+    flagChange: boolean,
+    gtMapSource: any,
+    recordEdited: boolean,
+    newRecord: boolean,
+    selectedGtProcessData: GtProcessResponseDTO,
+    toolCriteria: gtToolCriteriaDTO[],
+    lockedSn: number,
+    gtCritRequiredTools: GtCritRequiredTools[],
+    gtToolUsageData: GtResultToolUsage[],
+    allSelectedListRows: any[],
+    listOfPreventStatusCode: string[],
+    statusList:  GtStatus[],
+    currentGtGridResults: GtProcessItemDTO[],
+    allAttachmentBarSettings: TipAttachmentBarComponent[],
     validationMap: Map<any, any>;
-    commentUpdated: boolean;
-    attachmentUpdated: boolean;
-    toolCriteriaOrg: gtToolCriteriaDTO[];
-    operationStatusList: GOperationStatus[];
-    stateToReturn: any;
-    viewOnlyUser: boolean;
-    gtType: GtType;
-    criteriaTabName: string;
-    resultTabName: string;
-    processChoice: string;
-    gtCalRecord: GtCalRecordExtended;
-    gtProcessIdent: GtCalRecordExtended;
-    currentGtRecordIndex: number;
-    recordLockStatusMessage: string;
-    lockedByOther: boolean;
-    currentProcessChoice: string;
-    ncPwadmin: NcPwadmin;
-    tipDownloadFileComponent: TipDownloadFileComponent; 
-    locus: string;
-    gtPreviewCriteria: any;
-    gtProcessOrig: any;
-    tipEmailReportComponent: TipEmailReportComponent;
-    ipInspectMessage: string;
+    commentUpdated: boolean,
+    attachmentUpdated: boolean,
+    toolCriteriaOrg: gtToolCriteriaDTO[],
+    operationStatusList: GOperationStatus[],
+    stateToReturn: any,
+    viewOnlyUser: boolean,
+    gtType: GtType,
+    criteriaTabName: string,
+    resultTabName: string,
+    processChoice: string,
+    gtCalRecord: GtCalRecordExtended,
+    gtProcessIdent: GtCalRecordExtended,
+    currentGtRecordIndex: number,
+    recordLockStatusMessage: string,
+    lockedByOther: boolean,
+    currentProcessChoice: string,
+    ncPwadmin: NcPwadmin,
+    tipDownloadFileComponent: TipDownloadFileComponent,
+    locus: string,
+    gtPreviewCriteria: any,
+    gtProcessOrig: any,
+    tipEmailReportComponent: TipEmailReportComponent,
+    ipInspectMessage: string,
     processChoices: {id: string, name: string}[];
     calStatusChoices: {id: string, name: string}[];
-    calStatus: string;
+    calStatus: string,
     pmStatusChoices: {id: string, name: string}[];
-    pmStatus: string;
+    pmStatus: string,
     pmTypeChoices: {id: string, name: string}[];
-    pmTypes: string[];
-    gtProcessDataGrid: GridComponent;
-    gtProcessListGridState: any;
-    qfQuery: QueryBuilderQueryType;
-    lastQuery: QueryBuilderQueryType;
-    allAttachmentBar: TipAttachmentBarComponent[];
-    gtData: any;
-    topicSubscribers: any[] = [];
+    pmTypes: string[],
+    gtProcessDataGrid: GridComponent,
+    gtProcessListGridState: any,
+    qfQuery: QueryBuilderQueryType,
+    lastQuery: QueryBuilderQueryType,
+    allAttachmentBar: TipAttachmentBarComponent[],
+    gtData: any,
+    topicSubscribers: any[] = [],
     accessType: string;
     isRecordRefreshing?: boolean = false;
     wasRecordLockbyOther?: boolean = false;

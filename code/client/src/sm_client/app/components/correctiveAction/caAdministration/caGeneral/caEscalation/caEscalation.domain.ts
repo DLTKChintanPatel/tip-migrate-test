@@ -15,23 +15,23 @@ export type CaEscalationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<Correct, CaEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (Correct) [];
-    recordEdited: boolean;
-    currentSelectedRecord: Correct;
-    originalGridData: (Correct) [];
-    newRecord: boolean;
-    queryData: CaEscalationQueryData;
-    userData: CaEscalationQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    caTypeList: CaType[];
-    allOpenStatusSelected: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (Correct) [],
+    recordEdited: boolean,
+    currentSelectedRecord: Correct,
+    originalGridData: (Correct) [],
+    newRecord: boolean,
+    queryData: CaEscalationQueryData,
+    userData: CaEscalationQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    caTypeList: CaType[],
+    allOpenStatusSelected: boolean,
     dateFields: string[];
 
     constructor () {

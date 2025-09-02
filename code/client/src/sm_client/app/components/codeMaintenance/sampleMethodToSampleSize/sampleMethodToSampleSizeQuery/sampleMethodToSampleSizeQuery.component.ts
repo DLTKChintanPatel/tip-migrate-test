@@ -27,11 +27,11 @@ import { SampleMethodToSampleSizeQueryService } from './sampleMethodToSampleSize
     ]
 })
 export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
-    domain: SampleMethodToSampleSizeDomain;
-    sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService;
+    domain: SampleMethodToSampleSizeDomain,
+    sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService,
     messageDialogBoxService: MessageDialogBoxService;
 
-    appliesToRi: TipTriStateCheckbox;
+    appliesToRi: TipTriStateCheckbox,
     appliesToIp: TipTriStateCheckbox;
 
     skillLevelFindFormComponent = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();

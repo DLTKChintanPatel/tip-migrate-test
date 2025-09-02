@@ -38,7 +38,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import dxDataGrid from "devextreme/ui/data_grid";
 
 interface TypeCodeDropDownItem {
-    id: string;
+    id: string,
     name: string;
 }
 
@@ -62,15 +62,15 @@ type TmSkillLevelTrainingGridRecord = TmSkillToProc | TmSkillToPrereqSkill | TmS
 })
 export class TmSkillLevelTraining extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
    
-    tmSkillLevelTrainingService: TmSkillLevelTrainingService;
-    domain: TmSkillLevelDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    tmSkillLevelTrainingService: TmSkillLevelTrainingService,
+    domain: TmSkillLevelDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     trainingCommentAttachmentSetting: TipAttachmentSettings;
 
-    trainingTypeCodeArray: TypeCodeDropDownItem[];
-    durationTypeArray: TypeCodeDropDownItem[];
-    requiredArray: TypeCodeDropDownItem[];
+    trainingTypeCodeArray: TypeCodeDropDownItem[],
+    durationTypeArray: TypeCodeDropDownItem[],
+    requiredArray: TypeCodeDropDownItem[],
     frequencyTypeArray: TypeCodeDropDownItem[];
 
     @ViewChild('skillLevelTrainingCommentsTextContainer') trainingCommentComponent: DxHtmlEditorComponent;
@@ -79,25 +79,25 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     @ViewChild('preqSkillsReqListGrid') preqSkillReqListDataGrid: GridComponent;
     @ViewChild('courseTempListGrid') courseTempListDataGrid: GridComponent;
 
-    applicableProcListGridHelper: GridHelper;
-    applicableProcListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    applicableProcListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    preSkillsReqListGridHelper: GridHelper;
-    preqSkillsReqListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    preqSkillsReqListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    courseTempListGridHelper: GridHelper;
-    courseTempListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    applicableProcListGridHelper: GridHelper,
+    applicableProcListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    applicableProcListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    preSkillsReqListGridHelper: GridHelper,
+    preqSkillsReqListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    preqSkillsReqListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    courseTempListGridHelper: GridHelper,
+    courseTempListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
     courseTempListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
-    applicableProcListGridConfig:  TipGridConfig<TmSkillToProc>;
-    preqSkillsReqListGridConfig:  TipGridConfig<TmSkillToPrereqSkill>;
+    applicableProcListGridConfig:  TipGridConfig<TmSkillToProc>,
+    preqSkillsReqListGridConfig:  TipGridConfig<TmSkillToPrereqSkill>,
     courseTempListGridConfig: TipGridConfig<TmSkillToCourseTemplate>;
 
-    selectedRelationIndexForApplicableGrid: number;
-    newRecIndexForApplicableGrid: number;
-    selectedRelationIndexForPreReqGrid: number;
-    newRecIndexForPreReqGrid: number;
-    selectedRelationIndexForCourseTempGrid: number;
+    selectedRelationIndexForApplicableGrid: number,
+    newRecIndexForApplicableGrid: number,
+    selectedRelationIndexForPreReqGrid: number,
+    newRecIndexForPreReqGrid: number,
+    selectedRelationIndexForCourseTempGrid: number,
     newRecIndexForCourseTempGrid: number;
 
     tmSkillLevelFindFormComponent = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
@@ -122,9 +122,9 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
 
     trainingText: string;
     dateModified?: string;
-    gridCanEdit: boolean;
-    disableDeleteButton: boolean;
-    skillToPrereqSkillgridDataKey: TmSkillToPrereqSkill;
+    gridCanEdit: boolean,
+    disableDeleteButton: boolean,
+    skillToPrereqSkillgridDataKey: TmSkillToPrereqSkill,
     courseTemplateGridDataKey: TmSkillToCourseTemplate;
 
     constructor(tmSkillLevelTrainingService: TmSkillLevelTrainingService,
@@ -284,7 +284,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
                 };
                 if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                     this.tmSkillLevelService.getMemo( memoRequestDto ).subscribe( response => {
-                            this.trainingText = response.memoHtml;
+                            this.trainingText = response.memoHtml,
                         } );
                 } else {
                     this.trainingText  = "";
@@ -362,7 +362,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.tmSkillLevelTrainingService.getSkillTrainingGridData(params).subscribe(data =>{
-                let response: GetSkillTrainingGridDataResponseDTO = data;
+                let response: GetSkillTrainingGridDataResponseDTO = data,
                 if (response.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -847,7 +847,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     }
 
     checkIfSameRecordExist(valueToBeMatched: string, dataSourceList: TmSkillLevelTrainingGridRecord[], propertyValue: string): boolean {
-        for (let i = 0;i < dataSourceList.length;i++) {
+        for (let i = 0,i < dataSourceList.length;i++) {
             if (valueToBeMatched == dataSourceList[i][propertyValue]) {
                 return true;
             }

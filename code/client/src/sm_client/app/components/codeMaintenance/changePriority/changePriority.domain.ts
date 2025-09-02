@@ -15,30 +15,30 @@ export type ChangePriorityDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CmChangePriority, ChangePriorityDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (CmChangePriority) [];
-    recordEdited: boolean;
-    currentSelectedRecord: CmChangePriority;
-    originalGridData: (CmChangePriority) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (CmChangePriority) [],
+    recordEdited: boolean,
+    currentSelectedRecord: CmChangePriority,
+    originalGridData: (CmChangePriority) [],
+    newRecord: boolean,
     queryData: { 
-        active: boolean; 
-        usingChildren: boolean;
-        changePriority: string;
+        active: boolean,
+        usingChildren: boolean,
+        changePriority: string,
         changePriorityDesc:string;
     };
     userData: { 
-        active: boolean; 
-        usingChildren: boolean;
-        changePriority: string;
+        active: boolean,
+        usingChildren: boolean,
+        changePriority: string,
         changePriorityDesc:string;
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

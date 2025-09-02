@@ -21,14 +21,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class KeyWordFormView extends BaseComponentController implements OnInit, OnDestroy {
-    keyWordFormViewService: KeyWordFormViewService;
-    angularDataService: AngularDataService;
-    domain: KeyWordDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newKeyWordRecord: any;
-    record: any;
-    vari: anyarray;
+    keyWordFormViewService: KeyWordFormViewService,
+    angularDataService: AngularDataService,
+    domain: KeyWordDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newKeyWordRecord: any,
+    record: any,
+    vari: anyarray,
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

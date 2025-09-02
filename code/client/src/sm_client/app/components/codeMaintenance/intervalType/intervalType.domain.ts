@@ -15,19 +15,19 @@ export type IntervalTypeDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class IntervalTypeDomain extends EventQueueService<IntervalTypeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtIntervalResponseDTO, IntervalTypeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtIntervalResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtIntervalResponseDTO;
-    originalGridData: (GtIntervalResponseDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GtIntervalResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtIntervalResponseDTO,
+    originalGridData: (GtIntervalResponseDTO) [],
+    newRecord: boolean,
     queryData: IntervalTypeQuery; //Add properties, or create a separate type for queryData
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

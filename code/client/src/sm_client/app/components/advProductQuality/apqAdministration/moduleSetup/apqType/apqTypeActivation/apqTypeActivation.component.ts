@@ -21,9 +21,9 @@ import ApqTypeCommonController from '../apqTypeCommonController';
     ],    
   })
 export class ApqTypeActivation extends ApqTypeCommonController implements OnInit, OnDestroy {
-    apqTypeActivationService: ApqTypeActivationService;
-    apqTypeService: ApqTypeService;
-    domain: ApqTypeDomain;
+    apqTypeActivationService: ApqTypeActivationService,
+    apqTypeService: ApqTypeService,
+    domain: ApqTypeDomain,
     angularDataService: AngularDataService;
 
     constructor(apqTypeActivationService: ApqTypeActivationService, 

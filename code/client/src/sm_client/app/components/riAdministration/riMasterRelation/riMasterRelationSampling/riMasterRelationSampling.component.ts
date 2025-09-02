@@ -39,34 +39,34 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class RiMasterRelationSampling extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    riMasterRelationSamplingService: RiMasterRelationSamplingService;
-    angularDataService: AngularDataService;
-    domain: RiMasterRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    riMasterRelationSamplingService: RiMasterRelationSamplingService,
+    angularDataService: AngularDataService,
+    domain: RiMasterRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild('samplingDataGrid') dataGrid: GridComponent;
     @ViewChild('samplingDataGridHist') dataGridHist: GridComponent;
-    riMasterRelationSamplingGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    riMasterRelationSamplingGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    riMasterRelationSamplingHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    riMasterRelationSamplingHistoryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    riMasterRelationSamplingGridHelper: GridHelper;
-    riMasterRelationSamplingHistoryGridHelper: GridHelper;
-    readOnly: boolean;
-    gAutoLevelList: GAutoLevel[];
-    riMasterRelationSamplingListGridConfig: TipGridConfig<RiSampLevel>;
-    samplingHistoryListGridConfig: TipGridConfig<RiSampLevelHist>;
-    samplingHistoryList: RiSampLevelHist[];
-    selectedRelation: RiSampLevel;
-    selectedRelationIndex: number;
-    gridDataSource: TipGridDataSource<RiSampLevel>;
-    disabledDeleteRelationBtn: boolean;
-    selectedRelationCopy: RiSampLevel;
-    relationNewRecord: boolean;
-    currentRiMasterRelationRelationGridData: RiSampLevel[];
-    riMasterRelationRelationGridData: RiSampLevel[];
+    riMasterRelationSamplingGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    riMasterRelationSamplingGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    riMasterRelationSamplingHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    riMasterRelationSamplingHistoryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    riMasterRelationSamplingGridHelper: GridHelper,
+    riMasterRelationSamplingHistoryGridHelper: GridHelper,
+    readOnly: boolean,
+    gAutoLevelList: GAutoLevel[],
+    riMasterRelationSamplingListGridConfig: TipGridConfig<RiSampLevel>,
+    samplingHistoryListGridConfig: TipGridConfig<RiSampLevelHist>,
+    samplingHistoryList: RiSampLevelHist[],
+    selectedRelation: RiSampLevel,
+    selectedRelationIndex: number,
+    gridDataSource: TipGridDataSource<RiSampLevel>,
+    disabledDeleteRelationBtn: boolean,
+    selectedRelationCopy: RiSampLevel,
+    relationNewRecord: boolean,
+    currentRiMasterRelationRelationGridData: RiSampLevel[],
+    riMasterRelationRelationGridData: RiSampLevel[],
     record: RiMasterQueryResultRecordDTO;
 
     constructor(riMasterRelationSamplingService: RiMasterRelationSamplingService, riMasterRelationDomain: RiMasterRelationDomain, 
@@ -458,7 +458,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
 
     validateRelationData(recordsToSave: RiSampLevel[]) {
         let error = false;
-        for (let i=0; i<recordsToSave.length; i++) {
+        for (let i=0, i<recordsToSave.length; i++) {
             let currentRecord = recordsToSave[i];
             if (isNullOrEmpty(currentRecord.planCode)) {
                 let warningMessage = this.getVariMessage(this.vari[0].PLEASE_ENTER_PLAN_CODE);
@@ -471,7 +471,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
                 error = true;
                 break;
             }
-            for(let j=0; j < this.domain.riMasterRelationSamplingList.length && this.relationNewRecord && !error; j++) {
+            for(let j=0, j < this.domain.riMasterRelationSamplingList.length && this.relationNewRecord && !error; j++) {
                 if (this.domain.riMasterRelationSamplingList[j].planCode == currentRecord.planCode) {
                     let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_PLAN_CODE_EXIST);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

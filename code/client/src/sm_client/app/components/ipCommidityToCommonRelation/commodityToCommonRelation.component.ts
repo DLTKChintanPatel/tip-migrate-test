@@ -25,10 +25,10 @@ import { FormsModule } from '@angular/forms';
     
   })
 export class CommodityToCommonRelation extends IpCommodityToCommonRelationController implements OnInit, OnDestroy{
-    commodityToCommonRelationService: CommodityToCommonRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: IpCommodityToCommonRelationDomain;
+    commodityToCommonRelationService: CommodityToCommonRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: IpCommodityToCommonRelationDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

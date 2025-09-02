@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class StockRoomLocation extends BaseComponentController implements OnInit, OnDestroy{
-    stockRoomLocationService: StockRoomLocationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StockRoomLocationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    stockRoomLocationService: StockRoomLocationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StockRoomLocationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

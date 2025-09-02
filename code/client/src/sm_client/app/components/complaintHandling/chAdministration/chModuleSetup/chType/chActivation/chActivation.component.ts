@@ -45,11 +45,11 @@ interface ReassigneeFindFormSettings  {
 
 export class ChActivationComponent extends ChTypeCommonController implements OnInit, OnDestroy{
 
-    messageDialogBoxService: MessageDialogBoxService;
-    loginIdFindFormFor: string;
-    loginIdForCC: string;
-    isTypeStyleStandard: boolean;
-    moduleType: string;
+    messageDialogBoxService: MessageDialogBoxService,
+    loginIdFindFormFor: string,
+    loginIdForCC: string,
+    isTypeStyleStandard: boolean,
+    moduleType: string,
     reassigneeFindFormSettings: ReassigneeFindFormSettings;
 
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

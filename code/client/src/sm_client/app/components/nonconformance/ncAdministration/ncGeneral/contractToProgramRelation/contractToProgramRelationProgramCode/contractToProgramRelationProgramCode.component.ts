@@ -37,29 +37,29 @@ interface ProgramCodeToSave extends GProgramCode {
     ]    
 })
 export class ContractToProgramRelationProgramCode extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
-    contractToProgramRelationProgramCodeService: ContractToProgramRelationProgramCodeService;
-    angularDataService: AngularDataService;
-    domain: ContractToProgramRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newContractToProgramRelationRecord: ContractProgramRelDTO;
-    record: ContractProgramRelDTO;
-    vari: any[];
-    readOnly: boolean;
-    relationDataEdited: boolean = false;
-    disableDeleteButton: boolean = false;
-    selectedRelation: ContractProgramRelDTO = null;
-    relationNewRecord: boolean = false;
-    contractToProgramRelationGridData: (ContractProgramRelDTO) [] = [];
-    multiSelectProgramFindForm: boolean = false;
-    contractToProgramRelGridContainer: string;
-    contractToProgramRelGridGenericName: string;
-    contractToProgramRelGridHelper: GridHelper;
-    contractToProgramRelGridConfig: TipGridConfig<ContractProgramRelDTO>;
-    selectedRelationCopy: ContractProgramRelDTO;
-    originalContractToProgramRelationGridData: (ContractProgramRelDTO) [] = [];
+    contractToProgramRelationProgramCodeService: ContractToProgramRelationProgramCodeService,
+    angularDataService: AngularDataService,
+    domain: ContractToProgramRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newContractToProgramRelationRecord: ContractProgramRelDTO,
+    record: ContractProgramRelDTO,
+    vari: any[],
+    readOnly: boolean,
+    relationDataEdited: boolean = false,
+    disableDeleteButton: boolean = false,
+    selectedRelation: ContractProgramRelDTO = null,
+    relationNewRecord: boolean = false,
+    contractToProgramRelationGridData: (ContractProgramRelDTO) [] = [],
+    multiSelectProgramFindForm: boolean = false,
+    contractToProgramRelGridContainer: string,
+    contractToProgramRelGridGenericName: string,
+    contractToProgramRelGridHelper: GridHelper,
+    contractToProgramRelGridConfig: TipGridConfig<ContractProgramRelDTO>,
+    selectedRelationCopy: ContractProgramRelDTO,
+    originalContractToProgramRelationGridData: (ContractProgramRelDTO) [] = [],
     oldRecord: ContractProgramRelDTO = {};
-    selectedRelationIndex: number;
+    selectedRelationIndex: number,
     programGridkey: ContractProgramRelDTO = null;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -298,7 +298,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
     isNewProgramCodeAlreadyExists(newProgramCode: string) {
         let exists = false;
-        for (let j = 0; j < this.contractToProgramRelationGridData.length; j++) {
+        for (let j = 0, j < this.contractToProgramRelationGridData.length; j++) {
             exists = this.multiSelectProgramFindForm ? this.contractToProgramRelationGridData[j].programCode == newProgramCode 
                 : this.originalContractToProgramRelationGridData[j].programCode == newProgramCode;
             if (exists) {
@@ -318,7 +318,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
         };
 
         let exists = false;
-        for (let i = 0; i < recordsToSave.length; i++) {
+        for (let i = 0, i < recordsToSave.length; i++) {
             if (recordsToSave[i].programCode) {
                 exists = this.isNewProgramCodeAlreadyExists(recordsToSave[i].programCode);
                 if (!exists) {

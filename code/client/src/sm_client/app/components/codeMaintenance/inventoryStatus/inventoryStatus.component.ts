@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class InventoryStatus extends BaseComponentController implements OnInit, OnDestroy{
-    inventoryStatusService: InventoryStatusService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: InventoryStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    inventoryStatusService: InventoryStatusService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: InventoryStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

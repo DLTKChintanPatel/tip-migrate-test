@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiPriorityByInspectionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    riPriorityByInspectionListService: RiPriorityByInspectionListService;
-    domain: RiPriorityByInspectionDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    riPriorityByInspectionListService: RiPriorityByInspectionListService,
+    domain: RiPriorityByInspectionDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<RiPriorityByInspDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

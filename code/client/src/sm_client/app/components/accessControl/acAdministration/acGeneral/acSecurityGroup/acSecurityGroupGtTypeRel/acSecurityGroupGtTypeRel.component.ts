@@ -35,25 +35,25 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupGtTypeRelService: AcSecurityGroupGtTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToGtTypeRelationGridData: AcGtAccess[];
-    gridDataCopyBeforeInserting: AcGtAccess[];
-    gridListContainer: string;
-    oldRecord: AcGtAccess;
-    gridListConfig: TipGridConfig<AcGtAccess>;
-    gtypeList: GtType[];
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    acSecurityGroupComponent: AcSecurityGroupComponent;
-    messageDialogBoxService: MessageDialogBoxService;
-    selectedRelationIndex: number;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupGtTypeRelService: AcSecurityGroupGtTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToGtTypeRelationGridData: AcGtAccess[],
+    gridDataCopyBeforeInserting: AcGtAccess[],
+    gridListContainer: string,
+    oldRecord: AcGtAccess,
+    gridListConfig: TipGridConfig<AcGtAccess>,
+    gtypeList: GtType[],
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    acSecurityGroupComponent: AcSecurityGroupComponent,
+    messageDialogBoxService: MessageDialogBoxService,
+    selectedRelationIndex: number,
     selectedRelation: AcGtAccess;
     @ViewChild('secGrpToGtTypeGridComponent') secGrpToGtTypeGridComponent: GridComponent;
-    selectedRelationCopy: AcGtAccess;
+    selectedRelationCopy: AcGtAccess,
     stockRoomList: GtStockRoomResponseDTO[];
 
     constructor(acSecurityGroupGtTypeRelService : AcSecurityGroupGtTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -393,10 +393,10 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             "securityGroupList":     [ this.domain.currentSelectedRecord.securityGroup ]
         };
         var exists;
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].gtype && data[i].stockRoom) {
                  exists = false;
-                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].gtype && (this.gridDataCopyBeforeInserting[j].gtype == data[i].gtype) && this.gridDataCopyBeforeInserting[j].stockRoom && (this.gridDataCopyBeforeInserting[j].stockRoom == data[i].stockRoom) && this.relationNewRecord) {

@@ -35,20 +35,20 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     ],})
 export class WOListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
    
-    woListGridContainer: string;
-    woListGridGenericName: string;
-    woListgridCanEdit: boolean;
-    woListGridHelper: GridHelper;
-    woListGridConfig: TipGridConfig<WorkOrderQueryResultMod>;
-    gridCanEdit: boolean;
-    woListGridData: WorkOrderQueryResultMod[];
-    mapSource: DataSource;
-    sfeWoPriority: string;
-    prioritySequence: number;
-    clearExisting: boolean;
+    woListGridContainer: string,
+    woListGridGenericName: string,
+    woListgridCanEdit: boolean,
+    woListGridHelper: GridHelper,
+    woListGridConfig: TipGridConfig<WorkOrderQueryResultMod>,
+    gridCanEdit: boolean,
+    woListGridData: WorkOrderQueryResultMod[],
+    mapSource: DataSource,
+    sfeWoPriority: string,
+    prioritySequence: number,
+    clearExisting: boolean,
     priorityAndPrioritySeqMap: Map<string,string>;
-    woRowData: WorkOrderQueryResultMod;
-    firstLoad: boolean;
+    woRowData: WorkOrderQueryResultMod,
+    firstLoad: boolean,
     customStore: CustomStore;
 
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
@@ -294,7 +294,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         }
 
         let workOrderList = selectedWorkOrderList.map(item => {
-            return item.workOrder;
+            return item.workOrder,
         });
         let params: MassUpdateOrSaveSfePriorityRequsetDTO = {
             "workOrderList": workOrderList,
@@ -365,7 +365,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     getPriorityAndPrioritySeqMap(): void {
         this.priorityAndPrioritySeqMap = new Map();
         this.domain.sfeWoPriorities.forEach(item => {
-            this.priorityAndPrioritySeqMap[item.priority] = item.prioritySequence;
+            this.priorityAndPrioritySeqMap[item.priority] = item.prioritySequence,
         });
     }
 

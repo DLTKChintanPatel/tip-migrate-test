@@ -21,11 +21,11 @@ import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin
 })
 export class NcSubscriptionComponent {
     enums = new Enums();
-    ncSubscriptionGridContainer: string;
-    ncSubscriptionGridGenericName: string;
+    ncSubscriptionGridContainer: string,
+    ncSubscriptionGridGenericName: string,
     userData: any;
     @Input() vari: any;
-    parentInfo: NcSubscriptionParentInfo;
+    parentInfo: NcSubscriptionParentInfo,
     ncProcessSubscriptionDataSource: NcSubscriptionDataSource;
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;
     constructor(private angularDataService: AngularDataService) {

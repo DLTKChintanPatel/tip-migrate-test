@@ -9,7 +9,7 @@ import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/
 
 export class ConsumableTransactionCommonController extends BaseComponentController {
 
-    sortOptions: any;
+    sortOptions: any,
     filter: any;
 
     constructor(public name: string, public domain: ConsumableTransactionDomain, public tipSharedService: TipSharedService,
@@ -253,7 +253,7 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
 
     getIndexFromList(list, record) {
         return list.findIndex(x => {
-            return record.itemNumber == x.itemNumber && record.businessUnit == x.businessUnit;
+            return record.itemNumber == x.itemNumber && record.businessUnit == x.businessUnit,
         });
     }
 }

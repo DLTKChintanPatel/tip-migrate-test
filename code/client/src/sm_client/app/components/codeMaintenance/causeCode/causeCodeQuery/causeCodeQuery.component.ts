@@ -24,11 +24,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CauseCodeQuery extends CauseCodeCommonController implements OnInit, OnDestroy {
-    causeCodeQueryService: CauseCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CauseCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    causeCodeQueryService: CauseCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CauseCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(causeCodeQueryService: CauseCodeQueryService, angularDataService: AngularDataService, 

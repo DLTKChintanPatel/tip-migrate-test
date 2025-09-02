@@ -22,11 +22,11 @@ import { CaTypeValidationService } from './validation.service';
     ],    
   })
 export class CaTypeValidation extends CaTypeCommonController implements OnInit, OnDestroy {
-    caTypeValidationService: CaTypeValidationService;
-    caTypeService: CaTypeService;
-    domain: CaTypeDomain;
-    angularDataService: AngularDataService;
-	nmpOptions: any [];
+    caTypeValidationService: CaTypeValidationService,
+    caTypeService: CaTypeService,
+    domain: CaTypeDomain,
+    angularDataService: AngularDataService,
+	nmpOptions: any [],
 	vari: any;
 
     constructor(caTypeValidationService: CaTypeValidationService, 

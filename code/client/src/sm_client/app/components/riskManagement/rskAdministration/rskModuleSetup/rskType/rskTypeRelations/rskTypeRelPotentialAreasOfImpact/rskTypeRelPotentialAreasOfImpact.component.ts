@@ -35,18 +35,18 @@ import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/
 export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypePotAreaOfImpactRelDTO, RskTypeDomain, RskTypeRelPotentialAreasOfImpactService> {
 
-    selectedRelationIndex: number;
-    selectedRelation: RskTypePotAreaOfImpactRelDTO;
-    selectedRelationOriginalData: RskTypePotAreaOfImpactRelDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: RskTypePotAreaOfImpactRelDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<RskTypePotAreaOfImpactRelDTO>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    selectedRelationIndex: number,
+    selectedRelation: RskTypePotAreaOfImpactRelDTO,
+    selectedRelationOriginalData: RskTypePotAreaOfImpactRelDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: RskTypePotAreaOfImpactRelDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<RskTypePotAreaOfImpactRelDTO>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     rskTypeAreaOfImpactData: string[];
     potentialAreasOfImpactFindForm = new LazyLoadedChildHelper<PotentialAreasOfImpactFindFormComponent>();
     @ViewChild(PotentialAreasOfImpactFindFormComponent) set reassigneeFindFormInit(element: PotentialAreasOfImpactFindFormComponent) {

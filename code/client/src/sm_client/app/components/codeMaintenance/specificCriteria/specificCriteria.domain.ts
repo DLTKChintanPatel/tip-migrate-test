@@ -21,46 +21,46 @@ export type SpecificCriteriaDomainEventTypes = DomainEventTypes ;
   providedIn: 'root',
 })
 export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<IpCriteria, SpecificCriteriaDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (IpCriteria) array;
-    recordEdited: boolean;
-    currentSelectedRecord: IpCriteria;
-    record: IpCriteria;
-    originalGridData: (IpCriteria) array;
-    newRecord: boolean;
-    queryData: SpecificCriteriaQueryData;
-    userData: SpecificCriteriaQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfoarray;
-    viewOnly: boolean;
-    partNumberMRUValues: stringarray;
-    customerNumberMRUValues: stringarray;
-    siteCodeList: stringarray;
-    memoText: string;
-    memoTextEdited: boolean;
-    customTabSettings: CustomTabInfoListSettings;
-    segmentRecord: CustomElementDTO;
-    disableCopyHeader: boolean;
-    requiredToolsList: IpCritRequiredToolsarray;
-    copycurrentSelectedRecord: IpCriteria;
-    requiredToolChanged: boolean;
-    ipSetup: IpSetup;
-    ipPwadmin: IpPwadmin;
-    copyWizQuery: SpecificCriteriaCopyWizardData;
-    newHeaderObj: SpecificCriteriaCopyWizardData;
-    userAcceptedWarnings: stringarray;
-    customDataEdited: boolean;
-    charDimPropertiesChanged: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (IpCriteria) array,
+    recordEdited: boolean,
+    currentSelectedRecord: IpCriteria,
+    record: IpCriteria,
+    originalGridData: (IpCriteria) array,
+    newRecord: boolean,
+    queryData: SpecificCriteriaQueryData,
+    userData: SpecificCriteriaQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfoarray,
+    viewOnly: boolean,
+    partNumberMRUValues: stringarray,
+    customerNumberMRUValues: stringarray,
+    siteCodeList: stringarray,
+    memoText: string,
+    memoTextEdited: boolean,
+    customTabSettings: CustomTabInfoListSettings,
+    segmentRecord: CustomElementDTO,
+    disableCopyHeader: boolean,
+    requiredToolsList: IpCritRequiredToolsarray,
+    copycurrentSelectedRecord: IpCriteria,
+    requiredToolChanged: boolean,
+    ipSetup: IpSetup,
+    ipPwadmin: IpPwadmin,
+    copyWizQuery: SpecificCriteriaCopyWizardData,
+    newHeaderObj: SpecificCriteriaCopyWizardData,
+    userAcceptedWarnings: stringarray,
+    customDataEdited: boolean,
+    charDimPropertiesChanged: boolean,
     charDimProperties: { dimXMax?: string; dimXMin?: string; dimYMax?: string; dimYMin?: string; };
-    focusId: string;
-    savedDataWarningMsgs: stringarrayarray;
-    workInstructions: any;
-    isCritCreated: boolean;
-    newSpecCritList: IpCriteriaarray;
+    focusId: string,
+    savedDataWarningMsgs: stringarrayarray,
+    workInstructions: any,
+    isCritCreated: boolean,
+    newSpecCritList: IpCriteriaarray,
     fromWorkInstruction: boolean;
 
     constructor () {

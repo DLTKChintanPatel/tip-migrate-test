@@ -33,19 +33,19 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
 export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDefCdRel, NcTypeSetupDomain, NcTypeSetupDefectCodeRelationService> {
 
-    domain: NcTypeSetupDomain;
-    relationService: NcTypeSetupDefectCodeRelationService;
-    selectedRelationIndex: number;
-    selectedRelation: NcTypDefCdRel;
-    selectedRelationOriginalData: NcTypDefCdRel;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: NcTypDefCdRel[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<NcTypDefCdRel>;
-    gridContainer: string;
+    domain: NcTypeSetupDomain,
+    relationService: NcTypeSetupDefectCodeRelationService,
+    selectedRelationIndex: number,
+    selectedRelation: NcTypDefCdRel,
+    selectedRelationOriginalData: NcTypDefCdRel,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: NcTypDefCdRel[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<NcTypDefCdRel>,
+    gridContainer: string,
     gridContainerGenericName: string;
     @ViewChild("ncTypeSetupDefectCodeRelationGrid") dataGrid: GridComponent;
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent: DefectCodeFindFormComponent;
@@ -192,7 +192,7 @@ export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController i
 
     defectCodeFindFormGridClickOK(selectedRowData) {
         if (selectedRowData && selectedRowData.length > 0) {
-            for (let i = 0;i < selectedRowData.length;i++) {
+            for (let i = 0,i < selectedRowData.length;i++) {
                 let row = {
                     "ncTypDefCdRelPk":  0,
                     "ncType":           this.domain.ncType.typeCode,
@@ -269,7 +269,7 @@ export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController i
 
     isSaveInvalid() {
         let error = false;
-        for (let i = 0;i < this.gridData.length;i++) {
+        for (let i = 0,i < this.gridData.length;i++) {
             if (!this.gridData[i].defectCode) {
                 let warningMessage = this.getVariMessage("PLEASE_ENTER_DEFECT_CODE");
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -278,8 +278,8 @@ export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController i
             }
         }
         if (!error) {
-            for (let i = 0;i < this.gridData.length && !error;i++) {
-                for (let j = 0; i != j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
+            for (let i = 0,i < this.gridData.length && !error;i++) {
+                for (let j = 0, i != j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
                     if ( this.gridData[j].defectCode == this.gridData[i].defectCode) {
                         let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST");
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -26,11 +26,11 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
     ],    
   })
 export class ApqProcessReportType extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy{
-    apqProcessReportTypeService: ApqProcessReportTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ApqProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    apqProcessReportTypeService: ApqProcessReportTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ApqProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(apqProcessReportTypeService: ApqProcessReportTypeService, angularDataService: AngularDataService,

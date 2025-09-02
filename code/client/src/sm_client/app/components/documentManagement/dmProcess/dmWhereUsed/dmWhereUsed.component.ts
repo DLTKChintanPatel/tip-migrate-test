@@ -24,11 +24,11 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
         GridComponent,        FormsModule
     ],})
 export class DmWhereUsedComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string;
-    dmWhereUsedGridHelper: GridHelper;
-    dmWhereUsedGridConfig: TipGridConfig<DmWhereUsed>;
-    dmWhereUsedGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    dmWhereUsedGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    stateName: string,
+    dmWhereUsedGridHelper: GridHelper,
+    dmWhereUsedGridConfig: TipGridConfig<DmWhereUsed>,
+    dmWhereUsedGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    dmWhereUsedGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     dmWhereUsedGridData: DmWhereUsed[];
     @ViewChild("dmWhereUsedGrid") dmWhereUsedGrid: GridComponent;
 

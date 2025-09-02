@@ -40,22 +40,22 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 export class DmAssociatedChildDocument extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmChildDocsResponseDTO, DmProcessDomain, DmAssociatedChildDocumentService> {
 
-    domain: DmProcessDomain;
-    relationService: DmAssociatedChildDocumentService;
-    selectedRelationIndex: number;
-    selectedRelation: DmChildDocsResponseDTO;
-    selectedRelationOriginalData: DmChildDocsResponseDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: DmChildDocsResponseDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<DmChildDocsResponseDTO>;
-    gridContainer: string;
-    gridContainerGenericName: string;
-    parentDocument: string;
-    stateName: string;
+    domain: DmProcessDomain,
+    relationService: DmAssociatedChildDocumentService,
+    selectedRelationIndex: number,
+    selectedRelation: DmChildDocsResponseDTO,
+    selectedRelationOriginalData: DmChildDocsResponseDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: DmChildDocsResponseDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<DmChildDocsResponseDTO>,
+    gridContainer: string,
+    gridContainerGenericName: string,
+    parentDocument: string,
+    stateName: string,
     todayDate: Date;
     @ViewChild("dmAssociatedChildDocumentGrid") dataGrid: GridComponent;
     dmNumberFindForm = new LazyLoadedChildHelper<DmNumberFindFormComponent>();
@@ -203,7 +203,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
             // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
                 e.cancel = firstValueFrom(this.getDmDocument(e.newData.childDmsn)).then(docTitle => {
-                    e.key.childTitile = docTitle;
+                    e.key.childTitile = docTitle,
                     return Promise.resolve(false);
                 }).catch(() => Promise.resolve(true));
             } else {

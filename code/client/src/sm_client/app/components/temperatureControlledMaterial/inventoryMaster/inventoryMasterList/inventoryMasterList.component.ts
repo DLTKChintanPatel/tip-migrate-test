@@ -56,56 +56,56 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     
 })
 export class InventoryMasterListComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    inventoryMasterListGridContainer: string;
-    inventoryMasterListGenericName: string;
-    inventoryMasterMassListGridContainer: string;
-    inventoryMasterMassListGenericName: string;
-    massAttachmentGrp: number;
-    doDeselection: boolean;
-    mapSource: DataSource;
-    inventoryMasterListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>;
-    autoLoad: boolean;
-    queryArg: QueryBuilderConfig;
-    currentDate: Date;
-    attachmentSettings: TipAttachmentSettings;
-    valsrc: any;
-    colsrc: any;
-    requalificationEnabled: boolean;
-    increaseRemRoomMins: boolean;
-    decreaseRemRoomMins: boolean;
-    increaseRemHandlingLifeMins: boolean;
-    decreaseRemHandlingLifeMins: boolean;
-    selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[];
-    newInvnStatus: string;
-    massCommentsText: string;
-    statusUpdateOnly: boolean;
-    massUpdateType: string;
-    allowShelfLifeExpEdit: boolean;
-    newShelfLifeExpirationDate: string;
-    newStorageLifeExpirationDate: string;
-    newShelfLifeWipExpirationDate: string;
-    allowShelfLifeWipExpEdit: boolean;
-    newRemainingRoomMinutes: number;
-    newRemainingHandlingLifeMinutes: number;
-    remainingRoomMinutesUpdate: number;
-    remainingHandlingLifeMinutesUpdate: number;
-    allowEditRemainingRoomMinutes: boolean;
-    showWarningMsgForRequalification: boolean;
-    enabledSelectedRowsForMassReqalification: TCMInventoryRecordDTOExtenedType[];
-    inventoryMasterMassListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>;
-    inventoryMasterListGridHelper: GridHelper;
-    inventoryMasterMassListGridHelper: GridHelper;
-    preReleaseNumberUpdate: string;
-    clearPreReleaseNumber: string;
-    shelfLifeCalcDateType: string;
-    shelfLifeCalcDateTypeOptions: keyValueType[];
-    dateOfInvManRecShi: string;
-    dateOfInvManRecShiUpdated: boolean;
-    newRemainingContainerQty: number;
-    remainingContainerQtyUpdate: number;
-    increaseRemContainerQty: boolean;
-    decreaseRemContainerQty: boolean;
-	massReasonForAdjustmentOfContainerQty: string;
+    inventoryMasterListGridContainer: string,
+    inventoryMasterListGenericName: string,
+    inventoryMasterMassListGridContainer: string,
+    inventoryMasterMassListGenericName: string,
+    massAttachmentGrp: number,
+    doDeselection: boolean,
+    mapSource: DataSource,
+    inventoryMasterListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>,
+    autoLoad: boolean,
+    queryArg: QueryBuilderConfig,
+    currentDate: Date,
+    attachmentSettings: TipAttachmentSettings,
+    valsrc: any,
+    colsrc: any,
+    requalificationEnabled: boolean,
+    increaseRemRoomMins: boolean,
+    decreaseRemRoomMins: boolean,
+    increaseRemHandlingLifeMins: boolean,
+    decreaseRemHandlingLifeMins: boolean,
+    selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[],
+    newInvnStatus: string,
+    massCommentsText: string,
+    statusUpdateOnly: boolean,
+    massUpdateType: string,
+    allowShelfLifeExpEdit: boolean,
+    newShelfLifeExpirationDate: string,
+    newStorageLifeExpirationDate: string,
+    newShelfLifeWipExpirationDate: string,
+    allowShelfLifeWipExpEdit: boolean,
+    newRemainingRoomMinutes: number,
+    newRemainingHandlingLifeMinutes: number,
+    remainingRoomMinutesUpdate: number,
+    remainingHandlingLifeMinutesUpdate: number,
+    allowEditRemainingRoomMinutes: boolean,
+    showWarningMsgForRequalification: boolean,
+    enabledSelectedRowsForMassReqalification: TCMInventoryRecordDTOExtenedType[],
+    inventoryMasterMassListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>,
+    inventoryMasterListGridHelper: GridHelper,
+    inventoryMasterMassListGridHelper: GridHelper,
+    preReleaseNumberUpdate: string,
+    clearPreReleaseNumber: string,
+    shelfLifeCalcDateType: string,
+    shelfLifeCalcDateTypeOptions: keyValueType[],
+    dateOfInvManRecShi: string,
+    dateOfInvManRecShiUpdated: boolean,
+    newRemainingContainerQty: number,
+    remainingContainerQtyUpdate: number,
+    increaseRemContainerQty: boolean,
+    decreaseRemContainerQty: boolean,
+	massReasonForAdjustmentOfContainerQty: string,
 	manufactureDateToCalculateShelfExpDate: string;
 
     @ViewChild(GridComponent) inventoryMasterListGridComponent: GridComponent;
@@ -226,7 +226,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         this.inventoryMasterService.getTcmInventoryList(params).subscribe(data => {
-                this.domain.isDataLoading = false;
+                this.domain.isDataLoading = false,
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -256,15 +256,15 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         let columnCount = dataGrid.columnCount();
         let dateFields = [];
 
-        for (let i = 0; i < columnCount; i++) {
+        for (let i = 0, i < columnCount; i++) {
             let column = dataGrid.columnOption(i);
             if (column.dataType && (column.dataType == 'datetime' || column.dataType == 'date')) {
                 dateFields.push(column.dataField);
             }
         }
 
-        for (let j = 0; j < this.domain.inventoryMasterListGridData.length; j++) {
-            for (let k = 0; k < dateFields.length; k++) {
+        for (let j = 0, j < this.domain.inventoryMasterListGridData.length; j++) {
+            for (let k = 0, k < dateFields.length; k++) {
                 if (this.domain.inventoryMasterListGridData[j][dateFields[k]]) {
                     this.domain.inventoryMasterListGridData[j][dateFields[k]] = new Date(this.domain.inventoryMasterListGridData[j][dateFields[k]]);
                 }
@@ -376,7 +376,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         };
         let self = this;
         this.inventoryMasterListService.getModuleSetupData(params).subscribe(result => {
-            let data = result;
+            let data = result,
             if (data) {
                 self.domain.moduleSetup = !!data.tcmPwadmin.conditionalFormattingAllowance;
 
@@ -684,7 +684,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     validateAllStatusTypeEqual(selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[]) {
-        for (let element = 0; element < selectedRowsDataForMassUpdate.length; element++) {
+        for (let element = 0, element < selectedRowsDataForMassUpdate.length; element++) {
             if (!(selectedRowsDataForMassUpdate[element].statusType === selectedRowsDataForMassUpdate[0].statusType)) {
                 return false;
             }
@@ -722,7 +722,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 		this.manufactureDateToCalculateShelfExpDate = this.dateOfInvManRecShi;
 
         this.selectedRowsDataForMassUpdate.forEach(row => {
-            row.manufactureDate = this.dateOfInvManRecShi;
+            row.manufactureDate = this.dateOfInvManRecShi,
             row.shelfLifeCalcDateType = this.shelfLifeCalcDateType;
 
             if (row.shelfLife != null && row.shelfLife != undefined) {
@@ -757,7 +757,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                         moduleType:    this.inventoryMassUpdateAttachementComponent.settings.moduleType,
                         businessUnit:  this.inventoryMassUpdateAttachementComponent.settings.businessUnit,
                         seqSuppNum:    prevRow.inventoryItemNumber,
-                        partAssetNum:  prevRow.partNumber;
+                        partAssetNum:  prevRow.partNumber,
                         attachBarName: "Requal/Mass Update Comments"
                     });
                 }

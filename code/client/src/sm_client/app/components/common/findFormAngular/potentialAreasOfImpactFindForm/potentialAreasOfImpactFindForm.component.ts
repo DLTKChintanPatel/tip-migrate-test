@@ -27,9 +27,9 @@ import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/
 export class PotentialAreasOfImpactFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<RskPotAreaOfImpact[]>();
-    multiSelect: boolean = false;
-    findFormData: PotentialAreasOfImpactFindFormType;
-    userData: any;
+    multiSelect: boolean = false,
+    findFormData: PotentialAreasOfImpactFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<RskPotAreaOfImpact> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

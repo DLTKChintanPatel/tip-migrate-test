@@ -44,23 +44,23 @@ import { Router } from '@angular/router';
 })
 
 export class GtProcessListComponent extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gtProcessGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gtProcessGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    gtTypeList: string[];
-    stockroomList: string[];
-    gtype: string;
-    stockRoom: string;
+    gtProcessGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gtProcessGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    gtTypeList: string[],
+    stockroomList: string[],
+    gtype: string,
+    stockRoom: string,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>;
-    gtProcessGridHelper: GridHelper;
+    queryArg: QueryBuilderConfig,
+    gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>,
+    gtProcessGridHelper: GridHelper,
     gtProcessDataSource: TipGridDataSource<GtProcessItemDTO>;
     @ViewChild(GridComponent) gtProcessDataGrid: GridComponent;
-    gtStockRoomListWithDups: AcGtAccess[];
+    gtStockRoomListWithDups: AcGtAccess[],
     stockRoomMap: {[key: string]: number[]};
-    gtStockRoomList: AcGtAccess[];
-    pivotDataSource: PivotGridDataSource;
-    clickTimer: any;
+    gtStockRoomList: AcGtAccess[],
+    pivotDataSource: PivotGridDataSource,
+    clickTimer: any,
     lastRowCLickedId: number;
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
@@ -190,7 +190,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             } else {
                 this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
                 this.stockRoomMap = {};
-                for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
+                for (let i = 0, i < this.gtStockRoomListWithDups.length; i++) {
                     let key: string = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
                     if (!this.stockRoomMap[key]) {
                         this.stockRoomMap[key] = [];
@@ -200,7 +200,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                         this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
                     }
                 }
-                for (let i = 0; i < gtStockRoomList.length; i++) {
+                for (let i = 0, i < gtStockRoomList.length; i++) {
                     let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
                     gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
                 }
@@ -233,7 +233,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     buildProcessChoices(): void {
         let lang: any = this.vari[0];
         this.domain.processChoices = [];
-        for (let i = 0; i < gtProcessChoice.length; i++) {
+        for (let i = 0, i < gtProcessChoice.length; i++) {
             if (gtProcessChoice[i].key == 'C' && this.domain.gtData.gtPwadmin?.allowCalibrationInspection == 'T') {
                 let entry: any = {};
                 entry.id = gtProcessChoice[i].key;
@@ -258,7 +258,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     buildCalStatusChoices(): void {
         let lang = this.vari[0];
         this.domain.calStatusChoices = [];
-        for (let i = 0; i < gtCalibrationChoice.length; i++) {
+        for (let i = 0, i < gtCalibrationChoice.length; i++) {
             let entry: any = {};
             entry.id = gtCalibrationChoice[i].key;
             entry.name = lang[gtCalibrationChoice[i].display];
@@ -272,7 +272,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     buildPmStatusChoices(): void {
         let lang: any = this.vari[0];
         this.domain.pmStatusChoices = [];
-        for (let i = 0; i < gtPmChoice.length; i++) {
+        for (let i = 0, i < gtPmChoice.length; i++) {
             let entry: any = {};
             entry.id = gtPmChoice[i].key;
             entry.name = lang[gtPmChoice[i].display];
@@ -286,7 +286,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     buildPmTypeChoices(): void {
         let lang: any = this.vari[0];
         this.domain.pmTypeChoices = [];
-        for (let i = 0; i < gtPmType.length; i++) {
+        for (let i = 0, i < gtPmType.length; i++) {
             let entry: any = {};
             entry.id = gtPmType[i].key;
             entry.name = lang[gtPmType[i].display];

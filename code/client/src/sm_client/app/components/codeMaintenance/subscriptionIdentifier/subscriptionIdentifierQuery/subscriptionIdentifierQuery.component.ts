@@ -24,11 +24,11 @@ import { SubscriptionIdentifierQueryService } from './subscriptionIdentifierQuer
     ]
 })
 export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
-    subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService;
-    dataSerice: AngularDataService;
-    domain: SubscriptionIdentifierDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService,
+    dataSerice: AngularDataService,
+    domain: SubscriptionIdentifierDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     subscriptionIdentifierMRUValues: any;
 
     constructor(subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -61,7 +61,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            subscriptionIdent: this.domain.userData.subscriptionIdent;
+            subscriptionIdent: this.domain.userData.subscriptionIdent,
             subscriptionDesc: this.domain.userData.subscriptionDesc,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,

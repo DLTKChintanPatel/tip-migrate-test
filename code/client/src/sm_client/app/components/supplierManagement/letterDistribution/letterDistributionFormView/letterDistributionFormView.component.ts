@@ -35,9 +35,9 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         this.supplierFindForm.componentSetter(element);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    letterDistributionFormViewService: LetterDistributionFormViewService;
-    record: LetterDistributionGridDataType;
-    siteCodeList: string[];
+    letterDistributionFormViewService: LetterDistributionFormViewService,
+    record: LetterDistributionGridDataType,
+    siteCodeList: string[],
     businessUnit: string;
 
     constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, letterDistributionFormViewService: LetterDistributionFormViewService, tipSharedService: TipSharedService) {
@@ -372,7 +372,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
 
     handleSetupTypeDropdown(configName: string) {
         let setupTypeObj = this.domain.letterSetupTypeList.find(letterSetupType => {
-            return letterSetupType.configName == configName;
+            return letterSetupType.configName == configName,
         }) || {};
 
         return setupTypeObj;
@@ -380,7 +380,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
 
     handleSupplierTypeDropdown(supplierType: string) {
         let supplierTypeItem = this.domain.supplierTypeList.find(supplierTypeObj => {
-            return supplierTypeObj.vendorType == supplierType;
+            return supplierTypeObj.vendorType == supplierType,
         }) || {};
 
         return supplierTypeItem;
@@ -388,7 +388,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
 
     handleSrCategoryDropdown(srCategory: string) {
         let srCategoryItem = this.domain.srCategoryList.find(srCategoryObj => {
-            return srCategoryObj.srCategory == srCategory;
+            return srCategoryObj.srCategory == srCategory,
         }) || {};
 
         return srCategoryItem;

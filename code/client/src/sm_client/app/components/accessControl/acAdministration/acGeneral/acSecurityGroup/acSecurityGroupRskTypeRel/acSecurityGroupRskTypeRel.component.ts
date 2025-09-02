@@ -26,24 +26,24 @@ import { AcSecurityGroupRskTypeRelService } from "./acSecurityGroupRskTypeRel.se
     ],    
 })
 export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController implements OnInit, OnDestroy{
-    acSecurityGroupRskTypeRelService: AcSecurityGroupRskTypeRelService;
-    secGrpToRskTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    domain: AcSecurityGroupDomain;
-    rskTypeList: any[];
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    continueModel: any[];
-    newRec: number;
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    acSecurityGroupRskTypeRelService: AcSecurityGroupRskTypeRelService,
+    secGrpToRskTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    domain: AcSecurityGroupDomain,
+    rskTypeList: any[],
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    continueModel: any[],
+    newRec: number,
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToRskTypeGridComponent') secGrpToRskTypeGridComponent:GridComponent;
-    selectedRelationIndex: any;
-    selectedRelation: any;
+    selectedRelationIndex: any,
+    selectedRelation: any,
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -344,7 +344,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
             "businessUnit":           this.userData.businessUnit
         };
         let exists = false;
-        for (let i = 0; i < data.length; i++) {
+        for (let i = 0, i < data.length; i++) {
             if (data[i].rskType) {
                 exists = this.gridDataCopyBeforeInserting.some(x => x.rskType && x.rskType == data[i].rskType && this.relationNewRecord);
                 if (!exists) {
@@ -411,7 +411,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
     changeAccessType() {
         if(this.domain.currentSelectedRecord.allowDenyRskType == 'D') {
             this.secGrpToRskTypeRelationGridData.forEach(row => {
-                row.allowCreate = 'F';
+                row.allowCreate = 'F',
                 row.allowClose = 'F';
                 row.allowView = 'F';   
                 row.allowEdit = 'F'; 

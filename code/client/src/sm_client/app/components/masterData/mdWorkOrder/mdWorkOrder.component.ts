@@ -58,7 +58,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.allAttachmentBarComponents = [];
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
-            this.domain.isBUOracleERPIntegrated = data;
+            this.domain.isBUOracleERPIntegrated = data,
         }); 
         this.domain.screenIsViewOnly = false;
 
@@ -265,7 +265,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                 let params: WorkOrderRequestDTO  = {
                     "businessUnit": this.userData.businessUnit,
                     "workOrder":    this.domain.selectedListRow.workOrder
-                };
+                },
                 this.mdWorkOrderService.getWorkOrder(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('getWorkOrder: ', data);
                     if (data.message) {
@@ -400,7 +400,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
             "businessUnit": this.userData.businessUnit,
         };
         this.mdWorkOrderService.getSFEPwAdmin(params).subscribe(data => {
-                this.domain.sfeSetup = data.sfePwAdmin;
+                this.domain.sfeSetup = data.sfePwAdmin,
             });
     }
 

@@ -31,15 +31,15 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     @Input() lang: any;
     @Output() cancelfunction= new EventEmitter<any>();
     @Output() okfunction= new EventEmitter<any>();
-    assocaitedSubTierSuppliersGridConfig: TipGridConfig<any>;
-    associatedSubTierSuppliersGridContainer: string;
-    associatedSubTierSuppliersGridGenericName: string;
-    isCreatingNewRecord: boolean;
-    allValidSupplier: any[];
-    screenName: string;
-    selectedSubTierRecordIndex: number;
-    selectedSubTierRecord:any;
-    id: number;
+    assocaitedSubTierSuppliersGridConfig: TipGridConfig<any>,
+    associatedSubTierSuppliersGridContainer: string,
+    associatedSubTierSuppliersGridGenericName: string,
+    isCreatingNewRecord: boolean,
+    allValidSupplier: any[],
+    screenName: string,
+    selectedSubTierRecordIndex: number,
+    selectedSubTierRecord:any,
+    id: number,
     isFirstTime: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>()
@@ -279,7 +279,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
     setSupplierNumberOrName(riSubTierList) {
         return new Promise( (resolve, reject) => {
-            for (let i = 0; i < riSubTierList.length; i++) {
+            for (let i = 0, i < riSubTierList.length; i++) {
                 let item = riSubTierList[i];
                 if (isNullOrEmpty(item.supplierNumber)) {
                     item.supplierNumber = item.supplierName.substring(0, 29).toUpperCase();
@@ -294,7 +294,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
     checkSupplierNumberOrName(riSubTierList) {
         let valid = true;
-        for (let i = 0; i < riSubTierList.length; i++) {
+        for (let i = 0, i < riSubTierList.length; i++) {
             let item = riSubTierList[i];
             if (isNullOrEmpty(item.supplierNumber) && isNullOrEmpty(item.supplierName)) {
                 valid = false;
@@ -317,7 +317,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         return this.checkSupplierNumberOrName(riSubTierList).then(res => {
             if (res === true) {
                 return this.validateNewRiSubTiers(riSubTierList).then(result =>{
-                    return result;
+                    return result,
                 });
             } else {
                 return false;

@@ -33,22 +33,22 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 })
 export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    loginIdProgramCodeAccessGridContainer: string;
-    loginIdProgramCodeAccessGenericName: string;
-    loginIdProgramCodeAccessGridData:  ProgramCodeAccessLoginIdDTO[];
-    programCodeHistoryGridContainer: string;
+    loginIdProgramCodeAccessGridContainer: string,
+    loginIdProgramCodeAccessGenericName: string,
+    loginIdProgramCodeAccessGridData:  ProgramCodeAccessLoginIdDTO[],
+    programCodeHistoryGridContainer: string,
     programCodeHistoryGenericName : string
-    programCodeHistoryData: ProgramCodeAccessHistoryDTO[];
-    allBusinessUnitsGridContainer: string;
-    allBusinessUnitsGenericName: string;
-    allBusinessUnitsData: ProgramCodeAccessBusinessUnitDTO[];
-    loginIdProgramCodeAccessGridCanEdit: boolean;
-    mapSource: DataSource;
-    loginIdProgramCodeAccessGridConfig: TipGridConfig<ProgramCodeAccessLoginIdDTO>;
-    loginIdProgramCodeAccessGridHelper: GridHelper;
-    programCodeHistoryGridHelper: GridHelper;
-    programCodeHistoryGridConfig: TipGridConfig<ProgramCodeAccessHistoryDTO>;
-    allBusinessUnitsGridHelper: GridHelper;
+    programCodeHistoryData: ProgramCodeAccessHistoryDTO[],
+    allBusinessUnitsGridContainer: string,
+    allBusinessUnitsGenericName: string,
+    allBusinessUnitsData: ProgramCodeAccessBusinessUnitDTO[],
+    loginIdProgramCodeAccessGridCanEdit: boolean,
+    mapSource: DataSource,
+    loginIdProgramCodeAccessGridConfig: TipGridConfig<ProgramCodeAccessLoginIdDTO>,
+    loginIdProgramCodeAccessGridHelper: GridHelper,
+    programCodeHistoryGridHelper: GridHelper,
+    programCodeHistoryGridConfig: TipGridConfig<ProgramCodeAccessHistoryDTO>,
+    allBusinessUnitsGridHelper: GridHelper,
     allBusinessUnitsGridConfig: TipGridConfig<ProgramCodeAccessBusinessUnitDTO>;
 
     @ViewChild(GridComponent) loginIdProgramCodeAccessDataGrid: GridComponent;
@@ -232,7 +232,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     programFindFormGridClickOK(data: ProgramFindFormEvent) {
         this.loginIdProgramCodeAccessService.getCurrentDBTime().subscribe(result => {
-            let isDuplicate = false;
+            let isDuplicate = false,
             lodash.forEach(data, (element) => {
                 let record = this.loginIdProgramCodeAccessGridData && this.loginIdProgramCodeAccessGridData.find(row => row.programCode === element.programCode);
                 isDuplicate = isDuplicate || record?.programCode === element.programCode;
@@ -307,7 +307,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         };
         this.programCodeHistoryData = [];
         this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccessAuditTrail(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -336,7 +336,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         };
         this.allBusinessUnitsData = [];
         this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccessAllBusinessUnits(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -357,7 +357,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
             this.domain.addOrDeleteProgramCodeAccessList = [];
             this.loginIdProgramCodeAccessService
                 .saveOrUpdateLoginIdProgramCodeAccess(params).subscribe(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {

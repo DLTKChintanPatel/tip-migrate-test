@@ -47,19 +47,19 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ],    
 })
 export class TmSchedulingComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmClassSchedulingListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    tmClassSchedulingListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    tmClassSchedulingListGridHelper: GridHelper;
-    tmClassSchedulingListGridConfig: TipGridConfig<TmSchedulingDTO>;
-    tmClassSchedulingListDataSource: TipGridDataSource<TmSchedulingDTO>;
-    tmClassSchedulingListData: TmSchedulingDTO[];
-    originalClassSchedulingListData: TmSchedulingDTO[];
-    newlyCreatedTmClassSchedulingListData: TmSchedulingDTO[];
-    gridDataKey: TmSchedulingDTO;
-    selectedRelationKey: TmSchedulingDTO;
-    gridcanedit: boolean;
-    newRelation: boolean;
-    numScheduled: number;
+    tmClassSchedulingListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    tmClassSchedulingListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    tmClassSchedulingListGridHelper: GridHelper,
+    tmClassSchedulingListGridConfig: TipGridConfig<TmSchedulingDTO>,
+    tmClassSchedulingListDataSource: TipGridDataSource<TmSchedulingDTO>,
+    tmClassSchedulingListData: TmSchedulingDTO[],
+    originalClassSchedulingListData: TmSchedulingDTO[],
+    newlyCreatedTmClassSchedulingListData: TmSchedulingDTO[],
+    gridDataKey: TmSchedulingDTO,
+    selectedRelationKey: TmSchedulingDTO,
+    gridcanedit: boolean,
+    newRelation: boolean,
+    numScheduled: number,
     numRegisted: number;
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
     expiredSkillSearchForm = new LazyLoadedChildHelper<ExpiredSkillSearchFormComponent>();
@@ -75,8 +75,8 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     @ViewChild("tmSchedulingAttachment") tmSchedulingAttachment: TipAttachmentBarComponent;
     @ViewChild("tmSchedulingHtmlEditor") tmSchedulingHtmlEditorComponent: DxHtmlEditorComponent;
-    tmSchedulingAttachmentSettings: TipAttachmentSettings;
-    memoText: string;
+    tmSchedulingAttachmentSettings: TipAttachmentSettings,
+    memoText: string,
     readOnly: boolean;
     
     constructor(public, tmSchedulingService: TmSchedulingService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
@@ -327,7 +327,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         if (this.domain.recordEdited && this.validateData(this.domain.currentSelectedRecord, this.tmClassSchedulingListData)) {
             let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
-                let  locList: TmSchedulingDTO[] = [];
+                let  locList: TmSchedulingDTO[] = [],
                 locList.push(keyData);
                 if (!this.selectedRelationKey.dateAdded) {
                     this.selectedRelationKey.dateAdded = new Date();
@@ -348,7 +348,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 };
                 let repeatCount: number = 0;
                 let  personnelPresentWithReasonForAbsence: boolean = false;
-                for (let i = 0; i < this.tmClassSchedulingListData.length; i++) {
+                for (let i = 0, i < this.tmClassSchedulingListData.length; i++) {
                     if (this.tmClassSchedulingListData[i].personnelId == keyData.personnelId) {
                         repeatCount++;
                     }

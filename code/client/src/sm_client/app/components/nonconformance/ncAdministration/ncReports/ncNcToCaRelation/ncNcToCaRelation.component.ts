@@ -32,11 +32,11 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     ],    
   })
 export class NcNcToCaRelation extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncNcToCaRelationService: NcNcToCaRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: NcReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    ncNcToCaRelationService: NcNcToCaRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: NcReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -56,9 +56,9 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
         this.processFindFormComponent.componentSetter(element);
     }
 
-    record: NcToCaReportRequestDTO;
-    partNumberMRUValues: string[];
-    ncNumberMRUValues: string[];
+    record: NcToCaReportRequestDTO,
+    partNumberMRUValues: string[],
+    ncNumberMRUValues: string[],
     findFormLoaded : {
         locationCode?: boolean,
         processCode?: boolean,

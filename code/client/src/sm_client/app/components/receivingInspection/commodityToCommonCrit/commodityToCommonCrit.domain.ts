@@ -16,22 +16,22 @@ export type CommodityToCommonCritDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCommonCritDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface< GCommCode, CommodityToCommonCritDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: ( GCommCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord:  GCommCode;
-    originalGridData: ( GCommCode) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: ( GCommCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord:  GCommCode,
+    originalGridData: ( GCommCode) [],
+    newRecord: boolean,
     queryData: RiCommodityQuery; //Add properties, or create a separate type for queryData
-    userData: RiCommodityQuery;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    usingChildren: boolean;
+    userData: RiCommodityQuery,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    usingChildren: boolean,
     commodityCritList: RiCommodityToCommonDTO[];
 
     constructor () {

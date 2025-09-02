@@ -19,13 +19,13 @@ export type WorkOrderTypeEventTypes =
 })
 
 export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    gridDataResults: (GWorkOrderType) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GWorkOrderType;
-    originalGridData: (GWorkOrderType) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
+    currentRecordIndex: number,
+    gridDataResults: (GWorkOrderType) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GWorkOrderType,
+    originalGridData: (GWorkOrderType) [],
+    newRecord: boolean,
+    saveDataDisable: boolean,
     queryData: {
         usingChildren: boolean;
         [key: string]: any;
@@ -36,11 +36,11 @@ export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTyp
         [key: string]: any;
 
     };
-    businessUnit: string;
-    firstLoad: boolean;
-    dataGrid: GridComponent;
-    active: boolean;
-    workOrderTypeGridState: any;
+    businessUnit: string,
+    firstLoad: boolean,
+    dataGrid: GridComponent,
+    active: boolean,
+    workOrderTypeGridState: any,
     viewOnly: boolean;
     constructor () {
         super();

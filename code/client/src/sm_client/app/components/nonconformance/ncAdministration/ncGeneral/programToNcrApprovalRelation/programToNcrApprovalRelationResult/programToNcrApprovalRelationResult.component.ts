@@ -45,27 +45,27 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     
 })
 export class ProgramToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy {
-    programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService;
-    angularDataService: AngularDataService;
-    domain: ProgramToNcrApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: NcGeneralProgramDataDTO;
-    vari: any[];
-    readOnly: boolean;
-    programToNcrApprovalRelationGridData: ProgramLoginRelDTO[];
-    selectedRelationIndex: number;
-    selectedRelation: ProgramLoginRelDTO;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectloginidFindForm: boolean;
-    newRec: number;
+    programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService,
+    angularDataService: AngularDataService,
+    domain: ProgramToNcrApprovalRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: NcGeneralProgramDataDTO,
+    vari: any[],
+    readOnly: boolean,
+    programToNcrApprovalRelationGridData: ProgramLoginRelDTO[],
+    selectedRelationIndex: number,
+    selectedRelation: ProgramLoginRelDTO,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectloginidFindForm: boolean,
+    newRec: number,
     gridDataCopyBeforeInserting: ProgramLoginRelDTO[]
-    oldRecord: ProgramLoginRelDTO;
-    selectedRelationCopy: ProgramLoginRelDTO;
-    LocationGridkey: any;
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    oldRecord: ProgramLoginRelDTO,
+    selectedRelationCopy: ProgramLoginRelDTO,
+    LocationGridkey: any,
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
     gridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -73,7 +73,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     }
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper;
+    gridHelper: GridHelper,
     gridConfig: TipGridConfig<ProgramLoginRelDTO>;
     constructor(programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService,
             programToNcrApprovalRelationDomain: ProgramToNcrApprovalRelationDomain, tipSharedService: TipSharedService,
@@ -371,11 +371,11 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
 
         let exists = false;
 
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].loginId ? data[i].loginId : data[i].loginId) {
                 exists = false;
                 let loginid = data[i].loginId ? data[i].loginId : data[i].loginId;
-                for (var j = 0; j < this.programToNcrApprovalRelationGridData.length; j++) {
+                for (var j = 0, j < this.programToNcrApprovalRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectloginidFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == loginid)) {

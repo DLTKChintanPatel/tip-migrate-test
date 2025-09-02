@@ -26,14 +26,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class FailureModeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    failureModeFormViewService: FailureModeFormViewService;
-    angularDataService: AngularDataService;
-    domain: FailureModeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newFailureModeRecord: any;
-    record: any;
-    vari: any[];
+    failureModeFormViewService: FailureModeFormViewService,
+    angularDataService: AngularDataService,
+    domain: FailureModeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newFailureModeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

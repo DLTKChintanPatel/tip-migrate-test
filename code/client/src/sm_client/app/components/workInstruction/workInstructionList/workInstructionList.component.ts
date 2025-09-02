@@ -31,16 +31,16 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 export class WorkInstructionListComponent extends WorkInstructionCommonController implements OnInit, AfterViewInit, OnDestroy  {
 
     firstLoad?: boolean;
-    woListGridContainer: string;
-    woListGridGenericName: string;
-    woListGridHelper: GridHelper;
-    woListGridConfig: TipGridConfig<WorkOrderQueryResultMod>;
-    routeListGridContainer: string;
-    routeListGridGenericName: string;
-    routeListGridHelper: GridHelper;
+    woListGridContainer: string,
+    woListGridGenericName: string,
+    woListGridHelper: GridHelper,
+    woListGridConfig: TipGridConfig<WorkOrderQueryResultMod>,
+    routeListGridContainer: string,
+    routeListGridGenericName: string,
+    routeListGridHelper: GridHelper,
     routeListGridConfig: TipGridConfig<RoutingListDTO>
-    isGridFirstLoad: boolean;
-    sortOptions: any;
+    isGridFirstLoad: boolean,
+    sortOptions: any,
     filter: any;
     
     @ViewChild("woListGrid") woListGridComponent: GridComponent;

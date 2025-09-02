@@ -21,10 +21,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class NcTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    ncTaskPlanTemplateListService: NcTaskPlanTemplateListService;
-    domain: NcTaskPlanTemplateDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    ncTaskPlanTemplateListService: NcTaskPlanTemplateListService,
+    domain: NcTaskPlanTemplateDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<NcTaskPlanTemplateUpper> = {};
     messageDialogBoxService: MessageDialogBoxService;
 

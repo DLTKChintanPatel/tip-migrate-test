@@ -42,26 +42,26 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
     @ViewChild("skillLevelModal") skillLevelModalComponent: ElementRef;
     @ViewChild("supervisorOverride") supervisorOverrideComponent: ElementRef;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    skillValidationGridContainer: string;
-    skillValidationGenericName: string;
-    skillValidationGridConfig: TipGridConfig<any>;
-    skillValidationGridData: UserSkillLevelAccessInfo[];
-    skillvalidationAttachSettings: TipAttachmentSettings;
-    userData: any;
-    vari: any[];
-    overrideComments: any;
-    supervisorPassword: string;
-    supervisorLoginId: string;
-    supervisorAuthenticateSuccess: boolean;
-    errorMessageShow: boolean;
-    screenIsViewOnly: any;
-    disableSupervisorOverride: boolean;
-    lookupParams: SkillValidationParams;
-    enums: Enums;
-    drawRedBorder: boolean;
-    authenticateWarningMessage: string;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    skillValidationGridContainer: string,
+    skillValidationGenericName: string,
+    skillValidationGridConfig: TipGridConfig<any>,
+    skillValidationGridData: UserSkillLevelAccessInfo[],
+    skillvalidationAttachSettings: TipAttachmentSettings,
+    userData: any,
+    vari: any[],
+    overrideComments: any,
+    supervisorPassword: string,
+    supervisorLoginId: string,
+    supervisorAuthenticateSuccess: boolean,
+    errorMessageShow: boolean,
+    screenIsViewOnly: any,
+    disableSupervisorOverride: boolean,
+    lookupParams: SkillValidationParams,
+    enums: Enums,
+    drawRedBorder: boolean,
+    authenticateWarningMessage: string,
     skillLevelOverrideListData: GSkillLevelOverride[];
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -173,7 +173,7 @@ export class TipSkillValidationComponent implements OnInit, AfterViewInit {
                                             "businessUnit": this.skillLevelOverrideListData[0].businessUnit
                                         };
                                         this.angularDataService.getMemoText(params).pipe(map(res => res.body)).subscribe(data => {
-                                            overrideCommentsText = data.text;
+                                            overrideCommentsText = data.text,
                                         });
                                         let skillLevelValidationResponse: SkillLevelValidationResponse = {
                                             "validation": true,

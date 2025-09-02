@@ -26,10 +26,10 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
 })
 export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
 
-    opListGridData: any;
-    opListGridContainer: string;
-    firstPaneVisible: boolean;
-    secondPaneVisible: boolean;
+    opListGridData: any,
+    opListGridContainer: string,
+    firstPaneVisible: boolean,
+    secondPaneVisible: boolean,
     opListGridConfig: any;
 
     @ViewChild('opListGridGrid') opListGridGrid : GridComponent

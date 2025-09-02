@@ -38,26 +38,26 @@ interface LocationCodeToSave extends GLocationCodes {
     ]  
 })
 export class ContractToLocationRelationLocationCode extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
-    contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService;
-    angularDataService: AngularDataService;
-    domain: ContractToLocationRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    multiSelectLocationFindForm: boolean;
-    relationDataEdited: boolean;
-    contractToLocCodeRelGridContainer: string;
-    contractToLocCodeRelGridGenericName: string;
-    contractToLocCodeRelGridConfig: TipGridConfig<ContractLocationRelDTO>;
-    contractToLocCodeRelGridHelper: GridHelper;
-    selectedRelation: ContractLocationRelDTO;
-    selectedRelationCopy: ContractLocationRelDTO;
-    contractToLocationRelationGridData: ContractLocationRelDTO[];
-    originalContractToLocRelGridData: ContractLocationRelDTO[];
-    oldRecord: ContractLocationRelDTO;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    selectedRelationIndex: number;
+    contractToLocationRelationLocationCodeService: ContractToLocationRelationLocationCodeService,
+    angularDataService: AngularDataService,
+    domain: ContractToLocationRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    multiSelectLocationFindForm: boolean,
+    relationDataEdited: boolean,
+    contractToLocCodeRelGridContainer: string,
+    contractToLocCodeRelGridGenericName: string,
+    contractToLocCodeRelGridConfig: TipGridConfig<ContractLocationRelDTO>,
+    contractToLocCodeRelGridHelper: GridHelper,
+    selectedRelation: ContractLocationRelDTO,
+    selectedRelationCopy: ContractLocationRelDTO,
+    contractToLocationRelationGridData: ContractLocationRelDTO[],
+    originalContractToLocRelGridData: ContractLocationRelDTO[],
+    oldRecord: ContractLocationRelDTO,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    selectedRelationIndex: number,
     locationGridkey: ContractLocationRelDTO;
 
     @ViewChild(LocationFindFormComponent) locationFindFormComponent : LocationFindFormComponent;
@@ -311,7 +311,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
     isNewLocationCodeAlreadyExists(newLocateCode: string) {
         let exists = false;
-        for (let j = 0; j < this.contractToLocationRelationGridData.length; j++) {
+        for (let j = 0, j < this.contractToLocationRelationGridData.length; j++) {
             exists = this.multiSelectLocationFindForm ? this.contractToLocationRelationGridData[j].locateCode == newLocateCode 
                 : this.originalContractToLocRelGridData[j].locateCode == newLocateCode;
             if (exists) {
@@ -331,7 +331,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
         };
 
         let exists = false;
-        for (let i = 0; i < recordsToSave.length; i++) {
+        for (let i = 0, i < recordsToSave.length; i++) {
             if (recordsToSave[i].locateCode) {
                 exists = this.isNewLocationCodeAlreadyExists(recordsToSave[i].locateCode);
                 if (!exists) {

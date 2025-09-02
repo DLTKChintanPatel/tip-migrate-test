@@ -62,27 +62,27 @@ type ProcessReportOption = {
     ]
 })
 export class FailureModeEffectsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeTypeListGridContainer: string;
-    fmeTypeListConfigGenericName: string;
-    fmeTypeListGridConfig: TipGridConfig<FmeType>;
-    isFromUIConfig: boolean;
-    fmeTypeListGridData: FmeType[];
-    fmeTypeSelect: FmeType;
+    fmeTypeListGridContainer: string,
+    fmeTypeListConfigGenericName: string,
+    fmeTypeListGridConfig: TipGridConfig<FmeType>,
+    isFromUIConfig: boolean,
+    fmeTypeListGridData: FmeType[],
+    fmeTypeSelect: FmeType,
     processReport: ProcessReportOption = {};
-    reportTypeList: string[];
-    reportTypeDisable: boolean;
-    printRelAttachDisable: boolean;
-    taskPlanningDisable: boolean;
-    fmeProcessReport: FmeProcessReport;
-    fmesn: number;
-    documentReversalFmeStatus: string;
-    documentReversalComment: string;
-    documentReversalAskComments: boolean;
-    reverseCommentEditorInstance: dxHtmlEditor;
-    fmeTypeListGridHelper: GridHelper;
-    goingToStateWithoutSaving: string;
-    thisContext: any;
-    reassignmentSiteCode: string;
+    reportTypeList: string[],
+    reportTypeDisable: boolean,
+    printRelAttachDisable: boolean,
+    taskPlanningDisable: boolean,
+    fmeProcessReport: FmeProcessReport,
+    fmesn: number,
+    documentReversalFmeStatus: string,
+    documentReversalComment: string,
+    documentReversalAskComments: boolean,
+    reverseCommentEditorInstance: dxHtmlEditor,
+    fmeTypeListGridHelper: GridHelper,
+    goingToStateWithoutSaving: string,
+    thisContext: any,
+    reassignmentSiteCode: string,
     reassignmentSupplier: string;
 
     @ViewChild(GridComponent) fmeTypeListGridComponent: GridComponent;
@@ -290,7 +290,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         let fmeType = this.fmeTypeSelect;
         let fmeData = this.getEmptyFmeData();
         this.getNewFmeRecord(fmeType).then(fmeRecord => {
-            fmeData.fmeRecord = fmeRecord;
+            fmeData.fmeRecord = fmeRecord,
             fmeData.fmeType = fmeType;
             fmeData.isFmeViewOnly = false;
             this.setOriginalCurrentFmeRecord();
@@ -322,7 +322,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         return new Promise((resolve) => {
             if(!isNullOrEmptyString(newFmeRecord.customerNumber)) {
                 getCustomerName(newFmeRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
-                    newFmeRecord.customerName = customerName;
+                    newFmeRecord.customerName = customerName,
                     resolve(newFmeRecord);
                 })
                 .catch(error => {

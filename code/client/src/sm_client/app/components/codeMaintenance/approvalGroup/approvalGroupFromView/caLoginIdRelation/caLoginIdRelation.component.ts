@@ -41,27 +41,27 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 export class CaLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, CaLoginIdRelationService> {
 
-    domain: ApprovalGroupDomain;
-    relationService: CaLoginIdRelationService;
-    selectedRelationIndex: number;
-    selectedRelation: GApprGroupsToLoginRel;
-    selectedRelationOriginalData: GApprGroupsToLoginRel;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: GApprGroupsToLoginRel[];
-    gridDataCopyBeforeInserting: GApprGroupsToLoginRel[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    gridContainer: string;
-    gridContainerGenericName: string;
-    relationDataEdited: boolean;
-    appliesToModule: string;
-    multiSelectFindForm: boolean;
-    gridKey: GApprGroupsToLoginRel;
-    oldRecord: GApprGroupsToLoginRel;
-    loginIdLookUp: FindFormLoginIdDTO;
+    domain: ApprovalGroupDomain,
+    relationService: CaLoginIdRelationService,
+    selectedRelationIndex: number,
+    selectedRelation: GApprGroupsToLoginRel,
+    selectedRelationOriginalData: GApprGroupsToLoginRel,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: GApprGroupsToLoginRel[],
+    gridDataCopyBeforeInserting: GApprGroupsToLoginRel[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    gridContainer: string,
+    gridContainerGenericName: string,
+    relationDataEdited: boolean,
+    appliesToModule: string,
+    multiSelectFindForm: boolean,
+    gridKey: GApprGroupsToLoginRel,
+    oldRecord: GApprGroupsToLoginRel,
+    loginIdLookUp: FindFormLoginIdDTO,
     newRec: number;
 
     @ViewChild("caLoginIdRelationGrid") dataGrid: GridComponent;
@@ -325,7 +325,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
             //For multiple
             if ( data && data.length > 0) {
                 let newRows = [];
-                for (let i = 0; i < data.length; i++) {
+                for (let i = 0, i < data.length; i++) {
                     let params = this.initDefaultRow();
                     params.loginid = data[i].loginId;
                     params.firstName = data[i].firstName;
@@ -432,10 +432,10 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
             "businessUnit":    this.userData.businessUnit,
             "appliesToModule": this.appliesToModule
         };
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].loginid) {
                 var exists = false;
-                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == data[i].loginid) && this.isCreatingNewRelation) {
@@ -477,7 +477,7 @@ export class CaLoginIdRelationComponent extends ApprovalGroupCommonController im
                     } else if (data.message == "LOGIN_ID_NOT_CONFIGURED") {
                         let warningMessage = this.vari[0].LOGIN_ID_NOT_CONFIGURED;
                         warningMessage = warningMessage.replace( "%1%", this.appliesToModule );
-                        for (let k = 0; k < data.invalidLoginIds.length; k++) {
+                        for (let k = 0, k < data.invalidLoginIds.length; k++) {
                              warningMessage = warningMessage.concat( "\n" + data.invalidLoginIds[k] );
                         }
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

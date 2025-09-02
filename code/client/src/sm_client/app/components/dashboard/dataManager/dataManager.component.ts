@@ -41,43 +41,43 @@ import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/u
     ]
 })
 export class DataManagerComponent extends BaseComponentController implements OnInit, OnDestroy {
-    dataManagerGridConfig: TipGridConfig<DashboardResponseDTO>;
-    dataManagerGridContainer: string;
-    dataManagerGridData: DashboardResponseDTO[];
-    dataManagerConfigGenericName: string;
-    isRstatus: boolean;
-    addDataSet: any;
-    isFreeFormDataset: boolean;
-    isQueryViewLengthZero: boolean;
-    isRequiredFieldEmpty: boolean;
-    isFreeFormDataSetAllowed: boolean;
+    dataManagerGridConfig: TipGridConfig<DashboardResponseDTO>,
+    dataManagerGridContainer: string,
+    dataManagerGridData: DashboardResponseDTO[],
+    dataManagerConfigGenericName: string,
+    isRstatus: boolean,
+    addDataSet: any,
+    isFreeFormDataset: boolean,
+    isQueryViewLengthZero: boolean,
+    isRequiredFieldEmpty: boolean,
+    isFreeFormDataSetAllowed: boolean,
     entityMapping: { AM: string; CA: string; IP: string; NC: string; RI: string; FME: string; RSK: string; };
     dataSourceForFreeForm: { value: string; }[];
     avaliableBusinessUnitList: {id: number, value: string}[];
-    refreshedDataset: number[];
-    isDrillDown: string;
-    queryView: TipQaUiElement[];
-    plusButtonClicked: boolean;
-    lastClickedCell: CellClickEvent;
-    fieldsForQueryType: QFieldDTO[];
-    fieldOperators: Array<QueryOperationDTO>;
-    queryConditions: QueryCriteria[];
-    dataSourcesData: QueryTypeDTO[];
+    refreshedDataset: number[],
+    isDrillDown: string,
+    queryView: TipQaUiElement[],
+    plusButtonClicked: boolean,
+    lastClickedCell: CellClickEvent,
+    fieldsForQueryType: QFieldDTO[],
+    fieldOperators: Array<QueryOperationDTO>,
+    queryConditions: QueryCriteria[],
+    dataSourcesData: QueryTypeDTO[],
     frequencyOptions: { displayLabel: string; value: string; }[];
     frequencyIntervals: { displayLabel: string; value: string; }[];
-    aggregateFunctionDisabled: boolean;
-    colsrc: any;
-    columns: ColumnType[];
+    aggregateFunctionDisabled: boolean,
+    colsrc: any,
+    columns: ColumnType[],
     ops: Map<any, any>;
     opsrc: {};
     valsrc: {};
-    bindCounter: number;
-    counter: number;
+    bindCounter: number,
+    counter: number,
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     currentQuery: { conditions: QueryCriteria[]; };
-    aggregateColumnEnabled: boolean;
+    aggregateColumnEnabled: boolean,
     aggregateFunctions: { id: string; displayLabel: string; value: string; }[];
-    isFromHigh: boolean;
+    isFromHigh: boolean,
     screenIsViewOnly: boolean;
 
     notificationFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
@@ -323,12 +323,12 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             .dataManagerService
             .getQueryDetails(params).  // {"gDashboardConfigWebPk": this.lastClickedCell.data.gDashboardConfigWebPk }
             subscribe(data => {
-                var recordDetails = data;
+                var recordDetails = data,
                 if (recordDetails) {
                     this.setNotificationTemplateValue(recordDetails);
                     if (recordDetails.isDefined === "T" && recordDetails.queryType) {
                         this.fetchOperatorsForQueryType(recordDetails.queryType).subscribe( data => {
-                            this.fieldsForQueryType =data.fields;
+                            this.fieldsForQueryType =data.fields,
                             this.addDataSet.remainingColumns = this.filterRemainingColumns(data);
                             this.addDataSet.selectedColumns = [];
                             this.fieldOperators = data &&data.operations &&data.operations.length ?data.operations : [];
@@ -426,7 +426,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
        
         this
             .fetchFieldsForQueryType(this.addDataSet.dataSource).then(res => {
-                this.fieldsForQueryType = data;
+                this.fieldsForQueryType = data,
                 // this.addDataSet.remainingColumns = this.filterRemainingColumns(res); // to do
                 this.addDataSet.selectedColumns = [];
                 this.addDataSet.columnsToSelect = selectedColumns;
@@ -537,7 +537,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             uniqueId = this.getUniqueIdByModule();
         }
         if (uniqueId != 0 ) {
-            for (var i = 0; i  < remainingColumns.length; i++) {
+            for (var i = 0, i  < remainingColumns.length; i++) {
                 if (remainingColumns[i].id == uniqueId) {
                     remainingColumns[i].isDisabled = true;
                     this.addDataSet.columnsToSelect.push(remainingColumns[i].id);
@@ -624,7 +624,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     //     if(this.isRstatus){
     //         this.dataManagerGridData = result;
     //     }else{
-    //         for(var i=0; i< result.length; i++){
+    //         for(var i=0, i< result.length; i++){
     //             if(result[i].rStatus == "A"){
     //                 activeStatus.push(result[i]);
     //             }
@@ -638,7 +638,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     // }
 
     normalizeScheduleData(dataManagerGridData: DashboardResponseDTO[]) {
-        for (var i = 0; i < dataManagerGridData.length; i++) {
+        for (var i = 0, i < dataManagerGridData.length; i++) {
             var record: any = dataManagerGridData[i];
             var scheduleValue = "";
             if (record.scheduleType) {
@@ -722,7 +722,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             }
 
             firstValueFrom(this.dataManagerService[methodToBeCalled](dataToBeSaved)).then(data => {
-                this.lastClickedCell = null;
+                this.lastClickedCell = null,
                 this.loadDataManagerGrid();
             });
 
@@ -749,10 +749,10 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             return;
         }
         var removeIndex, valueSelected;
-        for (var i = 0; i  < this.addDataSet.columnsToSelect.length; i++) {
+        for (var i = 0, i  < this.addDataSet.columnsToSelect.length; i++) {
             valueSelected = this.addDataSet.columnsToSelect[i];
             removeIndex = -1;
-            for (var j = 0; j < this.addDataSet.remainingColumns.length; j++) {
+            for (var j = 0, j < this.addDataSet.remainingColumns.length; j++) {
                 if (this.addDataSet.remainingColumns[j].id === valueSelected) {
                     removeIndex = j;
                     break;
@@ -771,10 +771,10 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         }
 
         var removeIndex, valueSelected;
-        for (var i = 0; i  < this.addDataSet.columnsSelected.length; i++) {
+        for (var i = 0, i  < this.addDataSet.columnsSelected.length; i++) {
             valueSelected = this.addDataSet.columnsSelected[i];
             removeIndex = -1;
-            for (var j = 0; j < this.addDataSet.selectedColumns.length; j++) {
+            for (var j = 0, j < this.addDataSet.selectedColumns.length; j++) {
                 if (this.addDataSet.selectedColumns[j].id === valueSelected) {
                     removeIndex = j;
                     break;
@@ -1237,7 +1237,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         }
 
         if (index !== -1) {
-            for (var j = index - 2; j <= index; j++) {
+            for (var j = index - 2, j <= index; j++) {
                 if (this.queryView[j].dataSource && this.queryView[j].bindValue) {
                     delete this.queryView[j].dataSource[this.queryView[j].bindValue];
                 }

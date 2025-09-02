@@ -75,49 +75,49 @@ export class NcListComponent extends NonconformanceCommonController implements O
     // Angular 20 Route Parameter Input Binding - automatically injected from route
     @Input() filter?: string;
     
-    passedQuery: any;
-    sortOptions: any = null;
-    ncListGridContainer: string;
-    ncListGenericName: string;
-    internalUserOrAdmin: boolean;
+    passedQuery: any,
+    sortOptions: any = null,
+    ncListGridContainer: string,
+    ncListGenericName: string,
+    internalUserOrAdmin: boolean,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    ncPwAdmin: NcPwadmin;
-    selectedCheckedStatus: string = null;
-    clickTimer: any = null;
-    lastRowCLickedId: number = null;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    firstLoad: boolean;
-    listViewType: string;
-    queryButton: boolean;
-    ncListGridConfig: TipGridConfig<NcSQMListDTO>;
+    ncPwAdmin: NcPwadmin,
+    selectedCheckedStatus: string = null,
+    clickTimer: any = null,
+    lastRowCLickedId: number = null,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
+    firstLoad: boolean,
+    listViewType: string,
+    queryButton: boolean,
+    ncListGridConfig: TipGridConfig<NcSQMListDTO>,
     ncListGridHelper: GridHelper;
     @ViewChild(GridComponent) ncListGrid: GridComponent;
-    autoLoad: boolean;
+    autoLoad: boolean,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    gridCanExport: boolean;
+    queryArg: QueryBuilderConfig,
+    gridCanExport: boolean,
     ncTypeKeyList: Map<string, NcTypeExtDTO>;
-    hidePhysicalAccountability: boolean;
-    disablePhysicalAccountability: boolean;
-    ncRowData: NcSQMListDTO;
-    physAcctStatus: string;
+    hidePhysicalAccountability: boolean,
+    disablePhysicalAccountability: boolean,
+    ncRowData: NcSQMListDTO,
+    physAcctStatus: string,
     physAcctObj: {locationCode?: string; loginId?: string; clearLocation?: boolean; paComments?: string; clearComments?: boolean};
-    isDetailView: boolean;
-    approvalPassword: string;
+    isDetailView: boolean,
+    approvalPassword: string,
     paramsForRecLock: MassRecordLockRequestDTO;
 
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    locationFormFrom: string;
-    currentDate: Date;
-    currentScope: NcListComponent;
-    massProcessEnable: boolean;
-    massReverseEnable: boolean;
-    pwAdminLoaded: Promise<boolean>;
-	ncListGridCustomStore: CustomStore;
+    locationFormFrom: string,
+    currentDate: Date,
+    currentScope: NcListComponent,
+    massProcessEnable: boolean,
+    massReverseEnable: boolean,
+    pwAdminLoaded: Promise<boolean>,
+	ncListGridCustomStore: CustomStore,
     isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
     needRefreshForFormatting: boolean;
 
@@ -326,7 +326,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 					let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
 					
                     data.ncTypeList.forEach(code => {
-                        typesProcessed++;
+                        typesProcessed++,
                         this.ncTypeKeyList.set(code.typeCode, code);
                         if (typesProcessed == data.ncTypeList.length && !listNullOrEmpty(allSelectedListRows)) {
                             this.setPhysAcctButtons(allSelectedListRows);
@@ -828,7 +828,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                     "operationType":    "LOCK"
                 };
                 let recListForLockingRecord = [];
-                for (let i = 0;i < selectRows.length;i++) {
+                for (let i = 0,i < selectRows.length;i++) {
                     let rec = {
                         "ncNumber":     selectRows[i].ncNumber,
                         "ncsn":         selectRows[i].ncsn,
@@ -862,7 +862,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
         this.paramsForRecLock.operationType = "UNLOCK";
         this.ncListService.massLockRecords(this.paramsForRecLock).subscribe();
         updatedNcList.forEach(ncData => {
-            let ncRecord: Nonconform = ncData.ncRecord;
+            let ncRecord: Nonconform = ncData.ncRecord,
             let ncList: NcSQMListDTO[] = this.domain.getNcList();
             let row: NcSQMListDTO = ncList.find(item => item.ncsn == ncRecord.ncsn && item.businessUnit == ncRecord.businessUnit);
             if (row) {
@@ -894,7 +894,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     openLocationForm(): void {
         hideModal('#physicalAccountabilityConfirmation');
         this.locationFindForm.loadComponent().then(element => {
-            this.locationFormFrom = "iden";
+            this.locationFormFrom = "iden",
             element.showFindForm({}, false);
         });
     }
@@ -1029,7 +1029,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                             this.doExtendChecks = true;
                             this.domain.tipSfeClockComponent.loadComponent().then(element => {
                                 element.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
-                                    this.alreadyWarnedForClockOn = true;
+                                    this.alreadyWarnedForClockOn = true,
                                     if (result.clockedOn) {
                                         this.getClockState();
                                     }

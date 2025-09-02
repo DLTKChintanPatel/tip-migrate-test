@@ -46,35 +46,35 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 export class PopupCodeSetup extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
 
-    angularDataService: AngularDataService;
-    domain: PopupCodeSetupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    screenIsViewOnly: boolean;
-    gDllCodesData: GDllCodes[];
-    popupCodeSetupGridData: GDllCodes[];
-    selectedPopupCode: GDllCodes;
-    selectedPopupCodeCopy: GDllCodes;
-    gDllFormsData: GDllForms[];
-    currentSelectedPopupName: GDllForms;
-    listOfPopupForms: GDllForms[];
-    currentSelectedPopupCode: GDllCodeTypesDTO;
-    gDllCodeTypesData: GDllCodeTypesDTO[];
-    listOfPopupCodes: GDllCodeTypesDTO[];
-    popupCodeSetupGridConfig: TipTreeListConfig<GDllCodes>;
-    newPopupCode: boolean;
-    enableAdd: boolean;
-    enableDelete: boolean;
-    popupCodeSetupDataEdited: boolean;
-    displayActiveRecords: TipBooleanType;
-    parentIndex: number;
-    popupCodeSetupGridContainer: string;
-    selectedPopupCodeIndex: number;
-    currentSelectedPopupNameDesc: string;
-    currentSelectedPopupCodeName: string;
-    treeHelper: TipTreeListHelper;
-    treeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    angularDataService: AngularDataService,
+    domain: PopupCodeSetupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    screenIsViewOnly: boolean,
+    gDllCodesData: GDllCodes[],
+    popupCodeSetupGridData: GDllCodes[],
+    selectedPopupCode: GDllCodes,
+    selectedPopupCodeCopy: GDllCodes,
+    gDllFormsData: GDllForms[],
+    currentSelectedPopupName: GDllForms,
+    listOfPopupForms: GDllForms[],
+    currentSelectedPopupCode: GDllCodeTypesDTO,
+    gDllCodeTypesData: GDllCodeTypesDTO[],
+    listOfPopupCodes: GDllCodeTypesDTO[],
+    popupCodeSetupGridConfig: TipTreeListConfig<GDllCodes>,
+    newPopupCode: boolean,
+    enableAdd: boolean,
+    enableDelete: boolean,
+    popupCodeSetupDataEdited: boolean,
+    displayActiveRecords: TipBooleanType,
+    parentIndex: number,
+    popupCodeSetupGridContainer: string,
+    selectedPopupCodeIndex: number,
+    currentSelectedPopupNameDesc: string,
+    currentSelectedPopupCodeName: string,
+    treeHelper: TipTreeListHelper,
+    treeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
@@ -244,7 +244,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             "businessUnit": this.userData.businessUnit
         };
         this.popupCodeSetupService.getPopupCodeSetupData(params).subscribe(data => {
-                let response: PopupSetupResponseDTO = data;
+                let response: PopupSetupResponseDTO = data,
                 // TODO: Fix hlog usage - $log.info('popupCodeSetupData: ', data);
                 if (response.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
@@ -453,7 +453,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
 
     savePopupData(params: PopupSetupDataSaveRequestDTO): void {
         this.popupCodeSetupService.savePopupCodeSetupData(params).subscribe(data => {
-            let response: PopupSetupResponseDTO = data;
+            let response: PopupSetupResponseDTO = data,
             if (response.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -524,7 +524,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.angularDataService.getLoginIdList(params)).then(data => {
-            data = data.body;
+            data = data.body,
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                 return this.showWarningMessage(warningMessage).then(() => {

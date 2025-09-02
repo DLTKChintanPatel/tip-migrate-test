@@ -20,11 +20,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class ChProcessReportTypeGeneral extends ChProcessReportTypeCommonController implements OnInit, OnDestroy {
-    chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService;
-    domain: ChProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: any;
+    chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService,
+    domain: ChProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: any,
     vari: any[];
 
     constructor(chProcessReportTypeGeneralService: ChProcessReportTypeGeneralService, angularDataService: AngularDataService,

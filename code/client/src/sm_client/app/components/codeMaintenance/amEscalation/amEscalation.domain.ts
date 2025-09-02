@@ -16,20 +16,20 @@ export type AmEscalationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmEscalationDTO, AmEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (AmEscalationDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: AmEscalationDTO;
-    originalGridData: (AmEscalationDTO) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (AmEscalationDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: AmEscalationDTO,
+    originalGridData: (AmEscalationDTO) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

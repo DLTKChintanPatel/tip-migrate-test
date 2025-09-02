@@ -28,12 +28,12 @@ import { NavigationService } from '../../../../../services/navigation.service';
     ],    
   })
 export class CaType extends CaTypeCommonController implements OnInit, OnDestroy {
-    caTypeService: CaTypeService;
-    caTypeDomain: CaTypeDomain;
-    navigationService: NavigationService;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    useHistory: boolean | null;
+    caTypeService: CaTypeService,
+    caTypeDomain: CaTypeDomain,
+    navigationService: NavigationService,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    useHistory: boolean | null,
     domain: CaTypeDomain;
 
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -613,7 +613,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.type,
                 null, null, "Type Comments", null);

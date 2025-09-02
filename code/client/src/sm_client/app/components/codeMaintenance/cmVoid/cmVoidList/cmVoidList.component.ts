@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class CmVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    cmVoidListService: CmVoidListService;
-    domain: CmVoidDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    cmVoidListService: CmVoidListService,
+    domain: CmVoidDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<CmVoidDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

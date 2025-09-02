@@ -60,67 +60,67 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 export class WorkOrderStepRelationComponent extends WorkInstructionCommonController {
 
     //vari: any[];
-    deletedStepRelationList: any;
-    allAttachmentBarSettings: any;
-    firstPaneVisible: boolean;
-    secondPaneVisible: boolean;
-    selectCopyStepsGridContainer: string;
-    initOpStepListGridData: WoOpStepResultTextDTO[];
+    deletedStepRelationList: any,
+    allAttachmentBarSettings: any,
+    firstPaneVisible: boolean,
+    secondPaneVisible: boolean,
+    selectCopyStepsGridContainer: string,
+    initOpStepListGridData: WoOpStepResultTextDTO[],
     isScreenReadOnly: boolean;isFetchByStep: boolean;
 ;
-    viewOnly: boolean;
-    stepOrderAttachSettings: TipAttachmentSettings;
-    woOpStepRelGridCanEdit: boolean;
-    gridCanEdit: boolean;
-    workOrderStepGridContainer: string;
-    workOrderStepGridGenericName: string;
-    operationCodes: GOperation[];
-    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>;
-    allowEditRouteFromHost: boolean;
-    opStepListGridData: WoOpStepResultTextDTO[];
-    opRecordedEdited: boolean;
-    opNewRecord: boolean;
-    newRec: number;
-    continueModel: Function;
-    updatedOpSteps: WoOpStepResultTextDTO[];
-    selectedStepIndex: number;
-    operationNotes: string;
+    viewOnly: boolean,
+    stepOrderAttachSettings: TipAttachmentSettings,
+    woOpStepRelGridCanEdit: boolean,
+    gridCanEdit: boolean,
+    workOrderStepGridContainer: string,
+    workOrderStepGridGenericName: string,
+    operationCodes: GOperation[],
+    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>,
+    allowEditRouteFromHost: boolean,
+    opStepListGridData: WoOpStepResultTextDTO[],
+    opRecordedEdited: boolean,
+    opNewRecord: boolean,
+    newRec: number,
+    continueModel: Function,
+    updatedOpSteps: WoOpStepResultTextDTO[],
+    selectedStepIndex: number,
+    operationNotes: string,
     selectedStep: WoOpStepResultTextDTO = {};
-    workOrderStepGridHelper: GridHelper;
-    selectCopyStepsGridHelper: GridHelper;
+    workOrderStepGridHelper: GridHelper,
+    selectCopyStepsGridHelper: GridHelper,
     selectedStepCopy: WoOpStepResultTextDTO = {};
-    gridKey: WoOpStepResultTextDTO;
-    index: number;
+    gridKey: WoOpStepResultTextDTO,
+    index: number,
     lookUpParams: any = {};
-    copyStepsOption: string;
-    isAutoSaving: boolean;
-    currentSelectedIndex: any;
-    defaultSelectAll: boolean;
-    originalSelectCopySteps: any;
-    hasEditedSelectedStep: boolean;
-    currentSelectedStep: any;
-    enableEditOption: boolean;
-    selectCopyStepsGridData: any;
-    saveCopyStepsGridData: any;
-    launchExternalTypeList: any;
-    messageDialogBoxService: any;
-    checkIfNewRecord: boolean;
+    copyStepsOption: string,
+    isAutoSaving: boolean,
+    currentSelectedIndex: any,
+    defaultSelectAll: boolean,
+    originalSelectCopySteps: any,
+    hasEditedSelectedStep: boolean,
+    currentSelectedStep: any,
+    enableEditOption: boolean,
+    selectCopyStepsGridData: any,
+    saveCopyStepsGridData: any,
+    launchExternalTypeList: any,
+    messageDialogBoxService: any,
+    checkIfNewRecord: boolean,
     selectCopyStepsGridModalHeader: string
-    selectCopyStepsGridConfig: any;
+    selectCopyStepsGridConfig: any,
     selectCopyStepsGridGenericName: string;
 
     // 4619
-    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
-    hasDestroyedSerial: boolean;
-    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>;
-    canCreateConfig: boolean;
-    serialNumbersGridContainer: string;
-    isCopyStepOperation: boolean;
-    assignSerialPkList: any;
-    serialOperationStepRelationList: any;
-    stepQuantity: number;
-    prevStepQuantity: number;
-    assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
+    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[],
+    hasDestroyedSerial: boolean,
+    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>,
+    canCreateConfig: boolean,
+    serialNumbersGridContainer: string,
+    isCopyStepOperation: boolean,
+    assignSerialPkList: any,
+    serialOperationStepRelationList: any,
+    stepQuantity: number,
+    prevStepQuantity: number,
+    assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[],
     stepsToCopy: any;
 
     @ViewChild('workOrderStepGrid') workOrderStepGridComponent: GridComponent;
@@ -664,7 +664,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (data.stepOrder) {
             if (data.operationCode) {
                 var duplicate = 0;
-                for (var i = 0; i < this.opStepListGridData.length; i++) {
+                for (var i = 0, i < this.opStepListGridData.length; i++) {
                     if (
                         (this.opStepListGridData[i].stepOrder == data.stepOrder) &&
                         (this.opStepListGridData[i].stepOrderSub == data.stepOrderSub)) {
@@ -785,7 +785,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.updatedOpSteps.push(lodash.cloneDeep(selectedStep));
         } else {
             let recordAdded = false;
-            for (var i = 0; i < this.updatedOpSteps.length; i++) {
+            for (var i = 0, i < this.updatedOpSteps.length; i++) {
                 if (this.updatedOpSteps[i].groupId == selectedStep.groupId) {
                     this.updatedOpSteps[i] = lodash.cloneDeep(selectedStep);
                     recordAdded = true;
@@ -858,9 +858,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         };
         this.nonconformanceService.getNcRecordList(request)
             .subscribe(data => {
-                let doesNcExist = false;
+                let doesNcExist = false,
                 if(!data.message) {
-                    for(var i = 0;i < data.ncList.length; i++) {
+                    for(var i = 0,i < data.ncList.length; i++) {
                         if(data.ncList[i].ncStatus != 'VD') {
                             doesNcExist = true;
                         }
@@ -905,7 +905,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (!this.validateOperationStepsList(this.opStepListGridData)) {
             return;
         }
-        for (var i = 0; i < this.opStepListGridData.length; i++) {
+        for (var i = 0, i < this.opStepListGridData.length; i++) {
             if (!this.RowValidation(this.opStepListGridData[i], true)) {
                 allowSave = false;
             }
@@ -953,7 +953,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         this.domain.newRecord = false;
                         this.domain.recordEdited = false;
 
-                        for (var j = 0; j < this.opStepListGridData.length; j++) {
+                        for (var j = 0, j < this.opStepListGridData.length; j++) {
                             if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
                                 this.selectedStepIndex = j;
                             }
@@ -1857,10 +1857,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             let hasDup = false;
             let holdStepValidationPassed = true;
             let res = null;
-            for (let i = 0; i < stepsToCopy.length; i++) {
+            for (let i = 0, i < stepsToCopy.length; i++) {
                 let step = stepsToCopy[i];
                 res = this.opStepListGridData.find( item => {
-                    return item.stepOrder == step.stepOrder && item.stepOrderSub == step.stepOrderSub;
+                    return item.stepOrder == step.stepOrder && item.stepOrderSub == step.stepOrderSub,
                 });
                 if ( res ) {
                     hasDup = true;
@@ -1948,7 +1948,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.initOpStepListGridData = lodash.cloneDeep(data.woOperationStepsList);
                 this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
 
-                for (var j = 0; j < this.opStepListGridData.length; j++) {
+                for (var j = 0, j < this.opStepListGridData.length; j++) {
                     if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
                         this.selectedStepIndex = j;
                     }
@@ -2189,7 +2189,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos - 2 ; index >= 0; index--) {
+            for (let index = currentPos - 2 , index >= 0; index--) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
@@ -2199,7 +2199,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         if ((currentPos + 1) < limit &&
             (this.opStepListGridData[currentPos + 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos + 2 ; index < limit; index++) {
+            for (let index = currentPos + 2 , index < limit; index++) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
@@ -2269,7 +2269,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     // Clean up updatedOpSteps before saving when a setp is added and deleted before saving.
     clearUpdatedOpStepsList(selectedStep) {
         if (this.isNullOrEmpty(selectedStep.gworkOrderOperStepsPk)) {
-            for (var i = 0; i < this.updatedOpSteps.length; i++) {
+            for (var i = 0, i < this.updatedOpSteps.length; i++) {
                 if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder &&
                     this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub) {
                     this.updatedOpSteps.splice(i, 1);
@@ -2478,7 +2478,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     manageAssignedUnassignedSerials(arrayFrom, arrayTo, selectedOpts) {
         if (selectedOpts) {
-            for (let i = 0; i < selectedOpts.length; i++) {
+            for (let i = 0, i < selectedOpts.length; i++) {
                 let elementIndex = arrayFrom.indexOf(selectedOpts[i].value);
                 if (elementIndex > -1) {
                     arrayTo.push(arrayFrom[elementIndex]);
@@ -2502,7 +2502,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     getAssignPkListFromSerialNumber(selectedOpts) {
         let gSerialAssignPkList = [];
         let serialAssignedList = [];
-        for (let i = 0; i < selectedOpts.length; i++) {
+        for (let i = 0, i < selectedOpts.length; i++) {
             serialAssignedList.push(selectedOpts[i].value);
         }
         this.serialNumbersGridData.forEach((item: any) => (serialAssignedList.includes(item.serialNum) && gSerialAssignPkList.push(item.gSerialAssignPk)  ));
@@ -2537,7 +2537,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     inputSerial() {
         var found = false;
         var selectedOpts: any = $('#assignedSerial option');
-        for (var i = 0; i < selectedOpts.length; i++) {
+        for (var i = 0, i < selectedOpts.length; i++) {
             if (selectedOpts[i].value === $('#inputAssignedSerial').val()) {
                 found = true;
                 this.manageAssignedUnassignedSerialsInput(this.domain.assignedSerialNumbers, this.domain.serialNumbers, selectedOpts[i]);
@@ -2546,7 +2546,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
         if (found === false) {
             selectedOpts = $('#unassignedSerial option');
-            for (i = 0; i < selectedOpts.length; i++) {
+            for (i = 0, i < selectedOpts.length; i++) {
                 if (selectedOpts[i].value === $('#inputAssignedSerial').val()) {
                     found = true;
                     this.manageAssignedUnassignedSerialsInput(this.domain.serialNumbers, this.domain.assignedSerialNumbers, selectedOpts[i]);

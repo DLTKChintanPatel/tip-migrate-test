@@ -55,14 +55,14 @@ export interface fmePwadminExtended extends Omit<FmePwadmin, fmePwadminBooleanKe
 })
 export class FailureModeEffectsModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    parentScope: any;
-    angularDataService: AngularDataService;
-    failureModeEffectsModuleService: FailureModeEffectsModuleService;
-    dataToConvert: string[];
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    parentScope: any,
+    angularDataService: AngularDataService,
+    failureModeEffectsModuleService: FailureModeEffectsModuleService,
+    dataToConvert: string[],
     failureModeEffects: fmePwadminExtended;
 
     constructor(angulearDataService: AngularDataService,

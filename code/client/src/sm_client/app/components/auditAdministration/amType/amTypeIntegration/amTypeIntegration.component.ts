@@ -21,7 +21,7 @@ import { AmTypeIntegrationService } from './amTypeIntegration.service';
     ]
 })
 export class AmTypeIntegrationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
-    statusCodeList: SrValidStatus[];
+    statusCodeList: SrValidStatus[],
     nmpOptions: { id: string; name: string; }[];
 
     constructor(public domain: AmTypeDomain, 

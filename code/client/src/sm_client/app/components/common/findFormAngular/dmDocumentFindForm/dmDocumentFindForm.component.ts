@@ -49,11 +49,11 @@ export class DmDocumentFindFormComponent implements OnInit {
     @Input() findFillInTemplates: boolean = false;
     @Input() moduleType: string = "";
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: UserData;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: UserData,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -95,16 +95,16 @@ export class DmDocumentFindFormComponent implements OnInit {
         this.contractFindForm.componentSetter(element);
     }
     
-    modalTitle: string;
-    loginIdFind: string;
-    partNumberMRUValues: string[];
-    dmNumberMRUValues: string[];
-    dmTypeList: DmType[];
-    filteredDmTypeCodes: string[];
-    keywordList: string[];
-    dmCategoryList: string[];
-    showDmDocumentFindForm: boolean;
-    findDmDocumentQuery: boolean;
+    modalTitle: string,
+    loginIdFind: string,
+    partNumberMRUValues: string[],
+    dmNumberMRUValues: string[],
+    dmTypeList: DmType[],
+    filteredDmTypeCodes: string[],
+    keywordList: string[],
+    dmCategoryList: string[],
+    showDmDocumentFindForm: boolean,
+    findDmDocumentQuery: boolean,
     findDmDocumentQueryResult: boolean;
     additionalInfo?: { useCase?: any };
     auxillaryDataLoaded: boolean = false;
@@ -546,7 +546,7 @@ export class DmDocumentFindFormComponent implements OnInit {
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 let keywordListData = data.gKeywordList;
-                for (var i = 0; i < keywordListData.length; i++) {
+                for (var i = 0, i < keywordListData.length; i++) {
                     this.keywordList.push(keywordListData[i].keyword);
                 }
             }
@@ -567,7 +567,7 @@ export class DmDocumentFindFormComponent implements OnInit {
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 let dmCategoryListData = data.dmCategoryList;
-                for (var i = 0; i < dmCategoryListData.length; i++) {
+                for (var i = 0, i < dmCategoryListData.length; i++) {
                     this.dmCategoryList.push(dmCategoryListData[i].dmCategory);
                 }
             }

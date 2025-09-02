@@ -69,40 +69,40 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    doProcessToNextStatus: boolean;
-    assignToTemp: string;
-    isCreateApprovalGroup: boolean;
-    canEditWithoutReverse: boolean;
-    canEditThisStatus: boolean;
+    doProcessToNextStatus: boolean,
+    assignToTemp: string,
+    isCreateApprovalGroup: boolean,
+    canEditWithoutReverse: boolean,
+    canEditThisStatus: boolean,
     continueWithoutSaving: boolean;
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
-    sortableOptionsGeneralView: TipUiSortableOptions;
-    sortableOptionsPopupView: TipUiSortableOptions;
-	causeAttachSettings: TipAttachmentSettings;
-	correctiveActionAttachSettings: TipAttachmentSettings;
+    sortableOptionsGeneralView: TipUiSortableOptions,
+    sortableOptionsPopupView: TipUiSortableOptions,
+	causeAttachSettings: TipAttachmentSettings,
+	correctiveActionAttachSettings: TipAttachmentSettings,
     ncDescAttachmentSettings: TipAttachmentSettings;
 
-	stateName: string;
-	processClick: boolean = false;
-	loginIdGridContainer: string = 'loginIdContainer';
+	stateName: string,
+	processClick: boolean = false,
+	loginIdGridContainer: string = 'loginIdContainer',
 	currentLetterScope: {currentNumber?: number; letterHighest?: string;} = {"currentNumber": 0, "letterHighest": "A"};
-	screenPerm: boolean;
-	hasDependency: boolean = true;
-	dataLoading: boolean;
-	generalView: TipQaUiElement[] = [];
-	ncDomainData: ExtendedNonconformanceDTO;
-	ncLineItemOrig: NcLineItem;
-	isStatusViewOnly: boolean;
-    origIdx: number;
-    nextStatusAssignee: string;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    zoomElement: TipQaUiElement;
+	screenPerm: boolean,
+	hasDependency: boolean = true,
+	dataLoading: boolean,
+	generalView: TipQaUiElement[] = [],
+	ncDomainData: ExtendedNonconformanceDTO,
+	ncLineItemOrig: NcLineItem,
+	isStatusViewOnly: boolean,
+    origIdx: number,
+    nextStatusAssignee: string,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    zoomElement: TipQaUiElement,
     splittedWarningMsgs: string[];
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
+    stateParams: any,
     ncLineItemCauseCodesList: GCauseCodesExtended[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, private router: Router) {
@@ -578,7 +578,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             let obj : ExtendedStringCodes = {};
             obj.id = obj.name = "";
             this.ncLineItem.subtierSupplierList.push(obj);
-            for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
+            for (let i = 0, i < this.ncDomainData.subtierSuppliers.length; i++) {
                 obj.id = obj.name = this.ncDomainData.subtierSuppliers[i];
                 this.ncLineItem.subtierSupplierList.push(obj);
             }
@@ -590,7 +590,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
 		let ncLineList = lodash.cloneDeep(this.ncDomainData.nclinesCaCo);
-		for (let i = 0; i < ncLineList.length; i++) {
+		for (let i = 0, i < ncLineList.length; i++) {
 			if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
 				ncLineList[i].isLetterUpdating = "T";
 			}
@@ -609,7 +609,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 			return Promise.resolve();
 		} else {
 			return firstValueFrom(this.ncCaCoService.saveCaCoForNc(params)).then(data => {
-					let message = data.message;
+					let message = data.message,
 					if (message) {
 						if (message.indexOf("exception") >= 0) {
 							this.warningMessage = message;
@@ -730,7 +730,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "ncLetter":     this.ncLineItem.ncLetter
             };
             this.ncCaCoService.checkModifyNclineC(params).subscribe(data => {
-                this.hasDependency = !data.modifiable;
+                this.hasDependency = !data.modifiable,
                 this.enableDisableFields();
             });
         }
@@ -759,7 +759,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     getCauseCodeDesc(): void {
-        for (var i = 0; i < this.ncData.ncCauseCodes.length; i++) {
+        for (var i = 0, i < this.ncData.ncCauseCodes.length; i++) {
             if (this.ncData.ncCauseCodes[i].causeCode == this.ncLineItem.caCode) {
                 this.ncLineItem.causeDescription = (this.ncLineItem.causeDescription || '') + '\n' + (this.ncData.ncCauseCodes[i].causeLongDesc || '');
             }
@@ -768,7 +768,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     getCorrCodeDesc(): void {
-        for (var i = 0; i < this.ncData.ncCaCodes.length; i++) {
+        for (var i = 0, i < this.ncData.ncCaCodes.length; i++) {
             if (this.ncData.ncCaCodes[i].correctCode == this.ncLineItem.corrCode) {
                 this.ncLineItem.correctiveActionDescription = (this.ncLineItem.correctiveActionDescription || '') + '\n' + (this.ncData.ncCaCodes[i].correctLongDesc || '');
             }
@@ -864,7 +864,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     resetMemoTextFlags(): void  {
         if (this.ncDomainData.nclinesCaCo) {
-            for (let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++) {
+            for (let i = 0, i < this.ncDomainData.nclinesCaCo.length; i++) {
                 this.ncDomainData.nclinesCaCo[i].isCauseTextRevised = 'F';
                 this.ncDomainData.nclinesCaCo[i].isCaTextRevised = 'F';
                 this.ncDomainData.nclinesCaCo[i].isCauseAttachmentRevised = 'F';
@@ -940,7 +940,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.warningMessage = '';
         this.origIdx = this.currentLetterScope.currentNumber;
 
-        for (let i = 0; i < this.ncDomainData.nclinesCaCo.length; i++) {
+        for (let i = 0, i < this.ncDomainData.nclinesCaCo.length; i++) {
             if (this.currentLetterScope.currentNumber != i) {
                 this.currentLetterScope.currentNumber = i;
                 this.ncLineItem = this.getNCLine(this.ncDomainData.nclinesCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
@@ -1568,7 +1568,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "ncWhoResp":                  newWhoResp,
             };
             this.createApproval(params).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;

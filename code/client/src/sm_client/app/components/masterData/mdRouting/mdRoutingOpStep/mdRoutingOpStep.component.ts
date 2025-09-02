@@ -38,19 +38,19 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
         MassUpdateWorkOrderComponent
     ],})
 export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
-    domain: MdRoutingDomain;
-    messageDialogBoxService: any;
-    angularDataService: AngularDataService;
-    mdRoutingOpStepService: MdRoutingOpStepService;
-    operationCodes: any[];
-    opStepListGridData: any[];
-    gridListContainer: string;
-    opStepListGenericName: string;
-    opRecordedEdited: boolean;
-    opNewRecord: boolean;
-    newRec: number;
-    continueModel: any[];
-    forceNavigateToRouteTab: boolean;
+    domain: MdRoutingDomain,
+    messageDialogBoxService: any,
+    angularDataService: AngularDataService,
+    mdRoutingOpStepService: MdRoutingOpStepService,
+    operationCodes: any[],
+    opStepListGridData: any[],
+    gridListContainer: string,
+    opStepListGenericName: string,
+    opRecordedEdited: boolean,
+    opNewRecord: boolean,
+    newRec: number,
+    continueModel: any[],
+    forceNavigateToRouteTab: boolean,
     mdRoutingComponent: MdRoutingComponent;
     @ViewChild('opStepGridListComponent') opStepGridListComponent: GridComponent;
     operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
@@ -66,13 +66,13 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         this.workCenterFindFormComponent.componentSetter(element);
     }
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
-    opStepGridHelper: GridHelper;
-    selectedStepIndex: number;
-    selectedStep: any;
-    selectedStepCopy: any;
-    oldRouteCode: any;
-    gridListConfig: TipGridConfig<any>;
-    gridKey: any;
+    opStepGridHelper: GridHelper,
+    selectedStepIndex: number,
+    selectedStep: any,
+    selectedStepCopy: any,
+    oldRouteCode: any,
+    gridListConfig: TipGridConfig<any>,
+    gridKey: any,
     opFindFormParams: any;
 
     constructor(mdRoutingOpStepService : MdRoutingOpStepService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, public notificationService: NotificationService, private router: Router){
@@ -272,7 +272,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         if (data.stepOrder) {
             if (data.operationCode) {
                 var duplicate = 0;
-                for (var i = 0; i < this.opStepListGridData.length;i++) {
+                for (var i = 0, i < this.opStepListGridData.length;i++) {
                     if ((this.opStepListGridData[i].stepOrder == data.stepOrder) &&
                     ((this.opStepListGridData[i].stepOrderSub == data.stepOrderSub))) {
                         duplicate++;
@@ -399,7 +399,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
     applyStepRelation() {
         var allowSave = true;
-        for (var i = 0; i < this.opStepListGridData.length;i++) {
+        for (var i = 0, i < this.opStepListGridData.length;i++) {
             if (!this.RowValidation(this.opStepListGridData[i], true)) {
                 allowSave = false;
             }
@@ -435,7 +435,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                         this.domain.newRecord = false;
                         this.domain.recordEdited = false;
 
-                        for (let j = 0; j < this.opStepListGridData.length; j++) {
+                        for (let j = 0, j < this.opStepListGridData.length; j++) {
                             if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
                                 this.selectedStepIndex = j;
                             }
@@ -1160,7 +1160,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     }
 
     fillRowOpCodeDesc (row, onlyDescription?) {
-        for (let j = 0; j < this.operationCodes.length ; j++) {
+        for (let j = 0, j < this.operationCodes.length ; j++) {
             if (row.operationCode == this.operationCodes[j].operationCode && row.origBusinessUnit == this.operationCodes[j].businessUnit) {
                 row.operationDesc = this.operationCodes[j].operationDesc;
                 if (!onlyDescription) {
@@ -1179,7 +1179,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
     fillOpCodeDesc() {
         if (this.opStepListGridData) {
-            for (let i = 0; i < this.opStepListGridData.length ; i++) {
+            for (let i = 0, i < this.opStepListGridData.length ; i++) {
                 this.fillRowOpCodeDesc(this.opStepListGridData[i], true);
             }
         }
@@ -1290,7 +1290,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
             (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos - 2 ; index >= 0; index--) {
+            for (let index = currentPos - 2 , index >= 0; index--) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;
@@ -1300,7 +1300,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
         if ((currentPos + 1) < limit &&
             (this.opStepListGridData[currentPos + 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
-            for (let index = currentPos + 2 ; index < limit; index++) {
+            for (let index = currentPos + 2 , index < limit; index++) {
                 if (this.opStepListGridData[index].alternateGrp
                     && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
                     return true;

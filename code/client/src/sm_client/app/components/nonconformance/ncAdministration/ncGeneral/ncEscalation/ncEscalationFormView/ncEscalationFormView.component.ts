@@ -33,11 +33,11 @@ import { FormsModule } from '@angular/forms';
     
 })
 export class NcEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: NcEscalationDomain;
-    navigationService: NavigationService;
-    record: Nonconform;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: NcEscalationDomain,
+    navigationService: NavigationService,
+    record: Nonconform,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;

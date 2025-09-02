@@ -30,17 +30,17 @@ import {ChProcessReportListRequestDTO} from "src/sm_client/app/common/dataservic
     ],    
   })
 export class ChProcessReportTypeList extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    chProcessReportTypeListService: ChProcessReportTypeListService;
-    domain: ChProcessReportTypeDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    chProcessReportTypeListService: ChProcessReportTypeListService,
+    domain: ChProcessReportTypeDomain,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[]
 
-    gridListConfig: TipGridConfig<any>;
-    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>,
+    gridListContainer: string,
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    chProcessReportTypeGridHelper: GridHelper;
+    chProcessReportTypeGridHelper: GridHelper,
     chProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(chProcessReportTypeListService: ChProcessReportTypeListService, angularDataService: AngularDataService,

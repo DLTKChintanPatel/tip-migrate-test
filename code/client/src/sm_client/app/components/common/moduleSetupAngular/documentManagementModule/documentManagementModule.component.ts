@@ -61,14 +61,14 @@ export interface dmPwadminExtended extends Omit<DmPwadmin, dmPwadminBooleanKeys>
 })
 export class DocumentManagementModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    parentScope: any;
-    angularDataService: AngularDataService;
-    documentManagementModuleService: DocumentManagementModuleService;
-    dataToConvert: string[];
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    parentScope: any,
+    angularDataService: AngularDataService,
+    documentManagementModuleService: DocumentManagementModuleService,
+    dataToConvert: string[],
     documentManagement: dmPwadminExtended;
 
     constructor(documentManagementModuleService: DocumentManagementModuleService,

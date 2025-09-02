@@ -154,7 +154,7 @@ export class TipGanttComponent implements OnInit {
       let params = TipGanttComponent.getRequestParamsForExport(taskListWithUniqueTaskTitle, exportConfig.headerFields, exportConfig.footerFields);
       angularDataService.exportGanttChart(params).subscribe(result => {
         let contentDispositionHeader = result.headers.get('Content-Disposition');
-        let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+        let fileName = contentDispositionHeader.split(',')[1].trim().split('=')[1].slice(1, -1);
         let file = result.body;
         let dllink = document.createElement('a');
         dllink.href = window.URL.createObjectURL(file);

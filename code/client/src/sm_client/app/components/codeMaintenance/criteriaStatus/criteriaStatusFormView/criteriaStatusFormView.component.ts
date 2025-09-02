@@ -35,21 +35,21 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CriteriaStatusFormView extends CriteriaStatusCommonController implements OnInit, OnDestroy {
-    criteriaStatusFormViewService: CriteriaStatusFormViewService;
-    criteriaStatusService: CriteriaStatusService;
-    angularDataService: AngularDataService;
-    domain: CriteriaStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newCriteriaStatusRecord: any;
-    record: GOperationStatus;
+    criteriaStatusFormViewService: CriteriaStatusFormViewService,
+    criteriaStatusService: CriteriaStatusService,
+    angularDataService: AngularDataService,
+    domain: CriteriaStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newCriteriaStatusRecord: any,
+    record: GOperationStatus,
     vari: any[];
 
-    criteriaStatusAuditTrailGridContainer: string;
-    criteriaStatusAuditTrailGridGenericName: string;
-    criteriaStatusAuditTrailGridData: any[];
-    criteriaStatusAuditTrailGridDataSource: TipGridDataSource<any>;
-    criteriaStatusAuditTrailGridConfig: TipGridConfig<any>;
+    criteriaStatusAuditTrailGridContainer: string,
+    criteriaStatusAuditTrailGridGenericName: string,
+    criteriaStatusAuditTrailGridData: any[],
+    criteriaStatusAuditTrailGridDataSource: TipGridDataSource<any>,
+    criteriaStatusAuditTrailGridConfig: TipGridConfig<any>,
     criteriaStatusAuditTrailGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;

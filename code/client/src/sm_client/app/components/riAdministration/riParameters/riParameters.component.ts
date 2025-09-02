@@ -31,10 +31,10 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ]
 })
 export class RiParameters extends RiParametersCommonController implements OnInit, OnDestroy{
-    riParametersService: RiParametersService;
-    angularDataService: AngularDataService;
-    domain: RiParametersDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riParametersService: RiParametersService,
+    angularDataService: AngularDataService,
+    domain: RiParametersDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;	
@@ -260,7 +260,7 @@ export class RiParameters extends RiParametersCommonController implements OnInit
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBar.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRevision.attachmentGrp;
             // Currently, domain.allAttachmentBar is implemented to only contain the Comments tab Attachment Bar.
             // Therefore, we are incorporating DM Where Used within the loop. However, if we decide to add any other Attachment Bar to domain.allAttachmentBar in the future,

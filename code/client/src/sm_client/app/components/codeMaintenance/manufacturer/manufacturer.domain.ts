@@ -14,7 +14,7 @@ export type ManufacturerEventTypes = 'MANUFACTURER_RECORD_CHANGED' | 'CANCEL_MAN
 })
 
 export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes, any> implements DomainInterface {
-    active: boolean;
+    active: boolean,
     queryData: {
         manufacturer: string,
         manufacturerDesc: string,
@@ -37,16 +37,16 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
         enterpriseIdentifier: string,
         usingChildren: boolean,
     }
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: (GManufacturer)[];
-    currentRecordIndex: number;
-    currentSelectedRecord: GManufacturer;
-    currentManufacturerGridResults: (GManufacturer)[];
-    businessUnit: string;
-    screenReadOnly: boolean;
-    gridSettings: any;
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: (GManufacturer)[],
+    currentRecordIndex: number,
+    currentSelectedRecord: GManufacturer,
+    currentManufacturerGridResults: (GManufacturer)[],
+    businessUnit: string,
+    screenReadOnly: boolean,
+    gridSettings: any,
     dataGrid: GridComponent;
     constructor() {
         super();

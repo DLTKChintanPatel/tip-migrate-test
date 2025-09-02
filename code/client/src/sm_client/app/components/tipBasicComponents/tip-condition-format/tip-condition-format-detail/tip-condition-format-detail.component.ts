@@ -40,39 +40,39 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     @Output() cancel = new EventEmitter();
     @Output() save = new EventEmitter<ConditionalFormatItem>();
 
-    conditionFormatEmailGridContainer: string;
-    conditionFormatEmailGridGenericName: string;
-	conditionFormatEmailGridConfig: TipGridConfig<ConditionalFormatEmailRecipientDTO>;
-	emailRecipientList: ConditionalFormatEmailRecipientDTO[];
-	currentSelectedRecipientRecord: ConditionalFormatEmailRecipientDTO;
-	cancelDisable: boolean;
-	deleteDisable: boolean;
-    savedConditions: ConditionalFormatItem[] = [];
-	conditionFormatTemplate: string;
-	userData: any;
-	originalEmailRecipient: ConditionalFormatEmailRecipientDTO[];
+    conditionFormatEmailGridContainer: string,
+    conditionFormatEmailGridGenericName: string,
+	conditionFormatEmailGridConfig: TipGridConfig<ConditionalFormatEmailRecipientDTO>,
+	emailRecipientList: ConditionalFormatEmailRecipientDTO[],
+	currentSelectedRecipientRecord: ConditionalFormatEmailRecipientDTO,
+	cancelDisable: boolean,
+	deleteDisable: boolean,
+    savedConditions: ConditionalFormatItem[] = [],
+	conditionFormatTemplate: string,
+	userData: any,
+	originalEmailRecipient: ConditionalFormatEmailRecipientDTO[],
 	currentCondition: ConditionalFormatItem = {};
-	showMessage: boolean;
-	currChanged: boolean;
-	fillOn: boolean;
-	textOn: boolean;
-	rows: QueryBuilderRowType[];
-	rowCounter: number;
-	counter: number;
-	level: number;
-    conditionView: TipQaUiElement[] = [];
+	showMessage: boolean,
+	currChanged: boolean,
+	fillOn: boolean,
+	textOn: boolean,
+	rows: QueryBuilderRowType[],
+	rowCounter: number,
+	counter: number,
+	level: number,
+    conditionView: TipQaUiElement[] = [],
 	relSrc: RelationSrcType = {};
 	colSrc: ConditionFormatColumnSrcType = {};
 	valSrc: ValueSourceType = {};
 	opSrc: OperationSourceType = {};
 	lookUpUIElementById: Map<string | number, TipQaUiElement>;
-	column: TipQaUiElement;
-	operation: TipQaUiElement;
-	criteria: TipQaUiElement;
+	column: TipQaUiElement,
+	operation: TipQaUiElement,
+	criteria: TipQaUiElement,
     ogDefaults: Map<string, string> = new Map<string, string>(); 
-    columns: ConditionalFieldItem[] = [];
+    columns: ConditionalFieldItem[] = [],
     operations: Map<string, QueryOperationType[]> = new Map<string, QueryOperationType[]>(); 
-    isNew: boolean = false;
+    isNew: boolean = false,
     index: number;
 
     @ViewChild('conditionFormatEmailGrid') conditionFormatEmailGrid: GridComponent;
@@ -248,7 +248,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                 if (!available) {
                     item.revisedBy = this.userData.loginId;
                     this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(data => {
-                        let currentDbDate = null;
+                        let currentDbDate = null,
                         if (data.message) {
                             currentDbDate = new Date();
                         } else {
@@ -749,7 +749,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         }
 
         if (index !== -1) {
-            for (var j = index - 2; j <= index; j++) {
+            for (var j = index - 2, j <= index; j++) {
                 if (this.conditionView[j].dataSource && this.conditionView[j].bindValue) {
                     delete this.conditionView[j].dataSource[this.conditionView[j].bindValue];
                 }
@@ -908,7 +908,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     captureCriteria(carr: (ConditionFormatDetailsType | ConditionFormatConditionType)[], cl: number): void {
-        for (this.index; this.index < this.rows.length; this.index++) {
+        for (this.index, this.index < this.rows.length; this.index++) {
             let row = this.rows[this.index];
             let tc = null;
             if (row.type == 'group') {
@@ -1028,7 +1028,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         let critCount = 0;
         try {
             validate:
-            for (let i = 0; i < this.rows.length; i++) {
+            for (let i = 0, i < this.rows.length; i++) {
                 let row = this.rows[i];
                 if (row.type == 'group') {
                     continue;
@@ -1123,7 +1123,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                                 isValid = false;
                                 break validate;
                             }
-                            for (let j = 0; j < criteriaValue.length; j++) {
+                            for (let j = 0, j < criteriaValue.length; j++) {
                                 if (!(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String)) {
                                     isValid = false;
                                     break validate;

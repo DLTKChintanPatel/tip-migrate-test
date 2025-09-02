@@ -26,18 +26,18 @@ import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gD
     ]
 })
 export class DesignAuthorityList extends DesignAuthorityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    designAuthorityListService: DesignAuthorityListService;
-    angularDataService: AngularDataService;
-    domain: DesignAuthorityDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    designAuthorityListService: DesignAuthorityListService,
+    angularDataService: AngularDataService,
+    domain: DesignAuthorityDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridListGenericName: string;
-    gridListContainer: string;
-    designAuthorityGridHelper: GridHelper;
-    gridListConfig: TipGridConfig<GDesignAuthority>;
-    designAuthorityGridDataSource: TipGridDataSource<GDesignAuthority>;
+    gridListGenericName: string,
+    gridListContainer: string,
+    designAuthorityGridHelper: GridHelper,
+    gridListConfig: TipGridConfig<GDesignAuthority>,
+    designAuthorityGridDataSource: TipGridDataSource<GDesignAuthority>,
     designAuthorityGridData: GDesignAuthority [];
 
     constructor(designAuthorityListService: DesignAuthorityListService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

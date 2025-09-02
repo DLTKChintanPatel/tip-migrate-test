@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class FederalSupplyClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    federalSupplyClassificationListService: FederalSupplyClassificationListService;
-    domain: FederalSupplyClassificationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    federalSupplyClassificationListService: FederalSupplyClassificationListService,
+    domain: FederalSupplyClassificationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

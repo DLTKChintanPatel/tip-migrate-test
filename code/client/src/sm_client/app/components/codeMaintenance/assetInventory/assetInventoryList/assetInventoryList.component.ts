@@ -35,21 +35,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class AssetInventoryList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    assetInventoryListService: AssetInventoryListService;
-    domain: AssetInventoryDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    firstLoad: boolean;
-    gridListContainer: string;
-	genericName: string;
-    gridData: AssetInventoryResponseDTO[];
-    gridConfig: TipGridConfig<AssetInventoryResponseDTO>;
-    gridHelper: GridHelper;
-    applyToolList: any[];    
-    dateOfInventory: Date;
-    dateofAuthorizing: Date;
-    assetDocumentNumber: string;
+    assetInventoryListService: AssetInventoryListService,
+    domain: AssetInventoryDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    firstLoad: boolean,
+    gridListContainer: string,
+	genericName: string,
+    gridData: AssetInventoryResponseDTO[],
+    gridConfig: TipGridConfig<AssetInventoryResponseDTO>,
+    gridHelper: GridHelper,
+    applyToolList: any[],
+    dateOfInventory: Date,
+    dateofAuthorizing: Date,
+    assetDocumentNumber: string,
     goingToStateWithoutSaving: string;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -245,8 +245,8 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let gtMasterList = data.gtMasterList;
-                        for (var i = 0;i < this.domain.assetListGridData.length;i++) {
-                            for (var x = 0;x < gtMasterList.length;x++) {
+                        for (var i = 0,i < this.domain.assetListGridData.length;i++) {
+                            for (var x = 0,x < gtMasterList.length;x++) {
                                 if (this.domain.assetListGridData[i].toolNum == gtMasterList[x].toolNum) {
                                     this.domain.assetListGridData[i].invDate = gtMasterList[x].invDate;
                                     this.domain.assetListGridData[i].invRefDoc = gtMasterList[x].invRefDoc;
@@ -412,7 +412,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().then(items => {
-                        self.domain.currentGridResults = items;
+                        self.domain.currentGridResults = items,
                         if (!self.firstLoad) {
                             let newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);
                             if (newCurrentRecordIndex  === -1) {

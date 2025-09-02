@@ -32,11 +32,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     
   })
 export class ConsumableItemQuery extends BaseComponentController implements OnInit, OnDestroy {
-    consumableItemQueryService: ConsumableItemQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ConsumableItemDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    consumableItemQueryService: ConsumableItemQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ConsumableItemDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

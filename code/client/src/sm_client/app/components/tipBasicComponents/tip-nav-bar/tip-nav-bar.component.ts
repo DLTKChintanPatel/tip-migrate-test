@@ -133,7 +133,7 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 		let prevSelectedIndex = -1, nextSelectedIndex = 10000000;
 		let prevSelectedHeaderRowIndex = this.getIndex(this.currentGridState.selectedHeaderRow.pageIndex, this.currentGridState.selectedHeaderRow.rowIndex);
 
-		for (let i = 0; i < allSelectedListRows.length; i++) {
+		for (let i = 0, i < allSelectedListRows.length; i++) {
 			let selectedRowIndex = this.getIndex(allSelectedListRows[i].pageIndex, allSelectedListRows[i].rowIndex);
 			if (selectedRowIndex < prevSelectedHeaderRowIndex) {
 				prevSelectedIndex = Math.max(prevSelectedIndex, selectedRowIndex);

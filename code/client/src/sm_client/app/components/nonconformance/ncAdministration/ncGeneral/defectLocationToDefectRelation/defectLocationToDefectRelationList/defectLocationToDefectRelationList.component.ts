@@ -23,10 +23,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class DefectLocationToDefectRelationList extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService;
-    domain: DefectLocationToDefectRelationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService,
+    domain: DefectLocationToDefectRelationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<NcGeneralDefectLocationDataDTO> = {};
     messageDialogBoxService: MessageDialogBoxService;
 

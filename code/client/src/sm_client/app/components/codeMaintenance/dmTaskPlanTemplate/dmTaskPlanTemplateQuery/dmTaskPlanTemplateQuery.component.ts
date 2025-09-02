@@ -31,10 +31,10 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
   })
 export class DmTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DmTaskPlanTemplateDomain;
+    dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DmTaskPlanTemplateDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

@@ -20,10 +20,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class StandardDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    standardDispositionListService: StandardDispositionListService;
-    domain: StandardDispositionDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    standardDispositionListService: StandardDispositionListService,
+    domain: StandardDispositionDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GStandardDisp> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

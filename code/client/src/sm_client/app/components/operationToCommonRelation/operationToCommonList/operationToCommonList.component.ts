@@ -23,17 +23,17 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
     ],    
 })
 export class OperationToCommonList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    operationToCommonListService: OperationToCommonListService;
-    domain: OperationToCommonRelationDomain;
-    operationToCommonListGridCanEdit: boolean;
-    operationToCommonListGenericName: string;
-    operationToCommonListGridContainer: string;
-    queryButton: boolean;
-    warningMessage: string;
-    firstLoad: boolean;
-    operationToCommonListGridData: GOperation[];
-    ipOperationToCommRelGridHelper: GridHelper;
-    ipOperationToCommRelGridDataSource: TipGridDataSource<GOperation>;
+    operationToCommonListService: OperationToCommonListService,
+    domain: OperationToCommonRelationDomain,
+    operationToCommonListGridCanEdit: boolean,
+    operationToCommonListGenericName: string,
+    operationToCommonListGridContainer: string,
+    queryButton: boolean,
+    warningMessage: string,
+    firstLoad: boolean,
+    operationToCommonListGridData: GOperation[],
+    ipOperationToCommRelGridHelper: GridHelper,
+    ipOperationToCommRelGridDataSource: TipGridDataSource<GOperation>,
     operationToCommonListGridConfig:  TipGridConfig<GOperation>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor ( operationToCommonListService:OperationToCommonListService , operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {

@@ -25,12 +25,12 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     
 })
 export class ClassSchedulingListComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    queryArg: QueryBuilderConfig;
-    tmTrainingClassListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    tmTrainingClassListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    tmTrainingClassListGridConfig: TipGridConfig<TmTrainingClassRecord>;
-    tmTrainingClassListGridHelper: GridHelper;
-    tmTrainingClassListDataSource: TipGridDataSource<TmTrainingClassRecord>;
+    queryArg: QueryBuilderConfig,
+    tmTrainingClassListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    tmTrainingClassListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    tmTrainingClassListGridConfig: TipGridConfig<TmTrainingClassRecord>,
+    tmTrainingClassListGridHelper: GridHelper,
+    tmTrainingClassListDataSource: TipGridDataSource<TmTrainingClassRecord>,
     tmTrainingClassListData: TmTrainingClassRecord[];
     @ViewChild(GridComponent) tmTrainingClassGrid: GridComponent;
     addCol: {[key: string]: QueryBuilderField;};

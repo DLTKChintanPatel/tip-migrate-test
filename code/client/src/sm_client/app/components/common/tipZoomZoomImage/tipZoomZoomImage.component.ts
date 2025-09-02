@@ -20,13 +20,13 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
     @Input() fieldName: any;
     @Input() visibleImage: any;
     @ViewChild("sfeInstructionImageDiv") sfeInstructionImageDiv: ElementRef;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    userData: any;
-    zoom: number = 1;
-    expanded: boolean = false;
-    isVisible: boolean = true;
-    imageSrc: any;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    userData: any,
+    zoom: number = 1,
+    expanded: boolean = false,
+    isVisible: boolean = true,
+    imageSrc: any,
     sanitizer: DomSanitizer;
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, snaitizer: DomSanitizer) {
@@ -53,7 +53,7 @@ export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
             this.visibleImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
             this.isVisible = false;
         }
-        this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.visibleImage+'');
+        this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*,base64, '+this.visibleImage+'');
         
         ($(this.sfeInstructionImageDiv) as any).draggable({ "handle": 'img' });
         // TODO: Fix hlog usage - $log.info("isVisible: ", this.isVisible);

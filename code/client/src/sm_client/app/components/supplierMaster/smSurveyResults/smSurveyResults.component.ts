@@ -56,28 +56,28 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class SmSurveyResultsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    lookUp: any;
-    smRecord: any;
-    smSurveyResultsData: any;
-    smPwadmin: any;
-    performClickOk: any;
-    commentsAttachSettings: any;
-    isSmViewOnly: boolean;
-    sortableOptionsSMDrawer: TipUiSortableOptions;
-    receiving: boolean;
-    updating: boolean;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[] = [];
-    sortableAuditResultsView: TipUiSortableOptions;
-    auditResultsView: TipQaUiElement[] = [];
-    zoomElement: TipQaUiElement;
+    lookUp: any,
+    smRecord: any,
+    smSurveyResultsData: any,
+    smPwadmin: any,
+    performClickOk: any,
+    commentsAttachSettings: any,
+    isSmViewOnly: boolean,
+    sortableOptionsSMDrawer: TipUiSortableOptions,
+    receiving: boolean,
+    updating: boolean,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    criticalView: TipQaUiElement[] = [],
+    sortableAuditResultsView: TipUiSortableOptions,
+    auditResultsView: TipQaUiElement[] = [],
+    zoomElement: TipQaUiElement,
     goingToStateWithoutSaving: string;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    stateName: string;
-    userCanEdit: boolean;
+    stateName: string,
+    userCanEdit: boolean,
     internalUser: boolean;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -759,7 +759,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
     getSrSetupAndSaveConfiguration(categoryInfo): void {
         this.getSrSetupRecord(categoryInfo).then(data => {
-            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
+            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data,
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.saveConfiguration();
         });
@@ -848,7 +848,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.supplierMasterService.getMemo(memoRequestDto).subscribe(data => {
-                    this.smRecord.comments = data.text;
+                    this.smRecord.comments = data.text,
                     // TODO: Fix hlog usage - $log.info("memo:" + data.text);
                 });
         } else {
@@ -928,7 +928,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         };
 
         return firstValueFrom( this.smSurveyResultsService.findSurveyApprovalList(params)).then(data => {
-            let warningMessage = null;
+            let warningMessage = null,
             if (data.message) {
                 warningMessage = data.message;
             } else if (!data.surveyApprovalList || data.surveyApprovalList.length == 0) {
@@ -1005,7 +1005,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
+            for (let i = 0, i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything

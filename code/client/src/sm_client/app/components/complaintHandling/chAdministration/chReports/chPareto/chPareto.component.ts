@@ -33,33 +33,33 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 export class ChPareto extends ChReportsCommonController implements OnInit, OnDestroy {
 
-    chParetoService: ChParetoService;
-    statusList: statusType[];
-    openStati: string[];
-    chTypeListAll: ChType[];
-    chTypeListActive: ChType[];
-    chType: string[];
-    chTypes: ChType[];
-    status: string[];
-    chNumberMRUValues: string[];
-    partNumberMRUValues: string[];
-    customerMRUValues: string[];
-    includeInactive: boolean;
-    toDate: Date;
-    fromDate: Date;
-    groupBy: string;
-    partNumber: string;
-    customer: string;
-    assignedTo: string;
-    department: string;
-    showSql: boolean;
-    showChNumberRead: boolean;
-    reportOption: string;
-    domain: ChReportsDomain;
-    loginIdFindFormComponent: LoginIdFindFormComponent;
-    customerFindFormComponent: CustomerFindFormComponent;
-    partNumberFindFormComponent: PartNumberFindFormComponent;
-    departmentFindFormComponent: DepartmentFindFormComponent;
+    chParetoService: ChParetoService,
+    statusList: statusType[],
+    openStati: string[],
+    chTypeListAll: ChType[],
+    chTypeListActive: ChType[],
+    chType: string[],
+    chTypes: ChType[],
+    status: string[],
+    chNumberMRUValues: string[],
+    partNumberMRUValues: string[],
+    customerMRUValues: string[],
+    includeInactive: boolean,
+    toDate: Date,
+    fromDate: Date,
+    groupBy: string,
+    partNumber: string,
+    customer: string,
+    assignedTo: string,
+    department: string,
+    showSql: boolean,
+    showChNumberRead: boolean,
+    reportOption: string,
+    domain: ChReportsDomain,
+    loginIdFindFormComponent: LoginIdFindFormComponent,
+    customerFindFormComponent: CustomerFindFormComponent,
+    partNumberFindFormComponent: PartNumberFindFormComponent,
+    departmentFindFormComponent: DepartmentFindFormComponent,
     findFormLoaded: { 
         loginId: boolean,
         partNumber: boolean,
@@ -205,7 +205,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
         }
         for (let i = (this.chType.length - 1); i >= 0; i--) {
             let idx = this.chTypes.findIndex( item => {
-                return item.chType == this.chType[i];
+                return item.chType == this.chType[i],
             } );
             if (idx < 0) {
                 this.chType.splice(idx, 1);
@@ -262,7 +262,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
 
     validate() {
         let result = {
-            success: true;
+            success: true,
             messages: []
         };
         if (!this.chType || this.chType.length < 1) {

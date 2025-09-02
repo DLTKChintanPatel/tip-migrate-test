@@ -12,8 +12,8 @@ import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
  
 export class ProcedureToCommonRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    procedureToCommonRelationService: ProcedureToCommonRelationService;
+    messageDialogBoxService: MessageDialogBoxService,
+    procedureToCommonRelationService: ProcedureToCommonRelationService,
     domain: ProcedureToCommonRelationDomain;
 
     constructor(name: string, procedureToCommonRelationService: any, procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) {

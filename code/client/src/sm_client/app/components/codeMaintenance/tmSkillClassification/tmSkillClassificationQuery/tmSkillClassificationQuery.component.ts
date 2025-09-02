@@ -20,11 +20,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
     })
 export class TmSkillClassificationQuery extends BaseComponentController {
-    tmSkillClassificationQueryService: TmSkillClassificationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TmSkillClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    tmSkillClassificationQueryService: TmSkillClassificationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TmSkillClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(tmSkillClassificationQueryService: TmSkillClassificationQueryService, angularDataService: AngularDataService, 

@@ -280,7 +280,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     updateDmWhereUsedList(): void {
         if (lodash.size(this.domain.allAttachmentBarComponents)) {
             this.domain.allAttachmentBarComponents.forEach(att => {
-                att.settings.prevAttachGrp = att.settings.attachmentGrp;
+                att.settings.prevAttachGrp = att.settings.attachmentGrp,
             });
             this.domain.instructionAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.domain.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrpTemplate;

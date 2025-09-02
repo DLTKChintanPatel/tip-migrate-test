@@ -34,19 +34,19 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     ],    
 })
 export class SmCommodityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smCommodityGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    smCommodityGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smCommodityGridConfig: TipGridConfig<SrCommodityStatusResponseDTO>;
-    smCommodityGridHelper: GridHelper;
-    smCommodityGridData: SrCommodityStatusResponseDTO[];
-    originalCommodityGridData: SrCommodityStatusResponseDTO[];
-    commodityCodeList: GCommCode[];
-    supplierStatusCodeList: SrValidStatus[];
-    suppliermasterSelectedRow: any;
-    stateName: string;
-    gridCanEdit: boolean;
-    userCanEdit: boolean;
-    isSmCommodityViewOnly: boolean;
+    smCommodityGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    smCommodityGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    smCommodityGridConfig: TipGridConfig<SrCommodityStatusResponseDTO>,
+    smCommodityGridHelper: GridHelper,
+    smCommodityGridData: SrCommodityStatusResponseDTO[],
+    originalCommodityGridData: SrCommodityStatusResponseDTO[],
+    commodityCodeList: GCommCode[],
+    supplierStatusCodeList: SrValidStatus[],
+    suppliermasterSelectedRow: any,
+    stateName: string,
+    gridCanEdit: boolean,
+    userCanEdit: boolean,
+    isSmCommodityViewOnly: boolean,
     gridCancelDisable: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
 
@@ -288,7 +288,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 for (let row of this.smCommodityGridData) {
                     if (row.commRefNum == e.newData.commRefNum) {
                         e.component.cancelEditData();
-                        this.showMessageBox('COMMODITY_CODE_ALREADY_EXIST'; MESSAGE_DIALOG_BOX.OK);
+                        this.showMessageBox('COMMODITY_CODE_ALREADY_EXIST', MESSAGE_DIALOG_BOX.OK);
                         isPartNumExist = true;
                         break;
                     }

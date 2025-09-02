@@ -36,28 +36,28 @@ interface DefectCodeToSave extends GDefectCodes {
     ],    
 })
 export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
-    processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService;
-    angularDataService: AngularDataService;
-    domain: ProcessToDefectRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService,
+    angularDataService: AngularDataService,
+    domain: ProcessToDefectRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListConfig: TipGridConfig<ProcessToDefectRelDTO>;
-    gridListHelper: GridHelper;
-    processToDefectRelationGridData: ProcessToDefectRelDTO[];
-    gridDataCopyBeforeInserting: ProcessToDefectRelDTO[];
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectDefectCodeFindForm: boolean;
-    oldRecord: ProcessToDefectRelDTO;
-    selectedRelation: ProcessToDefectRelDTO;
-    selectedRelationCopy: ProcessToDefectRelDTO;
-    selectedRelationIndex: number;
-    defectGridkey: ProcessToDefectRelDTO;
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridListConfig: TipGridConfig<ProcessToDefectRelDTO>,
+    gridListHelper: GridHelper,
+    processToDefectRelationGridData: ProcessToDefectRelDTO[],
+    gridDataCopyBeforeInserting: ProcessToDefectRelDTO[],
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectDefectCodeFindForm: boolean,
+    oldRecord: ProcessToDefectRelDTO,
+    selectedRelation: ProcessToDefectRelDTO,
+    selectedRelationCopy: ProcessToDefectRelDTO,
+    selectedRelationIndex: number,
+    defectGridkey: ProcessToDefectRelDTO,
     newRec: number;
 
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent : DefectCodeFindFormComponent;
@@ -281,7 +281,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
     isNewDefectCodeAlreadyExists(newDefectCode: string) {
         let exists = false;
-        for (let j = 0; j < this.processToDefectRelationGridData.length; j++) {
+        for (let j = 0, j < this.processToDefectRelationGridData.length; j++) {
             exists = this.multiSelectDefectCodeFindForm ? this.processToDefectRelationGridData[j].defectCode == newDefectCode 
                 : this.gridDataCopyBeforeInserting[j].defectCode == newDefectCode;
             if (exists) {
@@ -301,7 +301,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
         };
 
         let exists = false;
-        for (let i = 0; i < recordsToSave.length; i++) {
+        for (let i = 0, i < recordsToSave.length; i++) {
             if (recordsToSave[i].defectCode) {
                 exists = this.isNewDefectCodeAlreadyExists(recordsToSave[i].defectCode);
                 if (!exists) {

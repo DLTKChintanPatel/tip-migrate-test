@@ -30,11 +30,11 @@ export class TipConditionFormatComponent implements AfterViewInit {
     @Input() currentDate: Date;
     @Output() onContentReady = new EventEmitter<ConditionFormatEvent>();
     @Output() onConditionUpdated = new EventEmitter<ConditionFormatEvent>();
-	userData: any;
-	showList: boolean = true;
-	setupParams: ConditionalFormatSetupResultDTO;
-	columns: ConditionalFieldItem[] = [];
-    isNew: boolean;
+	userData: any,
+	showList: boolean = true,
+	setupParams: ConditionalFormatSetupResultDTO,
+	columns: ConditionalFieldItem[] = [],
+    isNew: boolean,
     warningMessage: string;
     @ViewChild('conditionFormatModal', { static: true }) conditionFormatModal: ElementRef;
 	@ViewChild(TipConditionFormatDetailComponent) conditionFormatDetailComponent: TipConditionFormatDetailComponent;
@@ -205,7 +205,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     doesTextCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let arr = crit.criteriaValue;
         if (value && arr) {
-            for (let i = 0; i < arr.length; i++) {
+            for (let i = 0, i < arr.length; i++) {
                 let val = arr[i];
                 switch (crit.operationValue) {
                     case "START":
@@ -240,7 +240,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     doesTcmDateCriteriaMatch(crit: ConditionFormatConditionType, value: any): boolean {
         let arr = crit.criteriaValue;
         if (value && crit.criteriaValue) {
-            for (let i = 0; i < arr.length; i++) {
+            for (let i = 0, i < arr.length; i++) {
                 let val = arr[i];
                 if (crit.operationValue == "DAYREMAIN") {
                     let currentDbDate = moment(this.currentDate).startOf('day');
@@ -361,7 +361,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
         let arr = crit.criteriaValue;
         if (value && crit.criteriaValue) {
             let res = false;
-            for (let i = 0; i < arr.length; i++) {
+            for (let i = 0, i < arr.length; i++) {
                 let val = arr[i];
                 switch (crit.operationValue) {
                     case "EQUALS":
@@ -403,7 +403,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
 
     nextEscDateProcess(lval: string, compare: string, rarr: (string | number)[]): boolean {
         let res = false;
-        for (let i = 0; i < rarr.length; i++) {
+        for (let i = 0, i < rarr.length; i++) {
             let val = rarr[i];
             this.currentDate = new Date();
             this.currentDate.setHours(0, 0, 0, 0);
@@ -511,7 +511,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     processFormatGroup<T>(group: ConditionFormatDetailsType, data: T, getterMap: Map<string, Function>, conditionalFormatMap: Map<string, ConditionFormatColumn>): boolean {
         let relation = group.relation;
         let conditions = group.conditions;
-        for (let i = 0; i < conditions.length; i++) {
+        for (let i = 0, i < conditions.length; i++) {
             let obj = conditions[i];
             let res: boolean;
             if (obj.hasOwnProperty("conditions")) {
@@ -537,7 +537,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     formatGridRows<T>(e: RowPreparedEvent<T>, getterMap: Map<string, Function>, conditionalFormatMapKey: string)  {
         let formattingConditions = this.conditionFormatListComponent.getFormattingConditions();
         let styleApplied = {
-          background: "";
+          background: "",
           textColor: ""
         };
         let conditionalFormatMap = CONDITIONAL_FORMAT_COLUMN_MAP.get(conditionalFormatMapKey);

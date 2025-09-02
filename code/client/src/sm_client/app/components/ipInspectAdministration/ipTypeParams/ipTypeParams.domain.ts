@@ -27,45 +27,45 @@ export type IpTypeDomainEventTypes =
   })
 export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes, any> implements DomainInterface {
 
-    businessUnit: string;
+    businessUnit: string,
     useHistory: boolean | null;
 
-    accessType: string;
-    screenIsViewOnly: boolean;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    savingRecord: boolean;
-    saveDataDisable: boolean;
-    isReactivating: boolean;
-    dataChanged: boolean;
-    showIpTypeHistory: boolean;
-    allowIpTypeValidation: boolean;
-    localizationService: LocalizationService;
-    currentIpTypeParamsRecordIndex: number;
-    criteriaStatusList: string[];
-    currentRecordReportMemoFetched: boolean;
-    currentRecordCommentMemoFetched: boolean;
-    allAttachmentBarSettings: TipAttachmentSettings[];
+    accessType: string,
+    screenIsViewOnly: boolean,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    savingRecord: boolean,
+    saveDataDisable: boolean,
+    isReactivating: boolean,
+    dataChanged: boolean,
+    showIpTypeHistory: boolean,
+    allowIpTypeValidation: boolean,
+    localizationService: LocalizationService,
+    currentIpTypeParamsRecordIndex: number,
+    criteriaStatusList: string[],
+    currentRecordReportMemoFetched: boolean,
+    currentRecordCommentMemoFetched: boolean,
+    allAttachmentBarSettings: TipAttachmentSettings[],
     allAttachmentBars: TipAttachmentBarComponent[];
 
-    saveDataWarningModalActive: boolean;
+    saveDataWarningModalActive: boolean,
     ipType : IpTypeSaveDeleteRequestDTO;
 
-    gridSettings: any;
-    dataGrid: GridComponent;
-    ipTypeParamsGridDataSource: TipGridDataSource<any>;
-    ipTypeParamsGridData: IpType[];
-    currentGridResults: IpType[];
-    selectedListRow: IpType;
+    gridSettings: any,
+    dataGrid: GridComponent,
+    ipTypeParamsGridDataSource: TipGridDataSource<any>,
+    ipTypeParamsGridData: IpType[],
+    currentGridResults: IpType[],
+    selectedListRow: IpType,
     originalRecord: IpType;
 
-    messageTypeArray: BasicDropdownElement[];
-    validateOptions: BasicDropdownElement[];
-    buIndependent: boolean;
-    savedCurrentIpTypeParamsRecordIndex: number;
-    savedSelectedListRow: IpType;
-    savedCurrentGridResults: IpType[];
-    savedIpTypeParamsGridData: IpType[];
+    messageTypeArray: BasicDropdownElement[],
+    validateOptions: BasicDropdownElement[],
+    buIndependent: boolean,
+    savedCurrentIpTypeParamsRecordIndex: number,
+    savedSelectedListRow: IpType,
+    savedCurrentGridResults: IpType[],
+    savedIpTypeParamsGridData: IpType[],
     savedGridSettings: any;
 
     constructor () {

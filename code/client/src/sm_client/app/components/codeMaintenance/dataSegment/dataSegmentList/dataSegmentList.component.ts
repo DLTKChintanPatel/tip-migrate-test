@@ -24,16 +24,16 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
         GridComponent,        FormsModule
     ],})
 export class DataSegmentList extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataSegmentGridData             : CustomElementDTOExtendedType[];
-    dataSegmentGridHelper           : GridHelper;
-    dataSegmentListGenericName      : string;
-    dataSegmentListGridCanEdit      : boolean;
-    dataSegmentListGridConfig       : TipGridConfig<any>;
-    dataSegmentListGridContainer    : string;
-    dataSegmentListService          : DataSegmentListService;
-    dataSegmentService              : DataSegmentService;
-    domain                          : DataSegmentDomain;
-    mapSource                       : DataSource;
+    dataSegmentGridData             : CustomElementDTOExtendedType[],
+    dataSegmentGridHelper           : GridHelper,
+    dataSegmentListGenericName      : string,
+    dataSegmentListGridCanEdit      : boolean,
+    dataSegmentListGridConfig       : TipGridConfig<any>,
+    dataSegmentListGridContainer    : string,
+    dataSegmentListService          : DataSegmentListService,
+    dataSegmentService              : DataSegmentService,
+    domain                          : DataSegmentDomain,
+    mapSource                       : DataSource,
     segmentTypeList                 : { id: string; name: string; }[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

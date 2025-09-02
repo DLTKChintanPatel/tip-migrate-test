@@ -30,17 +30,17 @@ import { PopupAdditionalParamsType } from 'src/sm_client/app/components/tipBasic
 import { AmRecord } from 'src/sm_client/app/common/dataservice/domain/amRecord.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
-    isAmSchedulingDisabled: boolean;
+    isAmSchedulingDisabled: boolean,
     customElementData: any = {};
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    adminDrawerView: TipQaUiElement[] = [];
-    isFromAmUIConfig: boolean;
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    adminDrawerView: TipQaUiElement[] = [],
+    isFromAmUIConfig: boolean,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    amTypeDomain: AmTypeDomain;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    zoomElement: TipQaUiElement;
+    amTypeDomain: AmTypeDomain,
+    zoomMemoForm: TipZoomMemoFormComponent,
+    zoomElement: TipQaUiElement,
     recordLockIsProcessing: boolean;
     
     constructor(public name: string, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
@@ -217,7 +217,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "AM"
-                };
+                },
                 element.showFindForm(findFormParams, false, false, false, true);
             });
     }
@@ -226,7 +226,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent): void {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -264,7 +264,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             let index = this.adminDrawerView.findIndex(element => element.id === data.elements[i].elementId);
                             if (index === -1) {
@@ -401,7 +401,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: AmCustomData[]) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
+            for ( let i = 0, i < dataFromDb.length; i++ ) {
                 for (let value of this.lookUpUIElementById.values()) {
                     if ( dataFromDb[i].elementId == value.elementId ) {
                         switch ( value.elementType ) {
@@ -415,7 +415,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
@@ -704,7 +704,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
-                    popupId: popupId;
+                    popupId: popupId,
                     screenIsViewOnly : isScreenViewOnly,
                     moduleSn : amRecord.amsn,
                     record : amRecord,

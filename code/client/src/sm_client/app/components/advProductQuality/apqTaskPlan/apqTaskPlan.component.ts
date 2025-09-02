@@ -69,67 +69,67 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
     ]
 })
 export class ApqTaskPlanComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    thisContext: ApqTaskPlanComponent;
-    currentSelectedRecordApqType: string;
-    isHeaderTask: boolean;
-    forceLoadApqTaskRelatedMemo: boolean;
-    isModified: boolean;
-    apqRecord: ExtendedApqRecord;
-    apqTaskCodeList: GTaskCode[];
-    apqTypeTaskPlanTempRelList: ApqTypeTaskPlanTempRelDTO[];
-    gridCanEdit: boolean;
-    isScreenViewOnly: boolean;
-    isTaskPlanRestrictToClose: boolean;
-    restrictedDiffLoginApprovalCompletion: boolean;
-    taskDescriptionComment: TipQaUiElement;
-    taskResultsComment: TipQaUiElement;
-    selectedApqTaskPlanRowIndex: number;
-    indexNeedsToBeSelectedAfterUpdate: number;
+    thisContext: ApqTaskPlanComponent,
+    currentSelectedRecordApqType: string,
+    isHeaderTask: boolean,
+    forceLoadApqTaskRelatedMemo: boolean,
+    isModified: boolean,
+    apqRecord: ExtendedApqRecord,
+    apqTaskCodeList: GTaskCode[],
+    apqTypeTaskPlanTempRelList: ApqTypeTaskPlanTempRelDTO[],
+    gridCanEdit: boolean,
+    isScreenViewOnly: boolean,
+    isTaskPlanRestrictToClose: boolean,
+    restrictedDiffLoginApprovalCompletion: boolean,
+    taskDescriptionComment: TipQaUiElement,
+    taskResultsComment: TipQaUiElement,
+    selectedApqTaskPlanRowIndex: number,
+    indexNeedsToBeSelectedAfterUpdate: number,
     isTaskPlanGridCellUpdating: boolean;
     
-    apqTaskPlanGridContainer: string;
-    apqTaskPlanGridGenericName: string;
-    apqTaskPlanGridConfig: TipGridConfig<ApqTaskPlanDTO>;
-    apqTaskPlanGridHelper: GridHelper;
+    apqTaskPlanGridContainer: string,
+    apqTaskPlanGridGenericName: string,
+    apqTaskPlanGridConfig: TipGridConfig<ApqTaskPlanDTO>,
+    apqTaskPlanGridHelper: GridHelper,
     apqTaskPlanGridData: ApqTaskPlanDTO[];
     @ViewChild('apqTaskPlanGrid') apqTaskPlanGrid: GridComponent;
     @ViewChild('taskDescriptionComponent') taskDescriptionComponent: DxHtmlEditorComponent;
     taskDescriptionAttachSettings: TipAttachmentSettings;
     @ViewChild('taskResultComponent') taskResultComponent: DxHtmlEditorComponent;
-    taskResultsAttachSettings: TipAttachmentSettings;
-    currentSelectedTask: ApqTaskPlanDTO;
+    taskResultsAttachSettings: TipAttachmentSettings,
+    currentSelectedTask: ApqTaskPlanDTO,
     apqTaskTemplateAttachSettings: TipAttachmentSettings;
     
-    apqTaskCodeGridContainer: string;
-    apqTaskCodeGridData: GTaskCode[];
-    apqTaskCodeGridConfig: TipGridConfig<GTaskCode>;
+    apqTaskCodeGridContainer: string,
+    apqTaskCodeGridData: GTaskCode[],
+    apqTaskCodeGridConfig: TipGridConfig<GTaskCode>,
     apqTaskCodeAttachSettings: TipAttachmentSettings;
     @ViewChild('apqTaskCodeGrid') apqTaskCodeGrid: GridComponent;
     apqTaskCodeText: string;
     @ViewChild('apqTaskCodeTextComponent') apqTaskCodeTextComponent: DxHtmlEditorComponent;
 
-    taskPlanTemplateUpperGridContainer: string;
-    taskPlanTemplateUpper: GTaskPlanTemplateDTO[];
+    taskPlanTemplateUpperGridContainer: string,
+    taskPlanTemplateUpper: GTaskPlanTemplateDTO[],
     taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>;
     @ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
-    taskPlanTemplateLowerGridContainer: string;
-    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[];
+    taskPlanTemplateLowerGridContainer: string,
+    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[],
     taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
     @ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
-    apqTaskTemplateText: string;
-    loginIdFindFormClickIndex: any;
-    occurrence: any;
-    effectiveness: any;
-    organization: any;
-    riskAssessmentLevel: any;
-    riskDesc: any;
-    riskMitigations: any;
-    riskModalModified: boolean;
+    apqTaskTemplateText: string,
+    loginIdFindFormClickIndex: any,
+    occurrence: any,
+    effectiveness: any,
+    organization: any,
+    riskAssessmentLevel: any,
+    riskDesc: any,
+    riskMitigations: any,
+    riskModalModified: boolean,
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
-    rowIndexForTaskCodeFindForm: any;
-    taskPlanGridDataCopy: ApqTaskPlanDTO[];  
-    isGridRowForceSelected: boolean;
-    islastSelectedTypeOpen: boolean;
+    rowIndexForTaskCodeFindForm: any,
+    taskPlanGridDataCopy: ApqTaskPlanDTO[],
+    isGridRowForceSelected: boolean,
+    islastSelectedTypeOpen: boolean,
     editableColumns: string[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
@@ -664,7 +664,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         let failedRowData = null;
         let updatedDateExtendedIndex = -1;
 
-        for (let index = 0; index < this.apqTaskPlanGridData.length; index++) {
+        for (let index = 0, index < this.apqTaskPlanGridData.length; index++) {
 			const row = this.apqTaskPlanGridData[index];
 
             if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
@@ -1026,7 +1026,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             };
             if (apqTaskCodeTextReqDto.mtsn != null && apqTaskCodeTextReqDto.mtsn != 0) {
                 this.apqTaskPlanService.getMemoText(apqTaskCodeTextReqDto).subscribe(data => {
-                    this.apqTaskCodeText = data.text;
+                    this.apqTaskCodeText = data.text,
                 });
             } else {
                 this.apqTaskCodeText = '';
@@ -1061,7 +1061,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             "organization"
         ];
 
-        for (let i = 0; i < selectedRows.length; i++) {
+        for (let i = 0, i < selectedRows.length; i++) {
             // Use the task sequence from the task plan template when lastSequence is 0
             let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
             let taskObject: ApqTaskPlanDTO = {
@@ -1100,7 +1100,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 taskObject.riskAssessmentReq = "T";
             }
             nullFields.forEach(field => {
-                taskObject[field] = null;
+                taskObject[field] = null,
             });
             this.apqTaskPlanGridData.push(taskObject);
         }
@@ -1211,7 +1211,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         };
         if (apqTaskTemplateTextReqDto.mtsn != null && apqTaskTemplateTextReqDto.mtsn != 0) {
             this.apqTaskPlanService.getMemoText(apqTaskTemplateTextReqDto).subscribe(data => {
-                this.apqTaskTemplateText = data.text;
+                this.apqTaskTemplateText = data.text,
             });
         } else {
             this.apqTaskTemplateText = '';
@@ -1245,7 +1245,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
                 let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO )).then( result => {
-                        rowData.attachGrpTaskPlan = result;
+                        rowData.attachGrpTaskPlan = result,
                     } );
                 promiseList.push(promise);
             }
@@ -1378,7 +1378,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             };
             if (taskDescReqDto.mtsn != null && taskDescReqDto.mtsn != 0) {
                 this.apqTaskPlanService.getMemoText(taskDescReqDto).subscribe(data => {
-                        this.zoomDataSource.taskDescText = data.text;
+                        this.zoomDataSource.taskDescText = data.text,
                     });
             }
 
@@ -1390,7 +1390,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             };
             if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
                 this.apqTaskPlanService.getMemoText(resultTextReqDto).subscribe(data => {
-                        this.zoomResultDataSource.taskResultsText = data.text;
+                        this.zoomResultDataSource.taskResultsText = data.text,
 
                     });
             }
@@ -1479,8 +1479,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.apqTaskPlanGridData = lodash.sortBy(this.apqTaskPlanGridData, 'taskSequence');
         }
         this.apqTaskPlanGridData.forEach(row => {
-            row.isTaskPlanTextRevised = "F";
-            row.isResultTextRevised = "F";
+            row.isTaskPlanTextRevised = "F",
+            row.isResultTextRevised = "F",
         });
         this.taskPlanGridDataCopy = lodash.cloneDeep(this.apqTaskPlanGridData);
     }
@@ -1490,7 +1490,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         let apqTaskList = lodash.cloneDeep(this.apqTaskPlanGridData);
         apqTaskList.sort((a, b) => (a.taskSequence > b.taskSequence) ? 1 : -1);
         let index = apqTaskList.findIndex(item => (item.taskCode == headerRow.taskCode) && (item.taskSequence == headerRow.taskSequence));
-        for (let i = index + 1; i < apqTaskList.length; i++) {
+        for (let i = index + 1, i < apqTaskList.length; i++) {
             if (apqTaskList[i].isHeader == 'T') {
                 break;
             }
@@ -1522,7 +1522,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     if (this.apqTypeTaskPlanTempRelList.length > 0) {
                         this.taskPlanTemplateUpper = this.taskPlanTemplateUpper.filter(item => {
                             return this.apqTypeTaskPlanTempRelList.find(element =>  {
-                                return element.templateName === item.gtaskPlanTemplateUpper.templateName;
+                                return element.templateName === item.gtaskPlanTemplateUpper.templateName,
                             });
                         });
                     }
@@ -1613,7 +1613,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                         "drilldownValue2": fieldData2,
                         "businessUnit":    this.userData.businessUnit,
                         "drilldownType":   type
-                    };
+                    },
                     element.showInfoDrilldown(caption, params);
                 })
         }
@@ -1634,7 +1634,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     businessUnit:   this.taskDescriptionAttachmentComponent.settings.businessUnit,
                     partAssetNum:   this.apqRecord.apqPn,
                     critTaskSerial: savedRow.taskCode,
-                    attachBarName:  "Task Description";
+                    attachBarName:  "Task Description",
                     seqSuppNum:     this.apqRecord.apqsn?.toString();
                 });
             }

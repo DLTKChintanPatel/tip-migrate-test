@@ -30,14 +30,14 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     ]
 })
 export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
-    sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService;
-    sampleSizeGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    sampleSizeGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    sampleSizeGridConfig: TipGridConfig<GAqlSampleDTO>;
-    sampleSizeGridHelper: GridHelper;
-    sampleSizeGridDataSource: TipGridDataSource<GAqlSampleDTO>;
-    samplePlanTypes: GAqlSampleDTO[];
+    messageDialogBoxService: MessageDialogBoxService,
+    sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService,
+    sampleSizeGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    sampleSizeGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    sampleSizeGridConfig: TipGridConfig<GAqlSampleDTO>,
+    sampleSizeGridHelper: GridHelper,
+    sampleSizeGridDataSource: TipGridDataSource<GAqlSampleDTO>,
+    samplePlanTypes: GAqlSampleDTO[],
     domain: SampleMethodToSampleSizeDomain;
 
     @ViewChild(GridComponent) sampleSizeDataGrid: GridComponent;

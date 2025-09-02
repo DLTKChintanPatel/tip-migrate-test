@@ -439,7 +439,7 @@ export class RiSpecificCriteriaFormViewService {
         return columns;
     }
 
-    getCustomDataCalcGridColumns(lang: Map<string, string>, retrievalMethods: { method: string; }[]) {
+    getCustomDataCalcGridColumns(lang: Map<string, string>, retrievalMethods: { method: string, }[]) {
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'riSpecificCriteriaFormViewGrid59',

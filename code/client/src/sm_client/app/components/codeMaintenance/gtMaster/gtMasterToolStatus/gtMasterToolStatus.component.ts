@@ -58,21 +58,21 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
     ]
 })
 export class GtMasterToolStatusComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string;
-    tabViewOnly: boolean;
-    sortableOptionsGTDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsCalibrationDueView: TipUiSortableOptions;
-    sortableOptionsCommentView: TipUiSortableOptions;
-    sortableOptionsSfeMaterialView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
-    calibrationDueView: TipQaUiElement[];
-    commentView: TipQaUiElement[];
-    sfeMaterialView: TipQaUiElement[];
-    receiving: boolean;
-    commentAttachSettings: TipAttachmentSettings;
-    isStatusViewOnly: boolean;
-    goingToStateWithoutSaving: string;
+    stateName: string,
+    tabViewOnly: boolean,
+    sortableOptionsGTDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsCalibrationDueView: TipUiSortableOptions,
+    sortableOptionsCommentView: TipUiSortableOptions,
+    sortableOptionsSfeMaterialView: TipUiSortableOptions,
+    criticalView: TipQaUiElement[],
+    calibrationDueView: TipQaUiElement[],
+    commentView: TipQaUiElement[],
+    sfeMaterialView: TipQaUiElement[],
+    receiving: boolean,
+    commentAttachSettings: TipAttachmentSettings,
+    isStatusViewOnly: boolean,
+    goingToStateWithoutSaving: string,
     priorityList: TipQaDropDownSelectOptions[] = this.getPriorityListObjectArray();
     
     criticalityFindForm = new LazyLoadedChildHelper<AssetCriticalityFindFormComponent>();
@@ -501,7 +501,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
                 this.gtMasterToolStatusService.getMemo(memoRequestDto).subscribe(data => {
-                        this.domain.gtMaster.toolLimitationComments = data.text;
+                        this.domain.gtMaster.toolLimitationComments = data.text,
                         this.domain.gtMaster.toolLimitationMtsnLoaded = lodash.cloneDeep(memoRequestDto.mtsn);
                     });
             } else {
@@ -639,7 +639,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.GTDrawerView.length; i++) {
+            for (let i = 0, i < this.GTDrawerView.length; i++) {
                 let hiddenElement = this.GTDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -1158,7 +1158,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         this.locationFindForm.loadComponent().then(component => {
             let findFormParams = {
                 moduleType: "GT"
-            };
+            },
             component.showFindForm(findFormParams);
         });
     }

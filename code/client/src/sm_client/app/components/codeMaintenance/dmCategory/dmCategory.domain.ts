@@ -15,22 +15,22 @@ export type DmCategoryDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<DmCategory, DmCategoryDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (DmCategory) [];
-    recordEdited: boolean;
-    currentSelectedRecord: DmCategory;
-    originalGridData: (DmCategory) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (DmCategory) [],
+    recordEdited: boolean,
+    currentSelectedRecord: DmCategory,
+    originalGridData: (DmCategory) [],
+    newRecord: boolean,
     queryData: { active: boolean, usingChildren: boolean, dmCategory: string, dmCategoryDesc: string}; //Add properties, or create a separate type for queryData
     userData: { active: boolean, usingChildren: boolean, dmCategory: string, dmCategoryDesc: string};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    dmCatToAprovalsList: DmCatToAprovals[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    dmCatToAprovalsList: DmCatToAprovals[],
     relationDataEdited: boolean;
 
     constructor () {

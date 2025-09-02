@@ -113,37 +113,37 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     @ViewChild('dmNavBar') dmNavBar: TipNavigationBarComponent;
 
-    focusId: string = "";
+    focusId: string = "",
     dmProcessValid: any = {};
-    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    dmTypeListGridConfig: TipGridConfig<DmType>;
-    dmTypeListGridData: DmType[] = [];
-    inputElem: HTMLElement  = null;
-    isObsoleteFlag: boolean;
-    dmDocumentToKeywordList: DmDocumentToKeyword[];
-    documentObsoleteCommentModel: string;
-    createDm: any;
-    useSession: boolean;
-    attachedDocuments: AttachmentUploadDTO[];
-    documentNames: string[];
-    fileRefList: FileList;
-    disableSubmitBtn: boolean;
-    dmAttachGridContainer: string;
-    dmAttachGridData: AttachmentUploadDTO[];
-    dmAttachGridConfig: TipGridConfig<AttachmentUploadDTO>;
-    createUpdated: boolean;
-    loginIdFindFormField: string;
+    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    dmTypeListGridConfig: TipGridConfig<DmType>,
+    dmTypeListGridData: DmType[] = [],
+    inputElem: HTMLElement  = null,
+    isObsoleteFlag: boolean,
+    dmDocumentToKeywordList: DmDocumentToKeyword[],
+    documentObsoleteCommentModel: string,
+    createDm: any,
+    useSession: boolean,
+    attachedDocuments: AttachmentUploadDTO[],
+    documentNames: string[],
+    fileRefList: FileList,
+    disableSubmitBtn: boolean,
+    dmAttachGridContainer: string,
+    dmAttachGridData: AttachmentUploadDTO[],
+    dmAttachGridConfig: TipGridConfig<AttachmentUploadDTO>,
+    createUpdated: boolean,
+    loginIdFindFormField: string,
     reassign: {"loginId"?: string, "emailId"?: string};
-    goToApprovals: boolean;
-    documentReverseCommentModel: string;
-    errorMessageShow: boolean;
-    documentReassignCommentModel: string;
-    promptForCommentsReassign: boolean;
-    thisContext: any;
-    documentReversalCommentModel: string;
-    documentReversalAskComments: boolean;
-    errorShowForEmail: boolean;
-    errorShow: boolean;
+    goToApprovals: boolean,
+    documentReverseCommentModel: string,
+    errorMessageShow: boolean,
+    documentReassignCommentModel: string,
+    promptForCommentsReassign: boolean,
+    thisContext: any,
+    documentReversalCommentModel: string,
+    documentReversalAskComments: boolean,
+    errorShowForEmail: boolean,
+    errorShow: boolean,
     reassignFindFormField: string;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, notificationService: NotificationService, private router: Router) {
@@ -543,7 +543,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             return;
         }
         this.attachedDocuments = [];
-        for (let i = 0; i < this.fileRefList.length; i++) {
+        for (let i = 0, i < this.fileRefList.length; i++) {
             let fileObj: File = this.fileRefList.item(i);
             this.documentNames.push(fileObj.name);
             this.attachedDocuments.push({
@@ -562,7 +562,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.fileRefList.length > 0) {
             this.disableSubmitBtn = false;
             let preparedFilePromises = [];
-            for (let i = 0; i < this.fileRefList.length; i++) {
+            for (let i = 0, i < this.fileRefList.length; i++) {
                 let fileObj: File = this.fileRefList.item(i);
                 let preparedFilePromise = this.preparedFile(fileObj);
                 preparedFilePromises.push(preparedFilePromise);
@@ -667,7 +667,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             if (isValidAuthor) {
                 this.validateOwner().then(isValidOwner => {
                     if (isValidOwner) {
-                        for (var i = 0;i < this.attachedDocuments.length;i++) {
+                        for (var i = 0,i < this.attachedDocuments.length;i++) {
                             this.attachedDocuments[i].docAuthor = lodash.cloneDeep(this.createDm.docAuthor);
                             this.attachedDocuments[i].owner = lodash.cloneDeep(this.createDm.owner);
                             this.attachedDocuments[i].autoFillTitle = lodash.cloneDeep(this.createDm.autoFillTitle);
@@ -771,7 +771,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     removeContentsFromRecord(uploadedAttachmentList: AttachmentUploadDTO[]): {"attachmentListWithoutContent": DmCreateAttachmentWithoutContentDTO[], "uploadedAttachmentList": AttachmentUploadDTO[]} {
         let attachmentListWithoutContent: DmCreateAttachmentWithoutContentDTO[] = [];
         uploadedAttachmentList.forEach(attachment => {
-            let attachmentWithoutContent: DmCreateAttachmentWithoutContentDTO = {};
+            let attachmentWithoutContent: DmCreateAttachmentWithoutContentDTO = {},
             copyProperties(attachment, attachmentWithoutContent, ["file"]);
             delete attachment.file;
             attachmentListWithoutContent.push(attachmentWithoutContent);
@@ -804,7 +804,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                                 this.linkDmAttachmentsToRI(data.documentList, 0);
                             }
                             if (data.documentList.length > 0) {
-                                for (let i = 0; i < data.documentList.length; i++) {
+                                for (let i = 0, i < data.documentList.length; i++) {
                                     this.domain.dmResults.push(data.documentList[i]);
                                     this.domain.getCurrentGridResults().push(data.documentList[i]);
                                 }
@@ -1065,7 +1065,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                                         childPromise = this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
                                     }
                                     childPromise.then(res => {
-                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES;
+                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES,
                                         this.processDm();
                                     });
                                 });
@@ -1076,7 +1076,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                                     parentPromise = this.showMessageBox("DATE_PERIODIC_DOCUMENT_REVIEW_WARN", MESSAGE_DIALOG_BOX.YESNO);
                                 }
                                 parentPromise.then(res => {
-                                    this.dmProcessValid.useSystemCalculatedDate = res == MESSAGE_DIALOG_BOX.YES ? "T" : "F";
+                                    this.dmProcessValid.useSystemCalculatedDate = res == MESSAGE_DIALOG_BOX.YES ? "T" : "F",
                                     let childPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.YES);
                                     let childDmSnList: number[] = data.dmSnListToAcknowledge.filter(dmsn => dmsn != params.dmsn);
                                     if (lodash.size(childDmSnList)) {
@@ -1086,7 +1086,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                                         childPromise = this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
                                     }
                                     childPromise.then(res => {
-                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES;
+                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES,
                                         this.processDm();
                                     });
                                 });
@@ -1101,7 +1101,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     let warningMessage = this.vari[0].CHILD_DOCS_NOT_READY_FOR_RELEASE;
                     //fill in child docs
                     let childDocsFailureList = [];
-                    for (var i = 0;i < data.childDocsFailures.length;i++) {
+                    for (var i = 0,i < data.childDocsFailures.length;i++) {
                         childDocsFailureList.push(data.childDocsFailures[i].childDmsn);
                     }
                     warningMessage = warningMessage.replace("%1%", childDocsFailureList);
@@ -1158,7 +1158,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     if (data.childDocsFailures != null && data.childDocsFailures.length > 0) {
                         let childDocsFailureList = [];
                         // eslint-disable-next-line no-redeclare
-                        for (var i = 0;i < data.childDocsFailures.length; i++) {
+                        for (var i = 0,i < data.childDocsFailures.length; i++) {
                             childDocsFailureList.push("\n" + data.childDocsFailures[i].childDmsn + " - " + this.getVariMessage(data.childDocsFailures[i].childErrMsg));
                         }
                         let warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
@@ -1193,7 +1193,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                                 } else {
                                     if (data.childDocs) {
                                         let childDocs = data.childDocs;
-                                        for (var i = 0; i < childDocs.length; i++) {
+                                        for (var i = 0, i < childDocs.length; i++) {
                                             let index = this.domain.dmResults.findIndex(obj => obj.dmsn === childDocs[i].dmsn);
                                             if (index >= 0) {
                                                 this.domain.dmResults[index] = lodash.merge(this.domain.dmResults[index], childDocs[i]);
@@ -1259,7 +1259,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     disable = true;
                 }
                 if (this.domain.dmData.approvals) {
-                    for (var i = 0;i < this.domain.dmData.approvals.length;i++) {
+                    for (var i = 0,i < this.domain.dmData.approvals.length;i++) {
                         if ((this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") && this.domain.dmData.approvals[i].docRev == this.domain.dmData.dmRecord.docRev) {
                             disable = true;
                         }

@@ -25,12 +25,12 @@ import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/
     ]
 })
 export class TitleOccupation extends TitleOccupationCommonController implements OnInit, OnDestroy{
-    domain : TitleOccupationDomain;
-    angularDataService : AngularDataService;
-    titleOccupationService : TitleOccupationService;
-    vari : any[];
-    messageDialogBoxService : MessageDialogBoxService;
-    navigationService : NavigationService;
+    domain : TitleOccupationDomain,
+    angularDataService : AngularDataService,
+    titleOccupationService : TitleOccupationService,
+    vari : any[],
+    messageDialogBoxService : MessageDialogBoxService,
+    navigationService : NavigationService,
     readOnly: boolean;
 
     constructor(titleOccupationService: TitleOccupationService, angularDataService: AngularDataService,

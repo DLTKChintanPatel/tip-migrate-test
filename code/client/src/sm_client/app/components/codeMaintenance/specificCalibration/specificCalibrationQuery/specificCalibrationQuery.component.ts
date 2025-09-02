@@ -37,8 +37,8 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 })
 
 export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    skillLevelMRUValues: string[];
-    defectLocationMRUValues: string[];
+    skillLevelMRUValues: string[],
+    defectLocationMRUValues: string[],
     specificCalibrationQueryWarningMessage: string;
     skillLevelFindFormComponent = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     toolTypeFindFormComponent = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();

@@ -77,14 +77,14 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     workCenterMRUValues?: string[];
     customerNumberMRUValues?: string[];
 
-    workOrderStatusList: WoStatusType[];
+    workOrderStatusList: WoStatusType[],
     isFromWo: boolean;
 
-    fracasIdentifierList: any;
-    gWarehouseList: any[];
-    queryRouteType: any;
-    domain: WorkInstructionDomain;
-    stateParam: any;
+    fracasIdentifierList: any,
+    gWarehouseList: any[],
+    queryRouteType: any,
+    domain: WorkInstructionDomain,
+    stateParam: any,
     findFormParams: any;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();

@@ -24,11 +24,11 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class ChangeDispositionFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: ChangeDispositionDomain;
-    navigationService: NavigationService;
-    record: CmChangeDisposition;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: ChangeDispositionDomain,
+    navigationService: NavigationService,
+    record: CmChangeDisposition,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 

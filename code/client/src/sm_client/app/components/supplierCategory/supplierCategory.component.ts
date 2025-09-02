@@ -67,66 +67,66 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ]
 })
 export class SupplierCategoryComponent extends SupplierCategoryCommonController  implements OnInit, OnDestroy {
-    goingToState: string;
-    uiConfigTabActive: boolean;
-    isSrCategroyUpdated: boolean;
-    isCategoryUpdating: boolean;
-    isCategoryDeleting: boolean;
-    isNcScaleUpdating: boolean;
-    isRecScaleUpdating: boolean;
-    isPoScaleUpdating: boolean;
-    isQicWeightsUpdating: boolean;
-    isCommentsUpdating: boolean;
-    isAttachmentUpdating: boolean;
-    insertingNewRow: boolean;
-    shouldPreventProcessError: boolean;
-    updatePnCert: boolean;
-    errorWindowDirector: string;
-    lastCheckedSupplierCategory: string;
-    UpdateWarningMessage: string;
-    loginIdFindFromData: string;
-    srCategoryRevision: number;
-    dupplicateCategoryResponse: DuplicateSrCategoryResponseDTO;
+    goingToState: string,
+    uiConfigTabActive: boolean,
+    isSrCategroyUpdated: boolean,
+    isCategoryUpdating: boolean,
+    isCategoryDeleting: boolean,
+    isNcScaleUpdating: boolean,
+    isRecScaleUpdating: boolean,
+    isPoScaleUpdating: boolean,
+    isQicWeightsUpdating: boolean,
+    isCommentsUpdating: boolean,
+    isAttachmentUpdating: boolean,
+    insertingNewRow: boolean,
+    shouldPreventProcessError: boolean,
+    updatePnCert: boolean,
+    errorWindowDirector: string,
+    lastCheckedSupplierCategory: string,
+    UpdateWarningMessage: string,
+    loginIdFindFromData: string,
+    srCategoryRevision: number,
+    dupplicateCategoryResponse: DuplicateSrCategoryResponseDTO,
     srCategorySpecificData: SrCategoryResponseDTO;
 
     // listTab
-    categoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    categoryListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    categoryListGridConfig: TipGridConfig<SrCategoryDTO>;
-    categoryListGridHelper: GridHelper;
+    categoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    categoryListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    categoryListGridConfig: TipGridConfig<SrCategoryDTO>,
+    categoryListGridHelper: GridHelper,
     categoryListGridDataSource: TipGridDataSource<SrCategoryDTO>;
 
     // generalTab
-    srCategory: string;
-    srCategoryDesc: string;
-    calcActiveOrCal: string;
-    dormantInactiveMonths: number;
-    srCertFromSmPn: string;
-    srCategoryRevisionBy: string;
-    srCategoryDateRevised: string;
-    defaultInternalContact1: string;
-    defaultInternalContact2: string;
-    certCreditAmount: number;
-    certCreditPercnt: number;
-    bidcalcUseRate: string;
-    useInSkipLot: string;
-    useInSkipLotOriginal: string;
-    setResetCategoryForSkipLot: boolean;
-    setOrResetFlag: string;
-    skipLotRequiredRating: number;
-    skipLotUseRating: string;
-    skipFrequency: number;
-    qualLotsReq: number;
-    overrideDays: number;
-    lowRatingDisableSkipLot: string;
-    lowRatingResetQualLots: string;
-    carryoverForNoActiv: string;
-    valueForNoActiv: number;
-    carryoverForNoRecpt: string;
-    valueForNoRecpt: number;
-    caStatusRate: string;
-    useCaCcaCode: string;
-    ncAllowNegative: string;
+    srCategory: string,
+    srCategoryDesc: string,
+    calcActiveOrCal: string,
+    dormantInactiveMonths: number,
+    srCertFromSmPn: string,
+    srCategoryRevisionBy: string,
+    srCategoryDateRevised: string,
+    defaultInternalContact1: string,
+    defaultInternalContact2: string,
+    certCreditAmount: number,
+    certCreditPercnt: number,
+    bidcalcUseRate: string,
+    useInSkipLot: string,
+    useInSkipLotOriginal: string,
+    setResetCategoryForSkipLot: boolean,
+    setOrResetFlag: string,
+    skipLotRequiredRating: number,
+    skipLotUseRating: string,
+    skipFrequency: number,
+    qualLotsReq: number,
+    overrideDays: number,
+    lowRatingDisableSkipLot: string,
+    lowRatingResetQualLots: string,
+    carryoverForNoActiv: string,
+    valueForNoActiv: number,
+    carryoverForNoRecpt: string,
+    valueForNoRecpt: number,
+    caStatusRate: string,
+    useCaCcaCode: string,
+    ncAllowNegative: string,
     activeOrCalendarMonths: Record<string, string>;
     certValue: Record<string, string>;
     ratingOptions: Record<string, string>;
@@ -134,130 +134,130 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     integrateSmPartStatusDm: string;
 
     // correctiveActionTab
-    caPoints: number;
-    caLatePoints: number;
-    caLateFlwPnts: number;
-    includeLateTasks: string;
+    caPoints: number,
+    caLatePoints: number,
+    caLateFlwPnts: number,
+    includeLateTasks: string,
     caStatusRates: Record<string, string>;
 
     // receivingTab
-    recDeliveryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    recDeliveryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    recDeliveryScaleGridConfig: TipGridConfig<SrDelScale>;
-    recDeliveryScaleData: SrDelScale[];
-    winOrScaleDel: string;
-    recPurchaseTypes: string;
-    riWeightPieces: number;
-    riWeightLots: number;
-    riDelivPieces: number;
-    riDelivLots: number;
-    earlyShipDays: number;
-    lateShipDays: number;
-    useRecDateScheduled: string;
-    useRecDatePromised: string;
-    useRecDateMRP: string;
-    nullDateOntime: string;
-    qualUsesDateRec: string;
-    useWorkDays: string;
+    recDeliveryGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    recDeliveryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    recDeliveryScaleGridConfig: TipGridConfig<SrDelScale>,
+    recDeliveryScaleData: SrDelScale[],
+    winOrScaleDel: string,
+    recPurchaseTypes: string,
+    riWeightPieces: number,
+    riWeightLots: number,
+    riDelivPieces: number,
+    riDelivLots: number,
+    earlyShipDays: number,
+    lateShipDays: number,
+    useRecDateScheduled: string,
+    useRecDatePromised: string,
+    useRecDateMRP: string,
+    nullDateOntime: string,
+    qualUsesDateRec: string,
+    useWorkDays: string,
     RateMethod: Record<string, string>;
     checkForDupInRecScale: (options: any) => boolean;
 
     // nonconformanceTab
-    ncScaleGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    ncScaleGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    ncScaleGridConfig: TipGridConfig<SrNcScale>;
-    ncScaleData: SrNcScale[];
-    ncScaleGridHelper: GridHelper;
-    ncWeightPieces: number;
-    ncWeightLots: number;
-    useNcScales: string;
-    includeDpmoCalc: string;
-    alwNcpcsGtNcqty: string;
-    ncDispositionCodes: GDispositionCodeResponseDTO[];
+    ncScaleGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    ncScaleGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    ncScaleGridConfig: TipGridConfig<SrNcScale>,
+    ncScaleData: SrNcScale[],
+    ncScaleGridHelper: GridHelper,
+    ncWeightPieces: number,
+    ncWeightLots: number,
+    useNcScales: string,
+    includeDpmoCalc: string,
+    alwNcpcsGtNcqty: string,
+    ncDispositionCodes: GDispositionCodeResponseDTO[],
     checkForDupInNcScale: (options: any) => boolean;
 
     // blendedRatingTab
-    receivingDeliveryWeight: number;
-    poLineDeliveryWeight: number;
-    qualitativeAnalysisWeight: number;
-    qriQual: number;
-    finalNcRatingWeight: number;
-    qca: number;
-    dpmoWeight: number;
-    rriDel: number;
-    poLineDeliveryWeightOverall: number;
-    qualitativeAnalysisWeightOverall: number;
-    rriQual: number;
-    finalNcRatingWeightOverall: number;
-    rca: number;
-    dpmoWeightOverall: number;
-    deliveryTotal: number;
-    qualityTotal: number;
+    receivingDeliveryWeight: number,
+    poLineDeliveryWeight: number,
+    qualitativeAnalysisWeight: number,
+    qriQual: number,
+    finalNcRatingWeight: number,
+    qca: number,
+    dpmoWeight: number,
+    rriDel: number,
+    poLineDeliveryWeightOverall: number,
+    qualitativeAnalysisWeightOverall: number,
+    rriQual: number,
+    finalNcRatingWeightOverall: number,
+    rca: number,
+    dpmoWeightOverall: number,
+    deliveryTotal: number,
+    qualityTotal: number,
     overallTotal: number;
 
     // validationTab
-    pnValidate: string;
-    capabilityValidate: string;
-    vendorTypeValidate: string;
-    commodityValidate: string;
-    partStatusEffectiveFrom: string;
-    partStatusEffectiveTo: string;
-    partNumberValidations: string[];
-    capabilityValidations: string[];
-    commodityCodeValidations: string[];
-    parentVNumberValidate: string;
-    lockParentVNumberFld: string;
+    pnValidate: string,
+    capabilityValidate: string,
+    vendorTypeValidate: string,
+    commodityValidate: string,
+    partStatusEffectiveFrom: string,
+    partStatusEffectiveTo: string,
+    partNumberValidations: string[],
+    capabilityValidations: string[],
+    commodityCodeValidations: string[],
+    parentVNumberValidate: string,
+    lockParentVNumberFld: string,
     surveyByValidate: string; 
 
     // reportingTab
-    ratingAlertUser: string;
-    alertRatingPercnt: number;
-    alertUseRate: string;
-    gblDlvrPrfmTrgt: number;
-    gblQltyPrfmTrgt: number;
+    ratingAlertUser: string,
+    alertRatingPercnt: number,
+    alertUseRate: string,
+    gblDlvrPrfmTrgt: number,
+    gblQltyPrfmTrgt: number,
     alertUseRateOptions: Record<string, string>;
 
     // poTab
-    poDeliveryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    poDeliveryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    poDeliveryGridConfig: TipGridConfig<SrPoScale>;
-    poDeliveryScaleData: SrPoScale[];
-    poDeliveryGridHelper: GridHelper;
-    poRateMethod: string;
-    poPurchaseTypes: string;
-    poEarlyShipDays: number;
-    poLateShipDays: number;
-    usePoDateScheduled: string;
-    usePoDatePromised: string;
-    usePoDateMRP: string;
-    poNullDateOntime: string;
+    poDeliveryGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    poDeliveryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    poDeliveryGridConfig: TipGridConfig<SrPoScale>,
+    poDeliveryScaleData: SrPoScale[],
+    poDeliveryGridHelper: GridHelper,
+    poRateMethod: string,
+    poPurchaseTypes: string,
+    poEarlyShipDays: number,
+    poLateShipDays: number,
+    usePoDateScheduled: string,
+    usePoDatePromised: string,
+    usePoDateMRP: string,
+    poNullDateOntime: string,
     PoRateMethods: Record<string, string>;
     checkForDupInPoScale: (options: any) => boolean;
 
     // qualitativeTab
-    qicWeightsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    qicWeightsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    qicWeightsGridConfig: TipGridConfig<SrQicWeights>;
-    qicWeightsData: SrQicWeights[];
-    qicWeightsGridHelper: GridHelper;
-    qiTotal: number;
-    qualitativeQicCode: SrQICCodes[];
+    qicWeightsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    qicWeightsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    qicWeightsGridConfig: TipGridConfig<SrQicWeights>,
+    qicWeightsData: SrQicWeights[],
+    qicWeightsGridHelper: GridHelper,
+    qiTotal: number,
+    qualitativeQicCode: SrQICCodes[],
     checkForDupInQicWeights: (options: any) => boolean;
 
     // commentsTab
-    comment: string;
-    commentOriginal: string;
-    commentsMtsn: number;
-    commentAttachSettings: TipAttachmentSettings;
+    comment: string,
+    commentOriginal: string,
+    commentsMtsn: number,
+    commentAttachSettings: TipAttachmentSettings,
     prevAttachmentGrp: number;
 
     // historyTab
-    historyGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    historyGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    historyGridConfig: TipGridConfig<SrSetupHist>;
-    historyGridData: SrSetupHist[];
-    historyGridHelper: GridHelper;
-    historyAttachSettings: TipAttachmentSettings;
+    historyGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    historyGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    historyGridConfig: TipGridConfig<SrSetupHist>,
+    historyGridData: SrSetupHist[],
+    historyGridHelper: GridHelper,
+    historyAttachSettings: TipAttachmentSettings,
     historyCommentsData: string;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();

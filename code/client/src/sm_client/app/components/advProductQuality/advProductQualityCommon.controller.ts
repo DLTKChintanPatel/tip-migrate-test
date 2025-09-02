@@ -41,17 +41,17 @@ type ApqValidationError = {
 }
 
 export class AdvProductQualityCommonController extends BaseComponentController {
-    focusId: string;
-    isFromUIConfig: boolean;
+    focusId: string,
+    isFromUIConfig: boolean,
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    adminDrawerView: any[];
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    dmWhereUsedDataChanged: boolean;
-    customElementData: any;
-    goingToStateWithoutSaving: string;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    zoomElement: TipQaUiElement;
+    adminDrawerView: any[],
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    dmWhereUsedDataChanged: boolean,
+    customElementData: any,
+    goingToStateWithoutSaving: string,
+    zoomMemoForm: TipZoomMemoFormComponent,
+    zoomElement: TipQaUiElement,
     recordLockIsProcessing: boolean;
     constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private router: Router) {
         super(name, angularDataService, navigationService, domain, tipSharedService);
@@ -250,7 +250,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
@@ -371,14 +371,14 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.advProductQualityService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], false);
                             this.adminDrawerView.push(data.elements[i]);
@@ -412,7 +412,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "businessUnit": apqRecord.businessUnit
             };
             return firstValueFrom(this.advProductQualityService.getSavedCustomElementDataForApq(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -426,7 +426,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList) {
-        for (let i = 0; i < elementIdList.length; i++) {
+        for (let i = 0, i < elementIdList.length; i++) {
             for (let key of this.lookUpUIElementById.keys()) {
                 if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
                     switch (this.lookUpUIElementById.get(key).elementType) {
@@ -466,7 +466,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: ApqCustomData[]) {
         if (dataFromDb && dataFromDb.length > 0) {
-            for (let i = 0; i < dataFromDb.length; i++) {
+            for (let i = 0, i < dataFromDb.length; i++) {
                 for (let key of this.lookUpUIElementById.keys()) {
                     const element = this.lookUpUIElementById.get(key);
                     if (dataFromDb[i].elementId == element.elementId) {
@@ -481,7 +481,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementData[dataFromDb[i].elementId] = data.text;
+                                        this.customElementData[dataFromDb[i].elementId] = data.text,
                                         element.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
                                     });
                                 } else {
@@ -538,7 +538,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "screenName": this.name
             };
             return firstValueFrom(this.advProductQualityService.saveCustomElementDataForApq(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                     return Promise.reject();
@@ -777,7 +777,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             this.advProductQualityService.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {

@@ -27,14 +27,14 @@ import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPl
         FormsModule
     ],  })
 export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
-    mdManufacturingPlanRoutingRouteService: MdManufacturingPlanRoutingRouteService;
-    domain: MdManufacturingPlanDomain;
-    gRouteCode: GRouteCode;
-    historyRecord: GRouteCode;
-    mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent;
-    messageDialogBoxService: MessageDialogBoxService;
-    focusId: string;
-    mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
+    mdManufacturingPlanRoutingRouteService: MdManufacturingPlanRoutingRouteService,
+    domain: MdManufacturingPlanDomain,
+    gRouteCode: GRouteCode,
+    historyRecord: GRouteCode,
+    mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent,
+    messageDialogBoxService: MessageDialogBoxService,
+    focusId: string,
+    mfgRoutingDomain: MdManufacturingPlanRoutingDomain,
     planAccessType: string;
 
     constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, private router: Router) {
@@ -252,7 +252,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
             return false;
         } else if (!transitionInfo.goingToState.includes("routing") && this.mdManufacturingPlanRoutingComponent.canAddToPlan()) {
             return this.showMessageBox('WARN_ON_NO_ADD_TO_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                return choice == this.enums.MESSAGE_DIALOG_BOX.YES,
             });
         }
         return true;

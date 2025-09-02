@@ -53,45 +53,45 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class CommonCalibrationDetailComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedGtCommCrit> {
-    commonCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    commonCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    commonCalibrationHistoryListGridHelper: GridHelper;
-    requiredToolsGridHelper: GridHelper;
-    commonCalibrationHistoryListGridConfig: TipGridConfig<GtCommCritHistResponseDTO>;
-    requiredToolsGridConfig: TipGridConfig<GtCritRequiredTools>;
-    commonCalibrationHistoryList: GtCommCritHistResponseDTO[];
-    requiredToolsList: GtCritRequiredTools[];
-    gdtPrimaryList: string[];
-    critRecord: ExtendedGtCommCrit;
-    critDate: Date;
-    classificationCodeDesc: string;
-    skillLevelDesc: string;
+    commonCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    commonCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    commonCalibrationHistoryListGridHelper: GridHelper,
+    requiredToolsGridHelper: GridHelper,
+    commonCalibrationHistoryListGridConfig: TipGridConfig<GtCommCritHistResponseDTO>,
+    requiredToolsGridConfig: TipGridConfig<GtCritRequiredTools>,
+    commonCalibrationHistoryList: GtCommCritHistResponseDTO[],
+    requiredToolsList: GtCritRequiredTools[],
+    gdtPrimaryList: string[],
+    critRecord: ExtendedGtCommCrit,
+    critDate: Date,
+    classificationCodeDesc: string,
+    skillLevelDesc: string,
     searchOnAssetType: string;
     assetName?: string;
-    assetRecordType: string;
-    requiredToolChanged: boolean;
-    newRequiredTool: boolean;
-    reqToolsEditRowIndex: number;
-    auditMemoText: string;
-    isScreenReadOnly: boolean;
+    assetRecordType: string,
+    requiredToolChanged: boolean,
+    newRequiredTool: boolean,
+    reqToolsEditRowIndex: number,
+    auditMemoText: string,
+    isScreenReadOnly: boolean,
     toolNumberBtnDisable: { add: boolean; delete: boolean; save: boolean; cancel: boolean; };
-    gdtDisable: boolean;
-    numberRowsPerPieceDisable: boolean;
-    minimumDecimalDisable: boolean;
-    measurementReqDisable: boolean;
-    toleranceControlDisable: boolean;
-    specMinDisable: boolean;
-    specMaxDisable: boolean;
-    targetDisable: boolean;
-    bilateralToleranceDisable: boolean;
-    positiveToleranceDisable: boolean;
-    negativeToleranceDisable: boolean;
-    htmlEditor: dxHtmlEditor;
-    expanded: boolean;
-    instructionAttachSettings: TipAttachmentSettings;
-    visibleAttachmentSettings: TipAttachmentSettings;
+    gdtDisable: boolean,
+    numberRowsPerPieceDisable: boolean,
+    minimumDecimalDisable: boolean,
+    measurementReqDisable: boolean,
+    toleranceControlDisable: boolean,
+    specMinDisable: boolean,
+    specMaxDisable: boolean,
+    targetDisable: boolean,
+    bilateralToleranceDisable: boolean,
+    positiveToleranceDisable: boolean,
+    negativeToleranceDisable: boolean,
+    htmlEditor: dxHtmlEditor,
+    expanded: boolean,
+    instructionAttachSettings: TipAttachmentSettings,
+    visibleAttachmentSettings: TipAttachmentSettings,
     dmTemplateAttachmentSettings: TipAttachmentSettings
     auditTextAttachSettings: TipAttachmentSettings;
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -311,7 +311,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
 
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
             this.commonCalibrationDetailService.getMemoText(memoTextReqDto).subscribe(data => {
-                this.critRecord.instText = data?.memoHtml;
+                this.critRecord.instText = data?.memoHtml,
             });
         }
     }
@@ -712,7 +712,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
             this.commonCalibrationDetailService.getMemoHistText(memoTextReqDto).subscribe(data => {
-                this.auditMemoText = data.text;
+                this.auditMemoText = data.text,
             });
         } else {
             this.auditMemoText = "";
@@ -790,7 +790,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,

@@ -27,14 +27,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class StockroomFormView extends BaseComponentController implements OnInit, OnDestroy {
-    stockroomFormViewService: StockroomFormViewService;
-    angularDataService: AngularDataService;
-    domain: StockroomDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newStockroomRecord: any;
-    record: GtStockRoomResponseDTO;
-    vari: any[];
+    stockroomFormViewService: StockroomFormViewService,
+    angularDataService: AngularDataService,
+    domain: StockroomDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newStockroomRecord: any,
+    record: GtStockRoomResponseDTO,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

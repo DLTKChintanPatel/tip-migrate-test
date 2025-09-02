@@ -17,9 +17,9 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class FmeTypeActivationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
-    frequencyTypeList: string[];
-    templateFindFormDataField: string;
-    moduleType: string;
+    frequencyTypeList: string[],
+    templateFindFormDataField: string,
+    moduleType: string,
     nmpOptions: { id: string; name: string; }[];
 
     constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {

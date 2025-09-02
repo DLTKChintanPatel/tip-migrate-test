@@ -28,27 +28,27 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class AcSecurityGroupChTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupChTypeRelService: AcSecurityGroupChTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToChTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    activeChTypeList: any[];
-    activeInactiveChTypeList: any[];
-    gridListConfig: TipGridConfig<any>;
-    relationNewRecord: boolean;
-    relationDataEdited: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupChTypeRelService: AcSecurityGroupChTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToChTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    activeChTypeList: any[],
+    activeInactiveChTypeList: any[],
+    gridListConfig: TipGridConfig<any>,
+    relationNewRecord: boolean,
+    relationDataEdited: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToChTypeGridComponent') secGrpToChTypeGridComponent:GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupChTypeRelService : AcSecurityGroupChTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -414,7 +414,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
     }
 
     updateDesc(row) {
-        for (var i = 0; i < this.activeChTypeList.length ; i++) {
+        for (var i = 0, i < this.activeChTypeList.length ; i++) {
             if (row.chType == this.activeChTypeList[i].chType) {
                 row.chTypeDesc = this.activeChTypeList[i].typeDesc;
                 break;
@@ -433,10 +433,10 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
             "businessUnit":          this.userData.businessUnit
         };
         var exists;
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].chType) {
                 exists = false;
-                for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
+                for (var j = 0, j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
                     if (this.gridDataCopyBeforeInserting[j].chType && (this.gridDataCopyBeforeInserting[j].chType == data[i].chType) && this.relationNewRecord) {
@@ -508,7 +508,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.activeChTypeList = result.objectList.map(item => {
-                        return { "chType": item.chType, "typeDesc": item.typeDesc };
+                        return { "chType": item.chType, "typeDesc": item.typeDesc },
                     });
                     this.activeChTypeList.sort((a, b) => (a.chType > b.chType) ? 1 : -1);
                     this.updateActiveInactiveChTypeList();
@@ -529,10 +529,10 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
 
     updateActiveInactiveChTypeList() {
         let list = this.activeChTypeList.map(item => {
-            return { "chType": item.chType, "typeDesc": item.typeDesc };
+            return { "chType": item.chType, "typeDesc": item.typeDesc },
         });
         list = list.concat(this.secGrpToChTypeRelationGridData.map(item => {
-            return { "chType": item.chType, "typeDesc": item.chTypeDesc };
+            return { "chType": item.chType, "typeDesc": item.chTypeDesc },
         });
         this.activeInactiveChTypeList = list.filter((item, index) => {
             return list.map(item => item.chType).indexOf(item.chType) == index;

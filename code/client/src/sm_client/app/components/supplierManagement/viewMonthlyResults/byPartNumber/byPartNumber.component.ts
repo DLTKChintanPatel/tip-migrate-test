@@ -23,19 +23,19 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
         GridComponent,        FormsModule
     ],})
 export class ByPartNumber extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
-    byPartNumberService: ByPartNumberService;
-    angularDataService: AngularDataService;
-    domain: ViewMonthlyResultsDomain;
-    navigationService: NavigationService;
-    vari: any[];
+    byPartNumberService: ByPartNumberService,
+    angularDataService: AngularDataService,
+    domain: ViewMonthlyResultsDomain,
+    navigationService: NavigationService,
+    vari: any[],
     viewMonthlyResultsService: ViewMonthlyResultsService
 
-    gridContainer: string;
-    viewMonthByPartGenericName: string;
+    gridContainer: string,
+    viewMonthByPartGenericName: string,
     gridConfig: TipGridConfig<SupplierRating>;
 
-    displayMonth: number;
-    displayYear: number;
+    displayMonth: number,
+    displayYear: number,
     displayPartNumber: string;
 
     gridHelper: GridHelper;

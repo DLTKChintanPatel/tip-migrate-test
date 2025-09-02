@@ -25,12 +25,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ManufacturerQuery extends ManufacturerCommonController implements OnInit, OnDestroy {
-    manufacturerQueryService: ManufacturerQueryService;
-    angularDataService: AngularDataService;
-    domain: ManufacturerDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    manufacturerQueryService: ManufacturerQueryService,
+    angularDataService: AngularDataService,
+    domain: ManufacturerDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     previousState: string;
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent : CountryCodeFindFormComponent;
 
@@ -82,7 +82,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            manufacturer:         this.domain.userData.manufacturer;
+            manufacturer:         this.domain.userData.manufacturer,
             manufacturerDesc:     this.domain.userData.manufacturerDesc,
             city:                 this.domain.userData.city,
             state:                this.domain.userData.state,

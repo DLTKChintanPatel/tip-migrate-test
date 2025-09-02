@@ -16,21 +16,21 @@ export type EnvironmentDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, EnvironmentDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (ChEnvironment) [];
-    recordEdited: boolean;
-    currentSelectedRecord: ChEnvironment;
-    originalGridData: (ChEnvironment) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (ChEnvironment) [],
+    recordEdited: boolean,
+    currentSelectedRecord: ChEnvironment,
+    originalGridData: (ChEnvironment) [],
+    newRecord: boolean,
     queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    showReactivate: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    showReactivate: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

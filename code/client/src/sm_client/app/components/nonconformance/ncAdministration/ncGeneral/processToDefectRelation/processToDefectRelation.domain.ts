@@ -16,21 +16,21 @@ export type ProcessToDefectRelationDomainEventTypes = DomainEventTypes | "PROCES
   providedIn: 'root',
 })
 export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDefectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralProcessDataDTO, ProcessToDefectRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (NcGeneralProcessDataDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: NcGeneralProcessDataDTO;
-    originalGridData: (NcGeneralProcessDataDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (NcGeneralProcessDataDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: NcGeneralProcessDataDTO,
+    originalGridData: (NcGeneralProcessDataDTO) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;}; //Add properties, or create a separate type for queryData
     userData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     processDefectData: ProcessToDefectRelDTO[];
 
     constructor () {

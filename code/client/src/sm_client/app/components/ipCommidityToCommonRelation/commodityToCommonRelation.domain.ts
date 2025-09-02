@@ -16,22 +16,22 @@ export type CommodityToCommonRelationDomainEventTypes = DomainEventTypes | "COMM
   providedIn: 'root',
 })
 export class IpCommodityToCommonRelationDomain extends EventQueueService<CommodityToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCommCode, CommodityToCommonRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GCommCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GCommCode;
-    originalGridData: (GCommCode) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType; 
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    newQueryExecuted: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GCommCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GCommCode,
+    originalGridData: (GCommCode) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    newQueryExecuted: boolean,
     commodityToCriteriaData: IpCommodityToCommonCritResponseDTO[];
 
     constructor () {

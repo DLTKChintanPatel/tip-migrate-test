@@ -16,21 +16,21 @@ export type AcWorkDayDomainEventTypes = DomainEventTypes | "DATE_RANGE_ADDED";
   providedIn: 'root',
 })
 export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, AcWorkDayDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TempEmptyModel) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TempEmptyModel,
+    originalGridData: (TempEmptyModel) [],
+    newRecord: boolean,
     userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     queryData: { active: boolean; usingChildren: boolean;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     customTabSettings: CustomTabInfoListSettings;
 
     constructor () {

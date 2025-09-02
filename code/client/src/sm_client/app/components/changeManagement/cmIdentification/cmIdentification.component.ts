@@ -76,17 +76,17 @@ type CmTypeFieldConfigs = { lockField: string; validationField: string; required
 })
 export class CmIdentificationComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    criticalView: TipQaUiElement[] = [];
-    partView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
-    referenceDocView: TipQaUiElement[] = [];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsPartView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    sortableOptionsReferenceDocView: TipUiSortableOptions;
-    cmRecord: CmIdentificationCmRecord;
-    receiving: boolean;
+    criticalView: TipQaUiElement[] = [],
+    partView: TipQaUiElement[] = [],
+    standardView: TipQaUiElement[] = [],
+    referenceDocView: TipQaUiElement[] = [],
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsPartView: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    sortableOptionsReferenceDocView: TipUiSortableOptions,
+    cmRecord: CmIdentificationCmRecord,
+    receiving: boolean,
     updating: boolean;
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
@@ -307,7 +307,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             let uiElementsFieldConfigs = this.getUiElementsToCmTypeFields();
             let uiElementsKey = Object.keys(uiElementsFieldConfigs);
             uiElementsKey.forEach(elementId => {
-                let fieldConfig = uiElementsFieldConfigs[elementId];
+                let fieldConfig = uiElementsFieldConfigs[elementId],
                 let lockFieldValue = this.domain.getCmType()[fieldConfig.lockField];
                 let validateFieldValue = this.domain.getCmType()[fieldConfig.validationField] ?
                     this.domain.getCmType()[fieldConfig.validationField] : "O";
@@ -374,7 +374,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             let uiElementsToCmTypeFields = this.getUiElementsToCmTypeFields();
             let uiElements = Object.keys(uiElementsToCmTypeFields);
             uiElements.forEach(elementId => {
-                let fields = uiElementsToCmTypeFields[elementId];
+                let fields = uiElementsToCmTypeFields[elementId],
                 if (fields.lockField) {
                     this.domain.getCmType()[fields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
@@ -673,7 +673,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             };
             firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params)).then(result => result.body);
                 .then(data => {
-                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                     if (siteCodeList && this.cmRecord.siteCode && siteCodeList.indexOf(this.cmRecord.siteCode) < 0) {
                         this.cmRecord.siteCode = "";
                     }
@@ -993,7 +993,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                         "drilldownValue2": fieldData2,
                         "businessUnit":    this.userData.businessUnit,
                         "drilldownType":   type
-                    };
+                    },
                     element.showInfoDrilldown(caption, params);
                 });
         }

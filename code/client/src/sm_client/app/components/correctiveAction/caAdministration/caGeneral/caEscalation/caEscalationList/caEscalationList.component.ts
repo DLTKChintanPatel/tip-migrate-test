@@ -21,9 +21,9 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class CaEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    caEscalationListService: CaEscalationListService;
-    domain: CaEscalationDomain;
-    vari: any[];
+    caEscalationListService: CaEscalationListService,
+    domain: CaEscalationDomain,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<Correct> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

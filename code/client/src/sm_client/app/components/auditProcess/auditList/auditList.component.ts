@@ -34,34 +34,34 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent]
 })
 export class AuditListComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridContainer: string;
-    auditListGenericName: string;
-    gridConfig: TipGridConfig<AuditListResultDTO>;
-    auditListGridHelper: GridHelper;
-    fromState: string;
-    passedQuery: QueryBuilderQueryType;
-    internalUser: boolean;
-    qyeryButton: boolean;
-    firstLoad: boolean;
-    autoload: boolean;
-    queryArg: QueryBuilderConfig;
-    mapSource: DataSource;
-    loadPivotGrid: boolean;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    pivotGridConfig: TipPivotGridConfig;
-    pivotDataSource: PivotGridDataSource;
-    pivotGridHelper: TipPivotGridHelper;
+    gridContainer: string,
+    auditListGenericName: string,
+    gridConfig: TipGridConfig<AuditListResultDTO>,
+    auditListGridHelper: GridHelper,
+    fromState: string,
+    passedQuery: QueryBuilderQueryType,
+    internalUser: boolean,
+    qyeryButton: boolean,
+    firstLoad: boolean,
+    autoload: boolean,
+    queryArg: QueryBuilderConfig,
+    mapSource: DataSource,
+    loadPivotGrid: boolean,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
+    pivotGridConfig: TipPivotGridConfig,
+    pivotDataSource: PivotGridDataSource,
+    pivotGridHelper: TipPivotGridHelper,
     customStore: CustomStore;
 
     @ViewChild(GridComponent) auditListGridComponent: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    lastSelectedRow: any;
-    firstQuery: boolean = true;
-    listQueryInitiated: boolean;
-    clickTimer: any;
-    lastRowCLickedId: number;
-    optionsApplied: boolean;
+    lastSelectedRow: any,
+    firstQuery: boolean = true,
+    listQueryInitiated: boolean,
+    clickTimer: any,
+    lastRowCLickedId: number,
+    optionsApplied: boolean,
     auditListGridConfig: TipGridConfig<AuditListResultDTO>;
 
     constructor(private auditListService: AuditListService, 

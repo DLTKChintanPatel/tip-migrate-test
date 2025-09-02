@@ -31,11 +31,11 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
 })
 export class ChTypeListComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    messageDialogBoxService: MessageDialogBoxService;
-    chTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    chTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    listGridConfig: TipGridConfig<ChType>;
-    chTypeListGridHelper: GridHelper;
+    messageDialogBoxService: MessageDialogBoxService,
+    chTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    chTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    listGridConfig: TipGridConfig<ChType>,
+    chTypeListGridHelper: GridHelper,
     chTypeListGridDataSource: TipGridDataSource<ChType>;
     @ViewChild(GridComponent) chTypeListDataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

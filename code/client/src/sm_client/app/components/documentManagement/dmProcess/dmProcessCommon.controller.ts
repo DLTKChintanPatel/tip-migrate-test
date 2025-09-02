@@ -64,23 +64,23 @@ export interface ExtendedDmData extends DmRecordGetResponseDTO {
 export type DocumentStoredAsType = "P" | "S";
 
 export class DmProcessCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     pwAdmin: DmPwadmin;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    adminDrawerView: TipQaUiElement[] = [];
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-	customElementData: any;
-    isFromUIConfiguration: boolean;
-    goToApprovals: boolean;
-    receiving: boolean;
-    goingToStateWithoutSaving: string;
-    userAcceptedAllWarnings: boolean;
-    focusId: string;
-    assignToTemp: string;
-    loginIdContainer: string;
-    screenIsViewOnly: boolean;
+    adminDrawerView: TipQaUiElement[] = [],
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+	customElementData: any,
+    isFromUIConfiguration: boolean,
+    goToApprovals: boolean,
+    receiving: boolean,
+    goingToStateWithoutSaving: string,
+    userAcceptedAllWarnings: boolean,
+    focusId: string,
+    assignToTemp: string,
+    loginIdContainer: string,
+    screenIsViewOnly: boolean,
     isRecordLockProcessing: boolean = false;
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, public dmProcessService: DmProcessService, public notificationService: NotificationService, private router: Router) {
@@ -251,7 +251,7 @@ export class DmProcessCommonController extends BaseComponentController {
         this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "DM"
-                };
+                },
                 element.showFindForm(findFormParams, false, false, false, true);
             });
     }
@@ -260,7 +260,7 @@ export class DmProcessCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent): void {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
@@ -293,14 +293,14 @@ export class DmProcessCommonController extends BaseComponentController {
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.dmProcessService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             let newElementToAdd: TipQaUiElement = {};
                             newElementToAdd = this.prepareElementToDisplay(data.elements[i]);
@@ -444,7 +444,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 "screenName":   this.name;
             };
             return firstValueFrom(this.dmProcessService.getSavedCustomElementDataForDM(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -459,7 +459,7 @@ export class DmProcessCommonController extends BaseComponentController {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: DmCustomData[]): void {
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
+            for ( let i = 0, i < dataFromDb.length; i++ ) {
                 for (let value of this.lookUpUIElementById.values()) {
                     if ( dataFromDb[i].elementId == value.elementId ) {
                         switch ( value.elementType ) {
@@ -473,7 +473,7 @@ export class DmProcessCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
@@ -513,7 +513,7 @@ export class DmProcessCommonController extends BaseComponentController {
             "mtsn":         mtsn
         };
         return firstValueFrom(this.dmProcessService.getMemoText(dmParams)).then(data => {
-            return data ? data : null;
+            return data ? data : null,
         });
     }
 
@@ -529,7 +529,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 "screenName":         this.name,
             };
             this.dmProcessService.saveCustomElementDataForDM(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 }
@@ -622,7 +622,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 "screenName":        this.name
             };
             this.dmProcessService.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -658,7 +658,7 @@ export class DmProcessCommonController extends BaseComponentController {
             };
             this.domain.isFetchingDmRecord = true;
             this.dmProcessService.getDmRecord(request).subscribe(data => {
-                    this.domain.isFetchingDmRecord = false;
+                    this.domain.isFetchingDmRecord = false,
                     if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
                         this.showWarningMessage(data.message);
                         this.router.navigate(['app.dashboard']);
@@ -755,7 +755,7 @@ export class DmProcessCommonController extends BaseComponentController {
             let promiseList = [];
             if (attachedDocuments && attachedDocuments.length) {
                 attachedDocuments.forEach(attachment => {
-                    let promise;
+                    let promise,
                     if (!attachment.dmrsn) {
                         promise = this.uploadDmDocumentFileAndGetUploadedFileInfo(attachment.file).then(data => {
                             if (data.message) {
@@ -855,7 +855,7 @@ export class DmProcessCommonController extends BaseComponentController {
             if(validationFailed){
                 errorMsg = this.vari[0].DM_AUTO_SAVE_VALIDATION_ERROR + ':\n';
             }
-            for (let i = 0; i < errors.length; i++) {
+            for (let i = 0, i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
                     let label = '';
@@ -907,7 +907,7 @@ export class DmProcessCommonController extends BaseComponentController {
             let fieldName = savedDataWarningMsgs[0];
             let notFoundFieldLabels: string[] = [];
             savedDataWarningMsgs.forEach(fieldName => {
-                let label = '';
+                let label = '',
                 if (this.lookUpUIElementById) {
                     label = this.getElementByBindValueForValidationOnly(fieldName).displayLabelID;
                 } else {

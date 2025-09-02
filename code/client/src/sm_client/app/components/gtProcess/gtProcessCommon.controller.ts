@@ -42,39 +42,39 @@ type PmType = {
 };
 
 export class GtProcessCommonController extends BaseComponentController {
-    domain: GtProcessDomain;
-    procedureCodeGridContainer: string;
+    domain: GtProcessDomain,
+    procedureCodeGridContainer: string,
     calibrationTypeList: { id: string; name: string; }[];
-    defaultPmType: PmType;
-    temperature: number;
-    humidity: number;
-    allPreventMaintenanceData: GtPreventMaintenance[];
-    procedureCodeList: GtPreventMaintenance[];
-    pmTypeList: PmType[];
-    messageDialogBoxService: MessageDialogBoxService;
-    isInit: boolean;
-    assetNumber: string;
+    defaultPmType: PmType,
+    temperature: number,
+    humidity: number,
+    allPreventMaintenanceData: GtPreventMaintenance[],
+    procedureCodeList: GtPreventMaintenance[],
+    pmTypeList: PmType[],
+    messageDialogBoxService: MessageDialogBoxService,
+    isInit: boolean,
+    assetNumber: string,
     dynamicPrefixType: { id: string; name: string; };
-    initModalLabel: string;
-    typeLabel: string;
-    procedureListGridConfig: TipGridConfig<GtPreventMaintenance>;
-    enableInitOk: boolean;
+    initModalLabel: string,
+    typeLabel: string,
+    procedureListGridConfig: TipGridConfig<GtPreventMaintenance>,
+    enableInitOk: boolean,
     processReport: any = {};
-    gtPreviewCritGridContainer: string;
-    gtPreviewCritGridConfig:  TipGridConfig<any>;
-    gtInspectMessage: string;
-    gtProcessYesNoMessage: string;
-    ynSelect: string;
+    gtPreviewCritGridContainer: string,
+    gtPreviewCritGridConfig:  TipGridConfig<any>,
+    gtInspectMessage: string,
+    gtProcessYesNoMessage: string,
+    ynSelect: string,
     detailedMeasurementDisable: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
+    stateParams: any,
     recordLockIsProcessing: boolean = false;
     
-    self: GtProcessCommonController;
-    downloadParams: DownloadAttachmentHttpParams;
-    procedureCodeGridGenericName: string;
-    procedureCodeGridGridHelper: GridHelper;
-    gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    self: GtProcessCommonController,
+    downloadParams: DownloadAttachmentHttpParams,
+    procedureCodeGridGenericName: string,
+    procedureCodeGridGridHelper: GridHelper,
+    gtPreviewCritGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     procedureListGridComponent: GridComponent;
  
     constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService, public gtProcessService: GtProcessService, gtProcessDomain : GtProcessDomain, public notificationService: NotificationService, private router: Router) {
@@ -248,7 +248,7 @@ export class GtProcessCommonController extends BaseComponentController {
             hideModal('#initPmModal');
             let dataGrid: dxDataGrid = this.procedureListGridComponent.getGridInstance();
             params.processInit.prevMaintenanceList = dataGrid ? dataGrid.getSelectedRowsData() : [];
-            for (let i = 0; i < this.pmTypeList.length; i++) {
+            for (let i = 0, i < this.pmTypeList.length; i++) {
                 params.processInit[this.pmTypeList[i].id] = this.pmTypeList[i].selected;
             }
         }
@@ -264,7 +264,7 @@ export class GtProcessCommonController extends BaseComponentController {
                         if (warning && warning.includes("STD_TOOL_INVALID_FAILED=")) {
                             warnings.push(this.formatFailedValidation(warning, this.vari[0].FOLLOWING_TOOLS_ARE_INVALID_PLEASE_ENTER_VALID_TOOL_NUM));
                         } else if (warning && warning.includes("STD_TOOL_DUE_DATE_FAILED=")) {
-                            warnings.push(this.formatFailedValidation(warning; this.vari[0].STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE));
+                            warnings.push(this.formatFailedValidation(warning, this.vari[0].STD_TOOL_OVERDUEW_OR_ASSET_STATUS_MARKED_PREVENT_USAGE));
                         }
                     }
                     this.messageDialogBoxService.show(warnings.join("\n"), MESSAGE_DIALOG_BOX.OK);
@@ -339,8 +339,8 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     enableDisablePmType() : void {
-        for (let i = 0; i < this.allPreventMaintenanceData.length; i++) {
-            for (let j = 0; j < this.pmTypeList.length; j++) {
+        for (let i = 0, i < this.allPreventMaintenanceData.length; i++) {
+            for (let j = 0, j < this.pmTypeList.length; j++) {
                 if (this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && (this.allPreventMaintenanceData[i].pmStatus == 'N' || this.allPreventMaintenanceData[i].pmStatus == 'C')) {
                     this.pmTypeList[j].available = true;
                 } else if (this.pmTypeList[j].name == this.allPreventMaintenanceData[i].pmType && this.allPreventMaintenanceData[i].pmStatus == 'S') {
@@ -348,7 +348,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 }
             }
         }
-        for (let i = 0; i < this.pmTypeList.length; i++) {
+        for (let i = 0, i < this.pmTypeList.length; i++) {
             if (this.pmTypeList[i].name == this.defaultPmType.name) {
                 this.pmTypeList[i].selected = true;
             }
@@ -357,7 +357,7 @@ export class GtProcessCommonController extends BaseComponentController {
     }
 
     performAllPmDue() : void {
-        for (let i = 0; i < this.pmTypeList.length; i++) {
+        for (let i = 0, i < this.pmTypeList.length; i++) {
             if (this.pmTypeList[i].available) {
                 this.pmTypeList[i].selected = true;
             }

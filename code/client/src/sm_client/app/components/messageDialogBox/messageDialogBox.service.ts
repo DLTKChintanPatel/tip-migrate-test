@@ -26,7 +26,7 @@ export default class MessageDialogBoxService {
                 modalMessage = this.vari[0][modalMessage];
             }
             const currentInitialState = {
-                message: modalMessage;
+                message: modalMessage,
                 modalMode: modalMode,
                 modalHeader: modalHeader,
                 isHtmlMessage: isHtmlMessage,

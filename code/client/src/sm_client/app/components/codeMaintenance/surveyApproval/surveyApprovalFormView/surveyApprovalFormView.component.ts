@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class SurveyApprovalFormView extends BaseComponentController implements OnInit, OnDestroy {
-    surveyApprovalFormViewService: SurveyApprovalFormViewService;
-    angularDataService: AngularDataService;
-    domain: SurveyApprovalDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newSurveyApprovalRecord: any;
-    record: any;
-    vari: any[];
+    surveyApprovalFormViewService: SurveyApprovalFormViewService,
+    angularDataService: AngularDataService,
+    domain: SurveyApprovalDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newSurveyApprovalRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

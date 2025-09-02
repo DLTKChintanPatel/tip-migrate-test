@@ -19,12 +19,12 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{
-    documentViewerService: DocumentViewerService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DocumentViewerDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    documentViewerService: DocumentViewerService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DocumentViewerDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     userData: any;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -32,11 +32,11 @@ import { Router } from '@angular/router';
     ]    
   })
 export class PartGroupToCommonQuery extends BaseComponentController implements OnInit, OnDestroy {
-    partGroupToCommonQueryService : PartGroupToCommonQueryService;
-    angularDataService : AngularDataService;
-    vari : any[];
-    domain : PartGroupToCommonRelationDomain;
-    messageDialogBoxService : MessageDialogBoxService;
+    partGroupToCommonQueryService : PartGroupToCommonQueryService,
+    angularDataService : AngularDataService,
+    vari : any[],
+    domain : PartGroupToCommonRelationDomain,
+    messageDialogBoxService : MessageDialogBoxService,
     navigationService : NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

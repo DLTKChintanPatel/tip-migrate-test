@@ -43,19 +43,19 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 
 export class ViewTransactionsListComponent extends ViewTransactionsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    viewTransactionsListGridHelper: GridHelper;
-    materialExpirViewOverrideGridConfig: TipGridConfig<MaterialExpirSupOverride>;
-    materialExpirViewOverrideGridContainer: string;
-    materialExpirViewOverrideGridGenericName: string;
-    materialExpirViewOverrideGridData: MaterialExpirSupOverride[];
-    currentSelectedViewOverrideRecord: MaterialExpirSupOverride;
-    gridListContainer: string;
-    gridListGenericName: string;
-    colsrc: any;
-    valsrc: any;
-    currentDate: Date;
-    viewOverrideAttachSettings: TipAttachmentSettings;
-    gridListConfig: TipGridConfig<ViewTransactionDTO>; 
+    viewTransactionsListGridHelper: GridHelper,
+    materialExpirViewOverrideGridConfig: TipGridConfig<MaterialExpirSupOverride>,
+    materialExpirViewOverrideGridContainer: string,
+    materialExpirViewOverrideGridGenericName: string,
+    materialExpirViewOverrideGridData: MaterialExpirSupOverride[],
+    currentSelectedViewOverrideRecord: MaterialExpirSupOverride,
+    gridListContainer: string,
+    gridListGenericName: string,
+    colsrc: any,
+    valsrc: any,
+    currentDate: Date,
+    viewOverrideAttachSettings: TipAttachmentSettings,
+    gridListConfig: TipGridConfig<ViewTransactionDTO>,
     viewTransactionMapSource: TipGridDataSource<ViewTransactionDTO>;
     @ViewChild(GridComponent) viewTransactionsListGrid: GridComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -142,7 +142,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
             };
             let self = this;
             this.viewTransactionsListService.getModuleSetupData(params).subscribe(result => {
-                let data = result;
+                let data = result,
                 if (data) {
                     self.domain.moduleSetup = !!data.tcmPwadmin.conditionalFormattingAllowance;
     

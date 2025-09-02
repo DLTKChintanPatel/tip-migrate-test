@@ -21,10 +21,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class DetectionControlList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    detectionControlListService: DetectionControlListService;
-    domain: DetectionControlDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    detectionControlListService: DetectionControlListService,
+    domain: DetectionControlDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<FmeDetectionControl> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

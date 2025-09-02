@@ -26,11 +26,11 @@ import { ProcessCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/
 })
 
 export class ProcessCodeQuery extends ProcessCodeCommonController implements OnInit, OnDestroy {
-    processCodeQueryService: ProcessCodeQueryService;
-    angularDataService: AngularDataService;
-    domain: ProcessCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    processCodeQueryService: ProcessCodeQueryService,
+    angularDataService: AngularDataService,
+    domain: ProcessCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(processCodeQueryService: ProcessCodeQueryService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,

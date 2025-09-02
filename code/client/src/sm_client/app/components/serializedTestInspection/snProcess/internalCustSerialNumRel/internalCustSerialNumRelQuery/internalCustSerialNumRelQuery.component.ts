@@ -41,14 +41,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
-    internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService;
-    domain: InternalCustSerialNumRelDomain;
-    findFormLoaded: any;
+    internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService,
+    domain: InternalCustSerialNumRelDomain,
+    findFormLoaded: any,
     fromModule: string;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     findFormParams: any = {};
-    customerNumberMRUValues:string[];
-    workOrderMRUValues: string [];
+    customerNumberMRUValues:string[],
+    workOrderMRUValues: string [],
     partNumberMRUValues: string[];
     @ViewChild(PartNumberFindFormComponent) set PartNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);

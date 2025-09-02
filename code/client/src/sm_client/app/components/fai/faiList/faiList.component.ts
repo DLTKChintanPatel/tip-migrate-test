@@ -27,10 +27,10 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     ],})
 
 export class FaiListComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    faiListGridHelper: GridHelper;
-    gridListConfig: TipGridConfig<FaiDTO>; 
-    gridContainer: string;
-    faiListGridName: string;
+    faiListGridHelper: GridHelper,
+    gridListConfig: TipGridConfig<FaiDTO>,
+    gridContainer: string,
+    faiListGridName: string,
     gridDataSource: TipGridDataSource<FaiDTO>
     
     @ViewChild(GridComponent) faiListGrid: GridComponent;

@@ -26,13 +26,13 @@ import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     ],    
 })
 export class SpcParametersRevisionHistory extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    spcParametersRevisionHistoryService: SpcParametersRevisionHistoryService;
-    domain: SpcParametersDomain;
-    gridData: any[];
-    gridContainer: string;
-    gridGenericName: string;
-    gridConfig: TipGridConfig<SpcSetupDTO>;
-    gridDataSource: TipGridDataSource<SpcSetupDTO>;
+    spcParametersRevisionHistoryService: SpcParametersRevisionHistoryService,
+    domain: SpcParametersDomain,
+    gridData: any[],
+    gridContainer: string,
+    gridGenericName: string,
+    gridConfig: TipGridConfig<SpcSetupDTO>,
+    gridDataSource: TipGridDataSource<SpcSetupDTO>,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

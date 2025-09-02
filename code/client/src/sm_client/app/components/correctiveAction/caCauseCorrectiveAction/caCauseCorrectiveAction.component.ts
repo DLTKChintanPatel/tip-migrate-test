@@ -68,54 +68,54 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
 export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	caRecord: ExtendedCaRecord;
+	stateParams: any,
+	caRecord: ExtendedCaRecord,
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
-	canEditWithoutReverse: boolean = false;
-	canEditThisStatus: boolean = false;
-	defaultContacts: SupplierContactDTO[] = [];
-	userAcceptedAllWarnings: boolean = false;
-	deleteTaskplanData: boolean = false;
-	isCreateApprovalGroup: boolean = false;
-	disStdTextElement: any;
-	causeAttachSettings: TipAttachmentSettings;
-	correctiveActionAttachSettings: TipAttachmentSettings;
-	preventiveActionAttachSettings: TipAttachmentSettings;
-	standardTextAttachSettings: TipAttachmentSettings;
-	containmentAttachSettings: TipAttachmentSettings;
-	generalView: TipQaUiElement[] = [];
-	subTierSupplierView: TipQaUiElement[] = [];
-	causeDescriptionView: TipQaUiElement[] = [];
-	correctiveActionDescView: TipQaUiElement[] = [];
-	preventiveActionDescView: TipQaUiElement[] = [];
-	containmentActionView: TipQaUiElement[] = [];
-	firstPassYieldView: TipQaUiElement[] = [];
-	rootCauseView: TipQaUiElement[] = [];
-	humanFactorView: TipQaUiElement[] = [];
-	permanentView: TipQaUiElement[] = [];
-	popupView: TipQaUiElement[] = [];
-	sortableOptionsGeneralView: TipUiSortableOptions;
-	sortableOptionsSubTierSupplierView: TipUiSortableOptions;
-	sortableOptionsCauseDescriptionView: TipUiSortableOptions;
-	sortableOptionsCorrectiveActionDescView: TipUiSortableOptions;
-	sortableOptionsPreventiveActionDescView: TipUiSortableOptions;
-	sortableOptionsFirstPassYieldView: TipUiSortableOptions;
-	sortableOptionsRootCauseView: TipUiSortableOptions;
-	sortableOptionsHumanFactorView: TipUiSortableOptions;
-	sortableOptionsPermanentView: TipUiSortableOptions;
-	sortableOptionsPopupView: TipUiSortableOptions;
-	sortableOptionsContainmentActionView: TipUiSortableOptions;
-	standardTextGridContainer: string = 'standardTextGridContainer';
-	standardTextGridConfig: TipGridConfig<GStandardText>;
-	standardTextGridData: GStandardText[];
-	zoomElement: TipQaUiElement;
+	canEditWithoutReverse: boolean = false,
+	canEditThisStatus: boolean = false,
+	defaultContacts: SupplierContactDTO[] = [],
+	userAcceptedAllWarnings: boolean = false,
+	deleteTaskplanData: boolean = false,
+	isCreateApprovalGroup: boolean = false,
+	disStdTextElement: any,
+	causeAttachSettings: TipAttachmentSettings,
+	correctiveActionAttachSettings: TipAttachmentSettings,
+	preventiveActionAttachSettings: TipAttachmentSettings,
+	standardTextAttachSettings: TipAttachmentSettings,
+	containmentAttachSettings: TipAttachmentSettings,
+	generalView: TipQaUiElement[] = [],
+	subTierSupplierView: TipQaUiElement[] = [],
+	causeDescriptionView: TipQaUiElement[] = [],
+	correctiveActionDescView: TipQaUiElement[] = [],
+	preventiveActionDescView: TipQaUiElement[] = [],
+	containmentActionView: TipQaUiElement[] = [],
+	firstPassYieldView: TipQaUiElement[] = [],
+	rootCauseView: TipQaUiElement[] = [],
+	humanFactorView: TipQaUiElement[] = [],
+	permanentView: TipQaUiElement[] = [],
+	popupView: TipQaUiElement[] = [],
+	sortableOptionsGeneralView: TipUiSortableOptions,
+	sortableOptionsSubTierSupplierView: TipUiSortableOptions,
+	sortableOptionsCauseDescriptionView: TipUiSortableOptions,
+	sortableOptionsCorrectiveActionDescView: TipUiSortableOptions,
+	sortableOptionsPreventiveActionDescView: TipUiSortableOptions,
+	sortableOptionsFirstPassYieldView: TipUiSortableOptions,
+	sortableOptionsRootCauseView: TipUiSortableOptions,
+	sortableOptionsHumanFactorView: TipUiSortableOptions,
+	sortableOptionsPermanentView: TipUiSortableOptions,
+	sortableOptionsPopupView: TipUiSortableOptions,
+	sortableOptionsContainmentActionView: TipUiSortableOptions,
+	standardTextGridContainer: string = 'standardTextGridContainer',
+	standardTextGridConfig: TipGridConfig<GStandardText>,
+	standardTextGridData: GStandardText[],
+	zoomElement: TipQaUiElement,
 	firstPassYieldOptions: { displayKey: string; displayValue: any; }[];
-	caLineItemOrig: CaLineItem;
-	lockHumanFactorCategory: string;
-	savedDataWarningMsgs: any[];
-	continueWithoutSaving: boolean;
-	standardTextModalValue: string;
-    standardTextAttachTemplate: number;
+	caLineItemOrig: CaLineItem,
+	lockHumanFactorCategory: string,
+	savedDataWarningMsgs: any[],
+	continueWithoutSaving: boolean,
+	standardTextModalValue: string,
+    standardTextAttachTemplate: number,
     thisContext: any;
 
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -124,7 +124,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[];
+    caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[],
     caSupplierRecoveryPopUpLoaded: boolean;
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
 		this.dataSegmentFindForm.componentSetter(element);
@@ -754,7 +754,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D') {
 			let alreadyHidden = false;
-			for (let i = 0; i < this.adminDrawerView.length; i++) {
+			for (let i = 0, i < this.adminDrawerView.length; i++) {
 				let hiddenElement = this.adminDrawerView[i];
 				if (hiddenElement.id === element) {
 					//Field is already in side drawer, then don't do anything
@@ -1450,7 +1450,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.caLineItem.subtierSupplierList = [];
         if ( this.caData.subtierSuppliers ) {
             this.caLineItem.subtierSupplierList.push( "" );
-            for ( i = 0; i < this.caData.subtierSuppliers.length; i++ ) {
+            for ( i = 0, i < this.caData.subtierSuppliers.length; i++ ) {
                 this.caLineItem.subtierSupplierList.push( this.caData.subtierSuppliers[i] );
             }
             this.caLineItem.subtierSupplierList.sort();
@@ -1466,7 +1466,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	resetMemoTextFlags(): void  {
         console.log( "resetMemoTextFlags" );
         if ( this.caData.calineCaCo ) {
-            for ( let i = 0; i < this.caData.calineCaCo.length; i++ ) {
+            for ( let i = 0, i < this.caData.calineCaCo.length; i++ ) {
                 this.caData.calineCaCo[i].isCauseTextRevised = 'F';
                 this.caData.calineCaCo[i].isCaTextRevised = 'F';
                 this.caData.calineCaCo[i].isPreventTextRevised = 'F';
@@ -1574,7 +1574,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				this.caLineItem.containmentText = coMemoText;
 			} else {
 				this.caCauseCorrectiveActionService.getMemoText(containmentMemoReqDto).subscribe(data => {
-						this.caLineItem.containmentText = data.text;
+						this.caLineItem.containmentText = data.text,
 						this.domain.setMemoText(containmentMemoReqDto.mtsn, data.text);
 					});
 			}
@@ -1681,7 +1681,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             "reassignTo":                 reassignTo,
         };
         this.correctiveActionService.processCa( params ).subscribe( data => {
-            let message = data.message;
+            let message = data.message,
             if ( message ) {
                 if (message === "ASSIGN_LOGIN") {
                     this.forceLoginIdOpen(data.loginIdList);
@@ -1731,7 +1731,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.warningMessage = '';
         this.savedDataWarningMsgs = [];
         let self = this;
-        for ( let i = 0; i < this.caData.calineCaCo.length; i++ ) {
+        for ( let i = 0, i < this.caData.calineCaCo.length; i++ ) {
             // if ( !this.caData.calineCaCo[i].causeCode ) {
             //     let message = this.vari[0].ENTER_CAUSE_CODE_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
             //     this.addWarningMessageToList(message);
@@ -1844,7 +1844,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
         // now create warning message list for "M" (warning message) types that can be skipped by user
         if ( !this.userAcceptedAllWarnings ) {
-            for ( let i = 0; i < this.caData.calineCaCo.length; i++ ) {
+            for ( let i = 0, i < this.caData.calineCaCo.length; i++ ) {
                 if ( this.caType.mustEnterCauseDesc == "M" && this.isZeroNullOrEmpty( this.caData.calineCaCo[i].causeMtsn ) ) {
                     this.savedDataWarningMsgs.push( "causeDescription" );
                 }
@@ -1930,7 +1930,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
 	apeendToCauseCodeDesc(): void {
-        for (var i = 0; i < this.caLineItem.causeCodeList.length; i++) {
+        for (var i = 0, i < this.caLineItem.causeCodeList.length; i++) {
             if (this.caLineItem.causeCodeList[i].causeCode == this.caLineItem.causeCode) {
                 this.caLineItem.causeDescription = ( this.caLineItem.causeDescription || '' ) + '\n' + ( this.caLineItem.causeCodeList[i].causeLongDesc || '' );
             }
@@ -1939,7 +1939,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     apeendToCorrectiveActionDesc(): void {
-        for (var i = 0; i < this.caLineItem.correctCodeList.length; i++) {
+        for (var i = 0, i < this.caLineItem.correctCodeList.length; i++) {
             if (this.caLineItem.correctCodeList[i].correctCode == this.caLineItem.correctCode) {
                 this.caLineItem.correctiveActionDescription = ( this.caLineItem.correctiveActionDescription || '' ) + '\n' + ( this.caLineItem.correctCodeList[i].correctLongDesc || '' );
             }
@@ -1987,7 +1987,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		// if (this.validateRequiredFields()) {
 		return this.saveCustomElementsData(this.caLineItem.caLetter).then(() => {
 			let caLineList = lodash.cloneDeep(this.caData.calineCaCo);
-			for (var i = 0; i < caLineList.length; i++) {
+			for (var i = 0, i < caLineList.length; i++) {
 				caLineList[i].actionDueDate = dateToFrmtDate(caLineList[i].actionDueDate);
 				caLineList[i].firstPassApprovalDate = dateToFrmtDate(caLineList[i].firstPassApprovalDate);
                 caLineList[i].dateContainmentDue = dateToFrmtDate(caLineList[i].dateContainmentDue);
@@ -2324,7 +2324,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
             };
             this.correctiveActionService.processCa( params ).subscribe( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     if ( message.indexOf( "exception" ) >= 0 ) {
                         this.warningMessage = message;
@@ -2448,7 +2448,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         };
         if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
             this.caCauseCorrectiveActionService.getMemoText( standardTextMemoReqDto ).subscribe( data => {
-                    this.standardTextModalValue = data.text;
+                    this.standardTextModalValue = data.text,
                 } );
         } else {
             this.standardTextModalValue = '';
@@ -2489,7 +2489,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.causeAttachSettings.attachmentGrp;
 
             this.angularDataService.copyAttachments( copyAttachmentsDTO ).subscribe( result => {
-                    this.caLineItem.attachGrpCause = this.causeAttachSettings.attachmentGrp = result;
+                    this.caLineItem.attachGrpCause = this.causeAttachSettings.attachmentGrp = result,
                     this.caLineItem.isCauseAttachmentRevised = 'T';
                 } );
         }
@@ -2785,7 +2785,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0,
                     attachmentGrp: savedLine.attachGrpCause ?? 0,
                     moduleType:    causeAttachment.settings.moduleType,
-                    businessUnit:  causeAttachment.settings.businessUnit;
+                    businessUnit:  causeAttachment.settings.businessUnit,
                     ...causeAttachment.settings.additionalDmWhereUsedData
                 });
             }

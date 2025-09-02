@@ -65,118 +65,118 @@ import { RouterModule } from '@angular/router';
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
 
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    userData: UserData;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    userData: UserData,
     domain: any
-    vari: any;
-    newBU: string;
-    frcPasswordChange: boolean = false;
-    recursiveSelectionEnabled: boolean = false;
-    module: string[];
-    selectedModule: string;
+    vari: any,
+    newBU: string,
+    frcPasswordChange: boolean = false,
+    recursiveSelectionEnabled: boolean = false,
+    module: string[],
+    selectedModule: string,
     favorite: any = {};
-    dmTreeGridList: any;
-    userCanEditFavorites: boolean;
-    disableGT: boolean = true;
-    loadGtAllAccessItem: boolean = true;
-    isManageFavorites: boolean = false;
-    isFavorite: boolean = false;
-    isMegaMenu: boolean = false;
-    isSelectFavoriteModalOpen: boolean = false;
-    hasSelectedSerials: boolean = false;
-    hasSerials: boolean = false;
-    hasOnlyOneSerials: boolean = false;
-    enableAutoSelected: boolean = false;
-    isAllSelectedButton: boolean = false;
-    currentPage: number = 0;
-    pageSize:number = 50;
-    allSelected : boolean = false;
-    allowSubmit: boolean = false;
-    ShowDashboard: boolean = false;
-    ClockOffCompletingSFEOP: boolean = false;
-    isAMEnabled: boolean;
-    isAPQEnabled: boolean;
-    isRSKEnabled: boolean;
-    isNCEnabled: boolean;
-    isCHEnabled: boolean;
-    isFMEEnabled: boolean;
-    isGTEnabled: boolean;
-    isRIEnabled: boolean;
-    isCAEnabled: boolean;
-    isTCMEnabled: boolean;
-    treeListOptions: TipTreeListConfig<any>;
-    headerBusinessUnitImage: any;
-    allowDashboardConfig: boolean = false;
-    gtStockRoomList: any[];
+    dmTreeGridList: any,
+    userCanEditFavorites: boolean,
+    disableGT: boolean = true,
+    loadGtAllAccessItem: boolean = true,
+    isManageFavorites: boolean = false,
+    isFavorite: boolean = false,
+    isMegaMenu: boolean = false,
+    isSelectFavoriteModalOpen: boolean = false,
+    hasSelectedSerials: boolean = false,
+    hasSerials: boolean = false,
+    hasOnlyOneSerials: boolean = false,
+    enableAutoSelected: boolean = false,
+    isAllSelectedButton: boolean = false,
+    currentPage: number = 0,
+    pageSize:number = 50,
+    allSelected : boolean = false,
+    allowSubmit: boolean = false,
+    ShowDashboard: boolean = false,
+    ClockOffCompletingSFEOP: boolean = false,
+    isAMEnabled: boolean,
+    isAPQEnabled: boolean,
+    isRSKEnabled: boolean,
+    isNCEnabled: boolean,
+    isCHEnabled: boolean,
+    isFMEEnabled: boolean,
+    isGTEnabled: boolean,
+    isRIEnabled: boolean,
+    isCAEnabled: boolean,
+    isTCMEnabled: boolean,
+    treeListOptions: TipTreeListConfig<any>,
+    headerBusinessUnitImage: any,
+    allowDashboardConfig: boolean = false,
+    gtStockRoomList: any[],
     gtMenuItemAccess: {};
-    selectedStockRoom: any;
+    selectedStockRoom: any,
     userObj: {};
-    buHomeScreenAttachSettings: TipAttachmentSettings;
-    sessionTimoutCounter: number;
-    isSPCEnabled: boolean;
-    isCMEnabled: boolean;
-    isTMEnabled: boolean;
-    isSNEnabled: boolean;
-    isDMEnabled: boolean;
-    isIPEnabled: boolean;
-    tabWorkFlow: string;
-    updateGtFlag: boolean;
-    selectedFavoriteMenu: favoriteItemType[];
-    megaMenuItem: any;
-    clickedItemIconUri: any;
-    isGtMenu: boolean;
+    buHomeScreenAttachSettings: TipAttachmentSettings,
+    sessionTimoutCounter: number,
+    isSPCEnabled: boolean,
+    isCMEnabled: boolean,
+    isTMEnabled: boolean,
+    isSNEnabled: boolean,
+    isDMEnabled: boolean,
+    isIPEnabled: boolean,
+    tabWorkFlow: string,
+    updateGtFlag: boolean,
+    selectedFavoriteMenu: favoriteItemType[],
+    megaMenuItem: any,
+    clickedItemIconUri: any,
+    isGtMenu: boolean,
     megaMenuName: {};
-    openItemsArray: any = [];
-    buHomeScreenComment: string;
-    defaultOperationCode: any;
-    openedModules: any = [];
-    motdPopUpLoaded: boolean;
-    gtMenuItemArray: any[];
-    clock: any;
-    sfePreventCheckFrom: string;
-    sfePwadmin: any;
-    tipQaVersion: string;
+    openItemsArray: any = [],
+    buHomeScreenComment: string,
+    defaultOperationCode: any,
+    openedModules: any = [],
+    motdPopUpLoaded: boolean,
+    gtMenuItemArray: any[],
+    clock: any,
+    sfePreventCheckFrom: string,
+    sfePwadmin: any,
+    tipQaVersion: string,
     tipQaBuildDate: any
-    tipQAServerName: string;
-    enableDefaultOperationCodeForNewTC: any;
-    promptWhenSNAssignTCCreateIsInited: boolean;
-    loginId: string;
-    password: string;
-    newpassword: string;
-    confirmpassword: string;
-    error: string;
-    selectedSerialNumbers: any;
-    serialNumberList: any;
-    numberOfPagesSN: number;
-    tempSelectedSerialNums: any;
-    allLanguages: any[];
-    selectedLanguages: any[];
-    languageArray: any[];
-    languageCodeArray: any;
-    selectedLang: string;
-    languageLocaleCode: any;
-    ext: any;
-    languageListResponseDTO: any;
-    languages: any[];
-    API_BASE_URL: any;
+    tipQAServerName: string,
+    enableDefaultOperationCodeForNewTC: any,
+    promptWhenSNAssignTCCreateIsInited: boolean,
+    loginId: string,
+    password: string,
+    newpassword: string,
+    confirmpassword: string,
+    error: string,
+    selectedSerialNumbers: any,
+    serialNumberList: any,
+    numberOfPagesSN: number,
+    tempSelectedSerialNums: any,
+    allLanguages: any[],
+    selectedLanguages: any[],
+    languageArray: any[],
+    languageCodeArray: any,
+    selectedLang: string,
+    languageLocaleCode: any,
+    ext: any,
+    languageListResponseDTO: any,
+    languages: any[],
+    API_BASE_URL: any,
     e: { megaMenu: { heading: any; menuItem: any[]; }; };
-    treeViewListGridContainer:string = 'treeViewListGridContainer';
-    handleNumberValidation: () => void;
-    workOrderData: any;
-    MRUData: any;
-    dropdownSettings: IDropdownSettings;
-    context: AppComponent = this;
-    selectBuGridData: MasterBUDTO[];
-    userEnabledModulesOrig: GSetupModuleExt[];
-    userEnabledModulesCopy: GSetupModuleExt[];
-    selectedFavorite: favoriteItemType;
+    treeViewListGridContainer:string = 'treeViewListGridContainer',
+    handleNumberValidation: () => void,
+    workOrderData: any,
+    MRUData: any,
+    dropdownSettings: IDropdownSettings,
+    context: AppComponent = this,
+    selectBuGridData: MasterBUDTO[],
+    userEnabledModulesOrig: GSetupModuleExt[],
+    userEnabledModulesCopy: GSetupModuleExt[],
+    selectedFavorite: favoriteItemType,
     moduleAccessMap: Map<string, boolean>;
     selectedBuOnChildGrid: string;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
-    sidebarClosed: boolean = false;
+    sidebarClosed: boolean = false,
     firstUpdatePwAdminForGt: boolean;
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.tipSfeClockComponent.componentSetter(element);
@@ -420,7 +420,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         let tempAllLanguage = [];
         let tempSelectedLanguage = [];
         this.angularDataService.getLanguageListFromServer().pipe(map(response => response.body)).subscribe(result => {
-            for (var i = 0; i < result.langList.length; i++) {
+            for (var i = 0, i < result.langList.length; i++) {
                 let language = {
                     "language": result.langList[i].language,
                     "langLocale": result.langList[i].langLocale
@@ -460,7 +460,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.angularDataService.getEnabledLanguages(loginIdObj).pipe(map(response => response.body)).subscribe(result => {
             console.log(result);
             this.languageListResponseDTO = result.langList;
-            for (var i = 0; i < result.langList.length; i++) {
+            for (var i = 0, i < result.langList.length; i++) {
                 this.languageArray.push(result.langList[i].language);
                 this.languageCodeArray.push(result.langList[i].langLocale);
                 if (result.langList[i].isEnabled == true) {
@@ -698,7 +698,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     // this.MRUData = this.angularDataService.getMRUList().workorder;
 
                     // REST.get(this).setMRUToDb().then(mruData1 => {
-                    //     let asd = mruData1.data;
+                    //     let asd = mruData1.data,
                     // });
                 }
                 $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
@@ -760,7 +760,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         console.log(userInfo);
 
         this.angularDataService.changePassword(userInfo).subscribe(result => {
-            let message = result.message;
+            let message = result.message,
             console.log(message);
             if (message == "SUCCESS") {
                 this.frcPasswordChange = false;
@@ -1057,7 +1057,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.updateBU(this.userData.businessUnit);
 
         this.angularDataService.getBUList({ "loginId": this.angularDataService.getUser().getUserData().loginId }).subscribe(result => {
-            let resultData = [];
+            let resultData = [],
             console.log("Mbu Cbu List ", result);
             if (result.masterBUList && result.masterBUList.length > 0) {
                 let userObject = this.angularDataService.getUser().getUserData();
@@ -1066,12 +1066,12 @@ export default class AppComponent extends BaseComponentController implements OnI
                 resultData = result.masterBUList;
                 this.selectBuGridData = resultData;
 
-                for (var i = 0; i < resultData.length; i++) {
+                for (var i = 0, i < resultData.length; i++) {
                     if (resultData[i].businessUnit == defaultBU/* DEFAULT BU*/) {
                         // console.log(resultData[i].businessUnit);
                         resultData[i].defaultBU = "Yes";
                     }
-                    for (var j = 0; resultData[i].childBU && j < resultData[i].childBU.length; j++) {
+                    for (var j = 0, resultData[i].childBU && j < resultData[i].childBU.length; j++) {
                         if (resultData[i].childBU[j].childBU == defaultBU) {
                             resultData[i].childBU[j].defaultBU = "Yes";
                         }
@@ -1099,7 +1099,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             showModal("#aboutTipQA");
         } else {
             this.angularDataService.getVersionInfo().pipe(map(response => response.body)).subscribe(data => {
-                this.tipQaVersion = data.buildNumber;
+                this.tipQaVersion = data.buildNumber,
                 let li = this.userData.licenseInfo;
                 if ( !li.licenseType || li.licenseType.toUpperCase() != "PRODUCTION") {
                     this.tipQaVersion = ''.concat(this.tipQaVersion, '[', data.ciBuildNumber, ']');
@@ -1269,7 +1269,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     getFavoriteTreeView(selectedModule?: string): void {
-        console.log("selectedModule"; selectedModule);
+        console.log("selectedModule", selectedModule);
         switch (selectedModule) {
             case 'AC':
                 this.dmTreeGridList = this.favorite.acMenu;
@@ -1609,7 +1609,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     setToSelectedFavoriteMenu(module) {
         let index = this.selectedFavoriteMenu.length;
-        for (let i = 0; i < module.length; i++) {
+        for (let i = 0, i < module.length; i++) {
             if (module[i].markedFavorite == true) {
                 this.selectedFavoriteMenu[index] = module[i];
                 index = index + 1;
@@ -1883,7 +1883,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                     break;
             }
             let menuItemCount = 0;
-            for (let i = 0; i < availableMenuItems.length; i++) {
+            for (let i = 0, i < availableMenuItems.length; i++) {
                 if (availableMenuItems[i].isAMIAccess) {
                     menuItemCount++;
                 }
@@ -2062,9 +2062,9 @@ export default class AppComponent extends BaseComponentController implements OnI
         let singleActiveMenuAccessType = "";
         let singleActiveMenuModule = "";
         if (megaMenuItemObj.megaMenu) {
-            for (let i = 0; i < megaMenuItemObj.megaMenu.menuItem.length; i++) {
-                for (let j = 0; megaMenuItemObj.megaMenu.menuItem[i].ul && j < megaMenuItemObj.megaMenu.menuItem[i].ul.length; j++) {
-                    for (let k = 0; megaMenuItemObj.megaMenu.menuItem[i].ul[j].li && k < megaMenuItemObj.megaMenu.menuItem[i].ul[j].li.length; k++) {
+            for (let i = 0, i < megaMenuItemObj.megaMenu.menuItem.length; i++) {
+                for (let j = 0, megaMenuItemObj.megaMenu.menuItem[i].ul && j < megaMenuItemObj.megaMenu.menuItem[i].ul.length; j++) {
+                    for (let k = 0, megaMenuItemObj.megaMenu.menuItem[i].ul[j].li && k < megaMenuItemObj.megaMenu.menuItem[i].ul[j].li.length; k++) {
                         if (megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].isVisible) {
                             activeMenus++;
                             singleActiveMenuPath = megaMenuItemObj.megaMenu.menuItem[i].ul[j].li[k].url;
@@ -2091,7 +2091,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     buildFavoritesMenu(acMenu, moduleName?: string) {
         let acFavs = [];
         let keyId = 1;
-        for (let i = 0; i < acMenu.length; i++) {
+        for (let i = 0, i < acMenu.length; i++) {
             let parentId = 0;
             if (acMenu[i].menuName) {
                 parentId = keyId;
@@ -2106,7 +2106,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 };
                 acFavs.push(heading);
                 if (acMenu[i].ul && acMenu[i].ul.length > 0) {
-                    for (let k = 0; k < acMenu[i].ul.length; k++) {
+                    for (let k = 0, k < acMenu[i].ul.length; k++) {
                         let menuItem = acMenu[i].ul[k];
                         if (menuItem.name) {
                             parentId = keyId;
@@ -2122,7 +2122,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                             acFavs.push(subHeading);
                         }
                         if (menuItem.li) {
-                            for (let j = 0; j < menuItem.li.length; j++) {
+                            for (let j = 0, j < menuItem.li.length; j++) {
                                 let rowItem = {
                                     "keyId":           keyId++,
                                     "name":            menuItem.li[j].name,
@@ -6296,8 +6296,8 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     setSelectedFavoriteMenu(selectedMenu, defaultMenu) {
         if (selectedMenu && defaultMenu) {
-            for (var i = 0; i < defaultMenu.length; i++) {
-                for (var j = 0; j < selectedMenu.length; j++) {
+            for (var i = 0, i < defaultMenu.length; i++) {
+                for (var j = 0, j < selectedMenu.length; j++) {
                     if ((defaultMenu[i].keyId == selectedMenu[j].keyId) && (selectedMenu[j].markedFavorite == true)) {
                         defaultMenu[i].markedFavorite = true;
                         this.selectedFavoriteMenu[this.selectedFavoriteMenu.length] = defaultMenu[i];
@@ -6313,7 +6313,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     selectAssetTypeStockRoom () {
         this.assetTypeStockRoomSelect.loadComponent().then(element => {
-            this.updateGtFlag = false;
+            this.updateGtFlag = false,
             this.firstUpdatePwAdminForGt = false;
 			element.openAssetTypeStockRoomSelect(false);
 		});
@@ -6321,7 +6321,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     updateAssetTypeStockRoom () {
         this.assetTypeStockRoomSelect.loadComponent().then(element => {
-            this.updateGtFlag = true;
+            this.updateGtFlag = true,
 			element.openAssetTypeStockRoomSelect(true);
 		});
     }

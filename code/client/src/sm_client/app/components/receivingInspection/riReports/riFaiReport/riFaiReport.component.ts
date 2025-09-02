@@ -35,11 +35,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDownloadFileComponent
     ]})
 export class RiFaiReport extends BaseComponentController implements OnInit, OnDestroy{
-    riFaiReportService: RiFaiReportService;
-    angularDataService: AngularDataService;
+    riFaiReportService: RiFaiReportService,
+    angularDataService: AngularDataService,
     vari: any[];
 
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -51,11 +51,11 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     findFormLoaded: Map<string,boolean>;
-    partNumberMRUValues: string[];
-    supplierMRUValues: string[];
-    firstDateFrom: string;
-    firstDateTo: string;
-    params: RiFaiReportRequestDTO;
+    partNumberMRUValues: string[],
+    supplierMRUValues: string[],
+    firstDateFrom: string,
+    firstDateTo: string,
+    params: RiFaiReportRequestDTO,
     siteCodeList: string[];
 
     constructor(riFaiReportService: RiFaiReportService, angularDataService: AngularDataService,

@@ -48,10 +48,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class FmeTrackingReport extends FmeReportsCommonController implements OnInit, OnDestroy{
-    domain: FmeReportsDomain;
-    record: QueryValues;
-    fmeTypes: string[] = [];
-    fmeStatuses: (FmeStatus)[] = [];
+    domain: FmeReportsDomain,
+    record: QueryValues,
+    fmeTypes: string[] = [],
+    fmeStatuses: (FmeStatus)[] = [],
     siteCodeList: string[] = [];
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -257,7 +257,7 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
         ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null;
+            this.record[fieldName] = null,
         });
 
         this.record.groupBy = "fmeType";
@@ -287,7 +287,7 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
             "supplier":     this.record.supplierNumber
         };
         this.fmeTrackingReportService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
             this.siteCodeList.sort();
             if (this.siteCodeList && this.siteCodeList.length > 0) {
                 if (!isNullOrEmpty(this.record.siteCode) && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
@@ -464,7 +464,7 @@ export class FmeTrackingReport extends FmeReportsCommonController implements OnI
                 "businessUnit": this.userData.businessUnit
             };
            this.fmeTrackingReportService.getItemMaster(params).subscribe(data => {
-                this.record.partBuyer = data?.itemMaster?.partBuyer;
+                this.record.partBuyer = data?.itemMaster?.partBuyer,
             });
         }
     }
@@ -501,6 +501,6 @@ type QueryValues = {
 }
 
 type FmeStatus = {
-    value: string; 
+    value: string,
     text: string; 
 }// Missing CommonModule export

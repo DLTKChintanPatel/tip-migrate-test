@@ -21,11 +21,11 @@ export interface DeleteOrReactivateEventPayload {
 }
 
 export class TmSkillLevelCommonController extends BaseComponentController {
-    domain: TmSkillLevelDomain;
-    angularDataService: AngularDataService;
-    tmSkillLevelService: TmSkillLevelService;
-    messageDialogBoxService: MessageDialogBoxService;
-    userAcceptedAllWarnings: boolean;
+    domain: TmSkillLevelDomain,
+    angularDataService: AngularDataService,
+    tmSkillLevelService: TmSkillLevelService,
+    messageDialogBoxService: MessageDialogBoxService,
+    userAcceptedAllWarnings: boolean,
     warningMessage: string;
 
     constructor(name: string, tmSkillLevelDomain: TmSkillLevelDomain, tipSharedServie: TipSharedService, tmSkillLevelService: TmSkillLevelService, private router: Router) {
@@ -51,7 +51,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit
         };
         this.tmSkillLevelService.getTmParameters(params).subscribe(data =>{
-            let response: TmParametersResponseDTO = data;
+            let response: TmParametersResponseDTO = data,
             if (response.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -163,7 +163,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             let validData: boolean = true;
             let str: string = "";
             let errorMsg: string = "";
-            for (let i = 0; i < errors.length; i++) {
+            for (let i = 0, i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
                     let  element: string = this.getElementByBindValueForValidationOnly(errors[i].fieldName);

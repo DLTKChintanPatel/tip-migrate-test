@@ -66,32 +66,32 @@ type ProcessReportOption = {
     ],    
 })
 export class AdvProductQualityComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    nextTaskAfterApprovalGroupFindFormClickOk: string;
-    apqTypeToApqProcessReportList: ApqTypeRptTypeRel[];
-    apqProcessReportTypeList: ApqProcessReport[];
-    apqTypeSelect: ApqType;
-    processReport: ProcessReportOption;
-    reportTypeList: string[];
-    reportTypeDisable: boolean;
-    printRelAttachDisable: boolean;
-    taskPlanningDisable: boolean;
-    apqProcessReport: ApqProcessReport;
-    requireGroupForProcess: boolean;
-    documentReversalApqStatus: string;
-    documentReversalComment: string;
-    documentReversalAskComments: boolean;
-    reassignmentSupplier: string;
-    reassignmentSiteCode: string;
-    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
+    nextTaskAfterApprovalGroupFindFormClickOk: string,
+    apqTypeToApqProcessReportList: ApqTypeRptTypeRel[],
+    apqProcessReportTypeList: ApqProcessReport[],
+    apqTypeSelect: ApqType,
+    processReport: ProcessReportOption,
+    reportTypeList: string[],
+    reportTypeDisable: boolean,
+    printRelAttachDisable: boolean,
+    taskPlanningDisable: boolean,
+    apqProcessReport: ApqProcessReport,
+    requireGroupForProcess: boolean,
+    documentReversalApqStatus: string,
+    documentReversalComment: string,
+    documentReversalAskComments: boolean,
+    reassignmentSupplier: string,
+    reassignmentSiteCode: string,
+    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper(),
     apqTaskPlanGridData: ApqTaskPlan[];
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
     @ViewChild('apqTypeGrid') apqTypeGrid: GridComponent;
-    apqTypeListGridContainer: string;
-    apqTypeListConfigGenericName: string;
-    apqTypeListGridConfig: TipGridConfig<ApqType>;
-    apqTypeListGridData: ApqType[];
+    apqTypeListGridContainer: string,
+    apqTypeListConfigGenericName: string,
+    apqTypeListGridConfig: TipGridConfig<ApqType>,
+    apqTypeListGridData: ApqType[],
     apqTypeListGridHelper: GridHelper;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(DxHtmlEditorComponent) documentReversalCommentsContainer: DxHtmlEditorComponent;

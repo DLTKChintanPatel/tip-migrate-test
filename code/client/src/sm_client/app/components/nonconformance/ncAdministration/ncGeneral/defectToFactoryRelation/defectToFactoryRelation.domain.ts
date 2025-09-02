@@ -17,22 +17,22 @@ export type DefectToFactoryRelationDomainEventTypes = DomainEventTypes | "DEFECT
   providedIn: 'root',
 })
 export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFactoryRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, DefectToFactoryRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TempEmptyModel) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TempEmptyModel,
+    originalGridData: (TempEmptyModel) [],
+    newRecord: boolean,
     queryData: defectToFactoryRelationQuery; //Add properties, or create a separate type for queryData
-    userData: defectToFactoryRelationQuery;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    selectedDefect: any;
+    userData: defectToFactoryRelationQuery,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    selectedDefect: any,
     defectFactoryData: any;
 
     constructor () {

@@ -33,18 +33,18 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
   ]
 })
 export class StandardTextFormView extends StandardTextCommonController implements OnInit, OnDestroy, AfterViewInit {
-    standardTextFormViewService: StandardTextFormViewService;
-    angularDataService: AngularDataService;
-    domain: StandardTextDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newStandardTextRecord: any;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
-    memoLoading: boolean = false;
+    standardTextFormViewService: StandardTextFormViewService,
+    angularDataService: AngularDataService,
+    domain: StandardTextDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newStandardTextRecord: any,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
+    memoLoading: boolean = false,
     dmTemplateToolbarSettings: TipAttachmentSettings
-    attachmentBarSettings: TipAttachmentSettings; 
+    attachmentBarSettings: TipAttachmentSettings,
     standardTextComments: string;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

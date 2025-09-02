@@ -38,51 +38,51 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],  })
 export class OperationCodeQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
 
-    operationCodeQueryService : OperationCodeQueryService;
-    angularDataService : AngularDataService;
-    vari : any[];
-    domain : OperationCodeDomain;
-    messageDialogBoxService : MessageDialogBoxService;
-    warningMessage:string;
-    segmentTypeList: any;
-    operationMethodList: any;
-    reqSfeWitnessList: any;
-    launchExternalType: string;
-    activeRecords: boolean;
-    appliesToIp : any;
-    appliesToNc: any;
-    appliesToRouting : any;
-    appliesToSpc: any;
-    appliesToTc : any;
-    appliesToMfg: any;
-    useAsDevhistRec: any;
-    opControlFromHost: any;
-    opControlInspection: any;
-    opControlManufacturing: any;
-    opControlOsp: any;
-    reworkStep: any;
-    customDataCaptureEnabled: any;
-    operationCode: string;
-    operationDesc: string;
-    routeCode: string;
-    useForFaiProcessing : any;
-    segmentType: any;
-    segmentName: string;
-    allowProcessPreReleaseTcm: any;
-    allowGroupOpCompletion: any;
-    reqSfeWitness: string;
-    planNumber: any;
-    commonOperation: any;
-    cloneAssociatedSpecInst: any;
-    approvalGroup: string;
-    inspectApprovalGrp: string;
-    alwProcOpenActionItem: string;
-    planRevision: any;
-    userData: any;
-    approvalGrpField: any;
-    drawRedBorder: boolean;
-    fromModule: string;
-    isReadOnly: boolean;
+    operationCodeQueryService : OperationCodeQueryService,
+    angularDataService : AngularDataService,
+    vari : any[],
+    domain : OperationCodeDomain,
+    messageDialogBoxService : MessageDialogBoxService,
+    warningMessage:string,
+    segmentTypeList: any,
+    operationMethodList: any,
+    reqSfeWitnessList: any,
+    launchExternalType: string,
+    activeRecords: boolean,
+    appliesToIp : any,
+    appliesToNc: any,
+    appliesToRouting : any,
+    appliesToSpc: any,
+    appliesToTc : any,
+    appliesToMfg: any,
+    useAsDevhistRec: any,
+    opControlFromHost: any,
+    opControlInspection: any,
+    opControlManufacturing: any,
+    opControlOsp: any,
+    reworkStep: any,
+    customDataCaptureEnabled: any,
+    operationCode: string,
+    operationDesc: string,
+    routeCode: string,
+    useForFaiProcessing : any,
+    segmentType: any,
+    segmentName: string,
+    allowProcessPreReleaseTcm: any,
+    allowGroupOpCompletion: any,
+    reqSfeWitness: string,
+    planNumber: any,
+    commonOperation: any,
+    cloneAssociatedSpecInst: any,
+    approvalGroup: string,
+    inspectApprovalGrp: string,
+    alwProcOpenActionItem: string,
+    planRevision: any,
+    userData: any,
+    approvalGrpField: any,
+    drawRedBorder: boolean,
+    fromModule: string,
+    isReadOnly: boolean,
     parentScope: OperationCodeQueryComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;

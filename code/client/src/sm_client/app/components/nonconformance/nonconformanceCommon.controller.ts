@@ -185,40 +185,40 @@ export type WorkFlowDataType = {
     reworkStepOrderSub?: number;
 }
 export class NonconformanceCommonController extends BaseComponentController {
-    siState: string;
+    siState: string,
     ncRecord: ExtendedNonconform = {};
-    ncLineItem: NcLineItem;
-    gDllFormsRec: GDllForms;
-    popup67Obj: NcCostPopup;
-    goingToStateWithoutSaving: string;
-    goingToStateParam: any;
-    alreadyWarnedForClockOn: boolean;
-    doExtendChecks: boolean;
-    currentWorkflow: WorkFlowDataType;
-	customElementData: any;
+    ncLineItem: NcLineItem,
+    gDllFormsRec: GDllForms,
+    popup67Obj: NcCostPopup,
+    goingToStateWithoutSaving: string,
+    goingToStateParam: any,
+    alreadyWarnedForClockOn: boolean,
+    doExtendChecks: boolean,
+    currentWorkflow: WorkFlowDataType,
+	customElementData: any,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    customElementMemoUpdating: boolean;
-    saveCustomDataFromOtherModule: boolean;
-    customDataDivArray: TipQaUiElementId[];
-    ncType: NcTypeExtDTO;
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    NCDrawerView: TipQaUiElement[] = [];
-    popupView: TipQaUiElement[] = [];
-	isFromNcUIConfig: boolean;
-    refToMemoText: string;
+    customElementMemoUpdating: boolean,
+    saveCustomDataFromOtherModule: boolean,
+    customDataDivArray: TipQaUiElementId[],
+    ncType: NcTypeExtDTO,
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    NCDrawerView: TipQaUiElement[] = [],
+    popupView: TipQaUiElement[] = [],
+	isFromNcUIConfig: boolean,
+    refToMemoText: string,
     customElementDataByLetter: Map<string, any>;
-    validData: boolean;
+    validData: boolean,
     focusId: string
-    originalNCDrawerView: TipQaUiElement[] = [];
-	ncTypeSetupDomain: NcTypeSetupDomain;
-    hasDestroyedSerial: boolean;
-    ncData: ExtendedNonconformanceDTO;
-    ncDataCopy: ExtendedNonconformanceDTO;
-    ncPwAdmin: NcPwadmin;
-    sortableOptionsNCDrawer: TipUiSortableOptions;
-    receiving: boolean;
-    updating: boolean;
+    originalNCDrawerView: TipQaUiElement[] = [],
+	ncTypeSetupDomain: NcTypeSetupDomain,
+    hasDestroyedSerial: boolean,
+    ncData: ExtendedNonconformanceDTO,
+    ncDataCopy: ExtendedNonconformanceDTO,
+    ncPwAdmin: NcPwadmin,
+    sortableOptionsNCDrawer: TipUiSortableOptions,
+    receiving: boolean,
+    updating: boolean,
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -227,17 +227,17 @@ export class NonconformanceCommonController extends BaseComponentController {
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {}
-	internalUser: boolean;
+	internalUser: boolean,
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    fiveWhyPopUpTitle: string;
-    moduleName: string;
-    dmWhereUsedDataChanged: boolean;
-    recordLockIsProcessing: boolean = false;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    zoomElement: TipQaUiElement;
-	ncLineItemOrig: NcLineItem;
+    fiveWhyPopUpTitle: string,
+    moduleName: string,
+    dmWhereUsedDataChanged: boolean,
+    recordLockIsProcessing: boolean = false,
+    zoomMemoForm: TipZoomMemoFormComponent,
+    zoomElement: TipQaUiElement,
+	ncLineItemOrig: NcLineItem,
     combinedArrayOfAllSection: TipQaUiElement[][];    
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private router: Router) {
@@ -491,7 +491,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     getNCLineIndex(lines: NcLineAny[], currentLetter: string) {
         if (!listNullOrEmpty(lines)) {
-            for (let i = 0; i < lines.length; i++) {
+            for (let i = 0, i < lines.length; i++) {
                 return lines.findIndex(line => line.ncLetter === currentLetter);
             }
         }
@@ -518,7 +518,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     getHighestNCLine(lines: NcLineAny[]) {
         if (!listNullOrEmpty(lines)) {
             let largestNCLineIndex = 0;
-            for (let i = 0; i < lines.length; i++) {
+            for (let i = 0, i < lines.length; i++) {
                 if (this.getNumberFromLetter(lines[i].ncLetter) > this.getNumberFromLetter(lines[largestNCLineIndex].ncLetter)) {
                     largestNCLineIndex = i;
                 }
@@ -817,7 +817,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     /**Save custom element data in DB*/
     saveCustomElementsData(ncLetter: string, ncLine: number, updatingParentNc: boolean, docRevision?: number): Promise<void> {
         let dataToSave = this.createCustomElementDataDto();
-        for (let i = 0; i < dataToSave.length; ++i) {
+        for (let i = 0, i < dataToSave.length; ++i) {
             dataToSave[i].docRevision = docRevision;
         }
         let ncsn = updatingParentNc ? this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn : this.ncRecord.ncsn;
@@ -969,7 +969,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     if (!listNullOrEmpty(data.elements)) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             let newElement = this.prepareElementToDisplay(data.elements[i], isFieldsReadOnly);
                             if (newElement.carryForwardData) {
@@ -1143,7 +1143,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList: number[]): void {
-        for (let i = 0; i < elementIdList.length; i++) {
+        for (let i = 0, i < elementIdList.length; i++) {
             for (let value of this.lookUpUIElementById.values()) {
                 if (elementIdList[i] == value.elementId) {
                     switch (value.elementType) {
@@ -1187,7 +1187,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     assignCustomDataToElement(dataFromDb: NcCustomData[], validationOnly?: boolean, moduleName?: string, isfromOtherModule?: boolean): any {
         let customElementData = validationOnly ? {} : this.customElementData;
         if (!listNullOrEmpty(dataFromDb)) {
-            for (let i = 0; i < dataFromDb.length; i++) {
+            for (let i = 0, i < dataFromDb.length; i++) {
                 for (let value of this.lookUpUIElementById.values()) {
                     if (dataFromDb[i].elementId == value.elementId) {
                         switch (value.elementType) {
@@ -1213,7 +1213,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                                             });
                                         } else {
                                             this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                                customElementData[dataFromDb[i].elementId] = data.text;
+                                                customElementData[dataFromDb[i].elementId] = data.text,
                                                 value.memoTextOriginal = lodash.cloneDeep(customElementData[dataFromDb[i].elementId]);
                                                 this.customElementMemoUpdating = false;
                                             });
@@ -1229,7 +1229,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                                         if (isfromOtherModule) {
                                             this.copyAttachmentFromSourceModuleToDestModule(moduleName as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                                 "NC", this.userData.businessUnit).then(data => {
-                                                value.attachmentSettings.attachmentGrp = data;
+                                                value.attachmentSettings.attachmentGrp = data,
                                             });
                                         } else {
                                             value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
@@ -1284,7 +1284,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             "mtsn":         mtsn
         };
         return firstValueFrom(this.nonconformanceService.getMemoText(ncParams)).then(data => {
-            return data ? data : null;
+            return data ? data : null,
         });
     }
 
@@ -1315,7 +1315,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             }
         }
         this.customElementDataByLetter = new Map();
-        for ( let i = 0; i < ncLines.length;i++ ) {
+        for ( let i = 0, i < ncLines.length;i++ ) {
             let promise = this.loadCustomElementDataForLine( i, elementIdList, ncLines, ncLines[i].ncLetter, ncLines[i].lineNumber );
             promiseList.push(promise);
         }
@@ -1492,7 +1492,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "NC"
-                };
+                },
                 element.showFindForm(findFormParams, false, false, false, true);
             });
     }
@@ -1501,7 +1501,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent): void {
         let selectedElements = !listNullOrEmpty(selectedRow) ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1583,7 +1583,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     getDocRevision(ncLineItem: NcLineItem, ncLineList: NcLineAny[]): number {
         let docRevision = 0;
         if (ncLineItem && ncLineList) {
-            for (let i = 0; i < ncLineList.length; i++) {
+            for (let i = 0, i < ncLineList.length; i++) {
                 if (ncLineItem.ncLetter == ncLineList[i].ncLetter && (ncLineList[i].lineNumber ? ncLineItem.lineNumber == ncLineList[i].lineNumber : true)) {
                     docRevision = ncLineList[i].revision;
                     break;
@@ -1881,7 +1881,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
             this.nonconformanceService.saveNcIdentification(ncRecordParams)
                 .subscribe(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message) {
                         if (handleValidationErrors) {
                             handleValidationErrors(message);
@@ -2012,7 +2012,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
-                    screenIsViewOnly : isScreenViewOnly;
+                    screenIsViewOnly : isScreenViewOnly,
                     moduleSn : ncRecord.ncsn,
                     letter : letter,
                     record : ncRecord,
@@ -2028,7 +2028,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
-                    popupId: popupId;
+                    popupId: popupId,
                     screenIsViewOnly : isScreenViewOnly,
                     moduleSn : ncRecord.ncsn,
                     letter : letter,

@@ -39,21 +39,21 @@ import { RskCustomData } from "src/sm_client/app/common/dataservice/domain/rskCu
 import { prepareSingularMessage } from "../../utils/tipUtils";
 
 export class RiskManagementCommonController extends BaseComponentController {
-    rsksn: number;
-    messageDialogBoxService: MessageDialogBoxService;
-    angularDataService: AngularDataService;
-    focusId: string;
-    isFromUIConfig: boolean;
-    goingToStateWithoutSaving: string;
-    customElementData: any;
-    requireGroupForProcess: boolean;
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    dmWhereUsedDataChanged: boolean;
+    rsksn: number,
+    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService,
+    focusId: string,
+    isFromUIConfig: boolean,
+    goingToStateWithoutSaving: string,
+    customElementData: any,
+    requireGroupForProcess: boolean,
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    dmWhereUsedDataChanged: boolean,
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    adminDrawerView: TipQaUiElement[];
-    zoomElement: TipQaUiElement;
-    zoomMemoForm: TipZoomMemoFormComponent;
+    adminDrawerView: TipQaUiElement[],
+    zoomElement: TipQaUiElement,
+    zoomMemoForm: TipZoomMemoFormComponent,
     BROADCAST_MESSAGES: any = {
         "CREATE_RSK":            'RSK_RECORD_CREATE',
         "SAVE_RSK":              'RSK_RECORD_SAVE',
@@ -439,7 +439,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRows: DataSegmentFindFormEvent): void {
         let selectedElements = !listNullOrEmpty(selectedRows) ? selectedRows : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.showWarningMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");
@@ -580,14 +580,14 @@ export class RiskManagementCommonController extends BaseComponentController {
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.riskManagementService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], false);
                             this.adminDrawerView.push(data.elements[i]);
@@ -620,7 +620,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 "businessUnit":  rskRecord.businessUnit
             };
             return firstValueFrom(this.riskManagementService.getSavedCustomElementDataForRsk( params )).then( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     this.showWarningMessage(message);
                 } else {
@@ -635,7 +635,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement ( dataFromDb: RskCustomData[] ) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
+            for ( let i = 0, i < dataFromDb.length; i++ ) {
                 for ( let value of this.lookUpUIElementById.values() ) {
                     if ( dataFromDb[i].elementId == value.elementId ) {
                         switch ( value.elementType ) {
@@ -649,7 +649,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
@@ -796,7 +796,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 "businessUnit":      this.userData.businessUnit
             };
             this.riskManagementService.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {

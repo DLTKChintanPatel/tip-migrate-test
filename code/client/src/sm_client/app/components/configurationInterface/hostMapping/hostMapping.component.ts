@@ -28,24 +28,24 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
     ],})
 export class HostMappingComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
-    hostOrganization: string;
-    inboundOptionsDataKey: string;
-    outboundOptionsDataKey: string;
-    gridAgentOrganizationIdContainer: string;
-    gridAgentWarehouseIdContainer: string;
-    mrpType: string;
-    transactionOwner: string;
-    plantCodes: string;
-    NLCharsForOrgFilter: number;
-    outboundTransactionHelpMsg: string;
-    WarehouseID: string;
-    CompanyID: string;
-    organizations: OrganizationFilterItem[];
-    warehouses: WarehouseFilterItem[];
-    masterOrganizationCode: any;
-    organizationList: OrganizationFilterItem[];
-    warehouseList: WarehouseFilterItem[];
-    gridAgentOrganizationConfig: TipGridConfig<any>;
+    hostOrganization: string,
+    inboundOptionsDataKey: string,
+    outboundOptionsDataKey: string,
+    gridAgentOrganizationIdContainer: string,
+    gridAgentWarehouseIdContainer: string,
+    mrpType: string,
+    transactionOwner: string,
+    plantCodes: string,
+    NLCharsForOrgFilter: number,
+    outboundTransactionHelpMsg: string,
+    WarehouseID: string,
+    CompanyID: string,
+    organizations: OrganizationFilterItem[],
+    warehouses: WarehouseFilterItem[],
+    masterOrganizationCode: any,
+    organizationList: OrganizationFilterItem[],
+    warehouseList: WarehouseFilterItem[],
+    gridAgentOrganizationConfig: TipGridConfig<any>,
     gridAgentWarehouseConfig: TipGridConfig<any>;
 
     constructor(private hostMappingService: HostMappingService, public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService, configurationInterfaceService: ConfigurationInterfaceService, private router: Router) {
@@ -166,14 +166,14 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
             return {
                 "FilterField": row.FilterField,
                 "RSTATUS":     'A',
-            };
+            },
         });
         agentOption.Organizations.push(...this.organizations.filter(row => row.RSTATUS == 'I'));
         agentOption.Warehouses = this.warehouseList.map(row => {
             return {
                 "FilterField": row.FilterField,
                 "RSTATUS":     'A',
-            };
+            },
         });
         agentOption.Warehouses.push(...this.warehouses.filter(row => row.RSTATUS == 'I'));
         agentOption.CompanyID = this.CompanyID;
@@ -216,14 +216,14 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
             return {
                 "FilterField": row.FilterField,
                 "RSTATUS":     'A',
-            };
+            },
         });
         agentOption.Organizations.push(...this.organizations.filter(row => row.RSTATUS == 'I'));
         agentOption.Warehouses = this.warehouseList.map(row => {
             return {
                 "FilterField": row.FilterField,
                 "RSTATUS":     'A',
-            };
+            },
         });
         agentOption.Warehouses.push(...this.warehouses.filter(row => row.RSTATUS == 'I'));
         agentOption.CompanyID = this.CompanyID;

@@ -17,25 +17,25 @@ const AP = new WeakMap();
 })
 export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
-    active: boolean;
-    userData:  Query;
-    originalGridData: (ApqVoidDTO) array;
-    currentGridResults: (ApqVoidDTO) array;
-    booleanFields: (string)array;
-    currentSelectedRecord: ApqVoidDTO;
-    saveDataDisable: boolean;
-    currentRecordIndex: number;
-    newRecord: any;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    module: any;
-    businessUnit: string;
-    firstLoad: boolean;
-    dataGrid: GridComponent;
+    active: boolean,
+    userData:  Query,
+    originalGridData: (ApqVoidDTO) array,
+    currentGridResults: (ApqVoidDTO) array,
+    booleanFields: (string)array,
+    currentSelectedRecord: ApqVoidDTO,
+    saveDataDisable: boolean,
+    currentRecordIndex: number,
+    newRecord: any,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    module: any,
+    businessUnit: string,
+    firstLoad: boolean,
+    dataGrid: GridComponent,
     gridSettings: any;
     mapSource?: DataSource;
-    recordEdited: any;
-    usingChildren: boolean;
+    recordEdited: any,
+    usingChildren: boolean,
     readOnly: boolean;
     constructor() {
         super();

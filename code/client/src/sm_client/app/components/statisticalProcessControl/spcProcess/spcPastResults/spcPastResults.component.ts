@@ -32,13 +32,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class SpcPastResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
-    spcPastResultsService: SpcPastResultsService;
-    angularDataService: AngularDataService;
-    domain: SpcPastResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    spcPartResultsCaTypeGridContainer: string;
-    tipSharedService : TipSharedService;
-    caTypeListGridConfig: TipGridConfig<any>;
+    spcPastResultsService: SpcPastResultsService,
+    angularDataService: AngularDataService,
+    domain: SpcPastResultsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    spcPartResultsCaTypeGridContainer: string,
+    tipSharedService : TipSharedService,
+    caTypeListGridConfig: TipGridConfig<any>,
     caTypeListGridData: CaType[] ;
     @ViewChild('spcPartResultGridComponent') spcPartResultGridComponent: GridComponent;
     setup: any;
@@ -223,7 +223,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.angularDataService.getItemMaster(params_).pipe(map(response => response.body )).subscribe(data => {
-                let itemMaster = data.itemMaster;
+                let itemMaster = data.itemMaster,
                 if (!itemMaster) {
                     itemMaster = {};
                 }
@@ -238,7 +238,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                     workOrderPromise = Promise.resolve({ "data": { "workOrder": null } });
                 }
                 workOrderPromise.then(data => {
-                    let workOrder = data.workOrder;
+                    let workOrder = data.workOrder,
                     let params = {
                         "loginId":                 this.userData.loginId,
                         "isCaCreating":            true,
@@ -299,7 +299,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                     "offset":       caType.defaultContainDays
                 };
                 return firstValueFrom(this.angularDataService.getNextDateInRange(params).pipe(map(response => response.body ))).then(data => {
-                    return data.nextDateInRange;
+                    return data.nextDateInRange,
                 });
             } else {
                 return Promise.resolve(dateToFrmtDate(new Date()));

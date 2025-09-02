@@ -28,11 +28,11 @@ import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
 })
 
 export class FactoryCode extends FactoryCodeCommonController implements OnInit, OnDestroy {
-    factoryCodeService: FactoryCodeService;
-    angularDataService: AngularDataService;
-    domain: FactoryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    factoryCodeService: FactoryCodeService,
+    angularDataService: AngularDataService,
+    domain: FactoryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     // MIGRATION: StateParams replaced with Angular Router params
     stateParams: any;

@@ -44,36 +44,36 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class PartGroupToCommonCriteria  extends BaseComponentController implements OnInit, OnDestroy {
-    partGroupToCommonCriteriaService : PartGroupToCommonCriteriaService;
-    angularDataService: AngularDataService;
-    domain: PartGroupToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    queryButton: boolean;
-    partGroupToCommonCriteriaGridContainer : string;
-    partGroupToCommonCriteriaGenericName : string;
-    partGroupToCommonCriteriaGridCanEdit : boolean;
-    partGroupToCommonCriteriaGridData : PartGroupToCommonCriteriaResponseDTO[];
-    originalPartGroupToCommonCriteriaGridData : PartGroupToCommonCriteriaResponseDTO[];
-    warningMessage : string;
-    createNewDisable : boolean;
-    currentCriteriaRecord : PartGroupToCommonCriteriaResponseDTO;
-    relationDataEdited : boolean;
-    relationNewRecord : boolean;
-    gridClean: boolean;
-    screenIsViewOnly: boolean;
-    partGuoupToCommCritRelationGridConfig: TipGridConfig<PartGroupToCommonCriteriaResponseDTO>;
+    partGroupToCommonCriteriaService : PartGroupToCommonCriteriaService,
+    angularDataService: AngularDataService,
+    domain: PartGroupToCommonRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    queryButton: boolean,
+    partGroupToCommonCriteriaGridContainer : string,
+    partGroupToCommonCriteriaGenericName : string,
+    partGroupToCommonCriteriaGridCanEdit : boolean,
+    partGroupToCommonCriteriaGridData : PartGroupToCommonCriteriaResponseDTO[],
+    originalPartGroupToCommonCriteriaGridData : PartGroupToCommonCriteriaResponseDTO[],
+    warningMessage : string,
+    createNewDisable : boolean,
+    currentCriteriaRecord : PartGroupToCommonCriteriaResponseDTO,
+    relationDataEdited : boolean,
+    relationNewRecord : boolean,
+    gridClean: boolean,
+    screenIsViewOnly: boolean,
+    partGuoupToCommCritRelationGridConfig: TipGridConfig<PartGroupToCommonCriteriaResponseDTO>,
     partGuoupToCommCritRelationGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(WarehouseFindFormComponent) warehouseFindFormComponent: WarehouseFindFormComponent;
     @ViewChild(OperationFindFormComponent) operationFindForm: OperationFindFormComponent;
-    multiSelectCommonCritFindForm: boolean;
-    isNewRow: boolean;
-    operationFindFormRow: IpPgrpToCrit;
-    relationDataRecord: boolean;
-    isScreenReadOnly: boolean;
+    multiSelectCommonCritFindForm: boolean,
+    isNewRow: boolean,
+    operationFindFormRow: IpPgrpToCrit,
+    relationDataRecord: boolean,
+    isScreenReadOnly: boolean,
     fromGrid: boolean;
 
     constructor(partGroupToCommonCriteriaService: PartGroupToCommonCriteriaService, angularDataService: AngularDataService,
@@ -446,7 +446,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
                 return;
             }
 
-            for (let i = 0; i < data.length; i++) {
+            for (let i = 0, i < data.length; i++) {
                 var opToCrit = {
                     "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
                     "criteriaCode": data[i].critCode,
@@ -471,7 +471,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
 
     checkCritCode(critCode: string) {
         let index = lodash.findIndex(this.partGroupToCommonCriteriaGridData, (data => {
-            return data.criteriaCode === critCode;
+            return data.criteriaCode === critCode,
         });
 
         return index != -1;

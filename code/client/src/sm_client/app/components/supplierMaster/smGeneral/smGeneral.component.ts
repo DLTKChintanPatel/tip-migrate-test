@@ -68,34 +68,34 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     ]
 })
 export class SmGeneralComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smGeneralData: SupplierListResultDTOExt;
-    criticalView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
-    quantityView: TipQaUiElement[] = [];
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsQuantityView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    sortableOptionsSMDrawer: TipUiSortableOptions;
-    commentsAttachSettings: TipAttachmentSettings;
-    standardTextAttachSettings: TipAttachmentSettings;
-    orignalSmRecord: GVendorResultDTO;
-    smQAContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    smQAGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smQAGridConfig: TipGridConfig<SrQicRanks>;
-    smQAGridHelper: GridHelper;
-    previewQicData: SrQICRanksPreviewDTO;
-    previewQicList: SrQICRanksPreviewDTO[];
-    previewQicIndex: number;
-    previewTotalScore: number;
-    previewTotalWeight: number;
-    userCanEdit: boolean;
-    isSmGeneralViewOnly: boolean;
-    receiving: boolean;
-    updating: boolean;
-    tempCurrSiteCode: string;
-    stateName: string;
-    smLineItem: any;
-    smRecord: any;
+    smGeneralData: SupplierListResultDTOExt,
+    criticalView: TipQaUiElement[] = [],
+    standardView: TipQaUiElement[] = [],
+    quantityView: TipQaUiElement[] = [],
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsQuantityView: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    sortableOptionsSMDrawer: TipUiSortableOptions,
+    commentsAttachSettings: TipAttachmentSettings,
+    standardTextAttachSettings: TipAttachmentSettings,
+    orignalSmRecord: GVendorResultDTO,
+    smQAContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    smQAGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    smQAGridConfig: TipGridConfig<SrQicRanks>,
+    smQAGridHelper: GridHelper,
+    previewQicData: SrQICRanksPreviewDTO,
+    previewQicList: SrQICRanksPreviewDTO[],
+    previewQicIndex: number,
+    previewTotalScore: number,
+    previewTotalWeight: number,
+    userCanEdit: boolean,
+    isSmGeneralViewOnly: boolean,
+    receiving: boolean,
+    updating: boolean,
+    tempCurrSiteCode: string,
+    stateName: string,
+    smLineItem: any,
+    smRecord: any,
     assetManagementArray: TipQaUiElement[] = [];
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -279,7 +279,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
         this.smLineItem.stList = [];
         this.getSupplierTypeList().then(data => {
-            this.smLineItem.stList = data.srVendorTypeList;
+            this.smLineItem.stList = data.srVendorTypeList,
             this.smLineItem.smSupplierType = [];
             for (let item of this.smLineItem.stList) {
                 this.smLineItem.smSupplierType.push(item.vendorType);
@@ -1122,7 +1122,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
+            for (let i = 0, i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -1153,7 +1153,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     getSrSetupAndSaveConfiguration(categoryInfo: any): void {
         this.getSrSetupRecord(categoryInfo).then(data => {
-            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
+            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data,
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.saveConfiguration();
         });
@@ -1378,7 +1378,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.supplierMasterService.getMemo(memoRequestDto).subscribe(data => {
-                this.smRecord.comments = data.text;
+                this.smRecord.comments = data.text,
                 // TODO: Fix hlog usage - $log.info("memo:" + data.text);
             });
         } else {

@@ -75,25 +75,25 @@ interface LooseObject {
 })
 
 export class LogEventsViewEventComponent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    logEventsViewEventService : LogEventsViewEventService;
-    angularDataService : AngularDataService;
-    vari: any[];
-    domain: LogEventsDomain;
+    logEventsViewEventService : LogEventsViewEventService,
+    angularDataService : AngularDataService,
+    vari: any[],
+    domain: LogEventsDomain,
     navigationService: NavigationService;
 
-    isFromUIConfig: boolean;
-    uiconfigdomain: EventsDomain;
-    dataLoading: boolean;
-    eventRecord: SnEvent;
-    customElementData: any;
-    stateParams: any;
-    stateName: string;
-    eventsDomain: EventsDomain;
-    recordViewOnly: boolean;
+    isFromUIConfig: boolean,
+    uiconfigdomain: EventsDomain,
+    dataLoading: boolean,
+    eventRecord: SnEvent,
+    customElementData: any,
+    stateParams: any,
+    stateName: string,
+    eventsDomain: EventsDomain,
+    recordViewOnly: boolean,
     record: SnLogEventDTO = {};
 
     @ViewChild("commentsTextUiConfig") commentsTextUiConfig: DxHtmlEditorComponent;
-    isScreenReadOnly: boolean;
+    isScreenReadOnly: boolean,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     generalView: TipQaUiElement[] = [];
 
@@ -104,22 +104,22 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     @ViewChild('infoModal', {static: false}) infoModal: ElementRef;
     @ViewChild('eventDetails', {static: false}) eventDetails: ElementRef;
 
-    lockTraceability: boolean;
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
+    lockTraceability: boolean,
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
     validCustomaData: boolean;
 
-    adminDrawerView: TipQaUiElement[] = [];
-    displayErrorMessage: any;
-    customDataDivArray: any[];
-    receiving: boolean;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView: TipUiSortableOptions;
-    commentsAttachSettings: TipAttachmentSettings;
+    adminDrawerView: TipQaUiElement[] = [],
+    displayErrorMessage: any,
+    customDataDivArray: any[],
+    receiving: boolean,
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsGeneralView: TipUiSortableOptions,
+    commentsAttachSettings: TipAttachmentSettings,
     commentsText: string;
 
-    saveCustomDataFromOtherModule: boolean;
-    allAttachmentBarSettings: TipAttachmentSettings[];
+    saveCustomDataFromOtherModule: boolean,
+    allAttachmentBarSettings: TipAttachmentSettings[],
     standalone: boolean;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -281,7 +281,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
             if (this.record.commentsMtsn) {
                 this.getMemoTextByMtsn(this.record.commentsMtsn).then(data => {
-                    this.commentsText = data.memoHtml;
+                    this.commentsText = data.memoHtml,
                 });
             } else {
                 this.commentsText = null;
@@ -306,7 +306,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                     "forEventType":              this.uiconfigdomain.currentSelectedRecord.eventType,
                     "forEventBusinessUnit":      this.uiconfigdomain.currentSelectedRecord.businessUnit,
                     "disableAppliesToOperation": true
-                };
+                },
                 element.showFindForm(findFormParams, false, false, false, true);
             });
     }
@@ -314,7 +314,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     dataSegmentFindFormGridClickOK(selectedRow: DataSegmentFindFormEvent) : void {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -804,7 +804,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                         if (elements && elements.length > 0) {
                             this.hasCustomElement = true;
                             this.isCustomElementUpdated = false;
-                            for (let i = 0; i < elements.length; i++) {
+                            for (let i = 0, i < elements.length; i++) {
                                 elements[i].isCustomElement = true;
                                 let newElementToAdd: TipQaUiElement = {};
                                 newElementToAdd = this.prepareElementToDisplay(data.elements[i]);
@@ -851,7 +851,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             /** Clear the custom data element values before loading them from DB and setting them. */
             this.clearCustomDataElementValues(elementIdList);
             return firstValueFrom(this.logEventsViewEventService.getSavedCustomElementDataForSn( params )).then( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     this.showWarningMessage( message );
                 } else {
@@ -871,7 +871,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
 
     /** Clears the values for custom data elements */
     clearCustomDataElementValues(elementIdList) : void {
-        for (let i = 0; i < elementIdList.length; i++) {
+        for (let i = 0, i < elementIdList.length; i++) {
             for (let key of this.lookUpUIElementById.keys()) {
                 if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
                     switch (this.lookUpUIElementById.get(key).elementType) {
@@ -913,7 +913,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     assignCustomDataToElement ( dataFromDb, validationOnly? :boolean, moduleName?: AttachmentModuleName, isfromOtherModule?:boolean ) {
         let customElementData = validationOnly ? {} : this.customElementData;
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
+            for ( let i = 0, i < dataFromDb.length; i++ ) {
                 for ( let key of this.lookUpUIElementById.keys() ) {
                     if ( dataFromDb[i].elementId == this.lookUpUIElementById.get(key).elementId ) {
                         switch ( this.lookUpUIElementById.get(key).elementType ) {
@@ -936,7 +936,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                                             });
                                         } else {
                                             this.getMemoTextByMtsn( dataFromDb[i].textMtsn).then( data => {
-                                                customElementData[ dataFromDb[i].elementId ] = data.text;
+                                                customElementData[ dataFromDb[i].elementId ] = data.text,
                                                 this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(customElementData[ dataFromDb[i].elementId ]);
                                             });
                                         }
@@ -1187,7 +1187,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             this.partNumberFindForm.loadComponent().then(component => {
                 let params = {
                     "forceTraceBySerialNumber":    'T',
-                };
+                },
                 component.showFindForm(false, params);
             });
             //focusBackModalWhenPartNumberFindFormHide();
@@ -1255,7 +1255,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             this.lookUpPartNumber();
         }
         this.getCurrentDbDate().then(date => {
-            this.record.eventDate = date as unknown as string;
+            this.record.eventDate = date as unknown as string,
         });
     }
 

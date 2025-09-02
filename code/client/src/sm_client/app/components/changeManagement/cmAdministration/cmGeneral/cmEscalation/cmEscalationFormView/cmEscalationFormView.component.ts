@@ -35,11 +35,11 @@ import { CommonModule } from '@angular/common';
     
 })
 export class CmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: CmEscalationDomain;
-    navigationService: NavigationService;
-    record: CmRecord;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: CmEscalationDomain,
+    navigationService: NavigationService,
+    record: CmRecord,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;

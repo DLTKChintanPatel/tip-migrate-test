@@ -49,38 +49,38 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
   })
 export class MassUpdateWorkOrderController implements AfterViewInit {
 
-    angularDataService: AngularDataService;
-    userData: any;
-    enums: Enums = new Enums();
-    messageDialogBoxService: MessageDialogBoxService;
-    vari: any;
-    upperGridContainer: string;
-    lowerGridContainer: string;
-    specificInstruction: any;
-    specificInstructionText: string;
-    instructionData: any;
-    instructionToUpdate: string;
-    attachmentSettings: TipAttachmentSettings;
+    angularDataService: AngularDataService,
+    userData: any,
+    enums: Enums = new Enums(),
+    messageDialogBoxService: MessageDialogBoxService,
+    vari: any,
+    upperGridContainer: string,
+    lowerGridContainer: string,
+    specificInstruction: any,
+    specificInstructionText: string,
+    instructionData: any,
+    instructionToUpdate: string,
+    attachmentSettings: TipAttachmentSettings,
     stepOrderAttachmentSettings: TipAttachmentSettings;
     @ViewChild("specInstEditorContainer") specInstEditorComponent: DxHtmlEditorComponent;
     @ViewChild("stepOrderEditorContainer") stepOrderEditorComponent: DxHtmlEditorComponent;
-    applyOnce: boolean;
-    upperToLowerMap: any;
-    stepOrderNoteText: string;
-    mtsnToHtmlMap: any;
-    workOrder: string;
-    lowerGridData: WoOpStepResultDTO[];
-    currentStep: WoOpStepResultDTO;
-    currentStepSn: number | null;
-    changeEventMassUpdateData: ChangeEventMassUpdateDTO;
-    upperGridData: any;
-    currentWorkOrder: GWorkOrders;
-    upperGridConfig: any;
-    lowerGridConfig: any;
-    handleUpdatedWorkOrdersInMassUpdate: any;
-    lowerGridHelper: GridHelper;
-    upperGridHelper: GridHelper;
-    upperGridGenericName: string;
+    applyOnce: boolean,
+    upperToLowerMap: any,
+    stepOrderNoteText: string,
+    mtsnToHtmlMap: any,
+    workOrder: string,
+    lowerGridData: WoOpStepResultDTO[],
+    currentStep: WoOpStepResultDTO,
+    currentStepSn: number | null,
+    changeEventMassUpdateData: ChangeEventMassUpdateDTO,
+    upperGridData: any,
+    currentWorkOrder: GWorkOrders,
+    upperGridConfig: any,
+    lowerGridConfig: any,
+    handleUpdatedWorkOrdersInMassUpdate: any,
+    lowerGridHelper: GridHelper,
+    upperGridHelper: GridHelper,
+    upperGridGenericName: string,
     lowerGridGenericName: string;
 
     @ViewChild("upperGrid") upperGridComponent: GridComponent;
@@ -292,7 +292,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                     this.upperGridData = [];
                     if (this.changeEventMassUpdateData) {
                         data.workOrderList.forEach(record => {
-                            let row = record;
+                            let row = record,
                             if (row.workOrder !== this.changeEventMassUpdateData.workOrder && (
                                 (row.changeEventParentWorkOrder == null && row.planApprovalStatus == 'APPROVED') ||
                                 (row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder))) {
@@ -710,7 +710,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     selectedRows.forEach(row => {
-                        row.updated = true;
+                        row.updated = true,
                         row.selected = false;
                     });
                     this.applyOnce = true;

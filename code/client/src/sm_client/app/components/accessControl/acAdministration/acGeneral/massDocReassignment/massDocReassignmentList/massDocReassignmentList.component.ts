@@ -23,10 +23,10 @@ import { MassDocumentReassignmentUpdateRequestDTO } from 'src/sm_client/app/comm
     
   })
 export class MassDocReassignmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    massDocReassignmentListService: MassDocReassignmentListService;
-    domain: MassDocReassignmentDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    massDocReassignmentListService: MassDocReassignmentListService,
+    domain: MassDocReassignmentDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     warningMessageYesNo: string;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -114,7 +114,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
                 showModal("#massDocReassignmentListWarningModal");
             } else {
                 if (data.docList) {
-                    for (let i = 0;i < selectedRowDataList.length;i++) {
+                    for (let i = 0,i < selectedRowDataList.length;i++) {
                         self.domain.originalGridData[self.domain.originalGridData.indexOf(selectedRowDataList[i])] = data.docList[i];
                     }
                     // let datagrid = getGridInstance(this.gridInfo.gridContainer);

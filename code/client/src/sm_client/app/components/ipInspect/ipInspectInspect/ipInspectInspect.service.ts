@@ -94,7 +94,7 @@ export  class IpInspectInspectService {
 
     doToolValidation(toolNum, gageValidate, lang) {
         return firstValueFrom( this.angularDataService.validateToolNumber(toolNum, gageValidate)).then( response => {
-            let result = response.body;
+            let result = response.body,
             let message = lang[result.message] ? lang[result.message] : result.message;
             return { "validated": result.validated, "message": message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
         });
@@ -133,7 +133,7 @@ export  class IpInspectInspectService {
 
     deleteTool(toolNum, criteriaToolUsageData, ipToolUsageData) {
         let index = -1;
-        for (let i = 0; (i < criteriaToolUsageData.length) && (index == -1); i++) {
+        for (let i = 0, (i < criteriaToolUsageData.length) && (index == -1); i++) {
             if (criteriaToolUsageData[i].toolNum === toolNum) {
                 index = i;
             }
@@ -142,7 +142,7 @@ export  class IpInspectInspectService {
             criteriaToolUsageData.splice(index, 1); //Delete tool from local array.
         }
         index = -1;
-        for (let i = 0; (i < ipToolUsageData.length) && (index == -1); i++) {
+        for (let i = 0, (i < ipToolUsageData.length) && (index == -1); i++) {
             if (ipToolUsageData[i].toolNum === toolNum) {
                 index = i;
             }

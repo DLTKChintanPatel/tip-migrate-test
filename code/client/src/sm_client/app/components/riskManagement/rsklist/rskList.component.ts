@@ -29,28 +29,28 @@ import { CommonModule } from '@angular/common';
     
 })
 export class RskListComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    queryArg: QueryBuilderConfig;
-    autoload: boolean;
+    queryArg: QueryBuilderConfig,
+    autoload: boolean,
     addCol: {[key: string]: QueryBuilderField;};
-    rskListGridContainer: string;
-    rskListGenericName: string;
-    rskListGridConfig: TipGridConfig<RskListResultDTO>;
-    rskListGridHelper: GridHelper;
+    rskListGridContainer: string,
+    rskListGenericName: string,
+    rskListGridConfig: TipGridConfig<RskListResultDTO>,
+    rskListGridHelper: GridHelper,
     firstLoad: boolean;
     @ViewChild('rskListGrid') rskListGrid: GridComponent;
-    rskMapSource: DataSource;
-    filter: any;
-    sortOptions: any;
-    lastRowCLickedId: number;
-    clickTimer: any;
+    rskMapSource: DataSource,
+    filter: any,
+    sortOptions: any,
+    lastRowCLickedId: number,
+    clickTimer: any,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    loadPivotGrid: boolean;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    rskListGridData: any;
+    loadPivotGrid: boolean,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
+    rskListGridData: any,
     passedQuery: any;
     constructor( public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public rskListService: RskListService,
         public notificationService: NotificationService, public riskManagementService: RiskManagementService) {

@@ -9,16 +9,16 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 
 export class FaiCommonController extends BaseComponentController {
-    currentModified: boolean;
-    isNewRecord: boolean;
-    loginField: string;
-    prevFaiScopeAttachGrp: number;
+    currentModified: boolean,
+    isNewRecord: boolean,
+    loginField: string,
+    prevFaiScopeAttachGrp: number,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
 
-    standardView: TipQaUiElement[] = [];
-    customerView: TipQaUiElement[] = [];
-    mfgView: TipQaUiElement[] = [];
-    eventView: TipQaUiElement[] = [];
+    standardView: TipQaUiElement[] = [],
+    customerView: TipQaUiElement[] = [],
+    mfgView: TipQaUiElement[] = [],
+    eventView: TipQaUiElement[] = [],
     criticalView: TipQaUiElement[] = [];
 
     constructor(public name: string, 

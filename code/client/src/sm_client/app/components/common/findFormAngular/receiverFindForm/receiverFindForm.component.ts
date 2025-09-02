@@ -41,11 +41,11 @@ export class ReceiverFindFormComponent implements AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ReceiverFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    multiSelect: boolean = false;
-    findFormData: ReceiverFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: ReceiverFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<RiRecord> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -53,10 +53,10 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     receiverFindFormCustomStore: CustomStore;
 
     parentScope?: any;
-    isSupplierReadOnly: boolean;
-    isDataCompletedCheckDisabled: boolean;
-    readOnlySupplierAndSite: boolean;
-    isDateCompletedCheckDisabled: boolean;
+    isSupplierReadOnly: boolean,
+    isDataCompletedCheckDisabled: boolean,
+    readOnlySupplierAndSite: boolean,
+    isDateCompletedCheckDisabled: boolean,
     isPartNumReadOnly: boolean;
 	partNumberMRUValues?: string[];
     receiverNumberMRUValues?: string[];
@@ -92,7 +92,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     }
 
     getGridConfig (gridContainer: string): TipGridConfig<RiRecord> {
-        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid;
+        const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
             this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.receiverGridClickOK.bind(this));
 
 		return gridConfig;
@@ -244,7 +244,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
         }
 
         let params = {
-            receiverNumber:      this.findFormData.receiverNumber;
+            receiverNumber:      this.findFormData.receiverNumber,
             partNumber:          this.findFormData.partNumber,
             poNumber:            this.findFormData.poNumber,
             poLineNumber:        this.findFormData.poLineNumber,

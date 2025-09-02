@@ -15,12 +15,12 @@ export type PreventionControlDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class PreventionControlDomain extends EventQueueService<PreventionControlDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmePreventionControl, PreventionControlDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (FmePreventionControl) [];
-    recordEdited: boolean;
-    currentSelectedRecord: FmePreventionControl;
-    originalGridData: (FmePreventionControl) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (FmePreventionControl) [],
+    recordEdited: boolean,
+    currentSelectedRecord: FmePreventionControl,
+    originalGridData: (FmePreventionControl) [],
+    newRecord: boolean,
     queryData: {
         usingChildren: boolean,
         active: boolean,
@@ -31,12 +31,12 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
         active: boolean,
         [key: string]: any;
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

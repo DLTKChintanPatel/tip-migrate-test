@@ -26,21 +26,21 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 // For handling the common functionality
 
 export class GtResultsCommonController extends GtProcessCommonController {
-    auditListGridConfig: TipGridConfig<any>;
-    currentPrevMaintRec: any;
-    currentCalibRec: any;
-    stdToolNumGridData: StandardToolUsedObj[];
-    origStdToolNumGridData: StandardToolUsedObj[];
-    gridDataModified: boolean;
-    gtCalResultList: GtCalResultExt[];
-    stdToolNumGridContainer : GRID_CONTAINERS_GENERIC_NAMES;
-    stdToolNumGenericName : GRID_CONTAINERS_GENERIC_NAMES;
-    historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    stdToolNumGridHelper: GridHelper;
-    auditListGridHelper: GridHelper;
-    stdToolNumGridConfig: TipGridConfig<any>;
-    stdToolNumHistoryListGridConfig: TipGridConfig<any>;
+    auditListGridConfig: TipGridConfig<any>,
+    currentPrevMaintRec: any,
+    currentCalibRec: any,
+    stdToolNumGridData: StandardToolUsedObj[],
+    origStdToolNumGridData: StandardToolUsedObj[],
+    gridDataModified: boolean,
+    gtCalResultList: GtCalResultExt[],
+    stdToolNumGridContainer : GRID_CONTAINERS_GENERIC_NAMES,
+    stdToolNumGenericName : GRID_CONTAINERS_GENERIC_NAMES,
+    historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    stdToolNumGridHelper: GridHelper,
+    auditListGridHelper: GridHelper,
+    stdToolNumGridConfig: TipGridConfig<any>,
+    stdToolNumHistoryListGridConfig: TipGridConfig<any>,
     parentScope: any;
     
     constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService, public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService, private router: Router) {

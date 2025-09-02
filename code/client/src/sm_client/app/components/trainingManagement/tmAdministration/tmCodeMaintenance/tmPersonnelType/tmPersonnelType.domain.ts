@@ -18,20 +18,20 @@ export type TmPersonnelTypeDomainEventTypes = 'SET_WARNING_MESS'
 
 export class TmPersonnelTypeDomain extends EventQueueService<TmPersonnelTypeDomainEventTypes, any> implements DomainInterface {
     
-    mapSource: DataSource;
-    active: boolean;
-    queryData: Query;
-    userData: Query;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: (TmPersonnelType)[];
-    currentGridResults: (TmPersonnelType)[];
-    currentRecordIndex: number;
-    currentSelectedRecord: TmPersonnelType;
-    businessUnit: string;
-    viewOnly: boolean;
-    tmPersonnelTypeGridState: any;
+    mapSource: DataSource,
+    active: boolean,
+    queryData: Query,
+    userData: Query,
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: (TmPersonnelType)[],
+    currentGridResults: (TmPersonnelType)[],
+    currentRecordIndex: number,
+    currentSelectedRecord: TmPersonnelType,
+    businessUnit: string,
+    viewOnly: boolean,
+    tmPersonnelTypeGridState: any,
     dataGrid: any;
 
     constructor () {

@@ -31,9 +31,9 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ],    
 })
 export class ChTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    goingToStateParam: StateTransitionInfo["goingToStateParams"];
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    goingToStateParam: StateTransitionInfo["goingToStateParams"],
     hasSavedAttachmentBars: boolean;
     
     @ViewChild("commentsAttachment") commentsAttachmentBarComponent: TipAttachmentBarComponent;
@@ -490,7 +490,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.chType, null,
                 null, "Type Comments", null);

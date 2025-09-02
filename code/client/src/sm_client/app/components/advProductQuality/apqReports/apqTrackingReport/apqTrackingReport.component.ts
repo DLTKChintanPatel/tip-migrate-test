@@ -91,10 +91,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class ApqTrackingReport extends ApqReportsCommonController implements OnInit, OnDestroy{
-    record: QueryValues;
-    apqTypes: string[] = [];
-    apqStatuses: (ApqStatus)[] = [];
-    siteCodeList: string[] = [];
+    record: QueryValues,
+    apqTypes: string[] = [],
+    apqStatuses: (ApqStatus)[] = [],
+    siteCodeList: string[] = [],
     riskAssessmentLevelList: string[] = [];
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -304,7 +304,7 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
         ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null;
+            this.record[fieldName] = null,
         });
 
         this.record.groupBy = "apqType";
@@ -334,7 +334,7 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
             "supplier":     this.record.supplierNumber
         };
         this.apqTrackingReportService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
             this.siteCodeList.sort();
             if (this.siteCodeList && this.siteCodeList.length > 0) {
                 if (!isNullOrEmpty(this.record.siteCode) && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
@@ -534,7 +534,7 @@ export class ApqTrackingReport extends ApqReportsCommonController implements OnI
                 "businessUnit": this.userData.businessUnit
             };
            this.apqTrackingReportService.getItemMaster(params).subscribe(data => {
-                this.record.partBuyer = data?.itemMaster?.partBuyer;
+                this.record.partBuyer = data?.itemMaster?.partBuyer,
             });
         }
     }
@@ -572,6 +572,6 @@ type QueryValues = {
 }
 
 type ApqStatus = {
-    value: string;
+    value: string,
     text: string;
 }

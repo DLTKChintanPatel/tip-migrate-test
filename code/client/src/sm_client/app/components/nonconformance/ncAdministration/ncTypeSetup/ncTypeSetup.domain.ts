@@ -28,43 +28,43 @@ export type NcTypeDomainEventTypes =
 export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
     dataToConvert: string[];
 
-    recordEdited: boolean;
-    newRecord: boolean;
-    relationDataEdited: boolean;
-    isScreenReadOnly: boolean;
-    savedIsScreenReadOnly: boolean;
-    isCommentsUpdated: boolean;
+    recordEdited: boolean,
+    newRecord: boolean,
+    relationDataEdited: boolean,
+    isScreenReadOnly: boolean,
+    savedIsScreenReadOnly: boolean,
+    isCommentsUpdated: boolean,
     comments: string
-    currentRecordIndex: number;
-    ncTypeListGridData: NcTypeExtDTO[];
-    ncTypeGridResults: NcTypeExtDTO[];
-    showHistory: boolean;
+    currentRecordIndex: number,
+    ncTypeListGridData: NcTypeExtDTO[],
+    ncTypeGridResults: NcTypeExtDTO[],
+    showHistory: boolean,
     timeOfDayWarn: boolean;
 
-    businessUnit: string;
-    gridSettings: any;
-    dataGrid: any;
-    ncTypeGridDataSource: TipGridDataSource<any>;
+    businessUnit: string,
+    gridSettings: any,
+    dataGrid: any,
+    ncTypeGridDataSource: TipGridDataSource<any>,
     popupCodeSetupData: PopupSetupResponseDTO;
 
-    screenIsViewOnly: boolean;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    saveDataDisable: boolean;
-    saveDataWarningModalActive: boolean;
-    localizationService: LocalizationService;
-    ncType: NcTypeExtDTO;
+    screenIsViewOnly: boolean,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    saveDataDisable: boolean,
+    saveDataWarningModalActive: boolean,
+    localizationService: LocalizationService,
+    ncType: NcTypeExtDTO,
     originalNcType: NcTypeExtDTO;
     editedNcType = {};
-    ncTypeNameList: string[];
-    childNcTypeNameList: string[];
-    edited: boolean;
-    dispositionCodeList: GDispCodes[];
-    processReportList: NcProcessReport[];
-    causeCodeList: GCauseCodes[];
-    defectCodeList: GDefectCodes[];
-    disCodeList: GDispCodes[];
-    allAttachmentBars: TipAttachmentBarComponent[];
+    ncTypeNameList: string[],
+    childNcTypeNameList: string[],
+    edited: boolean,
+    dispositionCodeList: GDispCodes[],
+    processReportList: NcProcessReport[],
+    causeCodeList: GCauseCodes[],
+    defectCodeList: GDefectCodes[],
+    disCodeList: GDispCodes[],
+    allAttachmentBars: TipAttachmentBarComponent[],
     accessType: string;
 
     constructor() {

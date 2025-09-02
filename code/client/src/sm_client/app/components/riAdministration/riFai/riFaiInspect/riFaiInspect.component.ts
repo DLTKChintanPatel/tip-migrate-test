@@ -39,20 +39,20 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    riFaiTraceListGridName: GRID_CONTAINERS_GENERIC_NAMES;
-    userCanEdit: boolean;
-    userViewOnly: boolean;
-    turnOffComplete: boolean;
-    opCodeRequired: boolean;
-    faiScopeAttachSettings: any;
-    noReview: boolean;
-    focusId: string;
-    validData: boolean;
-    savedDataWarningMsgs: string[][];
-    goingToStateWithoutSaving: string;
-    isReviewed: boolean;
-    linkedNCExist: boolean;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    riFaiTraceListGridName: GRID_CONTAINERS_GENERIC_NAMES,
+    userCanEdit: boolean,
+    userViewOnly: boolean,
+    turnOffComplete: boolean,
+    opCodeRequired: boolean,
+    faiScopeAttachSettings: any,
+    noReview: boolean,
+    focusId: string,
+    validData: boolean,
+    savedDataWarningMsgs: string[][],
+    goingToStateWithoutSaving: string,
+    isReviewed: boolean,
+    linkedNCExist: boolean,
     gridHelper: GridHelper;
     @ViewChild("faiScopeTextContainer") faiScopeTextContainer: DxHtmlEditorComponent;
     @ViewChild('riFaiTraceListGrid') riFaiTraceListDataGrid: GridComponent;
@@ -399,7 +399,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             let ekey: string = "";
 
             Object.keys( errors ).forEach( key => {
-                let valType: string = errors[key][0];
+                let valType: string = errors[key][0],
                 if ( valType == 'V' || valType == 'N' ) {
                     this.validData = false;
                     ekey = errors[key][1];
@@ -443,7 +443,7 @@ export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDes
             this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if(res == MESSAGE_DIALOG_BOX.YES) {
                     let index: number = this.savedDataWarningMsgs.findIndex( element => {
-                        return element[0] == this.focusId;
+                        return element[0] == this.focusId,
                     } );
                     if ( index > -1 ) {
                         this.savedDataWarningMsgs.splice( index, 1 );

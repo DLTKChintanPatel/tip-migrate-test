@@ -21,11 +21,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
-    correctiveActionCodeQueryService: CorrectiveActionCodeQueryService;
-    dataSerice: AngularDataService;
-    domain: CorrectiveActionCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    correctiveActionCodeQueryService: CorrectiveActionCodeQueryService,
+    dataSerice: AngularDataService,
+    domain: CorrectiveActionCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     correctiveActionCodeMRUValues: any;
 
     constructor(correctiveActionCodeQueryService: CorrectiveActionCodeQueryService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,

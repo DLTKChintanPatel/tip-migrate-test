@@ -163,61 +163,61 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent; 
     //Find form component view child - end
 
-    messageDialogBoxService: MessageDialogBoxService;
-    defaultQueryId: number = null;
-    isDefault: TipBooleanType = 'F';
+    messageDialogBoxService: MessageDialogBoxService,
+    defaultQueryId: number = null,
+    isDefault: TipBooleanType = 'F',
     ogDefaults: Map<string, string> = new Map<string, string>(); 
     columnSrc: ColumnSrcType = {};
-    columns: QueryFieldType[] = [];
-    quickFields: QueryFieldType[] = [];
+    columns: QueryFieldType[] = [],
+    quickFields: QueryFieldType[] = [],
     operations: Map<string, QueryOperationType[]> = new Map<string, QueryOperationType[]>(); 
     operationSrc: OperationSourceType = {}; 
     valueSrc: ValueSourceType = {};
     origSrc: ValueSourceType = {};
     relationSrc: RelationSrcType = {};
-    queryView: TipQaUiElement[] = [];
-    quickFindView: TipQaUiElement[];
-    column: TipQaUiElement;
-    operation: TipQaUiElement;
-    criteria: TipQaUiElement;
-    rowCounter: number = 0;
-    counter: number = 1;
-    showActive: boolean = false;
-    isQueryViewOnly: boolean = false;
-    internalUser: boolean;
-    showList: boolean = true;
+    queryView: TipQaUiElement[] = [],
+    quickFindView: TipQaUiElement[],
+    column: TipQaUiElement,
+    operation: TipQaUiElement,
+    criteria: TipQaUiElement,
+    rowCounter: number = 0,
+    counter: number = 1,
+    showActive: boolean = false,
+    isQueryViewOnly: boolean = false,
+    internalUser: boolean,
+    showList: boolean = true,
 	findFormLoad: Map<string, boolean> = new Map<string, boolean>();
-	delimiters: string;
-    splitRegEx: RegExp;
-	allowedSecurityGroups: QueryBuilderSecurityGroupType[] = [];
-	selectedSecurityGroups: QueryBuilderSecurityGroupType[] = [];
-    isSingleSecGrp: boolean = false;
-    showSavePublicQueryOption: boolean = false;
-	dropdownSettings: IDropdownSettings;
-	newQuery: QueryRecord;
-    angularDataService: AngularDataService;
+	delimiters: string,
+    splitRegEx: RegExp,
+	allowedSecurityGroups: QueryBuilderSecurityGroupType[] = [],
+	selectedSecurityGroups: QueryBuilderSecurityGroupType[] = [],
+    isSingleSecGrp: boolean = false,
+    showSavePublicQueryOption: boolean = false,
+	dropdownSettings: IDropdownSettings,
+	newQuery: QueryRecord,
+    angularDataService: AngularDataService,
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    setup: QuerySetupResponseDTO;
-    firstQuick: number;
-    selectQueryId: number;
-    rows: QueryBuilderRowType[];
-    level: number;
-    savedQueries: QueryRecord[];
-    queryDdList: QueryRecord[];
-    quickFindDetails: QueryDetailsType;
-    supplierField: number;
-    currentQuery: QueryRecord;
-    defaultQuery: QueryRecord;
-    currentQueryId: number;
-    newDefQueryId: number;
-    dataSource: TipQaUiElement;
-    dropdownselection: string;
-    bindValue: string;
-    index: number;
-    querySaveComplete: boolean;
-    findElementId: string|number;
-    findElementMulti: boolean;
-    findFormModuleType: string;
+    setup: QuerySetupResponseDTO,
+    firstQuick: number,
+    selectQueryId: number,
+    rows: QueryBuilderRowType[],
+    level: number,
+    savedQueries: QueryRecord[],
+    queryDdList: QueryRecord[],
+    quickFindDetails: QueryDetailsType,
+    supplierField: number,
+    currentQuery: QueryRecord,
+    defaultQuery: QueryRecord,
+    currentQueryId: number,
+    newDefQueryId: number,
+    dataSource: TipQaUiElement,
+    dropdownselection: string,
+    bindValue: string,
+    index: number,
+    querySaveComplete: boolean,
+    findElementId: string|number,
+    findElementMulti: boolean,
+    findFormModuleType: string,
     scope: QueryBuilderComponent;
 
     // Constants
@@ -862,7 +862,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
         if (data.securityGroupList) {
             this.allowedSecurityGroups = data.securityGroupList.map(row => {
-                let newRow: QueryBuilderSecurityGroupType = row;
+                let newRow: QueryBuilderSecurityGroupType = row,
                 newRow.label = row.securityGroup;
                 return newRow;
             });
@@ -900,12 +900,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     checkForSupplierNameColumnIds(conditions: (QueryDetailsType | QueryConditionType)[]): any {
         let supplierNameColumnValues: number[] = [1400, 1401, 1402, 1403, 1405, 1406, 1407, 1409, 1410, 1412];
-        for(let conditionIndex = 0; conditionIndex< conditions.length ; conditionIndex = conditionIndex+1) {
+        for(let conditionIndex = 0, conditionIndex< conditions.length ; conditionIndex = conditionIndex+1) {
             if(conditions[conditionIndex]["conditions"]){
                 return this.checkForSupplierNameColumnIds(conditions[conditionIndex]["conditions"]);
             }
             else if(conditions[conditionIndex]["columnValue"] && supplierNameColumnValues.includes(parseInt(conditions[conditionIndex]["columnValue"].toString())) && conditions[conditionIndex]["criteriaValue"]) {
-                for(let valueIndex = 0; valueIndex< conditions[conditionIndex]["criteriaValue"].length ; valueIndex = valueIndex+1) {
+                for(let valueIndex = 0, valueIndex< conditions[conditionIndex]["criteriaValue"].length ; valueIndex = valueIndex+1) {
                     conditions[conditionIndex]["criteriaValue"][valueIndex] = conditions[conditionIndex]["criteriaValue"][valueIndex].toString().toLowerCase();
                 }
             }
@@ -1413,7 +1413,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     captureCriteria(conditions: (QueryConditionType|QueryDetailsType)[], level: number): void {
-        for (this.index; this.index < this.rows.length; this.index++) {
+        for (this.index, this.index < this.rows.length; this.index++) {
             let row: QueryBuilderRowType = this.rows[this.index];
             let conditionItem: QueryConditionType|QueryDetailsType = null;
             if (row.type == 'group') {
@@ -1558,7 +1558,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let index = this.queryView.findIndex(q => q.id == id);
 
         if (index !== -1) {
-            for (var j = index - 2; j <= index; j++) {
+            for (var j = index - 2, j <= index; j++) {
                 if (this.queryView[j].dataSource && this.queryView[j].bindValue) {
                     delete this.queryView[j].dataSource[this.queryView[j].bindValue];
                 }
@@ -1692,7 +1692,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let isValid: boolean = true;
         let critCount: number = 0;
         try {
-            for (let i = 0; i < this.rows.length; i++) {
+            for (let i = 0, i < this.rows.length; i++) {
                 let row: QueryBuilderRowType = this.rows[i];
                 if ( row.type == 'group') {
                     continue;
@@ -1774,7 +1774,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 default:
                 // covers "text" (and find/mru variations), "listtext" (and find/mru variations), "choice", and "choicemulti"
                     isValid = criteriaValue[0] != null;
-                    for ( let j = 0; j < criteriaValue.length; j++ ) {
+                    for ( let j = 0, j < criteriaValue.length; j++ ) {
                         isValid = typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String;
                     }
                     break;
@@ -2194,7 +2194,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         // let fieldToRead = this.findFormLoad["siteCode"] ? "siteCode" : "supplierNumber";
         let res = "";
         if(this.findFormLoad["supplierName"]){
-            res = rows.map(item => item[fieldToRead]).join(";");
+            res = rows.map(item => item[fieldToRead]).join(",");
         }else{
             res = rows.map(item => item[fieldToRead]).join();
         }

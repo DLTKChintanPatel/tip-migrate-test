@@ -16,22 +16,22 @@ export type ClauseToCommonCritDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCritDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GClauseCode, ClauseToCommonCritDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GClauseCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GClauseCode;
-    originalGridData: (GClauseCode) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GClauseCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GClauseCode,
+    originalGridData: (GClauseCode) [],
+    newRecord: boolean,
     queryData: RiClauseCodeToCommCritQueryData; //Add properties, or create a separate type for queryData
-    userData: RiClauseCodeToCommCritQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    usingChildren: boolean;
+    userData: RiClauseCodeToCommCritQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    usingChildren: boolean,
     clauseCritList: RiClauseToCommonCrit[];
 
     constructor () {

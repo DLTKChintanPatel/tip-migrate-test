@@ -107,7 +107,7 @@ export  class ReceivingInspectionCriteriaService {
 
     countRIResultRows(riResultPk: number, rows: RICriteriaRecordDTO[]): number{
         let count = 0;
-        for (let i = 0; i < rows.length; i++) {
+        for (let i = 0, i < rows.length; i++) {
             if (rows[i].riResultPk == riResultPk) {
                 count++;
             }
@@ -751,7 +751,7 @@ export  class ReceivingInspectionCriteriaService {
         return columns;
     }
 
-    getCustomDataCalcGridColumns(lang: Map<string, string>, retrievalMethods: { Method: string; }[]) {
+    getCustomDataCalcGridColumns(lang: Map<string, string>, retrievalMethods: { Method: string, }[]) {
         let columns: TipGridColumn[] = [
             {
                 "alignment":    'center',

@@ -19,12 +19,12 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class ViewDpmResultsFormView extends BaseComponentController implements OnInit, OnDestroy {
-    viewDpmResultsFormViewService: ViewDpmResultsFormViewService;
-    angularDataService: AngularDataService;
-    domain: ViewDpmResultsDomain;
-    navigationService: NavigationService;
-    record: any;
-    vari: any[];
+    viewDpmResultsFormViewService: ViewDpmResultsFormViewService,
+    angularDataService: AngularDataService,
+    domain: ViewDpmResultsDomain,
+    navigationService: NavigationService,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

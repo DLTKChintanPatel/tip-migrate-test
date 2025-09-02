@@ -55,16 +55,16 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
 })
 export class ChangeManagementModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    parantScope: any;
-    angularDataService: AngularDataService;
-    changeManagementModuleService: ChangeManagementModuleService;
-    dataToConvert: string[];
-    parentScope: any;
-    changeManagement: cmPwadminExtended;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    parantScope: any,
+    angularDataService: AngularDataService,
+    changeManagementModuleService: ChangeManagementModuleService,
+    dataToConvert: string[],
+    parentScope: any,
+    changeManagement: cmPwadminExtended,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(changeManagementModuleService: ChangeManagementModuleService,

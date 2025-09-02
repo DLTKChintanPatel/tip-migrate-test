@@ -31,23 +31,23 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
     ],})
 export class MaintainenceComponent extends ConfigurationInterfaceCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    queryData: AgentInfoDTO;
-    interfaceServer: string[];
-    maintainencedTypes: string[];
-    daysList: string[];
-    monthList: number[];
+    queryData: AgentInfoDTO,
+    interfaceServer: string[],
+    maintainencedTypes: string[],
+    daysList: string[],
+    monthList: number[],
     gridLabel: Map<string,string>;
     totalCountList: Map<string, number>;
     allSelected: boolean;
     preventAutoSelectAll = false;
     editedGridRows: Map<string,number>;
     agentStatFilter: {fieldName: string, filterType: string}[];
-    showPendingRecords: boolean;
-    agentStatSort: any;
-    showSentRecords: boolean;
-    showErrorRecords: boolean;
-    showAllRecords: boolean;
-    basicGridContainerName: string;
+    showPendingRecords: boolean,
+    agentStatSort: any,
+    showSentRecords: boolean,
+    showErrorRecords: boolean,
+    showAllRecords: boolean,
+    basicGridContainerName: string,
     arrayOfGridColumns: Map<String,any>;
     agentGrids: {grid: string}[];
     agentParentGrids: {grid: string}[];
@@ -57,8 +57,8 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     gridAgentMaintenanceContainer: Map<string,string>;
     gridAgentMaintenanceConfig: Map<string, TipGridConfig<any> >;
     gridAgentMaintenanceHelper: Map<string, GridHelper>;
-    boundType: string;
-    editedNow: boolean;
+    boundType: string,
+    editedNow: boolean,
     isExporting: boolean = false;
 
     @ViewChildren("maintainenceGrid") gridComponents: QueryList<GridComponent>;
@@ -81,7 +81,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         let promises = [];
                         let gridComponentList = this.gridComponents.toArray();
-                        for (let i = 0; i < this.agentGrids.length; i++) {
+                        for (let i = 0, i < this.agentGrids.length; i++) {
                             let dataGrid = gridComponentList[i].getGridInstance();
                             let promise = dataGrid.saveEditData();
                             promises.push(promise);
@@ -164,16 +164,16 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         };
 
         this.maintainenceService.getAgentMaintenanceGridColumns(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.columns && data.columns.length > 0) {
                     let agentClasses = data.columns;
                     if (this.agentGrids.length == agentClasses.length) {
-                        for (let i = 0; i < agentClasses.length; i++) {
+                        for (let i = 0, i < agentClasses.length; i++) {
                             agentClasses[i].forEach(column => {
-                                let columnJson: any = {};
+                                let columnJson: any = {},
                                 columnJson.alignment = 'center';
                                 if (column.columnName == 'VNumber') {
                                     column.columnName = 'vnumber';
@@ -891,7 +891,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
     getAgentMaintenanceGridConfigs() {
         let gridComponentList = this.gridComponents.toArray();
-        for (let i = 0; i < this.agentGrids.length; i++) {
+        for (let i = 0, i < this.agentGrids.length; i++) {
             this.gridAgentMaintenanceHelper[this.agentGrids[i].grid] = new GridHelper(
                 this.angularDataService,
                 this.gridAgentMaintenanceContainer[this.agentGrids[i].grid],
@@ -914,7 +914,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
         let gridComponentList = this.gridComponents.toArray();
 
-        for (let i = 0; i < this.agentGrids.length; i++) {
+        for (let i = 0, i < this.agentGrids.length; i++) {
             let dataGrid = gridComponentList[i].getGridInstance();
             let rows = dataGrid.getSelectedRowsData();
             let editedRows = this.agentMaintenanceGrid[this.agentGrids[i].grid].filter(row => row.isEdited);
@@ -927,7 +927,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
             }
             if (fromResend || fromPurge) {
                 let updatedRows = [];
-                for (let j = 0; j < rows.length; j++) {
+                for (let j = 0, j < rows.length; j++) {
                     if (fromResend && ((rows[j].rStatus && rows[j].rStatus == 'E')
                         || (rows[j].transtat && rows[j].transtat == 'E'))) {
                         if (rows[j].rStatus) {
@@ -1098,7 +1098,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         };
 
         this.maintainenceService.saveAgentMaintenanceGridData(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1122,7 +1122,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
         let disableFlag = true;
         let gridComponentList = this.gridComponents.toArray();
-        for (let i = 0; i < this.agentGrids.length; i++) {
+        for (let i = 0, i < this.agentGrids.length; i++) {
             let dataGrid = gridComponentList[i].getGridInstance();
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
@@ -1148,7 +1148,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         }
         let disableFlag = true;
         let gridComponentList = this.gridComponents.toArray();
-        for (let i = 0; i < this.agentGrids.length; i++) {
+        for (let i = 0, i < this.agentGrids.length; i++) {
             let dataGrid = gridComponentList[i].getGridInstance();
             let rows = dataGrid ? dataGrid.getSelectedRowsData() : [];
             if (rows && rows.length > 0) {
@@ -1211,7 +1211,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         if (row.length <= 0) {
             return null;
         }
-        for (let j = 0; j < row.length; j++) {
+        for (let j = 0, j < row.length; j++) {
             if (row[j].rStatus) {
                 if (!validRStatus.includes(row[j].rStatus)) {
                     return {
@@ -1243,7 +1243,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     $clonedRow = ui.helper;
                 var $originalRowCells = $originalRow.children(),
                     $clonedRowCells = $clonedRow.children();
-                for (var i = 0; i < $originalRowCells.length; i++) {
+                for (var i = 0, i < $originalRowCells.length; i++) {
                     $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
                 }
                 $clonedRow
@@ -1270,7 +1270,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 targetIndex = targetRowKey;
                 var draggingDirection = (targetColumn.visibleIndex < dragginColumn.visibleIndex) ? 1 : -1;
                 var moveTo = lodash.cloneDeep(visibleColumns[targetColumn.visibleIndex]);
-                for (var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++) {
+                for (var dataIndex = 0, dataIndex < visibleColumns.length; dataIndex++) {
                     if ((visibleColumns[dataIndex].visibleIndex > Math.min(targetColumn.visibleIndex, dragginColumn.visibleIndex)) && (visibleColumns[dataIndex].visibleIndex < Math.max(targetColumn.visibleIndex, dragginColumn.visibleIndex))) {
                         let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
                         visibleColumns[dataIndex].visibleIndex = updatedIndex;
@@ -1291,7 +1291,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     }
 
     getColumnIndex(columns: any, dataIndex: any) {
-        for (let i = 0; i < columns.length; i++) {
+        for (let i = 0, i < columns.length; i++) {
             if (columns[i].index == dataIndex) {
                 return i;
             }
@@ -1325,7 +1325,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     initializeGridPaginatedDataSource() {
 
         let gridComponentList = this.gridComponents.toArray();
-        for (let i = 0; i < this.agentParentGrids.length; i++) {
+        for (let i = 0, i < this.agentParentGrids.length; i++) {
             this.paginatedGridDataSource[this.agentParentGrids[i].grid] = new CustomStore({
                 "load": (loadOptions) => {
                     if (this.objectIsEmpty(this.userData)) {
@@ -1441,7 +1441,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 		}
 
         return firstValueFrom(this.maintainenceService.getAgentMaintenanceGridData(params)).then(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return Promise.resolve({
@@ -1666,7 +1666,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     prepareFilterOptionsList(gridFilters: any, filterOptionsList: any, agentGrid: string, dataGrid: dxDataGrid) {
         if (gridFilters[0] === "!") {
             if (gridFilters[1][1] === "or") {
-                for (let i = 0; i < gridFilters[1].length; i = i + 2) {
+                for (let i = 0, i < gridFilters[1].length; i = i + 2) {
                     gridFilters[1][i][1] = "<>";
                 }
             } else {
@@ -1728,7 +1728,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
     refreshGrids() {
         let gridComponentList = this.gridComponents.toArray();
-        for (let i = 0; i < this.agentParentGrids.length; i++) {
+        for (let i = 0, i < this.agentParentGrids.length; i++) {
             gridComponentList[i].getGridInstance().refresh();
         }
     }

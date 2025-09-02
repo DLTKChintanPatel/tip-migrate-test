@@ -37,25 +37,25 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         SupplierFindFormComponent
     ],})
 export class BidCalculatorComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    bidCalculatorService: BidCalculatorService;
-    currentSelectedKeyData: any;
-    commodityCode: string;
-    domain: BidCalculatorDomain;
-    gridcanedit: boolean;
-    gridConfig: TipGridConfig<any>;
-    gridContainer: string;
-    gridContainerGenericName: string;
-    gridHelper: GridHelper;
-    isBidCalcViewOnly: boolean;
-    isSiteCodeFindFormActivate: boolean;
-    partNumber: string;
-    partNumberDescription: string;
-    partNumberMRUValues: string[];
-    query: string;
-    siteCodeList: any[];
-    supplierBidsAndData: BidCalculatorDTO[];
-    supplierBidsGenericName: string;
-    supplierList: any[];
+    bidCalculatorService: BidCalculatorService,
+    currentSelectedKeyData: any,
+    commodityCode: string,
+    domain: BidCalculatorDomain,
+    gridcanedit: boolean,
+    gridConfig: TipGridConfig<any>,
+    gridContainer: string,
+    gridContainerGenericName: string,
+    gridHelper: GridHelper,
+    isBidCalcViewOnly: boolean,
+    isSiteCodeFindFormActivate: boolean,
+    partNumber: string,
+    partNumberDescription: string,
+    partNumberMRUValues: string[],
+    query: string,
+    siteCodeList: any[],
+    supplierBidsAndData: BidCalculatorDTO[],
+    supplierBidsGenericName: string,
+    supplierList: any[],
     navigationService: NavigationService;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -340,7 +340,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
             let params = this.getParamBase();
             params['supplierId'] = row[0].supplierNumber;
             this.bidCalculatorService.getSupplierData(params).then(data => {
-                this.currentSelectedKeyData.siteRatingList = data.siteRating;
+                this.currentSelectedKeyData.siteRatingList = data.siteRating,
                 this.currentSelectedKeyData.supplierName = data.supplierName;
                 this.currentSelectedKeyData.ratingType = data.ratingType;
                 this.currentSelectedKeyData.certCreditAmount = data.certCreditAmount;
@@ -384,7 +384,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
     reportDownloadDisabled() {
         let disable = false;
         if(this.supplierBidsAndData && this.supplierBidsAndData.length > 0 && !isNullOrEmpty(this.partNumber)){
-            for ( let i = 0; i < this.supplierBidsAndData.length; i++ ) {
+            for ( let i = 0, i < this.supplierBidsAndData.length; i++ ) {
                 if(isNullOrEmpty(this.supplierBidsAndData[i].supplierName) 
                 || isNullOrEmpty(this.supplierBidsAndData[i].bidPrice)) {
                     disable = true;

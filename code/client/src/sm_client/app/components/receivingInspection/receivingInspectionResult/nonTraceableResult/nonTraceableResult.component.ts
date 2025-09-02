@@ -72,22 +72,22 @@ import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/obje
     ]
 })
 export class NonTraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
-    previousState: string;
-    canCreateConfig: boolean;
-    RINonTraceableResultGridContainer: string;
-    RINonTraceableResultGenericName: string;
-    mapSource: DataSource;
+    previousState: string,
+    canCreateConfig: boolean,
+    RINonTraceableResultGridContainer: string,
+    RINonTraceableResultGenericName: string,
+    mapSource: DataSource,
     RINonTraceableResultGridConfig: TipGridConfig<ExtendedLinkedNcDTO>;
     @ViewChild("RINonTraceableResultGrid") RINonTraceableResultGrid: GridComponent;
-    RINonTraceableResultGridHelper: GridHelper;
+    RINonTraceableResultGridHelper: GridHelper,
     inspectionRemarksLabelElement: TipQaUiElement = {};
     inspectionApprovedLabelElement: TipQaUiElement = {};
     approvedByLabelElement: TipQaUiElement = {};
     dateApprovedLabelElement: TipQaUiElement = {};
-    warningModalOpened: boolean;
-    tccTopView: TipQaUiElement[];
-    tccMiddleView: TipQaUiElement[];
-    tccBottomView: TipQaUiElement[];
+    warningModalOpened: boolean,
+    tccTopView: TipQaUiElement[],
+    tccMiddleView: TipQaUiElement[],
+    tccBottomView: TipQaUiElement[],
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     @ViewChild('sfeSnCreateConfigModal') sfeSnCreateConfigModal: ElementRef;
     @ViewChild('warningMess') warningMess: ElementRef;
@@ -123,37 +123,37 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
         this.memoTextFindForm.componentSetter(e);
     }
-    sortableOptionsRIDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsInspQualityView: TipUiSortableOptions;
-    sortableOptionsQualityView: TipUiSortableOptions;
-    receiving: boolean;
-    updating: boolean;
-    snSetup: SnSetupDTO;
-    defaultOperationWarningMessage: string;
-    enableDefaultOperationCodeForNewTC: boolean;
-    promptWhenSNAssignTCCreateIsInited: boolean;
-    configurationPartRev: string;
-    partRevWarningMessage: string;
-    snBOMUpperList: SnBomUpper[];
-    multipleTCBom: boolean;
+    sortableOptionsRIDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsInspQualityView: TipUiSortableOptions,
+    sortableOptionsQualityView: TipUiSortableOptions,
+    receiving: boolean,
+    updating: boolean,
+    snSetup: SnSetupDTO,
+    defaultOperationWarningMessage: string,
+    enableDefaultOperationCodeForNewTC: boolean,
+    promptWhenSNAssignTCCreateIsInited: boolean,
+    configurationPartRev: string,
+    partRevWarningMessage: string,
+    snBOMUpperList: SnBomUpper[],
+    multipleTCBom: boolean,
     selectBOMPartRevContainer: string;
     @ViewChild("selectBOMPartRevGrid") selectBOMPartRevGrid: GridComponent;
     @ViewChild("failedCriteriaListGrid") failedCriteriaListGrid: GridComponent;
-    onlyCreateSNUpper: boolean;
-    defaultOperationCode: string;
-    bomPartRevExits: boolean;
-    skipOperationCodeValidation: boolean;
-    skipBomUpperLevelValidation: boolean;
-    operationCodeField: boolean;
-    bomPartRevGridConfig: TipGridConfig<SnBomUpper>;
-    BOMPartRevRowSelectedData: SnBomUpper;
-    failedSerialList: string[];
-    validationWarningMessage: string;
-    NO_TRACEABLE_BOM_FOR_PN: boolean;
-    opFindParams: any;
-    snPwadmin: any;
-    tccData: any;
+    onlyCreateSNUpper: boolean,
+    defaultOperationCode: string,
+    bomPartRevExits: boolean,
+    skipOperationCodeValidation: boolean,
+    skipBomUpperLevelValidation: boolean,
+    operationCodeField: boolean,
+    bomPartRevGridConfig: TipGridConfig<SnBomUpper>,
+    BOMPartRevRowSelectedData: SnBomUpper,
+    failedSerialList: string[],
+    validationWarningMessage: string,
+    NO_TRACEABLE_BOM_FOR_PN: boolean,
+    opFindParams: any,
+    snPwadmin: any,
+    tccData: any,
     isConfigurationCreated: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
@@ -985,7 +985,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 } else {
                     this.domain.riAssociatedSubTierSuppliersGridData = data.subtiers ? data.subtiers : [];
                     this.domain.associatedSubtiersIndices = [];
-                    for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
+                    for (var i = 0, i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
                         this.domain.associatedSubtiersIndices.push(i);
                         this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = true;
                         this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber = this.domain.riAssociatedSubTierSuppliersGridData[i].subTierNumber;
@@ -1003,7 +1003,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             if (response) {
                 let riSubTierAssociations: RiSubTierAssociation[] = [];
                 var i = 0;
-                for (; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
+                for (, i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
                     let associatedSubTier: RiSubTierAssociation = {};
                     let index = riSubTierAssociations.findIndex(row => row.subTierNumber === this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber);
                     if (index != -1) {
@@ -1331,7 +1331,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         };
         return firstValueFrom(this.nonTraceableResultService.getConfigurationPartRev(params)).then(data => {
             this.configurationPartRev = data.partRev ? data.partRev : this.domain.modifiedRiIdentRec.riRecord.partRevision ? 
-            this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev;
+            this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev,
             if (data.message) {
                 if (data.message == "NO_TC_BOM_FOUND") {
                     this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;

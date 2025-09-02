@@ -34,12 +34,12 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class CommodityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    commodityCodeQueryService: CommodityCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CommodityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    commodityCodeQueryService: CommodityCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CommodityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     commodityCodeMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

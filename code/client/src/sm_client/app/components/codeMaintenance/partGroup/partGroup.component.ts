@@ -27,11 +27,11 @@ import { FormsModule } from '@angular/forms';
   ]
   })
 export class PartGroup extends PartGroupCommonController implements OnInit, OnDestroy{
-    partGroupService: PartGroupService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: PartGroupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    partGroupService: PartGroupService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: PartGroupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

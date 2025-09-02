@@ -40,57 +40,57 @@ type HeaderDataType = {
     providedIn: 'root',
 })
 export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResponseObject, CustomerMasterDomainEventTypes> implements DomainInterface, CodeMaintenanceDomainInterface<GetItemMasterQueryResponseObject, CustomerMasterDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GetItemMasterQueryResponseObject) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GetItemMasterQueryResponseObject;
-    modifiedItemMasterRecord: GetItemMasterQueryResponseObject;
-    originalGridData: (GetItemMasterQueryResponseObject) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GetItemMasterQueryResponseObject) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GetItemMasterQueryResponseObject,
+    modifiedItemMasterRecord: GetItemMasterQueryResponseObject,
+    originalGridData: (GetItemMasterQueryResponseObject) [],
+    newRecord: boolean,
     queryData: { [key: string]: any; };
     userData: { [key: string]: any; };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
-    newQueryExecuted: boolean;
-    saveDataDisable: boolean;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    recordCreationInProcess: boolean;
+    newQueryExecuted: boolean,
+    saveDataDisable: boolean,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    recordCreationInProcess: boolean,
     accessType: string;
     activeRecordsGrid?: boolean;
-    buObject: BusinessUnitDTO;
+    buObject: BusinessUnitDTO,
     parentBuObject: BusinessUnitDTO;
 
-    uiConfig: AcItemMasterUiConfig;
-    uiConfigObject: AcItemMasterUiConfig;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    snSetupObj: SnSetupDTO;
-    headerData: HeaderDataType;
+    uiConfig: AcItemMasterUiConfig,
+    uiConfigObject: AcItemMasterUiConfig,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    snSetupObj: SnSetupDTO,
+    headerData: HeaderDataType,
     headerDisable: boolean;
 
-    updateTcBomLowerList: SnLowerLevelByPnDTO[];
-    isTraceByRecordChanged: boolean;
-    updateTcBomListGridDataResult: SnLowerLevelByPnDTO[];
-    currentSelectedUpdateTcBomRecordList: SnLowerLevelByPnDTO [];
-    currentSelectedUpdateTcBomRecordIndex: number;
-    currentSelectedUpdateTcBomRecord: SnLowerLevelByPnDTO;
+    updateTcBomLowerList: SnLowerLevelByPnDTO[],
+    isTraceByRecordChanged: boolean,
+    updateTcBomListGridDataResult: SnLowerLevelByPnDTO[],
+    currentSelectedUpdateTcBomRecordList: SnLowerLevelByPnDTO [],
+    currentSelectedUpdateTcBomRecordIndex: number,
+    currentSelectedUpdateTcBomRecord: SnLowerLevelByPnDTO,
     disableItemControlFields: boolean;
 
-    intervalControlListGridData: GItemMasterIntControl[];
-    intervalControlRecord: GItemMasterIntControl;
-    intervalControlRecordIndex: number;
-    intervalControlListGridContainer: string;
-    intervalControlListGridGenericName: string;
-    intervalControlDataFail: any;
+    intervalControlListGridData: GItemMasterIntControl[],
+    intervalControlRecord: GItemMasterIntControl,
+    intervalControlRecordIndex: number,
+    intervalControlListGridContainer: string,
+    intervalControlListGridGenericName: string,
+    intervalControlDataFail: any,
     intervalControlDataGrid: GridComponent;
 
-	previousState: string;
+	previousState: string,
 	isPivotGridUpdated: boolean;
 
     constructor() {

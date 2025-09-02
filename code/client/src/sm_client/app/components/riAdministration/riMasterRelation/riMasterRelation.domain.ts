@@ -24,44 +24,44 @@ export type RiMasterRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiMasterQueryResultRecordDTO, RiMasterRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RiMasterQueryResultRecordDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RiMasterQueryResultRecordDTO;
-    record: RiMasterQueryResultRecordDTO;
-    originalGridData: (RiMasterQueryResultRecordDTO) [];
-    newRecord: boolean;
-    queryData: RiMasterRelationQueryData;
-    userData: RiMasterRelationQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    partNumberMRUValues: string[];
-    supplierMRUValues: string[];
-     siteCodeMRUValues: string[];
-    siteCodeList: string[];
-    memoText: string;
-    memoTextEdited: boolean;
-    customTabSettings: CustomTabInfoListSettings;
-    copycurrentSelectedRecord: RiMasterQueryResultRecordDTO;
-    readOnly: boolean;
-    siteCodeArrayForQuery: string[];
-    riPwAdmin: RiPwadmin;
-    riSetup: RiSetup;
-    currentRiMasterRelRecordIndex: number;
-    originalRecord: RiMaster;
-    riMasterRelationSamplingList: RiSampLevel[];
-    partNumberDisabled: boolean;
-    partRevisionDisabled: boolean;
-    supplierSiteCodeDisabled: boolean;
-    partFamilyDisabled: boolean;
-    manufacturerDisabled: boolean;
-    navigationService: NavigationService;
-    relationDataEdited: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (RiMasterQueryResultRecordDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RiMasterQueryResultRecordDTO,
+    record: RiMasterQueryResultRecordDTO,
+    originalGridData: (RiMasterQueryResultRecordDTO) [],
+    newRecord: boolean,
+    queryData: RiMasterRelationQueryData,
+    userData: RiMasterRelationQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    partNumberMRUValues: string[],
+    supplierMRUValues: string[],
+     siteCodeMRUValues: string[],
+    siteCodeList: string[],
+    memoText: string,
+    memoTextEdited: boolean,
+    customTabSettings: CustomTabInfoListSettings,
+    copycurrentSelectedRecord: RiMasterQueryResultRecordDTO,
+    readOnly: boolean,
+    siteCodeArrayForQuery: string[],
+    riPwAdmin: RiPwadmin,
+    riSetup: RiSetup,
+    currentRiMasterRelRecordIndex: number,
+    originalRecord: RiMaster,
+    riMasterRelationSamplingList: RiSampLevel[],
+    partNumberDisabled: boolean,
+    partRevisionDisabled: boolean,
+    supplierSiteCodeDisabled: boolean,
+    partFamilyDisabled: boolean,
+    manufacturerDisabled: boolean,
+    navigationService: NavigationService,
+    relationDataEdited: boolean,
     newRecordNavigationState: string;
 
     constructor (tipSharedService: TipSharedService) {

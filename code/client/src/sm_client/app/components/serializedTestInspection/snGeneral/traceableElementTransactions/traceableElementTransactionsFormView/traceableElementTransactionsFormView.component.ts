@@ -93,73 +93,73 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
   ]
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;
-    angularDataService: AngularDataService;
-    domain: TraceableElementTransactionsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService,
+    angularDataService: AngularDataService,
+    domain: TraceableElementTransactionsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    isFromSfe: boolean;
-    historyListGridContainer: string;
+    stateParams: any,
+    isFromSfe: boolean,
+    historyListGridContainer: string,
     historyListGenericName: string;
     @ViewChild("historyListDataGrid") historyListDataGrid: GridComponent;
-    historyListGridHelper: GridHelper;
-    sfeTimeLapseInfoGridContainer: string;
+    historyListGridHelper: GridHelper,
+    sfeTimeLapseInfoGridContainer: string,
     sfeTimeLapseInfoGridGenericName : string;
     @ViewChild("sfeTimeLapseInfoDataGrid") sfeTimeLapseInfoDataGrid: GridComponent;
-    sfeTimeLapseInfoGridHelper: GridHelper;
-    shopToolsGridContainer: string;
-    historyList: SnTransHistAudit[];
+    sfeTimeLapseInfoGridHelper: GridHelper,
+    shopToolsGridContainer: string,
+    historyList: SnTransHistAudit[],
     shopToolsGridData: SFEToolUsageDTO[];
     @ViewChild("shopToolsDataGrid") shopToolsDataGrid: GridComponent;
-    toolNumEntry: any;
-    tempPercent: number;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
-    supplierMRUValues: string[];
-    commentsAttachSettings: TipAttachmentSettings;
-    commentsHistAttachSettings: TipAttachmentSettings;
-    visibleAttachmentSettings: TipAttachmentSettings;
-    snSpecInstAttachSettings: TipAttachmentSettings;
+    toolNumEntry: any,
+    tempPercent: number,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    workCenterMRUValues: string[],
+    supplierMRUValues: string[],
+    commentsAttachSettings: TipAttachmentSettings,
+    commentsHistAttachSettings: TipAttachmentSettings,
+    visibleAttachmentSettings: TipAttachmentSettings,
+    snSpecInstAttachSettings: TipAttachmentSettings,
     overrideAttachSettings: TipAttachmentSettings;
 
-    isSfeReadOnly: boolean;
-    dateUidConfirmed: string;
-    dateModifiedString: string;
-    snComments: string;
-    snSpecInstText: string;
-    customDataCaptureInstView: any[];
-    customRecordDetail: GUiCustomRecords;
-    snCommentsHist: string;
-    traceElementTransHistoryListGridConfig: TipGridConfig<any>;
-    selectedHistRec: any;
-    siteCodeList: string[];
-    focusId: string;
-    modalYesEvent: any;
-    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>;
-    customElementInstData: any;
-    recordIsViewOnly: boolean;
-    currentSnCustomData: any;
-    customDataCalcGridData: any;
-    currentCustomGrid: any;
-    editCustomDataRow: any;
-    elementIdSn: number;
-    sfeDomain: ShopFloorExecutionDomain;
-    numOfCustomRows: any;
-    customDataCalculationElements: any[];
-    elementIdtoCustomElement: any;
-    groupNoToAssetVal: any[];
-    groupToRequiredAssetValMap: any;
-    timeLapseInfoGridDataCollection: any;
-    timeLapseInfoGridConfig: TipGridConfig<any>;
-    record: TraceElemTransactionsQueryResponseObj;
+    isSfeReadOnly: boolean,
+    dateUidConfirmed: string,
+    dateModifiedString: string,
+    snComments: string,
+    snSpecInstText: string,
+    customDataCaptureInstView: any[],
+    customRecordDetail: GUiCustomRecords,
+    snCommentsHist: string,
+    traceElementTransHistoryListGridConfig: TipGridConfig<any>,
+    selectedHistRec: any,
+    siteCodeList: string[],
+    focusId: string,
+    modalYesEvent: any,
+    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>,
+    customElementInstData: any,
+    recordIsViewOnly: boolean,
+    currentSnCustomData: any,
+    customDataCalcGridData: any,
+    currentCustomGrid: any,
+    editCustomDataRow: any,
+    elementIdSn: number,
+    sfeDomain: ShopFloorExecutionDomain,
+    numOfCustomRows: any,
+    customDataCalculationElements: any[],
+    elementIdtoCustomElement: any,
+    groupNoToAssetVal: any[],
+    groupToRequiredAssetValMap: any,
+    timeLapseInfoGridDataCollection: any,
+    timeLapseInfoGridConfig: TipGridConfig<any>,
+    record: TraceElemTransactionsQueryResponseObj,
     warningMessOkEvent: any;
     @ViewChild("snCommentsContainer") snCommentsContainer: DxHtmlEditorComponent;
     @ViewChild("snCommentsHistContainer") snCommentsHistContainer: DxHtmlEditorComponent;
@@ -254,7 +254,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.linkedNcCreationPrompt.componentSetter(element);
     }
 
-    fldName: string;
+    fldName: string,
     lookupParams: any;
     
     constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService, traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain, private router: Router) {
@@ -869,7 +869,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 "supplier":     this.record.compvend
             };
             this.traceableElementTransactionsFormViewService.getSupplierName(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 if (this.siteCodeList && this.record.siteCode && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
                     this.record.siteCode = "";
                 }
@@ -1100,7 +1100,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                         this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
                                     }
                                 });
-                                for (let j = 0; j < groupsToShow.length; j++) {
+                                for (let j = 0, j < groupsToShow.length; j++) {
                                     let elem = lodash.cloneDeep(element);
                                     elem.required = groupsToShow[j].isRequired == 'T' ? true : false;
                                     element.isRequired = element.isRequired || elem.required;
@@ -1159,7 +1159,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
             let self = this;
             var fillElements = document.getElementsByClassName("customElement");
-            for (var n = 0; n < fillElements.length; n++) {
+            for (var n = 0, n < fillElements.length; n++) {
                 // if (fillElements[n].id != 0) { //*TODO
                 //     let html = angular.element(`<span *ngFor="let element of customDataCaptureInstView | filter:{elementId:${fillElements[n].id}}"><tipqaui element="element" lang="vari[0]"></tipqaui>${this.extraElementArguments()}</span>`);
                 //     //let element = document.getElementById(fillElements[n].id);
@@ -1420,7 +1420,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             duration = 1;
         }
         gridData.forEach(row => {
-            row.duration = duration;
+            row.duration = duration,
         });
     }
 
@@ -1428,7 +1428,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         list = list.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
         var eventGridRows = JSON.parse(eventAttribute);
         if (eventGridRows.length > 1 && list != null) {
-            for (var i = 0; i < list.length; i++) {
+            for (var i = 0, i < list.length; i++) {
                 var item = list[i];
                 if (i < eventGridRows.length - 1) {
                     item.minDuration = eventGridRows[i + 1].minDuration || null;
@@ -1447,7 +1447,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 "stepSn":       !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn
             };
             return this.traceableElementTransactionsFormViewService.getMinStepSn(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1475,7 +1475,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 "stepSn":       this.isFromSfe ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn : this.record.operationStepSn
             };
             return this.traceableElementTransactionsFormViewService.getMinStepSn(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     showModal('#sfeWarningMess')
@@ -1499,7 +1499,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 "screenName":    "specificInstructions"
             };
             return this.traceableElementTransactionsFormViewService.getSavedCustomElementDataForSn(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     showModal('#sfeInstWarningMess');
@@ -1538,8 +1538,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     updateInstView(dataFromDb) {
         // this.customElementInstData = {};
         if (dataFromDb && dataFromDb.length > 0) {
-            for (let i = 0; i < dataFromDb.length; i++) {
-                for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
+            for (let i = 0, i < dataFromDb.length; i++) {
+                for (let j = 0, j < this.customDataCaptureInstView.length; j++) {
                     if (dataFromDb[i].elementId == this.customDataCaptureInstView[j].elementId) { //Do this only for operation level elements
                         switch (this.customDataCaptureInstView[j].elementType) {
                             case 'input':
@@ -1554,7 +1554,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                 if (dataFromDb[i].textMtsn) {
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementInstData[dataFromDb[i].elementId] = data.text;
+                                        this.customElementInstData[dataFromDb[i].elementId] = data.text,
                                         this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
                                     });
                                 } else {
@@ -1569,7 +1569,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                 if (dataFromDb[i].textMtsn) {
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementInstData[dataFromDb[i].elementId] = data.text;
+                                        this.customElementInstData[dataFromDb[i].elementId] = data.text,
                                         this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
                                         let fields = JSON.parse(data.text);
                                         this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
@@ -1782,7 +1782,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         //Check for duplicate entry for this operation.
         this.toolNumEntry.toolBeingValidated = true;
         this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.domain.snSetupObj.gageValidate).subscribe(validation => {
-            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc,
             $('#txtToolNumber').focus();
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
@@ -1853,7 +1853,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     doToolValidation(toolNum: string, gageValidate: string) {
         //call server to validate tool and skill.
         return this.traceableElementTransactionsFormViewService.validateToolNumber(toolNum, gageValidate).pipe(map(result => {
-            return { "validated": result.validated, "message": result.message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
+            return { "validated": result.validated, "message": result.message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc },
         });
     }
 
@@ -1872,7 +1872,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     deleteToolData(toolNum, shopToolsGridData) {
         let index = -1;
-        for (let i = 0; (i < shopToolsGridData.length) && (index == -1); i++) {
+        for (let i = 0, (i < shopToolsGridData.length) && (index == -1); i++) {
             if (shopToolsGridData[i].toolNum === toolNum) {
                 index = i;
             }

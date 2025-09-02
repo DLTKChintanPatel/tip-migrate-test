@@ -33,14 +33,14 @@ import { ServerLogMaintenanceService } from "./serverLogMaintenance.service";
 })
 
 export class ServerLogMaintenance extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    serverLogMaintenanceService: ServerLogMaintenanceService;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    serverLogGridContainer: string;
-    serverLogGridConfig: TipGridConfig<any>;
-    isReadOnly: boolean;
-    prevAttachGrp: number;
+    serverLogMaintenanceService: ServerLogMaintenanceService,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    serverLogGridContainer: string,
+    serverLogGridConfig: TipGridConfig<any>,
+    isReadOnly: boolean,
+    prevAttachGrp: number,
     dataSource: {
         logLevel?: string;
         module?: string,
@@ -232,7 +232,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
             return {
                 "module":   item.moduleKey,
                 "logLevel": item.logLevel
-            };
+            },
         });
 
         this.currentSelectedTemplate.emailSubject = this.buildEmailSubject(moduleLogLevelList);

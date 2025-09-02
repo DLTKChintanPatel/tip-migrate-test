@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class ChangeClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    changeClassificationFormViewService: ChangeClassificationFormViewService;
-    angularDataService: AngularDataService;
-    domain: ChangeClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newChangeClassificationRecord: any;
-    record: any;
-    vari: any[];
+    changeClassificationFormViewService: ChangeClassificationFormViewService,
+    angularDataService: AngularDataService,
+    domain: ChangeClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newChangeClassificationRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

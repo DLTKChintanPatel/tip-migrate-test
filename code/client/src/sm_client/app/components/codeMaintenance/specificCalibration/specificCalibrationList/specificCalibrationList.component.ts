@@ -28,19 +28,19 @@ import dxDataGrid from 'devextreme/ui/data_grid';
     ],})
 
 export class SpecificCalibrationListComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    specificCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCalibrationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCalibrationList: GtCalCriteriaExt[];
-    gridCanEdit: boolean;
-    queryButton: boolean;
-    repaintGrid: boolean;
-    firstLoad: boolean;
-    specificCalibrationListGridConfig: TipGridConfig<GtCalCriteriaExt>;
-    angularDataService: AngularDataService;
-    gridHelper: GridHelper;
-    dataSource: TipGridDataSource<GtCalCriteriaExt>;
+    specificCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCalibrationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCalibrationList: GtCalCriteriaExt[],
+    gridCanEdit: boolean,
+    queryButton: boolean,
+    repaintGrid: boolean,
+    firstLoad: boolean,
+    specificCalibrationListGridConfig: TipGridConfig<GtCalCriteriaExt>,
+    angularDataService: AngularDataService,
+    gridHelper: GridHelper,
+    dataSource: TipGridDataSource<GtCalCriteriaExt>,
     critRowData: GtCalCriteriaExt;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

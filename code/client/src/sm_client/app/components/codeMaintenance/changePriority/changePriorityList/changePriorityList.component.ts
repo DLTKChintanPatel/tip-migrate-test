@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ChangePriorityList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    changePriorityListService: ChangePriorityListService;
-    domain: ChangePriorityDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    changePriorityListService: ChangePriorityListService,
+    domain: ChangePriorityDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<CmChangePriority> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

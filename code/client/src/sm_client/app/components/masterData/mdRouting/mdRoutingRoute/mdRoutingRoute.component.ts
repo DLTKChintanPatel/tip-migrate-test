@@ -29,15 +29,15 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         MassUpdateWorkOrderComponent
     ],})
 export class MdRoutingRouteComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
-    domain: MdRoutingDomain;
-    mdRoutingRouteService: MdRoutingRouteService;
-    angularDataService: AngularDataService;
-    routeCode: any;
-    historyRecord: any;
-    focusId: string;
+    domain: MdRoutingDomain,
+    mdRoutingRouteService: MdRoutingRouteService,
+    angularDataService: AngularDataService,
+    routeCode: any,
+    historyRecord: any,
+    focusId: string,
     oldRouteCode: any;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent: MassUpdateWorkOrderComponent;
-    isBUOracleERPIntegrated: boolean;
+    isBUOracleERPIntegrated: boolean,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router){
@@ -49,7 +49,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         this.mdRoutingRouteService = mdRoutingRouteService;
         this.vari = this.angularDataService.returnLanguage();
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
-            this.isBUOracleERPIntegrated = data;
+            this.isBUOracleERPIntegrated = data,
         }); 
         if ( this.domain.routingData ) {
             this.routeCode = this.domain.routingData.routeCode;

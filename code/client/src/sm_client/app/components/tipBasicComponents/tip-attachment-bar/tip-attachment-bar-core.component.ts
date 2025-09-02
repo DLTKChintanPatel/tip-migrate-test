@@ -84,9 +84,9 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
   @ViewChild(TipAttachmentBarMaintenanceComponent) maintenanceComponent: TipAttachmentBarMaintenanceComponent;
   @ViewChild(TipDownloadFileComponent) downloadFileComponent: TipDownloadFileComponent;
 
-  maintenanceVisible: boolean = false;
-  attachments: ExtendedTipAttachment[] = [];
-  userData: any;
+  maintenanceVisible: boolean = false,
+  attachments: ExtendedTipAttachment[] = [],
+  userData: any,
   settings: TipAttachmentSettings;
   private lastLoadingRequestId: number = 0;
   private loadedAttachmentCoreSettings: TipAttachmentCoreSetting;
@@ -290,7 +290,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
 
   downloadFileUsingComponent(attachment: ExtendedTipAttachment) {
     const fields = {
-      moduleType: this.settings.moduleType;
+      moduleType: this.settings.moduleType,
       atSn: attachment.atSn,
       atRev: attachment.atRev,
       businessUnit: attachment.businessUnit,

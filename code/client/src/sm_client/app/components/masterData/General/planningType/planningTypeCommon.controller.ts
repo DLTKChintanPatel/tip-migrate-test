@@ -11,8 +11,8 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 export class PlanningTypeCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    planningTypeService: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    planningTypeService: any,
     domain: PlanningTypeDomain;
  
     constructor(name: string, planningTypeService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, planningTypeDomain: PlanningTypeDomain, tipSharedService: TipSharedService, private router: Router) {

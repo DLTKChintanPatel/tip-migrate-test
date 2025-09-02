@@ -29,16 +29,16 @@ const AGENT_OPTION_KEY = 'TDPMOptions.Data';
 })
 export class ScheduleComponent extends BusinessUnitDpmResultsCommonController implements  OnInit, OnDestroy {
 
-    interfaceAgentOptionsData: TDpmResultsOptions;
-    ScheduleDay: string;
-    daysList: string[];
-    ScheduleTime: string;
-    ScheduleDate: number;
-    ScheduleIntervalNumber: number;
-    queryData: AgentInfoDTO;
-    interfaceServer: string[];
-    scheduledTypes: string[];
-    monthList: number[];
+    interfaceAgentOptionsData: TDpmResultsOptions,
+    ScheduleDay: string,
+    daysList: string[],
+    ScheduleTime: string,
+    ScheduleDate: number,
+    ScheduleIntervalNumber: number,
+    queryData: AgentInfoDTO,
+    interfaceServer: string[],
+    scheduledTypes: string[],
+    monthList: number[],
     loggingLevel: string[];
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

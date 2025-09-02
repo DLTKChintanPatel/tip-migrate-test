@@ -36,39 +36,39 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class RiMaintenanceDateDetail extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    stateInfoService: StateInfoService;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    stateInfoService: StateInfoService,
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riMaintenanceDateDetailGridHelper: GridHelper;
-    riMaintenanceDateDetailListGridContainer: string;
-    riMaintenanceDateDetailListGenericName: string;
-    riMaintenanceDateDetailListGridConfig: TipGridConfig<SrReceiver>;
-    riMaintenanceDateDetailListData:  SrReceiver[] = [];
-    currentDateDetailGridResults:  SrReceiver[] = [];
+    riMaintenanceDateDetailGridHelper: GridHelper,
+    riMaintenanceDateDetailListGridContainer: string,
+    riMaintenanceDateDetailListGenericName: string,
+    riMaintenanceDateDetailListGridConfig: TipGridConfig<SrReceiver>,
+    riMaintenanceDateDetailListData:  SrReceiver[] = [],
+    currentDateDetailGridResults:  SrReceiver[] = [],
     currentSelectedDateDetail:  SrReceiver = {};
-    currentDateDetailIndex: number;
-    editedDateDetail: SrReceiver;
-    isRecordCreating: boolean;
-    commentsSaved: boolean;
-    origDateDetail: SrReceiver;
-    usedLotQty: number;
-    isFromRiUIConfig: boolean;
-    editAccessBasedOnModuleSetup: boolean;
-    mapSource: DataSource;
-    RIDrawerView: TipQaUiElement[] = [];
-    criticalView: TipQaUiElement[] = [];
-    lotQty: number;
+    currentDateDetailIndex: number,
+    editedDateDetail: SrReceiver,
+    isRecordCreating: boolean,
+    commentsSaved: boolean,
+    origDateDetail: SrReceiver,
+    usedLotQty: number,
+    isFromRiUIConfig: boolean,
+    editAccessBasedOnModuleSetup: boolean,
+    mapSource: DataSource,
+    RIDrawerView: TipQaUiElement[] = [],
+    criticalView: TipQaUiElement[] = [],
+    lotQty: number,
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    firstLoad: boolean;
-    sortableOptionsRIDrawer: TipUiSortableOptions;
-    sortableOptionsRevisionView: TipUiSortableOptions;
-    receiving: boolean;
+    firstLoad: boolean,
+    sortableOptionsRIDrawer: TipUiSortableOptions,
+    sortableOptionsRevisionView: TipUiSortableOptions,
+    receiving: boolean,
     updating: boolean;
     @ViewChild('deleteCommentsModal') deleteCommentsModal: ElementRef;
     @ViewChild('commentsModal') commentsModal: ElementRef;
-    riMaintenanceDateDetailDataSource:TipGridDataSource<SrReceiver>;
+    riMaintenanceDateDetailDataSource:TipGridDataSource<SrReceiver>,
     gridSettings:any;
 
     constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
@@ -569,7 +569,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                         if (data.message) {
                             this.handleSaveError(data.message);
                         } else {
-                            for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
+                            for (let i = 0, i < this.riMaintenanceDateDetailListData.length; i++) {
                                 if (this.riMaintenanceDateDetailListData[i].srReceiverId == this.currentSelectedDateDetail.srReceiverId) {
                                     this.riMaintenanceDateDetailListData.splice(i, 1);
                                 }
@@ -689,7 +689,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
 
     getUsedLotQty() {
         let tempLotQty = null;
-        for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++ ) {
+        for (let i = 0, i < this.riMaintenanceDateDetailListData.length; i++ ) {
             tempLotQty += this.riMaintenanceDateDetailListData[i].lotQty;
         }
         this.usedLotQty = tempLotQty;

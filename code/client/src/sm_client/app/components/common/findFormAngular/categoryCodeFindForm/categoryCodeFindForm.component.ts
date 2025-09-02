@@ -31,18 +31,18 @@ import { GCategory } from 'src/sm_client/app/common/dataservice/domain/GCategory
 export class CategoryCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CategoryCodeFindFormEvent>();
-    multiSelect: boolean = false;
-    findFormData: CategoryCodeFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: CategoryCodeFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GCategory> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
-    appliesTo: string;
-    disableAppliesToCa: boolean;
-    disableAppliesToApq: boolean;
+    appliesTo: string,
+    disableAppliesToCa: boolean,
+    disableAppliesToApq: boolean,
     categoryCodeMRUValues: string[];
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}

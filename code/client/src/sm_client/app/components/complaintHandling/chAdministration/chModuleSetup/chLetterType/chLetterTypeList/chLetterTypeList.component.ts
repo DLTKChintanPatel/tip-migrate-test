@@ -28,20 +28,20 @@ import * as lodash from 'lodash';
 })
 
 export class ChLetterTypeList extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
-    chLetterTypeListService: ChLetterTypeListService;
-    angularDataService: AngularDataService;
-    domain: ChLetterTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    chLetterTypeListService: ChLetterTypeListService,
+    angularDataService: AngularDataService,
+    domain: ChLetterTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     chLetterTypeRowData: any;
 
-    gridData: any[];
-    gridContainer: string;
-    gridGenericName: string;
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<any>;
+    gridData: any[],
+    gridContainer: string,
+    gridGenericName: string,
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<any>,
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

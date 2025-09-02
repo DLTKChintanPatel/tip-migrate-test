@@ -66,21 +66,21 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class GtProcessPmResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    maintSchedulingContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    maintSchedulingGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    maintSchedulingGridData: GtPreventMaintenance[];
-    historyList: StandardToolUsedHistoryObj[];
-    loadDataFlag: boolean;
-    maintSchedulingGridConfig: TipGridConfig<any>;
-    savedDataWarningMsgs: string[];
-    userAcceptedAllWarnings: boolean;
-    skipPassFailValidation: boolean;
-    toolValidWarningAccepted: boolean;
-    pmResultDataModified: boolean;
-    orignalPrevMaintRec: GtUpdateCaliResultsRequestObj;
-    gtMaster: GtMaster;
-    inspectorsRemarksSettings: TipAttachmentSettings;
-    lookUpUIElementById: any;
+    maintSchedulingContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    maintSchedulingGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    maintSchedulingGridData: GtPreventMaintenance[],
+    historyList: StandardToolUsedHistoryObj[],
+    loadDataFlag: boolean,
+    maintSchedulingGridConfig: TipGridConfig<any>,
+    savedDataWarningMsgs: string[],
+    userAcceptedAllWarnings: boolean,
+    skipPassFailValidation: boolean,
+    toolValidWarningAccepted: boolean,
+    pmResultDataModified: boolean,
+    orignalPrevMaintRec: GtUpdateCaliResultsRequestObj,
+    gtMaster: GtMaster,
+    inspectorsRemarksSettings: TipAttachmentSettings,
+    lookUpUIElementById: any,
     generalFields: TipQaUiElement[];
     @ViewChild("inspectorsRemarks") inspectorsRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('inspRemarkContainer') inspRemarkContainerEditorComponent: DxHtmlEditorComponent;
@@ -93,17 +93,17 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     maintenanceDetails = new LazyLoadedChildHelper<MaintenanceDetailsComponent>();
-    remarkText: string;
-    warningYesNoMessage: string;
-    critCodeString: string;
-    focusId: string;
-    warningYesNoMessage2: string;
+    remarkText: string,
+    warningYesNoMessage: string,
+    critCodeString: string,
+    focusId: string,
+    warningYesNoMessage2: string,
     validData: boolean;
     @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
     @ViewChild('maintScheduling') maintSchedulingDataGrid: GridComponent; 
-    gridKey: any;
-    selectedRelationIndex: number;
-    isContentLoaded: boolean;
+    gridKey: any,
+    selectedRelationIndex: number,
+    isContentLoaded: boolean,
     prevAttachGrp: number;
     
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
@@ -353,7 +353,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     loadResultRemarks(): void {
         this.currentPrevMaintRec.isRemarkRevised = 'F';
         this.getMemoText(this.currentPrevMaintRec.calRecMtsn).then(data => {
-            this.currentPrevMaintRec.remarkText = data;
+            this.currentPrevMaintRec.remarkText = data,
             this.orignalPrevMaintRec.remarkText = data;
         }).catch(err => {
             this.warningMessage = this.getVariMessage(err);
@@ -918,7 +918,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         let allowNcCreate: boolean = true;
         let haveFail: boolean = false;
         if (this.gtCalResultList) {
-            for (let i = 0; i < this.gtCalResultList.length; i++) {
+            for (let i = 0, i < this.gtCalResultList.length; i++) {
                 let item = this.gtCalResultList[i];
                 if (item.passFail == 'F') {
                     haveFail = true;
@@ -1004,13 +1004,13 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
         let evaluations: any[] = [];
         let promises: Promise<void>[] = [];
-        for (let i = 0; i < this.gtCalResultList.length; i++) {
+        for (let i = 0, i < this.gtCalResultList.length; i++) {
             if (this.gtCalResultList[i].passFail == 'F') {
                 promises.push(this.getResultsText(this.gtCalResultList[i]));
             }
         }
         Promise.all(promises).then( () => {
-            for (let i = 0; i < this.gtCalResultList.length; i++) {
+            for (let i = 0, i < this.gtCalResultList.length; i++) {
                 if (this.gtCalResultList[i].passFail == 'F') {
                     evaluations.push({
                         "letter":     this.getLetterFromNumber(i),
@@ -1088,7 +1088,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     assetNumberFindFormGridClickOK(response: AssetNumberFindFormResponseType): void {
         if (response.multiSelect && lodash.size(response.selectedRows) > 0) {
-            for (let i = 0; i < response.selectedRows.length; i++) {
+            for (let i = 0, i < response.selectedRows.length; i++) {
                 let existingTools: string[] = this.stdToolNumGridData ? this.stdToolNumGridData.map(row => row.toolNum) : [];
                 if (existingTools.includes(response.selectedRows[i].toolNum)) {
                     this.warningMessage = this.getVariMessage('DUPLICATE_TOOL_NUMBER_EXIST');
@@ -1189,7 +1189,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     validateSavingToolData(): boolean {
         if (this.stdToolNumGridData) {
-            for (let i = 0; i < this.stdToolNumGridData.length; i++) {
+            for (let i = 0, i < this.stdToolNumGridData.length; i++) {
                 if (!this.stdToolNumGridData[i].toolNum) {
                     this.warningMessage = this.getVariMessage('PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI');
                     showModal("#gtPrevMaintResultsWarningModal");

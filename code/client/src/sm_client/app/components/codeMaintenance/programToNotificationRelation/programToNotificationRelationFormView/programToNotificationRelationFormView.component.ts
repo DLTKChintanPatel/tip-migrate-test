@@ -40,18 +40,18 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         this.loginIdFindFormComponent.componentSetter(element);
     }
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService;
-    programToNotificationRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    programToNotificationRelationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    programToNotificationRelationGridConfig: TipGridConfig<GtProgramToLoginResponseDTO>;
-    programToNotificationRelationGridHelper: GridHelper;
-    disableDeleteButton: boolean;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    multiSelectLoginIdFindForm: boolean;
-    newRec: number;
-    selectedRelation: FactoryDisposionCommentRelDTO;
-    selectedRelationCopy: FactoryDisposionCommentRelDTO;
+    programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService,
+    programToNotificationRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    programToNotificationRelationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    programToNotificationRelationGridConfig: TipGridConfig<GtProgramToLoginResponseDTO>,
+    programToNotificationRelationGridHelper: GridHelper,
+    disableDeleteButton: boolean,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    multiSelectLoginIdFindForm: boolean,
+    newRec: number,
+    selectedRelation: FactoryDisposionCommentRelDTO,
+    selectedRelationCopy: FactoryDisposionCommentRelDTO,
     selectedRelationIndex: number;
 
     constructor(programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {
@@ -164,9 +164,9 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         }
 
         if (this.domain.programToNotificationData.map(item => {
-            return item.loginid;
+            return item.loginid,
         }).indexOf(this.selectedRelation.loginid) != this.domain.programToNotificationData.map(item => {
-            return item.loginid;
+            return item.loginid,
         }).lastIndexOf(this.selectedRelation.loginid)) {
             this.warningMessage = this.getVariMessage("DUPLICATE_PROGRAM_CODE_TO_LOGIN_ID_REL_EXIST");
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -312,7 +312,7 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
             this.saveProgramToNotificationRelMul(data);
         } else {
             let exist = false;
-            for (let j = 0; j < this.domain.programToNotificationData.length; j++) {
+            for (let j = 0, j < this.domain.programToNotificationData.length; j++) {
                 if (data[0].loginId === this.domain.programToNotificationData[j].loginid) {
                     exist = true;
                     break;

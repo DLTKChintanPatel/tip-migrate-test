@@ -47,12 +47,12 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     @Output() onOkClickedMultiple= new EventEmitter<WorkOrderFindFormListEvent>();
     @Output() onChildOkClicked= new EventEmitter<any>();
     @Output() onCancelClicked= new EventEmitter<any>();
-    multiSelect: boolean = false;
-    context: string = null;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    context: string = null,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<SfeWorkOrderDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -74,7 +74,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     lastRowCLickedId?: any;
     toggleBtn?: string;
     allOpenStatusSelected?: boolean;
-    woFindFormCustomStore: CustomStore;
+    woFindFormCustomStore: CustomStore,
     isExporting: boolean = false;
     private readonly FIND_FORM_GRID_ROW_KEY: string = "workOrder";
 
@@ -107,7 +107,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     }
 
      getGridConfig (gridContainer: string): TipGridConfig<SfeWorkOrderDTO> {
-            const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid;
+            const gridConfig = new FindFormGridUtils().getDefaultGridConfigWithPagination(this.findFormGridComponent.dataGrid,
                 this.prepareGetGridConfigParams(gridContainer), this.getGridColumns(), this.multiSelect, this.clickWorkOrderOkFunction.bind(this));
                           
             return gridConfig;
@@ -513,7 +513,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
 
     getWorkOrderTypeList() {
         let params = {
-            rStatus:      "A";
+            rStatus:      "A",
             businessUnit: this.userData.businessUnit,
         };
 

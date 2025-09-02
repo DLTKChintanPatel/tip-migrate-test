@@ -27,15 +27,15 @@ type KeyValueType = {
 })
 export class DownloadModuleTypeSettingsComponent implements OnInit {
     @Input() lang: any;
-    type: string;
-    module: string;
+    type: string,
+    module: string,
     recordBu: string;
     @ViewChild(TipDownloadFileComponent) tipDownloadFindComponent: TipDownloadFileComponent;
 
-    exportOptions: KeyValueType[];
+    exportOptions: KeyValueType[],
     selectedExportOption: string;
 
-    tipSharedService: TipSharedService;
+    tipSharedService: TipSharedService,
     menuItemAccessRequestDTO: MenuItemAccessRequestDTO;
 
     constructor(tipSharedService: TipSharedService) {

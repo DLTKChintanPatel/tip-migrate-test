@@ -36,24 +36,24 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 })
 export class CurrentBusinessUnitComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    currentBusinessUnitAuditTrailListGridContainer: string;
-    currentBusinessUnitAuditTrailListGenericName: string;
-    currentBusinessUnitAuditTrailListGridConfig: TipGridConfig<AcIdsBumAudit>;
+    currentBusinessUnitAuditTrailListGridContainer: string,
+    currentBusinessUnitAuditTrailListGenericName: string,
+    currentBusinessUnitAuditTrailListGridConfig: TipGridConfig<AcIdsBumAudit>,
     currentBusinessUnitAuditTrailListGridHelper: GridHelper;
 
-    currentBusinessUnitAuditTrailGridCanEdit: boolean;
-    currentBusinessUnitAuditTrailGridData: AcIdsBumAudit[];
-    qyeryButton: boolean;
-    allBusinessUnitListGridContainer: string;
-    allBusinessUnitListGridGenericName: string;
-    allBusinessUnitGridConfig: TipGridConfig<AcIdsBum>;
+    currentBusinessUnitAuditTrailGridCanEdit: boolean,
+    currentBusinessUnitAuditTrailGridData: AcIdsBumAudit[],
+    qyeryButton: boolean,
+    allBusinessUnitListGridContainer: string,
+    allBusinessUnitListGridGenericName: string,
+    allBusinessUnitGridConfig: TipGridConfig<AcIdsBum>,
     allBusinessUnitGridHelper: GridHelper;
 
-    allBusinessUnitGridData: AcIdsBum[];
-    allBusinessUnitGridCanEdit: boolean;
-    customerNumberMRUValues: string[];
-    isScreenReadOnly: boolean;
-    allowEditMode: boolean;
+    allBusinessUnitGridData: AcIdsBum[],
+    allBusinessUnitGridCanEdit: boolean,
+    customerNumberMRUValues: string[],
+    isScreenReadOnly: boolean,
+    allowEditMode: boolean,
     firstCall: boolean;
 
     @ViewChild(GridComponent) currentBusinessUnitAuditTrailDataGrid: GridComponent;

@@ -87,21 +87,21 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class ReceivingInspectionIdentification extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    isFieldsReadOnly: boolean;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    stateInfoService: StateInfoService;
-    findFormLoaded: any;
-    savedManufacturer: any;
-    editAccessBasedOnModuleSetup: boolean;
-    RIIdentDeliveryDateDetailGridContainer: string;
+    isFieldsReadOnly: boolean,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    stateInfoService: StateInfoService,
+    findFormLoaded: any,
+    savedManufacturer: any,
+    editAccessBasedOnModuleSetup: boolean,
+    RIIdentDeliveryDateDetailGridContainer: string,
     RIIdentDeliveryDateDetailGridConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) deliveryDateDetailGrid: GridComponent;
-    sortableOptionsRIDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsRevisionView: TipUiSortableOptions;
-    receiving: boolean;
-    updating: boolean;
+    sortableOptionsRIDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsRevisionView: TipUiSortableOptions,
+    receiving: boolean,
+    updating: boolean,
     parentScope: ReceivingInspectionIdentification;
     // @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
@@ -258,7 +258,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         this.subscribeToEventQueueService(this.domain, 'SAVE_RECEIVING_INSPECTION_CHANGES', () => {
             this.transactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
             this.saveRITransactList(false, false).then(res => {
-                this.domain.modifiedRiIdentRec.transactList = res["transactList"];
+                this.domain.modifiedRiIdentRec.transactList = res["transactList"],
             });
         });
 
@@ -2592,7 +2592,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "supplier":     this.domain.modifiedRiIdentRec.riRecord.supplier
             };
             this.receivingInspectionIdentificationService.getSupplierName(params).subscribe(data => {
-                this.domain.modifiedRiIdentRec.riRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.domain.modifiedRiIdentRec.riRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
                 }

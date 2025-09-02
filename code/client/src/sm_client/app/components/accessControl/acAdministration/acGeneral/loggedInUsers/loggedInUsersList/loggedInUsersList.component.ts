@@ -30,18 +30,18 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 export class LoggedInUsersListComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    loggedInUsersListService: LoggedInUsersListService;
-    domain: LoggedInUsersDomain;
+    loggedInUsersListService: LoggedInUsersListService,
+    domain: LoggedInUsersDomain,
     vari: any[];
 
-    currentAvg:number;
-    currentPeak:number;
-    weekAvg:number;
-    weekPeak:number;
-    monthAvg:number;
-    monthPeak:number;
-    totalUserCount: number;
-    firstLoad : boolean;
+    currentAvg:number,
+    currentPeak:number,
+    weekAvg:number,
+    weekPeak:number,
+    monthAvg:number,
+    monthPeak:number,
+    totalUserCount: number,
+    firstLoad : boolean,
     userCountObjects: UserCountType[];
 
     gridInfo: CodeMaintenanceGridInfo<LoggedInUsersList> = {};

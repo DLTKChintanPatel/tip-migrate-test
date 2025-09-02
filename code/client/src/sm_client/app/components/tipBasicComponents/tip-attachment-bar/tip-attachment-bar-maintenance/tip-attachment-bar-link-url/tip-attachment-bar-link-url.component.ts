@@ -13,7 +13,7 @@ import { FormsModule } from '@angular/forms';
 const FILE_URL_PREFIX = "file:///"
 
 @Component({
-  selector: 'tip-attachment-bar-link-url';
+  selector: 'tip-attachment-bar-link-url',
   templateUrl: './tip-attachment-bar-link-url.component.html',
   styleUrls: ['./tip-attachment-bar-link-url.component.scss'],
   standalone: true,
@@ -22,10 +22,10 @@ const FILE_URL_PREFIX = "file:///"
   ]
 })
 export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
-  url: string;
+  url: string,
   enums: Enums
-  allPromisesUsedForSave: Promise<any>[] = [];
-  modalRef: BsModalRef<unknown>;
+  allPromisesUsedForSave: Promise<any>[] = [],
+  modalRef: BsModalRef<unknown>,
   restoreTabIndex: Function;
 
   @Input() vari: any[];
@@ -113,14 +113,14 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
 
   linkUrl(params: AttachmentUpdateRequestDTO): void {
     const promise = this.tipAttachmentBarService.linkUrl(params).then(response => {
-        params.atSn = response.atSn;
+        params.atSn = response.atSn,
         params.atRev = response.atRev;
         params.attachmentGrp = response.attachmentGrp;
         const attachment = this.tipAttachmentBarService.convertUploadRequestToExtendedAttachment(params);
         this.saveAttachment.emit(attachment);
       })
       .catch(err => {
-        let message = err.message ? err.message : err;
+        let message = err.message ? err.message : err,
         this.messageDialogService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":");
         console.log(err);
       })

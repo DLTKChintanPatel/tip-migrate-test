@@ -40,17 +40,17 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     ]
 })
 export class WorkOrderTraveller extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
-    includeBatchData: boolean;
-    includeInstructions: boolean;
-    includeTimeCharges: boolean;
-    printRelatedAttachments: boolean;
-    printRelatedAttachmentsAndLinkedDm: boolean;
-    record: WorkOrderQueryRequestDTO;
-    printableWorkOrderList: string[];
+    angularDataService: AngularDataService,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    workCenterMRUValues: string[],
+    includeBatchData: boolean,
+    includeInstructions: boolean,
+    includeTimeCharges: boolean,
+    printRelatedAttachments: boolean,
+    printRelatedAttachmentsAndLinkedDm: boolean,
+    record: WorkOrderQueryRequestDTO,
+    printableWorkOrderList: string[],
     messageDialogBoxService: MessageDialogBoxService;
     partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();

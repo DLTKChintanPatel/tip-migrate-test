@@ -30,17 +30,17 @@ export class ApprovalIdsComponent implements OnInit {
     @Input() fromModuleScreen: string;
     @Input() isApproval: boolean;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    newWhoResp: string;
-    appGroup: GApprGroups;
-    reassignComntText: string;
+    newWhoResp: string,
+    appGroup: GApprGroups,
+    reassignComntText: string,
     ccLoginId: string;
     
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {

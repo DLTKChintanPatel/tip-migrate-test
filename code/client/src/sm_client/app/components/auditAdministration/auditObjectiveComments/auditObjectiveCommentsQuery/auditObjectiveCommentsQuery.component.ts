@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AuditObjectiveCommentsQuery extends BaseComponentController implements OnInit, OnDestroy {
-    auditObjectiveCommentsQueryService: AuditObjectiveCommentsQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AuditObjectiveCommentsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    auditObjectiveCommentsQueryService: AuditObjectiveCommentsQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AuditObjectiveCommentsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

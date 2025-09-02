@@ -34,19 +34,19 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeApprGroupRelDTO, FmeTypeDomain, FmeTypeRelApprovalGroupService> {
 
-    domain: FmeTypeDomain;
-    relationService: FmeTypeRelApprovalGroupService;
-    selectedRelationIndex: number;
-    selectedRelation: FmeTypeApprGroupRelDTO;
-    selectedRelationOriginalData: FmeTypeApprGroupRelDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: FmeTypeApprGroupRelDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<FmeTypeApprGroupRelDTO>;
-    gridContainer: string;
+    domain: FmeTypeDomain,
+    relationService: FmeTypeRelApprovalGroupService,
+    selectedRelationIndex: number,
+    selectedRelation: FmeTypeApprGroupRelDTO,
+    selectedRelationOriginalData: FmeTypeApprGroupRelDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: FmeTypeApprGroupRelDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<FmeTypeApprGroupRelDTO>,
+    gridContainer: string,
     gridContainerGenericName: string;
     thisContext = this;
     @ViewChild("fmeTypeRelApprovalGroupGrid") dataGrid: GridComponent;
@@ -241,9 +241,9 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
         };
         if (params.fmeTypeApprGroupRelRecord.groupId) {
             if (this.gridData.map(item => {
-                return item.groupId;
+                return item.groupId,
             }).indexOf(this.selectedRelation.groupId) != this.gridData.map(item => {
-                return item.groupId;
+                return item.groupId,
             }).lastIndexOf(this.selectedRelation.groupId)) {
                 let warningMessage = this.vari[0].DUPLICATE;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

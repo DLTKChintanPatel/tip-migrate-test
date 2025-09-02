@@ -15,20 +15,20 @@ export type ConsumableItemDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtConsumables, ConsumableItemDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtConsumables) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtConsumables;
-    originalGridData: (GtConsumables) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GtConsumables) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtConsumables,
+    originalGridData: (GtConsumables) [],
+    newRecord: boolean,
     queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -173,7 +173,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
 }
 
 type queryDataType = {
-    active: boolean;
+    active: boolean,
     usingChildren: boolean;
     [key: string]: any;
 }

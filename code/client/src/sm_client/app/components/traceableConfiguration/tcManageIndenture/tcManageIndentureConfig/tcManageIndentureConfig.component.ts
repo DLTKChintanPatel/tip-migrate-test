@@ -30,20 +30,20 @@ import {TraceableIndenturedTreeView} from "src/sm_client/app/common/dataservice/
     ],})
 
 export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
-    tcManageIndentureConfigService : TcManageIndentureConfigService;
-    domain : TraceableConfigurationDomain;
-    vari: any[];
+    tcManageIndentureConfigService : TcManageIndentureConfigService,
+    domain : TraceableConfigurationDomain,
+    vari: any[],
     isScreenViewOnly: boolean;
 
-    manageIndenturedConfig: GSerialAssign;
-    manageIndenturedSelectedRow:TraceableIndenturedTreeView;
-    memoText: MemoResponseDTO;
-    memoTextEdited: boolean;
+    manageIndenturedConfig: GSerialAssign,
+    manageIndenturedSelectedRow:TraceableIndenturedTreeView,
+    memoText: MemoResponseDTO,
+    memoTextEdited: boolean,
     serialAssignAttachSettings: TipAttachmentSettings;
 
-    snRelation: TipQaUiElement[] = [];
-    securityControlled: TipQaUiElement[] = [];
-    detailView: TipQaUiElement[] = [];
+    snRelation: TipQaUiElement[] = [],
+    securityControlled: TipQaUiElement[] = [],
+    detailView: TipQaUiElement[] = [],
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

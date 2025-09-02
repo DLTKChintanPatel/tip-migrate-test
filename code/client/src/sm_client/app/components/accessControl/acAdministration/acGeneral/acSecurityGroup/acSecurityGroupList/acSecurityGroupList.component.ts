@@ -29,16 +29,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],    
 })
 export class AcSecurityGroupListComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupListService: AcSecurityGroupListService;
-    angularDataService: AngularDataService;
-    securityGroupList: any[];
-    gridSecurityGroupListContainer: string;
-    gridSecurityGroupGenericName: string;
-    gridSecurityGroupListConfig: any;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupListService: AcSecurityGroupListService,
+    angularDataService: AngularDataService,
+    securityGroupList: any[],
+    gridSecurityGroupListContainer: string,
+    gridSecurityGroupGenericName: string,
+    gridSecurityGroupListConfig: any,
     mapSource: DataSource<any, any>;
     @ViewChild('gridSecurityGroupComponent') gridSecurityGroupComponent: GridComponent;
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     securityGridHelper: GridHelper;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     

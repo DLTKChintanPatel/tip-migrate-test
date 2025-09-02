@@ -15,21 +15,21 @@ export type TraceElementStatusDomainEventTypes = DomainEventTypes | 'RECORD_CHAN
   providedIn: 'root',
 })
 export class TraceElementStatusDomain extends EventQueueService<TraceElementStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TraceElementQueryResponseObj, TraceElementStatusDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TraceElementQueryResponseObj) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TraceElementQueryResponseObj;
-    originalSelectedRecord: TraceElementQueryResponseObj;
-    originalGridData: (TraceElementQueryResponseObj) []; 
-    newRecord: boolean;
-    queryData: any;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TraceElementQueryResponseObj) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TraceElementQueryResponseObj,
+    originalSelectedRecord: TraceElementQueryResponseObj,
+    originalGridData: (TraceElementQueryResponseObj) [],
+    newRecord: boolean,
+    queryData: any,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     accessType: string;
 
     constructor () {

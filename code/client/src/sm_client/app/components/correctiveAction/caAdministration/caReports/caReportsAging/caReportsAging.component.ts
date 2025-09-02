@@ -59,27 +59,27 @@ export class CaReportsAging extends CaReportsCommonController implements OnInit,
         workCenter?: boolean;
         reassignee?: boolean;
     } = {};
-    caReportsAgingService: CaReportsAgingService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CaReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: QueryValues;
-    caTypes: string[];
-    caStatusList: (CaStatus) [];
-    caNumberMRUValues: string [];
-    partNumberMRUValues: string [];
-    commodityCodeMRUValues: string [];
-    poNumberMRUValues: string [];
-    locationMRUValues: string [];
-    supplierMRUValues: string [];
-    customerNumberMRUValues: string [];
-    contractMRUValues: string [];
-    factoryCodeMRUValues: string [];
-    assignedToMRUValues: string [];
-    projectMRUValues: string [];
-    programCodeMRUValues: string [];
+    caReportsAgingService: CaReportsAgingService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CaReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: QueryValues,
+    caTypes: string[],
+    caStatusList: (CaStatus) [],
+    caNumberMRUValues: string [],
+    partNumberMRUValues: string [],
+    commodityCodeMRUValues: string [],
+    poNumberMRUValues: string [],
+    locationMRUValues: string [],
+    supplierMRUValues: string [],
+    customerNumberMRUValues: string [],
+    contractMRUValues: string [],
+    factoryCodeMRUValues: string [],
+    assignedToMRUValues: string [],
+    projectMRUValues: string [],
+    programCodeMRUValues: string [],
     workCenterMRUValues: string [];
 
     locationFindFormComponent: LocationFindFormComponent;

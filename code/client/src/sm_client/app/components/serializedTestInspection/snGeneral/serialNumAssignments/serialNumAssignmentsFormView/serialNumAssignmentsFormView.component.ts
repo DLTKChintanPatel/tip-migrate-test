@@ -53,16 +53,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule
     ]})
 export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    historyList: GSerialAssignAudit[] = [];
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    customerNumberMRUValues: string[];
+    historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    historyList: GSerialAssignAudit[] = [],
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    customerNumberMRUValues: string[],
     itemStatus: TraceElementQueryResponseObj = {};
-    snAttachmentSettings: TipAttachmentSettings;
-    historyGridHelper: GridHelper;
-    serialNumAssignmentsHistoryListGridConfig: TipGridConfig<GSerialAssignAudit>;
+    snAttachmentSettings: TipAttachmentSettings,
+    historyGridHelper: GridHelper,
+    serialNumAssignmentsHistoryListGridConfig: TipGridConfig<GSerialAssignAudit>,
     snComments: string;
 
     @ViewChild("attachmentGrpForSnParams") attachmentGrpForSnParams: TipAttachmentBarComponent;

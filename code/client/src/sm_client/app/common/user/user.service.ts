@@ -15,7 +15,7 @@ export class UserService {
     loginId: string = ''; //GE Alias or login from Postmessage
     postMessageData: UserLoginResponseDTO = {};
     userData: UserLoginResponseDTO = {};
-    user: User;
+    user: User,
     businessUnit: string;
 
     constructor(private angularDataService: AngularDataService) {
@@ -103,7 +103,7 @@ export class UserService {
             //Rest.get(this).getMRU(loginid).then(.. {...  rest.get(this).setMRU(result.data)})
     
             // REST.get(this).getMRUfromDb("admin").then(mruData => {
-            //     this.mruTempData = mruData.data.ldata;
+            //     this.mruTempData = mruData.data.ldata,
     
             //     console.log(JSON.parse(this.mruTempData));
             //     // let a = JSON.parse(this.mruTempData);
@@ -113,7 +113,7 @@ export class UserService {
             // });
     
             // REST.get(this).setMRUToDb().then(mruData1 => {
-            //     let asd = mruData1.data;
+            //     let asd = mruData1.data,
             //     //REST.get(this).setMRU(this.mruTempData);
             //     console.log("MRU SETTTT........",asd);
             // });

@@ -27,26 +27,26 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class InventoryStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
-    inventoryStatusFormViewService: InventoryStatusFormViewService;
-    angularDataService: AngularDataService;
-    domain: InventoryStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newInventoryStatusRecord: any;
-    record: any;
-    vari: any[];
+    inventoryStatusFormViewService: InventoryStatusFormViewService,
+    angularDataService: AngularDataService,
+    domain: InventoryStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newInventoryStatusRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    disabledState: any;
-    inActive: boolean;
-    preReleaseState: boolean;
-    preventCheckIn: boolean;
-    preventCheckOut: boolean;
-    defaultForNew: boolean;
-    dfltOpnCntnrTransVal: boolean;
-    alwTransAllocLabWorkOnly: boolean;
-    defaultForTraceConfig: boolean;
+    disabledState: any,
+    inActive: boolean,
+    preReleaseState: boolean,
+    preventCheckIn: boolean,
+    preventCheckOut: boolean,
+    defaultForNew: boolean,
+    dfltOpnCntnrTransVal: boolean,
+    alwTransAllocLabWorkOnly: boolean,
+    defaultForTraceConfig: boolean,
     preventUseExpiredMaterial: boolean;
 
     constructor(inventoryStatusFormViewService: InventoryStatusFormViewService, angularDataService: AngularDataService,
@@ -227,7 +227,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         delete params.revisedAt;
         if (this.domain.newRecord) {
             this.inventoryStatusFormViewService.createInventoryStatus(params).subscribe(response => {
-                let self = this;
+                let self = this,
                 if (response.message) {
                     let message = response.message;
                     if (message == 'REACTIVATE_CONFIRMATION_MESSAGE') {
@@ -265,7 +265,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
             });
         } else {
             this.inventoryStatusFormViewService.updateInventoryStatus(params).subscribe(response => {
-                let self = this;
+                let self = this,
                 if (response.message) {
                     let message = response.message;
                     let warningMessage = this.vari[0].DUPLICATE_RECORD;

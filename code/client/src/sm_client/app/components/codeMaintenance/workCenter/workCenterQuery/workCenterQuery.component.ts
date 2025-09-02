@@ -20,11 +20,11 @@ import { WorkCenterQueryService } from './workCenterQuery.service';
         DxCheckBoxModule,        FormsModule
     ],  })
 export class WorkCenterQuery extends WorkCenterCommonController implements OnInit, OnDestroy {
-    workCenterQueryService: WorkCenterQueryService;
-    dataSerice: AngularDataService;
-    domain: WorkCenterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    workCenterQueryService: WorkCenterQueryService,
+    dataSerice: AngularDataService,
+    domain: WorkCenterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     workCenterMRUValues: any;
 
     constructor(workCenterQueryService: WorkCenterQueryService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,

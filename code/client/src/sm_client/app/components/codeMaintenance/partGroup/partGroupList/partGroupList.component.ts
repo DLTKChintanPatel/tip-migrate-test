@@ -19,10 +19,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class PartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    partGroupListService: PartGroupListService;
-    domain: PartGroupDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    partGroupListService: PartGroupListService,
+    domain: PartGroupDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<PartGroupDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

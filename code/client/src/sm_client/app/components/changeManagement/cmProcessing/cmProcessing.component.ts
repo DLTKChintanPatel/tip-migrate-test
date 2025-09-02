@@ -93,32 +93,32 @@ interface CmProcessingRecord extends ExtendedCmRecord {
     ],    
 })
 export class CmProcessingComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmRecord: CmProcessingRecord;
-    standardView: TipQaUiElement[];
-    engineeringSectionView: TipQaUiElement[];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    sortableOptionsEngineeringSectionView: TipUiSortableOptions;
-    changeDescCommentAttachSettings: TipAttachmentSettings;
-    processingCommentAttachSettings: TipAttachmentSettings;
-    reasonForChangeCommentAttachSettings: TipAttachmentSettings;
-    receiving: boolean;
-    updating: boolean;
-    cmProcessingGridHelper: GridHelper;
-    cmProcessingGridConfig: TipGridConfig<CmEngChngReqRelDTO>;
-    cmProcessingGridData: CmEngChngReqRelDTO[];
-    cmProcessingGridContainer: string;
-    cmProcessingGridGenericName: string;
-    currentProcessingGridRecord: CmEngChngReqRelDTO;
-    currentProcessingGridOriginalRecord: CmEngChngReqRelDTO;
-    currentProcessingGridRecordIndex: number;
-    isCreatingNewGridRecord: boolean;
-    filter: any;
-    sortOptions: any;
-    gridSettings: any;
-    gridCanEdit: boolean;
-    validationWarningMessage: string;
-    thisContext: CmProcessingComponent = this;
+    cmRecord: CmProcessingRecord,
+    standardView: TipQaUiElement[],
+    engineeringSectionView: TipQaUiElement[],
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    sortableOptionsEngineeringSectionView: TipUiSortableOptions,
+    changeDescCommentAttachSettings: TipAttachmentSettings,
+    processingCommentAttachSettings: TipAttachmentSettings,
+    reasonForChangeCommentAttachSettings: TipAttachmentSettings,
+    receiving: boolean,
+    updating: boolean,
+    cmProcessingGridHelper: GridHelper,
+    cmProcessingGridConfig: TipGridConfig<CmEngChngReqRelDTO>,
+    cmProcessingGridData: CmEngChngReqRelDTO[],
+    cmProcessingGridContainer: string,
+    cmProcessingGridGenericName: string,
+    currentProcessingGridRecord: CmEngChngReqRelDTO,
+    currentProcessingGridOriginalRecord: CmEngChngReqRelDTO,
+    currentProcessingGridRecordIndex: number,
+    isCreatingNewGridRecord: boolean,
+    filter: any,
+    sortOptions: any,
+    gridSettings: any,
+    gridCanEdit: boolean,
+    validationWarningMessage: string,
+    thisContext: CmProcessingComponent = this,
     dmNumberFindFormParams: {};
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -603,15 +603,15 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.cmRecord.reasonForChangeComment = null;
 
         this.getMemoTextByMtsn(this.cmRecord.processingMtsn).then(data => {
-            this.cmRecord.processingComment = data?.text;
+            this.cmRecord.processingComment = data?.text,
         });
 
         this.getMemoTextByMtsn(this.cmRecord.changeDescMtsn).then(data => {
-            this.cmRecord.changeDescComment = data?.text;
+            this.cmRecord.changeDescComment = data?.text,
         });
 
         this.getMemoTextByMtsn(this.cmRecord.reasonChangeMtsn).then(data => {
-            this.cmRecord.reasonForChangeComment = data?.text;
+            this.cmRecord.reasonForChangeComment = data?.text,
         });
     }
 
@@ -744,7 +744,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         };
 
         return firstValueFrom(this.cmProcessingService.getCmTaskPlanList(params)).then(data => {
-            this.domain.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [];
+            this.domain.cmTaskPlanGridData = data.cmTaskPlanList ? data.cmTaskPlanList : [],
         });
     }
 
@@ -1390,7 +1390,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     setProcessingGridRowValuesFromFindForm(recordCopyFrom: any, copyFromFields: string[], copyToFields: string[]): void {
         this.currentProcessingGridRecordIndex = this.cmProcessingGridData.findIndex(row => row.cmEngChngReqRelPk == this.currentProcessingGridRecord.cmEngChngReqRelPk);
         if (recordCopyFrom && copyFromFields && copyFromFields.length > 0) {
-            for (let i = 0; i < copyFromFields.length; ++i) {
+            for (let i = 0, i < copyFromFields.length; ++i) {
                 let copyFrom: string = copyFromFields[i];
                 let copyTo: string = copyToFields[i];
                 this.cmProcessingGridData[this.currentProcessingGridRecordIndex][copyTo] = recordCopyFrom[copyFrom];
@@ -1682,7 +1682,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
         let elementIdList: number[] = this.getElementIdList();
         elementIdList.forEach(elementId => {
-            newRecord[elementId] = null;
+            newRecord[elementId] = null,
         });
 
         this.cmProcessingGridData.push(newRecord);
@@ -1719,7 +1719,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
     addCustomElementDataToCmProcessingGridRecords(): void {
         let elementIds: number[] = this.getElementIdList();
-        for (let i = 0; i < this.cmProcessingGridData.length; i++) {
+        for (let i = 0, i < this.cmProcessingGridData.length; i++) {
             elementIds.forEach(key => {
                 switch (this.lookUpUIElementById.get(key).elementType) {
                     case 'input':
@@ -1746,7 +1746,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
 
         let elementIdList: number[] = this.getElementIdList();
         elementIdList.forEach(key => {
-            let columnObj = {};
+            let columnObj = {},
             switch (this.lookUpUIElementById.get(key).elementType) {
                 case 'input':
                     columnObj = {

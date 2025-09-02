@@ -35,14 +35,14 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     
 })
 export class NcVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    ncVoidFormViewService: NcVoidFormViewService;
-    angularDataService: AngularDataService;
-    domain: NcVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newNcVoidRecord: any;
-    record: any;
-    vari: any[];
+    ncVoidFormViewService: NcVoidFormViewService,
+    angularDataService: AngularDataService,
+    domain: NcVoidDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newNcVoidRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

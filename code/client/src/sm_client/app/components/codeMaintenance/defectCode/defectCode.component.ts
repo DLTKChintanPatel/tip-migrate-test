@@ -23,11 +23,11 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
         FormsModule
     ],  })
 export class DefectCode extends DefectCodeCommonController implements OnInit, OnDestroy{
-    domain : DefectCodeDomain;
-    angularDataService : AngularDataService;
-    defectCodeService : DefectCodeService;
-    vari : any[];
-    messageDialogBoxService : MessageDialogBoxService;
+    domain : DefectCodeDomain,
+    angularDataService : AngularDataService,
+    defectCodeService : DefectCodeService,
+    vari : any[],
+    messageDialogBoxService : MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(defectCodeService: DefectCodeService, angularDataService: AngularDataService,

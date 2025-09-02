@@ -6,9 +6,9 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 })
 
 export class CmReportsDomain implements DomainInterface {
-    businessUnit: string;
-    supplierRestrictionObj: any;
-    activeCmTypes: string[];
+    businessUnit: string,
+    supplierRestrictionObj: any,
+    activeCmTypes: string[],
     allCmTypes: string[];
 
     constructor () {

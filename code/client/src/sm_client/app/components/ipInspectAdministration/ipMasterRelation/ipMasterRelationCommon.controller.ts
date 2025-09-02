@@ -11,10 +11,10 @@ import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/fin
 import { OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 
 export class IpMasterRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    ipMasterRelationService: any;
-    domain: IpMasterRelationDomain;
-    partNumberMRUValues: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    ipMasterRelationService: any,
+    domain: IpMasterRelationDomain,
+    partNumberMRUValues: any,
     partNumberDisabled: any;
 
     constructor(name: string,ipMasterRelationService: any,  ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService) {

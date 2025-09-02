@@ -33,33 +33,33 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 })
 export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
     entryStateParams: any; // data from state params
-    sourceNcGridContainer: string;
-    ncTypeListGridContainer: string;
-    processMode: string;
+    sourceNcGridContainer: string,
+    ncTypeListGridContainer: string,
+    processMode: string,
     failedCriteria: any; // data from state params
-    selectedfailedCritData: any;
-    selectedCriteria: any[];
-    hasSelected: boolean;
-    sourceNcgridCanEdit: boolean;
-    sourceNCGenericName: string;
-    isSerialized: any;
+    selectedfailedCritData: any,
+    selectedCriteria: any[],
+    hasSelected: boolean,
+    sourceNcgridCanEdit: boolean,
+    sourceNCGenericName: string,
+    isSerialized: any,
     siRecordData: any; // data from state params
-    gridConfiguration: TipGridConfig<any>;
-    isNcCreating: boolean;
-    ncRecord: Nonconform;
-    ncLineItem: NcLineMod;
-    ncRecordParams: NcCreateAndUpdateRequestDTO;
-    ncType: any;
-    serialMaster: TraceableElementDTO[];
-    measurementRows: any;
-    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
-    ncTypeListGridData: NcTypeExtDTO[];
-    sortcriera: string[];
-    sortcrieraQty: any[];
-    ncdefects: DefectDTO;
-    ncStatus: string;
-    ncNumber: string;
-    saveMode: any;
+    gridConfiguration: TipGridConfig<any>,
+    isNcCreating: boolean,
+    ncRecord: Nonconform,
+    ncLineItem: NcLineMod,
+    ncRecordParams: NcCreateAndUpdateRequestDTO,
+    ncType: any,
+    serialMaster: TraceableElementDTO[],
+    measurementRows: any,
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
+    ncTypeListGridData: NcTypeExtDTO[],
+    sortcriera: string[],
+    sortcrieraQty: any[],
+    ncdefects: DefectDTO,
+    ncStatus: string,
+    ncNumber: string,
+    saveMode: any,
     ncPwAdmin: any = {};
 
     @ViewChild('sourceNcGrid') sourceNcGridComponent: GridComponent;
@@ -96,7 +96,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         }
         //If we are looping back from NC Create, exculde NCs already used.
         let unUsed = this.failedCriteria.filter(row =>{
-            return row.consumed === false;
+            return row.consumed === false,
         });
         this.failedCriteria = unUsed;
         this.activate();
@@ -181,7 +181,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                 "serialNumber": row.serialNumber,
                 "critCode":     row.critCode,
                 "marked":       false
-            };
+            },
             keyList.push(key);
         });
         if (e.currentSelectedRowKeys.length > 0) {
@@ -259,7 +259,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             });
             //Has the user selected all the criteria?
             this.entryStateParams.allCriteriaUsed = this.failedCriteria.every(row => {
-                return row.consumed === true;
+                return row.consumed === true,
             });
             // TODO: Fix hlog usage - $log.info('All criteria used? ', this.entryStateParams.allCriteriaUsed);
             this.generateNC();
@@ -277,7 +277,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                 "critCode": row.critCode,
                 "critSN":   row.critSN,
                 "critType": row.critType
-            };
+            },
             var diff = !lodash.isEqual(crit, prevCrit);
             if (diff) {
                 prevCrit = crit;
@@ -377,7 +377,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         uniqueCriteriaList.forEach(row =>{
             if (instructionsList) {  //null because this.siRecordData.ipTypeObj.critInstToNc is "F"alse.
                 const arow = instructionsList.instructions.filter(textRow =>{
-                    return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev;
+                    return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev,
                 });
                 row.instructions = "";
                 if (lodash.isArray(arow) && arow.length > 0) {
@@ -409,7 +409,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                     .concat(row.critDesc).concat(" | Min: ").concat(row.specMin).concat(" | Target: ").concat(row.target);
                     .concat(" | Max: ").concat(row.specMax).concat("\n");
                 let measurements = this.measurementRows.filter( c => {
-                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
+                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType,
                 });
                 measurements.forEach(m =>{
                     if (m.serialNumber) {
@@ -598,7 +598,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         }
         this.ncRecordParams.ncLineList = [];
         this.ncLineCritQtyCalc();
-        for (var i = 0; i < this.sortcriera.length; i++) {
+        for (var i = 0, i < this.sortcriera.length; i++) {
             this.createNcLine(i);
         }
         this.ncRecordParams.nonconformance = lodash.cloneDeep(this.ncRecord);
@@ -612,12 +612,12 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         }
         this.ncRecordParams.serialMaster = [];
         let uniqueSerials = this.selectedCritUnqSerials();
-        for ( i = 0; i < this.selectedCritUnqSerials().length; i++) {
+        for ( i = 0, i < this.selectedCritUnqSerials().length; i++) {
             this.serialMasterList(uniqueSerials[i]);
         }
         this.ncRecordParams.serialCreate = [];
         this.ncRecordParams.defects = [];
-        for ( i = 0; i < this.selectedfailedCritData.length; i++) {
+        for ( i = 0, i < this.selectedfailedCritData.length; i++) {
             this.serialCreateList(i);
             this.createNcDefects(i);
         }
@@ -666,7 +666,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     selectedCritUnqSerials(): any[]  {
         let serials = [];
-        for (var i = 0; i < this.selectedfailedCritData.length; i++) {
+        for (var i = 0, i < this.selectedfailedCritData.length; i++) {
             let serial = this.selectedfailedCritData[i].serialNumber;
             serials.push(serial);
         }
@@ -677,7 +677,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     selectedUnqCriterias() {
         let criterias = [];
-        for (var i = 0; i < this.selectedfailedCritData.length; i++) {
+        for (var i = 0, i < this.selectedfailedCritData.length; i++) {
             let criteria = this.selectedfailedCritData[i].critCode;
             criterias.push(criteria);
         }
@@ -688,12 +688,12 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     ncLineCritQtyCalc() {
         let criterias = [], j;
-        for (var i = 0; i < this.selectedfailedCritData.length; i++) {
+        for (var i = 0, i < this.selectedfailedCritData.length; i++) {
             let criteria = this.selectedfailedCritData[i].critCode;
             criterias.push(criteria);
         }
         let criteraObj = { };
-        for ( i = 0, j = criterias.length; i < j; i++) {
+        for ( i = 0, j = criterias.length, i < j; i++) {
             if (criteraObj[criterias[i]]) {
                 criteraObj[criterias[i]]++;
             } else {
@@ -786,7 +786,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     serialCreateList(i: number) {
         let serial = this.selectedfailedCritData[i].serialNumber;
         let critCode = this.selectedfailedCritData[i].critCode;
-        for (var j = 0; j < this.ncRecordParams.ncLineList.length; j++) {
+        for (var j = 0, j < this.ncRecordParams.ncLineList.length; j++) {
             if (critCode == (this.ncRecordParams.ncLineList[j] as any).critCode) {
                 var letter = this.ncRecordParams.ncLineList[j].ncLetter;
                 let param = {

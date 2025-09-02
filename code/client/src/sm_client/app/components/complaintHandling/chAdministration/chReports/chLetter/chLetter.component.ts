@@ -27,17 +27,17 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 })
 export class ChLetter extends ChReportsCommonController implements OnInit, OnDestroy {
 
-    chNumberMRUValues: string[];
-    chLetterService: ChLetterService;
-    letterTypes: ChStandardLetter[];
-    requestedBy: string;
-    letterType: ChStandardLetter;
-    includeGraphic: boolean;
-    showName: boolean;
-    showChNumberRed: boolean;
-    showChNumberRead: boolean;
-    domain: ChReportsDomain;
-    loginIdFindFormComponent: LoginIdFindFormComponent;
+    chNumberMRUValues: string[],
+    chLetterService: ChLetterService,
+    letterTypes: ChStandardLetter[],
+    requestedBy: string,
+    letterType: ChStandardLetter,
+    includeGraphic: boolean,
+    showName: boolean,
+    showChNumberRed: boolean,
+    showChNumberRead: boolean,
+    domain: ChReportsDomain,
+    loginIdFindFormComponent: LoginIdFindFormComponent,
     findFormLoaded: {
         loginId: boolean,
     } = { loginId: false}
@@ -123,7 +123,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
 
     validate() {
         let result = {
-            success: true;
+            success: true,
             messages: []
         }
         if (!this.domain.chNumber) {

@@ -75,23 +75,23 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         TipUiSortableComponent
     ],  })
 export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy {
-    riMaintenanceIdentificationService: ReceivingInspectionIdentificationService;
-    isFromRiUIConfig:boolean;
-    domain: RiMaintenanceDomain;
-    riParametersDomain: RiParametersDomain;
-    editAccessBasedOnModuleSetup: boolean;
-    findFormLoaded: any;
-    criticalView: TipQaUiElement[] = [];
-    partView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
-    revisionView: TipQaUiElement[] = [];
-    RIDrawerView: TipQaUiElement[] = [];
+    riMaintenanceIdentificationService: ReceivingInspectionIdentificationService,
+    isFromRiUIConfig:boolean,
+    domain: RiMaintenanceDomain,
+    riParametersDomain: RiParametersDomain,
+    editAccessBasedOnModuleSetup: boolean,
+    findFormLoaded: any,
+    criticalView: TipQaUiElement[] = [],
+    partView: TipQaUiElement[] = [],
+    standardView: TipQaUiElement[] = [],
+    revisionView: TipQaUiElement[] = [],
+    RIDrawerView: TipQaUiElement[] = [],
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    sortableOptionsRevisionView: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsRIDrawer: TipUiSortableOptions;
-    receiving: boolean;
-    updating: boolean;
+    sortableOptionsRevisionView: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsRIDrawer: TipUiSortableOptions,
+    receiving: boolean,
+    updating: boolean,
     focusId:string;
 
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
@@ -2324,7 +2324,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "supplier":     this.domain.modifiedRiIdentRec.riRecord.supplier
             };
             this.riMaintenanceIdentificationService.getSupplierName(params).subscribe(data => {
-                this.domain.modifiedRiIdentRec.riRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.domain.modifiedRiIdentRec.riRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList.length === 1) {
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = this.domain.modifiedRiIdentRec.riRecord.siteCodeList[0];
                 } else if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {

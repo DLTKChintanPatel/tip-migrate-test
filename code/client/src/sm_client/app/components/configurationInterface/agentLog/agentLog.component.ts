@@ -31,12 +31,12 @@ import { LoadOptions } from "devextreme/data";
     ],})
 export class AgentLogComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
-    agentLogList: AgentLogDTO[];
-    queryData: ExtAgentInfoDTO;
-    gridAgentLogContainer: string;
-    gridAgentLogGenericName: string;
-    customStore: CustomStore;
-    agentLogGridHelper: GridHelper;
+    agentLogList: AgentLogDTO[],
+    queryData: ExtAgentInfoDTO,
+    gridAgentLogContainer: string,
+    gridAgentLogGenericName: string,
+    customStore: CustomStore,
+    agentLogGridHelper: GridHelper,
     gridAgentLogConfig: TipGridConfig<AgentLogDTO>;
 
     @ViewChild("agentLog") gridComponent: GridComponent;

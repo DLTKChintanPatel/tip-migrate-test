@@ -22,13 +22,13 @@ import { NavigationService } from '../../../../../services/navigation.service';
     ]
 })
 export class AutomaticSampling extends RiParametersCommonController implements OnInit, OnDestroy {
-    automaticSamplingService: AutomaticSamplingService;
-    angularDataService: AngularDataService;
-    domain: RiParametersDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    readOnly: boolean;
-    checkBoxes: string[];
+    automaticSamplingService: AutomaticSamplingService,
+    angularDataService: AngularDataService,
+    domain: RiParametersDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    readOnly: boolean,
+    checkBoxes: string[],
     dispRiNcBthHstOptions: { option: string; label: string; }[];
     srStatusNotifyOptions: { option: string; label: string; }[];
     riInitAutoLevelOptions: { label: string; level: string; }[];
@@ -100,7 +100,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
         //         return {
         //             "label": level.inspectionLevel + ' - ' + level.inspLevelName,
         //             "level": level.inspectionLevel
-        //         };
+        //         },
         //     });
         // Filter inspection level with '1916...' #WR-VI-35484-0073.03
         this.initMinorSampLvl1916Options = lodash.cloneDeep(this.domain.inspectionLevelList
@@ -109,7 +109,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                };
+                },
             });
         this.initMinorSampLvl1916Options.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.initMajorSampLvl1916Options = lodash.cloneDeep(this.domain.inspectionLevelList
@@ -118,7 +118,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                };
+                },
             });
         this.initMajorSampLvl1916Options.sort((a, b) => (a.label > b.label) ? 1 : -1);
     }

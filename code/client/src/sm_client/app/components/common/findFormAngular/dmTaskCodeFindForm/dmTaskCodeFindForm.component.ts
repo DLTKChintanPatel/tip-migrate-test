@@ -35,17 +35,17 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
 export class DmTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<DmTaskCodeFindFormEvent>();
-    multiSelect: boolean = false;
-    findFormData: DmTaskCodeFindFormType;
-    userData: any;
+    multiSelect: boolean = false,
+    findFormData: DmTaskCodeFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<GTaskCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    fromDmModule: boolean;
-    fromAPQModule: boolean;
-    fromCmModule: boolean;
-    attachmentSettings: TipAttachmentSettings;
-    editorConfig: Properties;
+    fromDmModule: boolean,
+    fromAPQModule: boolean,
+    fromCmModule: boolean,
+    attachmentSettings: TipAttachmentSettings,
+    editorConfig: Properties,
     memoText: String;
     
 	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {

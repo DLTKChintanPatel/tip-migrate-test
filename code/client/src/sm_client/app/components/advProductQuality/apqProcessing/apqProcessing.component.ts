@@ -58,16 +58,16 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
     ]
 })
 export class ApqProcessingComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqRecord: ApqProcessingRecord;
-    standardView: TipQaUiElement[];
-    riskAssessmentView: TipQaUiElement[];
-    processingCommentAttachSettings: TipAttachmentSettings;
-    riskAssessmentAttachSettings: TipAttachmentSettings;
-    receiving: boolean;
-    updating: boolean;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    sortableOptionsRiskAssessmentView: TipUiSortableOptions;
+    apqRecord: ApqProcessingRecord,
+    standardView: TipQaUiElement[],
+    riskAssessmentView: TipQaUiElement[],
+    processingCommentAttachSettings: TipAttachmentSettings,
+    riskAssessmentAttachSettings: TipAttachmentSettings,
+    receiving: boolean,
+    updating: boolean,
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    sortableOptionsRiskAssessmentView: TipUiSortableOptions,
     thisContext: any;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
@@ -473,11 +473,11 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.apqRecord.processingComment = null;
         this.apqRecord.riskAssessmentComment = null;
         this.getMemoTextByMtsn(this.apqRecord.processingMtsn).then(data => {
-            this.apqRecord.processingComment = data.text;
+            this.apqRecord.processingComment = data.text,
         });
 
         this.getMemoTextByMtsn(this.apqRecord.riskMtsn).then(data => {
-            this.apqRecord.riskAssessmentComment = data.text;
+            this.apqRecord.riskAssessmentComment = data.text,
         });
     }
 
@@ -658,7 +658,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
             "businessUnit": this.apqRecord.businessUnit
         };
         return firstValueFrom(this.apqProcessingService.getApqTaskPlanList(params)).then(data => {
-                this.domain.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
+                this.domain.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [],
             });
     }
 
@@ -718,7 +718,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                         "drilldownValue2": fieldData2,
                         "businessUnit":    this.userData.businessUnit,
                         "drilldownType":   type
-                    };
+                    },
                     element.showInfoDrilldown(caption, params);
                 })
         }

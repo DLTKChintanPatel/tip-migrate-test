@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class ChangePriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
-    changePriorityFormViewService: ChangePriorityFormViewService;
-    angularDataService: AngularDataService;
-    domain: ChangePriorityDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newChangePriorityRecord: any;
-    record: any;
-    vari: any[];
+    changePriorityFormViewService: ChangePriorityFormViewService,
+    angularDataService: AngularDataService,
+    domain: ChangePriorityDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newChangePriorityRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

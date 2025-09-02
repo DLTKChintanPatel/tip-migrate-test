@@ -20,7 +20,7 @@ export type DefectCodeDomainEventTypes =
 })
 
 export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTypes, any> implements DomainInterface {    
-    active : boolean;
+    active : boolean,
     queryData: {
         usingChildren : boolean;
         [key: string]: any;
@@ -29,16 +29,16 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
         usingChildren : boolean;
         [key: string]: any;
     }
-    recordEdited : boolean;
-    newRecord : boolean;
-    saveDataDisable : boolean;
-    originalGridData : any [];
-    gridSettings : any;
-    gridDataResults : any [];
-    currentRecordIndex : number;
-    currentSelectedRecord : any;
-    businessUnit: string;
-    dataGrid: GridComponent;
+    recordEdited : boolean,
+    newRecord : boolean,
+    saveDataDisable : boolean,
+    originalGridData : any [],
+    gridSettings : any,
+    gridDataResults : any [],
+    currentRecordIndex : number,
+    currentSelectedRecord : any,
+    businessUnit: string,
+    dataGrid: GridComponent,
     viewOnly: boolean;
 
     constructor () {

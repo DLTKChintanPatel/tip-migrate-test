@@ -36,37 +36,37 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class PartGroupToCommonCritFormView extends BaseComponentController implements OnInit, OnDestroy {
-    partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService;
-    angularDataService: AngularDataService;
-    domain: PartGroupToCommonCritDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newPartGroupToCommonCritRecord: AmPgrpToCrit;
-    vari: any[];
+    partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService,
+    angularDataService: AngularDataService,
+    domain: PartGroupToCommonCritDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newPartGroupToCommonCritRecord: AmPgrpToCrit,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    originalGridData: AmPgrpToCrit[];
-    amPartGroupToCommonCritListGridData: AmPgrpToCrit[];
-    commonCritListGridData: AmPgrpToCrit[];
-    relatedCriteriaCodeList: AmPgrpToCrit[];
-    relationDataEdited: boolean;
-    gridcanupdate: boolean;
-    partGuoupToCommCritRelationGridConfig: TipGridConfig<GetAmPartGroupToCommonCritListRequestDTO>;
-    partGuoupToCommCritRelationGridHelper: GridHelper;
-    partGuoupToCommCritRelationGridContainer: string;
+    originalGridData: AmPgrpToCrit[],
+    amPartGroupToCommonCritListGridData: AmPgrpToCrit[],
+    commonCritListGridData: AmPgrpToCrit[],
+    relatedCriteriaCodeList: AmPgrpToCrit[],
+    relationDataEdited: boolean,
+    gridcanupdate: boolean,
+    partGuoupToCommCritRelationGridConfig: TipGridConfig<GetAmPartGroupToCommonCritListRequestDTO>,
+    partGuoupToCommCritRelationGridHelper: GridHelper,
+    partGuoupToCommCritRelationGridContainer: string,
     partGuoupToCommCritRelationGridGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    relationNewRecord: boolean;
-    multiSelectCommonCritFindForm: boolean;
-    queryInactiveCriterias: boolean = false;
-    currentSelectedRecord: AmPgrpToCrit;
-    oldData: AmPgrpToCrit;
-    gridDataCopyBeforeInserting: AmPgrpToCrit[];
-    commonCritDescription: string;
-    commonCritCode: string;
-    locationGridKey: AmPgrpToCrit;
-    oldRecord: AmPgrpToCrit;
+    relationNewRecord: boolean,
+    multiSelectCommonCritFindForm: boolean,
+    queryInactiveCriterias: boolean = false,
+    currentSelectedRecord: AmPgrpToCrit,
+    oldData: AmPgrpToCrit,
+    gridDataCopyBeforeInserting: AmPgrpToCrit[],
+    commonCritDescription: string,
+    commonCritCode: string,
+    locationGridKey: AmPgrpToCrit,
+    oldRecord: AmPgrpToCrit,
     mapSource: DataSource<AmPgrpToCrit, AmPgrpToCrit>;
 
     constructor(partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService, angularDataService: AngularDataService,
@@ -274,7 +274,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
         var moveTo = lodash.cloneDeep(this.amPartGroupToCommonCritListGridData[targetIndex]);
         const changedCriterias = [];
-        for (var dataIndex = 0; dataIndex < this.amPartGroupToCommonCritListGridData.length; dataIndex++) {
+        for (var dataIndex = 0, dataIndex < this.amPartGroupToCommonCritListGridData.length; dataIndex++) {
             if ((this.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (this.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
                 this.amPartGroupToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
                 changedCriterias.push(this.amPartGroupToCommonCritListGridData[dataIndex]);
@@ -342,7 +342,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
-                for (let i = 0;i < selectedCriterias.length ; i++) {
+                for (let i = 0,i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
                         "critCode":         selectedCriterias[i].critCode,
                         "critDesc":         selectedCriterias[i].critDesc,
@@ -395,7 +395,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
         let selectedCriterias = dataGrid.getSelectedRowsData();
         let criteriasToBeActivated = [];
         if (selectedCriterias && selectedCriterias.length > 0) {
-            for (let i = 0;i < selectedCriterias.length ; i++) {
+            for (let i = 0,i < selectedCriterias.length ; i++) {
                 let criteriaObj = {
                     "amAuditToCritPk":  selectedCriterias[i].amCommToCritPk,
                     "critCode":         selectedCriterias[i].critCode,

@@ -31,20 +31,20 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 export class DataSegmentFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<DataSegmentFindFormEvent>();
-    multiSelect: boolean = false;
-    firstLoad: boolean = true;
-    findFormData: DataSegmentFindFormType;
-    userData: any;
+    multiSelect: boolean = false,
+    firstLoad: boolean = true,
+    findFormData: DataSegmentFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<CustomElementDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    fromModule: Modules;
-    disableAppliesToOperation: boolean;
-    forEventType: string | null;
-    forEventBusinessUnit: string | null;
-    embeddedHtml: boolean;
+    fromModule: Modules,
+    disableAppliesToOperation: boolean,
+    forEventType: string | null,
+    forEventBusinessUnit: string | null,
+    embeddedHtml: boolean,
     segmentTypeList: { id: string; name: any; }[];
-    fromEmbeded: boolean;
+    fromEmbeded: boolean,
     moduleList: string[];
     
 	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
@@ -366,7 +366,7 @@ export class DataSegmentFindFormComponent implements OnInit {
 
     setDefaultValues() {
         this.moduleList.forEach(module => {
-            this.findFormData['appliesTo' + module] = this.fromModule[module] ? true : undefined;
+            this.findFormData['appliesTo' + module] = this.fromModule[module] ? true : undefined,
         });
         this.findFormData.appliesToFleetManagement = this.fromModule.FleetManagement ? true : undefined;
         this.findFormData.appliesToOperation = this.checkAppliesTo(this.findFormData.appliesToFleetManagement) ? undefined : (this.fromModule.IM ? false : this.findFormData.appliesToOperation);
@@ -400,7 +400,7 @@ export class DataSegmentFindFormComponent implements OnInit {
         this.fromModule.OperationCode = fromOperationCode;
         this.fromModule.FleetManagement = params && params.appliesTo == 'fleetManagement';
         this.moduleList.forEach(module => {
-            this.fromModule[module] = params && params.appliesTo == module;
+            this.fromModule[module] = params && params.appliesTo == module,
         });
         this.fromModule.IM = params && params.appliesTo == 'IM';
         this.disableAppliesToOperation = params && params.disableAppliesToOperation;

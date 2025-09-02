@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class StandardText extends BaseComponentController implements OnInit, OnDestroy{
-    standardTextService: StandardTextService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StandardTextDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    standardTextService: StandardTextService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StandardTextDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -16,20 +16,20 @@ export type RiPriorityByInspectionDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityByInspectionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiPriorityByInspDTO, RiPriorityByInspectionDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RiPriorityByInspDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RiPriorityByInspDTO;
-    originalGridData: (RiPriorityByInspDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (RiPriorityByInspDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RiPriorityByInspDTO,
+    originalGridData: (RiPriorityByInspDTO) [],
+    newRecord: boolean,
     queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

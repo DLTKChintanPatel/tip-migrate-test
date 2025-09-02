@@ -54,30 +54,30 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
         workOrder?: boolean;
         loginId?: boolean;
     } = {};
-    vari: any[];
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
-    supplierMRUValues: string[];
+    vari: any[],
+    workOrderMRUValues: string[],
+    workCenterMRUValues: string[],
+    supplierMRUValues: string[],
     reportType: ReportType = {};
 
     record: QueryValues = {};
-    siteCodeList: string[];
-    isEmployeeTransactionEnabled: boolean;
-    isSupplierTransactionEnabled: boolean;
-    isTransferTransactionEnabled: boolean;
-    screenIsViewOnly: boolean;
+    siteCodeList: string[],
+    isEmployeeTransactionEnabled: boolean,
+    isSupplierTransactionEnabled: boolean,
+    isTransferTransactionEnabled: boolean,
+    screenIsViewOnly: boolean,
     isCheckedInEmployee: boolean;
 
-    supplierFindFormComponent: SupplierFindFormComponent;
-    locationFindFormComponent: LocationFindFormComponent;
-    factoryFindFormComponent: FactoryFindFormComponent;
-    projectFindFormComponent: ProjectFindFormComponent;
-    workCenterFindFormComponent: WorkCenterFindFormComponent;
-    assetTypeFindFormComponent: ToolTypeFindFormComponent;
-    stockRoomFindFormComponent: StockRoomFindFormComponent;
-    stockRoomLocFindFormComponent: StockRoomLocFindFormComponent;
-    assetNumberFindFormComponent: AssetNumberFindFormComponent;
-    workOrderFindFormComponent: WorkOrderFindFormComponent;
+    supplierFindFormComponent: SupplierFindFormComponent,
+    locationFindFormComponent: LocationFindFormComponent,
+    factoryFindFormComponent: FactoryFindFormComponent,
+    projectFindFormComponent: ProjectFindFormComponent,
+    workCenterFindFormComponent: WorkCenterFindFormComponent,
+    assetTypeFindFormComponent: ToolTypeFindFormComponent,
+    stockRoomFindFormComponent: StockRoomFindFormComponent,
+    stockRoomLocFindFormComponent: StockRoomLocFindFormComponent,
+    assetNumberFindFormComponent: AssetNumberFindFormComponent,
+    workOrderFindFormComponent: WorkOrderFindFormComponent,
     loginIdFindFormComponent: LoginIdFindFormComponent;
 
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
@@ -353,7 +353,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
             "supplier":     this.record.supplier
         };
         this.gtAssetHistoryService.getSupplierName(params).subscribe(data => {
-            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+            this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
             if (this.siteCodeList) {
                 this.siteCodeList.sort();
                 if (!this.isEmployeeTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {

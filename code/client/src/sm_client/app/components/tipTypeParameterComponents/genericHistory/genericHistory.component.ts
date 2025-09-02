@@ -28,8 +28,8 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     ],    
   })
 export class GenericHistory implements AfterViewInit {
-    commentAttachmentSetting: TipAttachmentSettings;
-    commentString: string;
+    commentAttachmentSetting: TipAttachmentSettings,
+    commentString: string,
     gridHelper: GridHelper;
     @Input() results: any[];
     @Input() gridConfig: TipGridConfig<any>;
@@ -151,7 +151,7 @@ export class GenericHistory implements AfterViewInit {
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.genericHistoryService.getMemo( memoRequestDto ).subscribe( data => {
-                        this.commentString = data.memoHtml;
+                        this.commentString = data.memoHtml,
                     } );
             } else {
                 this.commentString = "";

@@ -61,13 +61,13 @@ export interface caPwadminEXtended extends Omit<CaPwadmin, caPwadminBooleanKeys>
 })
 export class CorrectiveActionModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    parentScope: any;
-    angularDataService: AngularDataService;
-    correctiveActionModuleService: CorrectiveActionModuleService;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    parentScope: any,
+    angularDataService: AngularDataService,
+    correctiveActionModuleService: CorrectiveActionModuleService,
     correctiveAction: caPwadminEXtended;
 
     constructor(correctiveActionModuleService: CorrectiveActionModuleService,

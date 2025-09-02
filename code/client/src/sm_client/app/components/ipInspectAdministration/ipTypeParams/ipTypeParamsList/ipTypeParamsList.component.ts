@@ -33,21 +33,21 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
     ],    
   })
 export class IpTypeParamsList extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    ipTypeParamsService: IpTypeParamsService;
-    ipTypeParamsListGridContainer: string;
-    ipTypeParamsListGenericName: string;
-    ipTypeParamsGridData: IpType[];
-    ipTypeParamsGridDataSource: TipGridDataSource<IpType>;
-    domain: IpTypeParamsDomain;
-    ipTypeParamsGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    ipTypeParamsService: IpTypeParamsService,
+    ipTypeParamsListGridContainer: string,
+    ipTypeParamsListGenericName: string,
+    ipTypeParamsGridData: IpType[],
+    ipTypeParamsGridDataSource: TipGridDataSource<IpType>,
+    domain: IpTypeParamsDomain,
+    ipTypeParamsGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
-    gridCanEdit: boolean;
-    qyeryButton: boolean;
-    ipTypeParamsListGridConfig: TipGridConfig<IpType>;
+    gridCanEdit: boolean,
+    qyeryButton: boolean,
+    ipTypeParamsListGridConfig: TipGridConfig<IpType>,
     firstLoad: boolean;
 
     constructor(public ipTypeParamsListService: IpTypeParamsListService, ipTypeParamsDomain: IpTypeParamsDomain, ipTypeParamsService: IpTypeParamsService, public tipSharedService: TipSharedService, private router: Router) {

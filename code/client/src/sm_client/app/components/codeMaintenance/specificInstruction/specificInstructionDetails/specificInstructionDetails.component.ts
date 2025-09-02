@@ -55,79 +55,79 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy, AfterViewChecked {
-    specificInstructionDetailsService: SpecificInstructionDetailsService;
-    specificInstructionListService: SpecificInstructionListService;
-    inputObj: any;
-    angularDataService: AngularDataService;
-    domain: SpecificInstructionDomain;
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
-    customDataCaptureView: any[];
-    customElementData: any;
-    buildElementsList: any;
-    originalTimeLapseEvents: any[];
-    displaySpecInstHeader: boolean;
-    stateParams: any;
-    navigationService: NavigationService;
-    recordAssetGroupsGridContainer: string;
-    recordAssetGroupsGridConfig: any;
-    expanded: boolean;
-    htmlEditor: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    specificInstructionDetailsService: SpecificInstructionDetailsService,
+    specificInstructionListService: SpecificInstructionListService,
+    inputObj: any,
+    angularDataService: AngularDataService,
+    domain: SpecificInstructionDomain,
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain,
+    customDataCaptureView: any[],
+    customElementData: any,
+    buildElementsList: any,
+    originalTimeLapseEvents: any[],
+    displaySpecInstHeader: boolean,
+    stateParams: any,
+    navigationService: NavigationService,
+    recordAssetGroupsGridContainer: string,
+    recordAssetGroupsGridConfig: any,
+    expanded: boolean,
+    htmlEditor: any,
+    messageDialogBoxService: MessageDialogBoxService,
     specificInstructionRecord: any = {};
-    firstLoad: boolean = true;
-    originalSpecificInstruction: any;
-    dateModified: any;
-    isSpecificInstructionCommentUpdated: boolean;
-    originalRStatus: string;
-    visibleAttachmentSettings: any;
-    specificInstructionAttachmentSettings: any;
-    specificInstructionAuditTrailListGridContainer: string;
-    specificInstructionAuditTrailListGenericName: string;
-    specificInstructionAuditTrailListGridData: any[];
-    specificInstructionAuditTrailListGridCanEdit: boolean;
-    specificInstructionAuditTrailSelectedRecord: any;
-    currentSpecificInstructionAuditTrailGridResults: any[];
-    qyeryButton: boolean;
-    auditTrailFirstLoad: boolean;
-    mapSource: DataSource;
-    specificInstructionAuditTrailListGridConfig: any;
-    currentRecordIndex: number;
-    auditTrailVisibleAttachmentSettings: any;
-    specificInstructionAuditTrailAttachmentSettings: any;
-    customDataCalcGridData: any;
-    auditTrailCustomDataCaptureView: SfeTipQaUiElement[];
-    segmentRecord: any;
-    currentInstOpPk: any;
-    isDataModified: boolean;
-    customRecordRev: any;
-    enableCustomDataCaptureOriginal: boolean;
-    enableCustomDataCapture: boolean;
-    whoModified: string | undefined;
-    urlNavigateToList: string;
-    assetTypePromtLabel: any;
-    assetTypePromtHeader: any;
-    assetTypeLabel: string;
-    assetSegmentRecordToAdd: any;
-    customDataCalcGridContainer: string;
-    customDataCalcGridGenericName: string;
-    customDataCalcGridConfig: any;
+    firstLoad: boolean = true,
+    originalSpecificInstruction: any,
+    dateModified: any,
+    isSpecificInstructionCommentUpdated: boolean,
+    originalRStatus: string,
+    visibleAttachmentSettings: any,
+    specificInstructionAttachmentSettings: any,
+    specificInstructionAuditTrailListGridContainer: string,
+    specificInstructionAuditTrailListGenericName: string,
+    specificInstructionAuditTrailListGridData: any[],
+    specificInstructionAuditTrailListGridCanEdit: boolean,
+    specificInstructionAuditTrailSelectedRecord: any,
+    currentSpecificInstructionAuditTrailGridResults: any[],
+    qyeryButton: boolean,
+    auditTrailFirstLoad: boolean,
+    mapSource: DataSource,
+    specificInstructionAuditTrailListGridConfig: any,
+    currentRecordIndex: number,
+    auditTrailVisibleAttachmentSettings: any,
+    specificInstructionAuditTrailAttachmentSettings: any,
+    customDataCalcGridData: any,
+    auditTrailCustomDataCaptureView: SfeTipQaUiElement[],
+    segmentRecord: any,
+    currentInstOpPk: any,
+    isDataModified: boolean,
+    customRecordRev: any,
+    enableCustomDataCaptureOriginal: boolean,
+    enableCustomDataCapture: boolean,
+    whoModified: string | undefined,
+    urlNavigateToList: string,
+    assetTypePromtLabel: any,
+    assetTypePromtHeader: any,
+    assetTypeLabel: string,
+    assetSegmentRecordToAdd: any,
+    customDataCalcGridContainer: string,
+    customDataCalcGridGenericName: string,
+    customDataCalcGridConfig: any,
     retrievalMethods: { method: string; }[];
-    operationCodeCollections: any;
-    currentInstOperation: any;
-    selectedRecordAssetRowIndex: any;
-    specificInstructionAuditListHelper: GridHelper;
-    opCodeCustomDataCalcGridHelper: GridHelper;
-    customDataCalcGridInstance: any;
-    timeLapseEventListData: any[];
-    operationCodes: any[];
-    renderer: Renderer2;
-    opCodeCustomDataCalcGridLoaded: boolean;
-    tinyMceConfig: any;
-    elementRef: ElementRef;
-    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
-    tinyMceLoaded: boolean;
-    tinymceFirstLoad: boolean;
-    isAuditTrailGridContentReady: boolean;
+    operationCodeCollections: any,
+    currentInstOperation: any,
+    selectedRecordAssetRowIndex: any,
+    specificInstructionAuditListHelper: GridHelper,
+    opCodeCustomDataCalcGridHelper: GridHelper,
+    customDataCalcGridInstance: any,
+    timeLapseEventListData: any[],
+    operationCodes: any[],
+    renderer: Renderer2,
+    opCodeCustomDataCalcGridLoaded: boolean,
+    tinyMceConfig: any,
+    elementRef: ElementRef,
+    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds,
+    tinyMceLoaded: boolean,
+    tinymceFirstLoad: boolean,
+    isAuditTrailGridContentReady: boolean,
     isAuditTrailScreen: boolean;
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
@@ -804,7 +804,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                                 }
                             }
                         });
-                        for (var i = 0; i < data.elements.length; i++) {
+                        for (var i = 0, i < data.elements.length; i++) {
                             if (data.elements[i].elementType === 'timeLapseEvent') {
                                 await this.prepareTimeLapseEvent(data.elements[i], false);
                             }
@@ -846,9 +846,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
                     .subscribe( data => {
-                        let numberPattern = /id="\d+"/g;
+                        let numberPattern = /id="\d+"/g,
                         let ids = data.memoHtml.match(numberPattern) || [];
-                        for (let i = 0; i < ids.length; i++) {
+                        for (let i = 0, i < ids.length; i++) {
                             let negativeId = ids[i].replace('="', '="-');
                             data.memoHtml = data.memoHtml.replace(ids[i], negativeId);
                         }
@@ -954,7 +954,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 promise = firstValueFrom(this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto ))
                     .then( data => {
-                        this.isSpecificInstructionCommentUpdated = false;
+                        this.isSpecificInstructionCommentUpdated = false,
                         data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
                         this.firstLoad = true;
                         this.specificInstructionRecord.specificInstruction = '';
@@ -1070,13 +1070,13 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         var elements = this.tinyMceEditor.editor.getBody()?.getElementsByClassName("customElement");
         let elementIds:any[] = [];
         let elementList:any[] = [];
-        for (var i = 0; i < elements.length; i++) {
+        for (var i = 0, i < elements.length; i++) {
             let elementId = Number(this.getElementIdFromID(elements[i].id));
             if (elementIds.indexOf(elementId) === -1 && elementId != 0) {
                 elementIds.push(elementId);
                 var elts = this.customDataCaptureView.filter(x => x.elementId  == elementId);
                 elts.forEach(element => {
-                    let elementSpecData:any = {};
+                    let elementSpecData:any = {},
                     elementSpecData.elementId = elementId;
                     let containerElement;
                     if (element.elementType == "customDataCalculation") {
@@ -1097,7 +1097,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined" &&  element.assetInputType != "undefined") {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
-                            item.screenName = "specificInstructions";
+                            item.screenName = "specificInstructions",
                             item.GUiElementsId = element.elementId;
                         });
                     }
@@ -1118,7 +1118,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
         let elements = editorElement.getElementsByClassName("customElement");
         let redundantElementIds = [];
-        for (var i = 0; i < elements.length; i++) {
+        for (var i = 0, i < elements.length; i++) {
             let id = this.getElementIdFromID(elements[i].id);
             if (id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
@@ -1193,12 +1193,12 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             "businessUnit":      this.userData.businessUnit
         };
         this.specificInstructionDetailsService.updateRecordsToElementsRelation( params ).subscribe( data => {
-            let message = data.message;
+            let message = data.message,
             if ( message ) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 showModal("#specificInstructionDetailsWarningModal");
             } else {
-                for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
+                for ( let i = 0, i < this.customDataCaptureView.length; i++ ) {
                     if ( this.customDataCaptureView[i].elementType === 'timeLapseEvent' ) {
                         let operationTimeLapseData:any[] = [];
                         operationTimeLapseData = this.getOperationTimeLapseDataList(this.customDataCaptureView[i]);
@@ -1220,7 +1220,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     } else {
                         if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
                             this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
-                                this.domain.saveDataDisable = true;
+                                this.domain.saveDataDisable = true,
                                 if (data.operationUpdated) {
                                     this.updateOperationRevisionForTemplates(data1.gOperation);
                                 }
@@ -1294,7 +1294,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         let operationTimeLapseDataList:any[] = [];
         let attributes = customDataCaptureView.attributes;
-        for (let i = 0; i < attributes.length; i++) {
+        for (let i = 0, i < attributes.length; i++) {
             let operationTimeLapseObj = {
                 "gOperationPk":              this.specificInstructionRecord.goperationPk,
                 "gUiElementPk":              customDataCaptureView.guiElementsPk,
@@ -1369,7 +1369,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             }
                         }
                     });
-                    for (var i = 0; i < data.elements.length; i++) {
+                    for (var i = 0, i < data.elements.length; i++) {
                         if (data.elements[i].elementType === 'timeLapseEvent') {
                             await this.prepareTimeLapseEvent(data.elements[i], false);
                         }
@@ -1492,7 +1492,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.dataSegmentFindFormComponent.loadComponent().then(element => {
             let findFormParams = {
                 "appliesTo": "OPERATION"
-            };
+            },
             element.showFindForm(findFormParams, false, true, true, false);
         });
     }
@@ -1661,7 +1661,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         let self = this;
         let allowAdd = true;
         var fillElements = document.getElementsByClassName("customElement");
-        for (var n = 0; n < fillElements.length; n++) {
+        for (var n = 0, n < fillElements.length; n++) {
             if (this.getElementIdFromID(fillElements[n].id) != 0 && fillElements[n].id == elementToView.id) {
                 let correspondingElemInCustomArray = this.customDataCaptureView.find(elem => elem.elementId == elementToView.id);
                 if (correspondingElemInCustomArray) {
@@ -1808,7 +1808,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     cancelTimeLapseEventChanges (timeLapseDataSegmentPK) {
         let originalTimeLapseDataSegment = this.originalTimeLapseEvents.find(x => x.guiElementsPk === timeLapseDataSegmentPK);
 
-        for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
+        for ( var i = 0,i < this.customDataCaptureView.length;i++ ) {
             if (this.customDataCaptureView[i].guiElementsPk === timeLapseDataSegmentPK) {
                 this.customDataCaptureView[i].attributes = lodash.cloneDeep(originalTimeLapseDataSegment.attributes);
                 this.customDataCaptureView[i].isDataModified = false;
@@ -1817,7 +1817,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         var isModified = false;
         this.originalTimeLapseEvents.forEach(event => {
-            for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
+            for ( var i = 0,i < this.customDataCaptureView.length;i++ ) {
                 if (this.customDataCaptureView[i].guiElementsPk === event.guiElementsPk && this.customDataCaptureView[i].isDataModified) {
                     isModified = true;
                 }
@@ -1939,7 +1939,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 showModal("#specificInstructionDetailsWarningModal");
             } else {
                 temp = data.routingOpList.map(item => {
-                    item.operationCodeCollectionPk = item.goperationPk;
+                    item.operationCodeCollectionPk = item.goperationPk,
                     delete item.goperationPk;
                     return item;
                 });
@@ -1966,7 +1966,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         const data = await this.getDataSegments(gUiElementsPkList);
         //find segments by matching element Id
-        for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
+        for (var i = 0, i < timeLapseEvent.attributes.length; i++) {
             let element = timeLapseEvent.attributes[i];
             let segment = data.find(x => x.guiElementsPk === element.elementsPk);
             if ( segment ) {
@@ -2025,7 +2025,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
                 data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
 
-                for (let i = 0; i < attributes.length; i++) {
+                for (let i = 0, i < attributes.length; i++) {
                     let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (isNullOrEmpty(x.modulePk) || x.modulePk == this.specificInstructionRecord.snSpecInstructionsPk));
                     if (segment) {
                         attributes[i].stepOrder = segment.stepOrder;
@@ -2038,7 +2038,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     }
                 }
 
-                for ( let i = 0; i < this.customDataCaptureView.length ;i++) {
+                for ( let i = 0, i < this.customDataCaptureView.length ;i++) {
                     if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
                         this.customDataCaptureView[i] = timeLapseEvent;
                         break;
@@ -2352,7 +2352,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                     groupsToShow.push(record);
                 }
             });
-            for (let i = 0; i < groupsToShow.length; i++) {
+            for (let i = 0, i < groupsToShow.length; i++) {
                 let elem = lodash.cloneDeep(elementToView);
                 elem.required = groupsToShow[i].isRequired == 'T';
                 elem.drawRedBorder = elem.required;

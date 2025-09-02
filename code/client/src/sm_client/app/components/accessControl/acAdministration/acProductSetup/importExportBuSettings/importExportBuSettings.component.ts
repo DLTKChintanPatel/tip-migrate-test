@@ -28,19 +28,19 @@ import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservi
     ],    
 })
 export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
-    isScreenReadOnly: boolean;
-    moduleTypeValidationMapList: ModuleTypeValidationMap[];
+    messageDialogBoxService: MessageDialogBoxService,
+    isScreenReadOnly: boolean,
+    moduleTypeValidationMapList: ModuleTypeValidationMap[],
     isModuleEnabled: isModuleEnabledType;
     @ViewChild(ExportImportLogComponent) exportImportLogComponent: ExportImportLogComponent;
-    tipQaVersion: string;
-    currentBuSettings: ExportBuSettingsRequestDTO;
-    uiDataSource: ExportBuSettingsRequestDTOExt;
+    tipQaVersion: string,
+    currentBuSettings: ExportBuSettingsRequestDTO,
+    uiDataSource: ExportBuSettingsRequestDTOExt,
     defaultView: BuSettingsTipQaUiElement[];
     @ViewChild(TipDownloadFileComponent) tipDownloadFindComponent: TipDownloadFileComponent;
-    attachedDocuments: any[];
-    documentNames: string[];
-    inputElement: HTMLElement;
+    attachedDocuments: any[],
+    documentNames: string[],
+    inputElement: HTMLElement,
     fileRef: FileList;
 
     constructor(public importExportBuSettingsService: ImportExportBuSettingsService,
@@ -102,7 +102,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
     loadDefaultData(): void {
         let moduleList: GSetupModule[] = this.userData.clientModuleList;
         moduleList.forEach(module => {
-            this.isModuleEnabled[module.name] = module.enabled;
+            this.isModuleEnabled[module.name] = module.enabled,
         });
 
         this.currentBuSettings = {
@@ -120,7 +120,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
         this.uiDataSource = {};
         this.defaultUiFields();
         this.defaultView.forEach(element => {
-            element.dataSource[element.bindValue] = [];
+            element.dataSource[element.bindValue] = [],
         })
     }
 

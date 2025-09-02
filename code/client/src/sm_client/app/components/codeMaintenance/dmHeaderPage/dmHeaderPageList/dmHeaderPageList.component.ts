@@ -30,15 +30,15 @@ import * as lodash from 'lodash';
 })
 
 export class DmHeaderPageList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dmHeaderPageListService: DmHeaderPageListService;
-    domain: DmHeaderPageDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    firstLoad: boolean;
-    dmHeaderPageListGridContainer: string;
-    dmHeaderPageListGridGenericName: string;
-    dmHeaderPageListGridConfig: TipGridConfig<DmProcessReport>;
+    dmHeaderPageListService: DmHeaderPageListService,
+    domain: DmHeaderPageDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    firstLoad: boolean,
+    dmHeaderPageListGridContainer: string,
+    dmHeaderPageListGridGenericName: string,
+    dmHeaderPageListGridConfig: TipGridConfig<DmProcessReport>,
     dmHeaderPageListGridHelper: GridHelper;
     
     @ViewChild(GridComponent) dmHeaderPageListGrid: GridComponent;

@@ -51,10 +51,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class RiMasterRelationQuery extends RiMasterRelationCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
-    domain: RiMasterRelationDomain;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    vari: any[],
+    domain: RiMasterRelationDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     // @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
@@ -64,8 +64,8 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
 	@ViewChild(ManufacturerFindFormComponent) manufacturerFindFormComponent: ManufacturerFindFormComponent;
 	@ViewChild(PartCriticalityFindFormComponent) partCriticalityFindFormComponent: PartCriticalityFindFormComponent;
 	@ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
-    directionArray: string[];
-    sourceArray: string[];
+    directionArray: string[],
+    sourceArray: string[],
     siteCodeArray: string[];
 
     constructor(private riMasterRelationQueryService: RiMasterRelationQueryService, riMasterRelationDomain: RiMasterRelationDomain,
@@ -157,7 +157,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
                 "supplier":     this.domain.userData.supplier
             };
             this.riMasterRelationQueryService.getSupplierName(params).subscribe(data => {
-                this.domain.siteCodeArrayForQuery = data.siteCodeList ? data.siteCodeList : [];
+                this.domain.siteCodeArrayForQuery = data.siteCodeList ? data.siteCodeList : [],
                 if (this.domain.siteCodeArrayForQuery && this.domain.siteCodeArrayForQuery.indexOf(this.domain.userData.siteCode) == -1) {
                     this.domain.userData.siteCode = '';
                 }

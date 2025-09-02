@@ -23,10 +23,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class ChPersonOrApprovalGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService;
-    domain: ChPersonOrApprovalGroupDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    chPersonOrApprovalGroupListService: ChPersonOrApprovalGroupListService,
+    domain: ChPersonOrApprovalGroupDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<RecordType> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

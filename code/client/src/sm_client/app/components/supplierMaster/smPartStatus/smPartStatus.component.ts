@@ -51,29 +51,29 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
     ],    
 })
 export class SmPartStatusComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smPartStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    smPartStatusGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smPartStatusGridConfig: TipGridConfig<PartStatusResponseDTO>;
-    smPartStatusGridHelper: GridHelper;
-    smPartStatusGridData: PartStatusResponseDTO[];
-    originalGridData: PartStatusResponseDTO[];
-    srSetup: SrSetup;
-    massUpdateRecords: PartStatusSaveRequestDTO[];
-    buRecord: GBusinessUnit;
-    hostOrganizationList: any[];
-    supplierStatusList: SrValidStatus[];
-    multiStatus: string;
-    stateName: string;
-    gridCanEdit: boolean;
-    userCanEdit: boolean;
-    isSmPartStatusViewOnly: boolean;
+    smPartStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    smPartStatusGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    smPartStatusGridConfig: TipGridConfig<PartStatusResponseDTO>,
+    smPartStatusGridHelper: GridHelper,
+    smPartStatusGridData: PartStatusResponseDTO[],
+    originalGridData: PartStatusResponseDTO[],
+    srSetup: SrSetup,
+    massUpdateRecords: PartStatusSaveRequestDTO[],
+    buRecord: GBusinessUnit,
+    hostOrganizationList: any[],
+    supplierStatusList: SrValidStatus[],
+    multiStatus: string,
+    stateName: string,
+    gridCanEdit: boolean,
+    userCanEdit: boolean,
+    isSmPartStatusViewOnly: boolean,
     multipleSelection: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    dmDocumentGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    dmDocumentGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    dmDocumentGridConfig: TipGridConfig<DmDocumentResultDTO>;
-    dmDocumentGridData: DmDocumentResultDTO[];
+    dmDocumentGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    dmDocumentGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    dmDocumentGridConfig: TipGridConfig<DmDocumentResultDTO>,
+    dmDocumentGridData: DmDocumentResultDTO[],
     isPartStatusDeleting: boolean;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -267,7 +267,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 if (this.buRecord.hostOrganizationAslDefault) {
                     this.hostOrganizationList.push({ "name": this.buRecord.hostOrganizationAslDefault });
                 }
-                let secondary: string[] = this.buRecord.hostOrganizationAslList.split(";");
+                let secondary: string[] = this.buRecord.hostOrganizationAslList.split(",");
                 let new_arr: any[] = [];
                 for (let name of secondary) {
                     let isExistInHostOrganizationList: any[] = this.hostOrganizationList.filter(obj => obj.name === name);
@@ -489,7 +489,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 }
             }
         }
-        let message: string = this.getVariMessage('SAVE_FAILED_FOR').replace("%1%"; textList);
+        let message: string = this.getVariMessage('SAVE_FAILED_FOR').replace("%1%", textList);
         return message;
     }
 

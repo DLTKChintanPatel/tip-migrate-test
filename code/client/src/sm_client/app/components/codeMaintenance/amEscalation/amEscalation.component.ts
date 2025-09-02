@@ -24,10 +24,10 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class AmEscalation extends BaseComponentController implements OnInit, OnDestroy{
-    amEscalationService: AmEscalationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AmEscalationDomain;
+    amEscalationService: AmEscalationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AmEscalationDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

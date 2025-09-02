@@ -13,20 +13,20 @@ const AP = new WeakMap();
     providedIn: 'root',
 })
 export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDomainEventTypes, any> implements DomainInterface {
-    mapSource: any[];
-    active: boolean;
+    mapSource: any[],
+    active: boolean,
     queryData: {usingChildren: boolean, designAuthority: string, description: string};
     userData: {usingChildren: boolean, designAuthority: string, description: string};
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: (GDesignAuthority)[];
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: (GDesignAuthority)[],
     gridSettings: {};
-    gridDataResults: (GDesignAuthority)[];
-    currentRecordIndex: number;
-    currentSelectedRecord: GDesignAuthority;
-    businessUnit: string;
-    viewOnly: boolean;
+    gridDataResults: (GDesignAuthority)[],
+    currentRecordIndex: number,
+    currentSelectedRecord: GDesignAuthority,
+    businessUnit: string,
+    viewOnly: boolean,
     dataGrid: GridComponent;
     
     constructor () {

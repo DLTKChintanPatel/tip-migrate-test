@@ -24,46 +24,46 @@ export interface LetterDistributionGridDataType extends SrLetterDistribution {
     providedIn: 'root',
 })
 export class LetterDistributionDomain extends EventQueueService<LetterDistributionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<LetterDistributionGridDataType, LetterDistributionDomainEventTypes> {
-    businessUnit: string;
-    originalGridData: LetterDistributionGridDataType [];
-    currentGridResults: LetterDistributionGridDataType [];
-    currentSelectedRecord: LetterDistributionGridDataType;
-    currentRecordIndex: number;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    newRecord: boolean;
-    dataGrid: GridComponent;
-    viewOnly: boolean;
-    recordEdited: boolean;
+    businessUnit: string,
+    originalGridData: LetterDistributionGridDataType [],
+    currentGridResults: LetterDistributionGridDataType [],
+    currentSelectedRecord: LetterDistributionGridDataType,
+    currentRecordIndex: number,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    newRecord: boolean,
+    dataGrid: GridComponent,
+    viewOnly: boolean,
+    recordEdited: boolean,
     queryData: {
-        active: boolean;
-        distributionName: string;
-        description: string;
-        supplier: string;
-        supplierType: SrVendorType;
-        srCategory: SrCategoryDTO;
-        printGroup: string;
-        mrpStatus: string;
-        automateDistribution: boolean;
+        active: boolean,
+        distributionName: string,
+        description: string,
+        supplier: string,
+        supplierType: SrVendorType,
+        srCategory: SrCategoryDTO,
+        printGroup: string,
+        mrpStatus: string,
+        automateDistribution: boolean,
         usingChildren: boolean;
     };
     userData: {
-        active: boolean;
-        distributionName: string;
-        description: string;
-        supplier: string;
-        supplierType: SrVendorType;
-        srCategory: SrCategoryDTO;
-        printGroup: string;
-        mrpStatus: string;
-        automateDistribution: boolean;
+        active: boolean,
+        distributionName: string,
+        description: string,
+        supplier: string,
+        supplierType: SrVendorType,
+        srCategory: SrCategoryDTO,
+        printGroup: string,
+        mrpStatus: string,
+        automateDistribution: boolean,
         usingChildren: boolean;
     };
     mrpStatusList: string[] = [ '', 'A', 'U', 'D' ];
-    letterSetupTypeList: SrVendorLetter[];
-    supplierTypeList: SrVendorType[];
+    letterSetupTypeList: SrVendorLetter[],
+    supplierTypeList: SrVendorType[],
     srCategoryList: SrCategoryDTO[];
 
     constructor () {

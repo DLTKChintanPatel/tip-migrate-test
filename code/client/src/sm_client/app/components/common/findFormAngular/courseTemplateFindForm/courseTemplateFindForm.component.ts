@@ -28,11 +28,11 @@ import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/t
 export class CourseTemplateFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<TmCourseTemplates[]>();
-    multiSelect: boolean = false;
-    findFormData: CourseTemplateFindFormData;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: CourseTemplateFindFormData,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<TmCourseTemplates> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

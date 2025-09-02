@@ -23,10 +23,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class CaVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    caVoidListService: CaVoidListService;
-    domain: CaVoidDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    caVoidListService: CaVoidListService,
+    domain: CaVoidDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

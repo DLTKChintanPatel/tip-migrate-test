@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class LocationCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    locationCodeListService: LocationCodeListService;
-    domain: LocationCodeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    locationCodeListService: LocationCodeListService,
+    domain: LocationCodeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GBinLocationCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

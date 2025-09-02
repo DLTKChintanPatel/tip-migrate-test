@@ -13,18 +13,18 @@ export type RskProcessReportTypeDomainEventTypes =
   providedIn: 'root',
 })
 export class RskProcessReportTypeDomain extends EventQueueService<RskProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (RskProcessReport) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RskProcessReport;
-    originalGridData: (RskProcessReport) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    viewOnly: boolean;
-    record: any;
+    currentRecordIndex: number,
+    currentGridResults: (RskProcessReport) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RskProcessReport,
+    originalGridData: (RskProcessReport) [],
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    viewOnly: boolean,
+    record: any,
     isFieldReadOnly: boolean;
 
     constructor () {

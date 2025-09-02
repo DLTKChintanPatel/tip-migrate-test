@@ -30,14 +30,14 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
 })
 export class AssetFamilyFormView extends BaseComponentController implements OnInit, OnDestroy {
-    assetFamilyFormViewService: AssetFamilyFormViewService;
-    angularDataService: AngularDataService;
-    domain: AssetFamilyDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newAssetFamilyRecord: any;
-    record: any;
-    vari: any[];
+    assetFamilyFormViewService: AssetFamilyFormViewService,
+    angularDataService: AngularDataService,
+    domain: AssetFamilyDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newAssetFamilyRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -114,7 +114,7 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
                 params.reqCalAdjustment = 'N';
             }
             this.assetFamilyFormViewService.saveOrUpdateAssetFamily(params).subscribe(data => {
-                let self = this;
+                let self = this,
                 console.log(data);
                 if (data?.message) {
                     let message = data.message;

@@ -41,32 +41,32 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class RiCommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
-    riCommodityToCommonCritService: RiCommodityToCommonCritService;
-    angularDataService: AngularDataService;
-    domain: CommodityToCommonCritDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newCommodityToCommonCritRecord: RiCommodityToCommonDTO;
-    record: GCommCode;
-    vari: any[];
+    riCommodityToCommonCritService: RiCommodityToCommonCritService,
+    angularDataService: AngularDataService,
+    domain: CommodityToCommonCritDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newCommodityToCommonCritRecord: RiCommodityToCommonDTO,
+    record: GCommCode,
+    vari: any[],
     readOnly: boolean;
     commonCriteriaFindFormComponent = new LazyLoadedChildHelper<CommonCriteriaFindFormComponent>();
     mapSource: DataSource<RiCommodityToCommonDTO, RiCommodityToCommonDTO>;
-    riCommodityToCommonCritListGridData: RiCommodityToCommonDTO[];
-    originalGridData: RiCommodityToCommonDTO[];
-    relationDataEdited: boolean;
+    riCommodityToCommonCritListGridData: RiCommodityToCommonDTO[],
+    originalGridData: RiCommodityToCommonDTO[],
+    relationDataEdited: boolean,
     currentSelectedRecord: RiCommodityToCommonDTO = {};
-    selectedRelationIndex: number;
-    oldRecord: RiCommodityToCommonDTO;
-    gridDataCopyBeforeInserting: RiCommodityToCommonDTO[];
-    locationGridKey: RiCommodityToCommonDTO;
-    relationNewRecord: boolean;
-    multiSelectCommonCritFindForm: boolean;
-    commonCritDescription: string;
-    commonCritCode: string;
-    riCommodityToCommonCritListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    riCommodityToCommonCritListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    riCommodityToCommonCritListGridConfig: TipGridConfig<RiCommodityToCommonDTO>;
+    selectedRelationIndex: number,
+    oldRecord: RiCommodityToCommonDTO,
+    gridDataCopyBeforeInserting: RiCommodityToCommonDTO[],
+    locationGridKey: RiCommodityToCommonDTO,
+    relationNewRecord: boolean,
+    multiSelectCommonCritFindForm: boolean,
+    commonCritDescription: string,
+    commonCritCode: string,
+    riCommodityToCommonCritListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    riCommodityToCommonCritListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    riCommodityToCommonCritListGridConfig: TipGridConfig<RiCommodityToCommonDTO>,
     riCommodityToCommonCritListGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     oldData: RiCommodityToCommonDTO;
@@ -287,7 +287,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
 
         selectedCriteriaRelationToBeDeactivated.forEach(crit => {
-            crit.isDeleting = true;
+            crit.isDeleting = true,
         });
 
         if (selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit) {
@@ -362,9 +362,9 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         }
 
         if (this.riCommodityToCommonCritListGridData.map(item => {
-            return item.critCode;
+            return item.critCode,
         }).indexOf(this.currentSelectedRecord.critCode) != this.riCommodityToCommonCritListGridData.map(item => {
-            return item.critCode;
+            return item.critCode,
         }).lastIndexOf(this.currentSelectedRecord.critCode)) {
             let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -421,7 +421,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         let moveTo = lodash.cloneDeep( targetRowKey );
         let changedCriterias : RiCommodityToCommonDTO[] = [];
         this.riCommodityToCommonCritListGridData.forEach(row => {
-            let item = row;
+            let item = row,
             let order = this.oneIfNull(item.critCodeOrder);
             if (order > Math.min(targetSequence, draggingSequence) && order < Math.max(targetSequence, draggingSequence)) {
                 row.critCodeOrder += draggingDirection;
@@ -472,7 +472,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
                 }
                 const newCriterias :RiCommodityToCommonDTO[]= [];
                 const maxCritCodeOrder = this.getMaxCritCodeOrder();
-                for (let i = 0;i < selectedCriterias.length ; i++) {
+                for (let i = 0,i < selectedCriterias.length ; i++) {
                     let criteriaObj : RiCommodityToCommonDTO = {
                         "critCode":         selectedCriterias[i].critCode,
                         "critDesc":         selectedCriterias[i].critDesc,

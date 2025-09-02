@@ -192,7 +192,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
-    stepQty: number;
+    stepQty: number,
     loadedRecNum: string;
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
@@ -310,155 +310,155 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     @ViewChild(TipTwoPaneFormComponent) tipTwoPaneForm: TipTwoPaneFormComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-    ncsn: number;
-    goToApprovals: boolean;
-    criticalView: TipQaUiElement[] = [];
-    partView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
-    quantityView: TipQaUiElement[] = [];
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsQuantityView: TipUiSortableOptions;
-    sortableOptionsPartView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    sortableOptionsPopupView: TipUiSortableOptions;
-    traceGridContainer: string = "traceGridContainer";
-    assignGridContainer: string = "assignGridContainer";
-    traceByLotGridContainer: string = "traceByLotGridContainer";
-    traceBySerialGridContainer: string = "traceBySerialGridContainer";
-    supplierListGridContainer: string = "supplierListGridContainer";
-    assigneeListGridContainer: string = "assigneeListGridContainer";
-    associatedReceiversGridContainer: string = "associatedReceiversGridContainer";
-    selectNcLetterContainer: string = "selectNcLetterContainer";
-    associatedWoListGridContainer: string = "associatedWoListGridContainer";
-    ncLetterListGridData: Ncline[] = [];
-    selectNcLetterGridConfig: TipGridConfig<Ncline>;
-    associatedReceiversGridData: NcMutipleReceiversResponseDTO[] = [];
-    continueWithoutSaving: boolean = false;
-    isQtySectionVisible: boolean = true;
-    traceGridData: GSerialAssign[] = [];
-    traceGridConfig: TipGridConfig<GSerialAssign>;
-    traceGridDataIndexMap: string[] = [];
-    assignGridData: GSerialAssign[] = [];
-    assignGridConfig: TipGridConfig<GSerialAssign>;
-    assignGridDataIndexMap: string[] = [];
-    associatedWoListGridData: NcAssocWorkOrder[] = [];
-    associatedWoListGridConfig: TipGridConfig<NcAssocWorkOrder>;
-    associatedReceiversGridCanEdit: boolean = false;
-    traceByLotGridCanEdit: boolean = true;
-    addNewReceiversFlag: boolean = false;
-    isTraceBySerialDisabled: boolean = false;
-    isTraceByLotDateHeatDisabled: boolean = false;
-    isTraceByNoneDisabled: boolean = false;
-    userAcceptedAllWarnings: boolean = false;
-    defaultContacts: SupplierContactDTO[] = [];
-    savedDataWarningMsgs: string[] = [];
+    ncsn: number,
+    goToApprovals: boolean,
+    criticalView: TipQaUiElement[] = [],
+    partView: TipQaUiElement[] = [],
+    standardView: TipQaUiElement[] = [],
+    quantityView: TipQaUiElement[] = [],
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsQuantityView: TipUiSortableOptions,
+    sortableOptionsPartView: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    sortableOptionsPopupView: TipUiSortableOptions,
+    traceGridContainer: string = "traceGridContainer",
+    assignGridContainer: string = "assignGridContainer",
+    traceByLotGridContainer: string = "traceByLotGridContainer",
+    traceBySerialGridContainer: string = "traceBySerialGridContainer",
+    supplierListGridContainer: string = "supplierListGridContainer",
+    assigneeListGridContainer: string = "assigneeListGridContainer",
+    associatedReceiversGridContainer: string = "associatedReceiversGridContainer",
+    selectNcLetterContainer: string = "selectNcLetterContainer",
+    associatedWoListGridContainer: string = "associatedWoListGridContainer",
+    ncLetterListGridData: Ncline[] = [],
+    selectNcLetterGridConfig: TipGridConfig<Ncline>,
+    associatedReceiversGridData: NcMutipleReceiversResponseDTO[] = [],
+    continueWithoutSaving: boolean = false,
+    isQtySectionVisible: boolean = true,
+    traceGridData: GSerialAssign[] = [],
+    traceGridConfig: TipGridConfig<GSerialAssign>,
+    traceGridDataIndexMap: string[] = [],
+    assignGridData: GSerialAssign[] = [],
+    assignGridConfig: TipGridConfig<GSerialAssign>,
+    assignGridDataIndexMap: string[] = [],
+    associatedWoListGridData: NcAssocWorkOrder[] = [],
+    associatedWoListGridConfig: TipGridConfig<NcAssocWorkOrder>,
+    associatedReceiversGridCanEdit: boolean = false,
+    traceByLotGridCanEdit: boolean = true,
+    addNewReceiversFlag: boolean = false,
+    isTraceBySerialDisabled: boolean = false,
+    isTraceByLotDateHeatDisabled: boolean = false,
+    isTraceByNoneDisabled: boolean = false,
+    userAcceptedAllWarnings: boolean = false,
+    defaultContacts: SupplierContactDTO[] = [],
+    savedDataWarningMsgs: string[] = [],
     partInfo: PartNumberValidationResponseDTO = {};
     currentPhysAccountability: physAccountabilityDataType = {};
-    physicalAccountLoginIdCaller: string = "";
-    repaintGrid: boolean = false;
-    dataLoading: boolean = false;
-    canEditWithoutReverse: boolean = false;
-    canEditThisStatus: boolean = false;
-    serialsAlreadyAssigned: boolean = false;
-    hasDependency: boolean = true;
-    workOrder: GWorkOrders = null;
-    associatedWorkOrders: string[];
-    workOrderSerials: SerialNumberObjectType[] = [];
-    ncIsOnHold: boolean = false;
-    isPoValid: boolean = true;
-    workOrderLotInteg: boolean = false;
-    isOwnerValid: boolean = true;
-    partNumberMRUValues: string[];
-    isWorkflowEnabled: boolean;
-    isPaCommentsUpdating: boolean;
-    paDateCheckedStatus: string;
-    paUpdatedComments: string;
-    isTraceByNone: boolean;
-    isTraceBySerial: boolean;
-    isTraceByLotDateHeat: boolean;
-    isTraceByMandatory: boolean = false;
+    physicalAccountLoginIdCaller: string = "",
+    repaintGrid: boolean = false,
+    dataLoading: boolean = false,
+    canEditWithoutReverse: boolean = false,
+    canEditThisStatus: boolean = false,
+    serialsAlreadyAssigned: boolean = false,
+    hasDependency: boolean = true,
+    workOrder: GWorkOrders = null,
+    associatedWorkOrders: string[],
+    workOrderSerials: SerialNumberObjectType[] = [],
+    ncIsOnHold: boolean = false,
+    isPoValid: boolean = true,
+    workOrderLotInteg: boolean = false,
+    isOwnerValid: boolean = true,
+    partNumberMRUValues: string[],
+    isWorkflowEnabled: boolean,
+    isPaCommentsUpdating: boolean,
+    paDateCheckedStatus: string,
+    paUpdatedComments: string,
+    isTraceByNone: boolean,
+    isTraceBySerial: boolean,
+    isTraceByLotDateHeat: boolean,
+    isTraceByMandatory: boolean = false,
     serialMasterList: TraceableElementDTO[];
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    ncData: NonconformanceDTO;
+    stateParams: any,
+    ncData: NonconformanceDTO,
     ncType: NcTypeExtDTO = {};
     ncHoldRel: NcHoldRel = {};
-    ncRecordOrig: ExtendedNonconform;
-    traceBySerialGridData: TraceableElementDTO[];
-    traceBySerialGridConfig: TipGridConfig<TraceableElementDTO>;
-    traceBySerialGridSelectedData: string[];
-    traceBySerialGridSelectedDataByTransSn: number[];
-    traceByLotGridData: TraceableElementDTO[];
-    traceByLotGridConfig: TipGridConfig<TraceableElementDTO>;
-    validData: boolean;
-    disTraceability: boolean;
-    disSerial: boolean;
-    isNcUpdating: boolean;
-    isNcCreating: boolean;
-    isNcCreateInit: boolean;
-    isStatusViewOnly: boolean;
-    clickTraceabilityModal: boolean;
-    ncSerialCreateList: NcSerialCreateDTO[];
-    ncSerialMasterList: NcSerialMaster[];
-    assigned: string[];
-    unassigned: string[];
-    assignedTemp: string[];
-    unassignedTemp: string[];
-    isTraceabilityUpdating: boolean;
-    isSerialUpdating: boolean;
-    disOkRemoveSerialBtn: boolean;
-    ncPn: string;
-    invalidSerialRange: boolean;
-    invalidSerialRangeMessage: string;
-    serialPattern: string;
-    numberOfSn: number;
-    startSerialNum: string;
-    endSerialNum: string;
-    zoomElement: TipQaUiElement;
-    loadCustomDataFromOtherModule: boolean;
-    isWorkflowReadOnly: boolean;
-    selectedRowIndex: number;
-    currentPhysUpdate: boolean;
-    originalPaComments: string;
-    physUnReleaseButton: boolean;
-    assocWoIndex: number;
-    currentAssocWo: NcAssocWorkOrder;
-    assocWo: NcAssocWorkOrder;
-    defaultDateCode: string;
-    defaultHeatCode: string;
-    defaultLotCode: string;
-    loadedPn: string;
-    addingAssociatedWO: boolean;
-    loginIdFormType: string;
-    locationFormFrom: string;
+    ncRecordOrig: ExtendedNonconform,
+    traceBySerialGridData: TraceableElementDTO[],
+    traceBySerialGridConfig: TipGridConfig<TraceableElementDTO>,
+    traceBySerialGridSelectedData: string[],
+    traceBySerialGridSelectedDataByTransSn: number[],
+    traceByLotGridData: TraceableElementDTO[],
+    traceByLotGridConfig: TipGridConfig<TraceableElementDTO>,
+    validData: boolean,
+    disTraceability: boolean,
+    disSerial: boolean,
+    isNcUpdating: boolean,
+    isNcCreating: boolean,
+    isNcCreateInit: boolean,
+    isStatusViewOnly: boolean,
+    clickTraceabilityModal: boolean,
+    ncSerialCreateList: NcSerialCreateDTO[],
+    ncSerialMasterList: NcSerialMaster[],
+    assigned: string[],
+    unassigned: string[],
+    assignedTemp: string[],
+    unassignedTemp: string[],
+    isTraceabilityUpdating: boolean,
+    isSerialUpdating: boolean,
+    disOkRemoveSerialBtn: boolean,
+    ncPn: string,
+    invalidSerialRange: boolean,
+    invalidSerialRangeMessage: string,
+    serialPattern: string,
+    numberOfSn: number,
+    startSerialNum: string,
+    endSerialNum: string,
+    zoomElement: TipQaUiElement,
+    loadCustomDataFromOtherModule: boolean,
+    isWorkflowReadOnly: boolean,
+    selectedRowIndex: number,
+    currentPhysUpdate: boolean,
+    originalPaComments: string,
+    physUnReleaseButton: boolean,
+    assocWoIndex: number,
+    currentAssocWo: NcAssocWorkOrder,
+    assocWo: NcAssocWorkOrder,
+    defaultDateCode: string,
+    defaultHeatCode: string,
+    defaultLotCode: string,
+    loadedPn: string,
+    addingAssociatedWO: boolean,
+    loginIdFormType: string,
+    locationFormFrom: string,
     operationFindFormParams: {}; 
-    currentAssocReceiver: NcMutipleReceiversResponseDTO;
-    associatedReceiversGridConfig: TipGridConfig<NcMutipleReceiversResponseDTO>;
-    newlyAddedReceiverRow: RiRecord;
-    selectedSerials: string[];
-    unassignedSerials: string[];
-    inputAssignedSerial: string;
-    tracebilityMode: string;
-    addRecQtyToNcMessage: string;
-    recQty: number;
-    recQtyWarningShow: boolean;
-    moveData: GSerialAssign;
-    assocWoCount: number;
-    woQtyToAdd: number;
-    woQtyMax: number;
-    ncSerialListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    ncSerialListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    ncSerialListGridData: NcSerialList[];
-    ncSerialListGridConfig: TipGridConfig<NcSerialList>;
-    ncSerialListGridHelper: GridHelper;
-    disableValidateSerial: boolean = false;
-    oldPoNumber: string;
-    oldWorkOrder: string;
-    physicalAccountabilityModalOpened: boolean;
-    ncQtyToAddOrRemove: number;
-    isAssocWoDeleting: boolean;
-    stateName: string;
-    showPartSerialCombModal: boolean = false;
+    currentAssocReceiver: NcMutipleReceiversResponseDTO,
+    associatedReceiversGridConfig: TipGridConfig<NcMutipleReceiversResponseDTO>,
+    newlyAddedReceiverRow: RiRecord,
+    selectedSerials: string[],
+    unassignedSerials: string[],
+    inputAssignedSerial: string,
+    tracebilityMode: string,
+    addRecQtyToNcMessage: string,
+    recQty: number,
+    recQtyWarningShow: boolean,
+    moveData: GSerialAssign,
+    assocWoCount: number,
+    woQtyToAdd: number,
+    woQtyMax: number,
+    ncSerialListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    ncSerialListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    ncSerialListGridData: NcSerialList[],
+    ncSerialListGridConfig: TipGridConfig<NcSerialList>,
+    ncSerialListGridHelper: GridHelper,
+    disableValidateSerial: boolean = false,
+    oldPoNumber: string,
+    oldWorkOrder: string,
+    physicalAccountabilityModalOpened: boolean,
+    ncQtyToAddOrRemove: number,
+    isAssocWoDeleting: boolean,
+    stateName: string,
+    showPartSerialCombModal: boolean = false,
     serialChange: boolean = false;
     
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncIdentificationService: NcIdentificationService, private router: Router) {
@@ -897,7 +897,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         "businessUnit": this.userData.businessUnit
                     };
                     pprom = firstValueFrom(this.ncIdentificationService.getPartDetail(params)).then(data => {
-                        this.partInfo = data;
+                        this.partInfo = data,
                     });
                 } else {
                     this.partInfo = null;
@@ -1239,7 +1239,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 });
             } else {
                 this.ncIdentificationService.saveNcIdentification(ncRecordParams).subscribe(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message) {
                         this.handleValidationErrors(message);
                         resolve();
@@ -1706,10 +1706,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.assigned = [];
         this.unassigned = [];
         if (!this.disSerial) {
-            for (let i = 0; i < this.workOrderSerials.length; i++) {
+            for (let i = 0, i < this.workOrderSerials.length; i++) {
                 let isAssigned = false;
                 let obj = this.workOrderSerials[i];
-                for (let j = 0; j < this.ncSerialMasterList.length; j++) {
+                for (let j = 0, j < this.ncSerialMasterList.length; j++) {
                     if (obj.serialNumber == this.ncSerialMasterList[j].sn) {
                         isAssigned = true;
                         var assignSn = this.ncSerialMasterList[j].sn;
@@ -1725,7 +1725,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
         } else {
-            for (let i = 0; i < this.workOrderSerials.length; i++) {
+            for (let i = 0, i < this.workOrderSerials.length; i++) {
                 let obj = this.workOrderSerials[i];
                 this.unassigned.push(obj.serialNumber);
             }
@@ -2178,13 +2178,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let serialByTransactSn = {};
         this.serialChange = true;
         if (!listNullOrEmpty(this.ncSerialMasterList)) {
-            for ( let i = 0; i < this.ncSerialMasterList.length; i++ ) {
+            for ( let i = 0, i < this.ncSerialMasterList.length; i++ ) {
                 serialByTransactSn[this.ncSerialMasterList[i].ncTransactSn] = this.ncSerialMasterList[i].sn;
                 transactSnBySerial[this.ncSerialMasterList[i].sn] = this.ncSerialMasterList[i].ncTransactSn;
             }
         }
         if (!listNullOrEmpty(this.ncSerialCreateList)) {
-            for ( let k = 0; k < this.ncSerialCreateList.length; k++ ) {
+            for ( let k = 0, k < this.ncSerialCreateList.length; k++ ) {
                 if ( this.unassignedTemp.includes(serialByTransactSn[this.ncSerialCreateList[k].ncTransactSn])) {
                     this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2197,7 +2197,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.unassigned = lodash.cloneDeep(this.unassignedTemp);
         }
         this.traceBySerialGridData = [];
-        for (let i = 0; i < this.assigned.length; i++) {
+        for (let i = 0, i < this.assigned.length; i++) {
             let obj = {
                 "serialNumber": this.assigned[i],
                 "transactSn":   transactSnBySerial[this.assigned[i]]
@@ -2311,7 +2311,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         };
 
         this.ncIdentificationService.getSerialNumberRange(params).subscribe(data => {
-            this.invalidSerialRange = false;
+            this.invalidSerialRange = false,
             this.invalidSerialRangeMessage = '';
 
             if (data.message) {
@@ -2340,7 +2340,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             } else {
                 this.suppressDuplicateSerials(data.serialNumbers, this.traceBySerialGridData);
                 let serialNum = '';
-                for (let i = 0; i < data.serialNumbers.length; i++) {
+                for (let i = 0, i < data.serialNumbers.length; i++) {
                     serialNum = data.serialNumbers[i];
                     let serialNumObj = {
                         "serialNumber": serialNum
@@ -2358,7 +2358,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     removeSerialNum(): void {
         if (this.traceBySerialGridSelectedData) {
             if (!this.disSerial && !listNullOrEmpty(this.ncSerialCreateList) && !listNullOrEmpty(this.traceBySerialGridSelectedDataByTransSn)) {
-                for ( let k = 0; k < this.ncSerialCreateList.length; k++ ) {
+                for ( let k = 0, k < this.ncSerialCreateList.length; k++ ) {
                     if ( this.traceBySerialGridSelectedDataByTransSn.includes(this.ncSerialCreateList[k].ncTransactSn)) {
                         this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2422,7 +2422,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     miniValidateTraceByLot(): boolean {
         if (!listNullOrEmpty(this.traceByLotGridData)) {
             let quantity = 0;
-            for (let i = 0; i < this.traceByLotGridData.length; i++) {
+            for (let i = 0, i < this.traceByLotGridData.length; i++) {
                 let warningMessage = null;
                 if (this.traceByLotGridData[i].quantity == null) {
                     warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
@@ -2454,7 +2454,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     validateTraceByLot(): Promise<boolean> {
         let quantity = 0;
-        for (let i = 0; i < this.traceByLotGridData.length; i++) {
+        for (let i = 0, i < this.traceByLotGridData.length; i++) {
             let warningMessage = null;
             if (this.traceByLotGridData[i].quantity == null) {
                 warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
@@ -2526,7 +2526,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         } else {
                             let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
                             return this.tipSharedService.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                                return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                                return choice == this.enums.MESSAGE_DIALOG_BOX.YES,
                             });
                         }
                     } else {
@@ -2731,7 +2731,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D' && !(element == "fracasIdentifier" && this.ncPwAdmin.allowFracasReporting != 'T')) {
             let alreadyHidden = false;
-            for (let i = 0; i < this.NCDrawerView.length; i++) {
+            for (let i = 0, i < this.NCDrawerView.length; i++) {
                 let hiddenElement = this.NCDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -4684,7 +4684,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.domain.isNcCreating || !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
             this.ncRecord.ncInspector = this.userData.loginId;
             this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
-                this.ncRecord.ncDateCreat = result.currentDate;
+                this.ncRecord.ncDateCreat = result.currentDate,
             });
             if (this.userData.restrictCustomer) {
                 this.ncRecord.customerNumber = this.userData.restrictCustomer;
@@ -4741,7 +4741,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     populateCodes(lookUpArrayIsReady?: boolean): void {
         this.ncRecord.supplierList = [];
         if (this.userData.suppliers) {
-            for (var i = 0; i < this.userData.suppliers.length; i++) {
+            for (var i = 0, i < this.userData.suppliers.length; i++) {
                 this.ncRecord.supplierList.push(this.userData.suppliers[i]);
             }
             if (lookUpArrayIsReady) {
@@ -4781,7 +4781,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     let item = {
                         "id":   code.partCriticalityCode,
                         "name": `${code.partCriticalityCode} - ${code.partCriticalityDesc}`
-                    };
+                    },
                     this.ncRecord.partCriticalityList.push(item);
                 });
                 this.ncRecord.partCriticalityList.sort((a, b) => (a.name > b.name) ? 1 : -1);
@@ -4879,7 +4879,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
             this.ncIdentificationService.validatePO(params)
                 .subscribe(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message && shouldDisplayValidation) {
                         if (message.indexOf("exception") >= 0) {
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -5008,7 +5008,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     loadTraceByLotGrid(): void {
         this.traceByLotGridData = this.workOrderLotInteg ? this.traceByLotGridData : [];
         if (this.isTraceBySerial || this.isTraceByLotDateHeat) {
-            for (let i = 0; i < this.traceBySerialGridData.length; i++) {
+            for (let i = 0, i < this.traceBySerialGridData.length; i++) {
                 let element = {
                     "serialNumber": this.traceBySerialGridData[i].serialNumber,
                     "lotCode":      this.traceBySerialGridData[i].lotCode ? this.traceBySerialGridData[i].lotCode : null,
@@ -5277,7 +5277,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return false;
         }
         if (!listNullOrEmpty(this.ncSerialCreateList)) {
-            for (let i = 0; i < this.ncSerialCreateList.length; i++) {
+            for (let i = 0, i < this.ncSerialCreateList.length; i++) {
                 if (this.ncSerialCreateList[i].ncTransactSn == row.transactSn) {
                     return true;
                 }
@@ -5382,7 +5382,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     populateNcSerialMaster(gridData: TraceableElementDTO[]): void {
         this.serialMasterList = [];
-        for (let i = 0; i < gridData.length; i++) {
+        for (let i = 0, i < gridData.length; i++) {
             this.createAndUpdateNcSerialMasterList(gridData[i].serialNumber,
                 gridData[i].dateCode,
                 gridData[i].heatCode,
@@ -5412,9 +5412,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     defaultAll(): void {
         if (!listNullOrEmpty(this.traceByLotGridData)) {
-            for (let i = 0; i < this.traceByLotGridData.length; i++) {
+            for (let i = 0, i < this.traceByLotGridData.length; i++) {
                 if (!listNullOrEmpty(this.ncSerialCreateList)) {
-                    for (let j = 0; j < this.ncSerialCreateList.length; j++) {
+                    for (let j = 0, j < this.ncSerialCreateList.length; j++) {
                         if (this.ncSerialCreateList[j].ncTransactSn != this.traceByLotGridData[i].transactSn) {
                             this.traceByLotGridData[i].dateCode = this.defaultDateCode;
                             this.traceByLotGridData[i].heatCode = this.defaultHeatCode;
@@ -5476,7 +5476,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
             let tempSiteCode = this.ncRecord.siteCode;
             this.ncIdentificationService.validateSupplier(params).subscribe(data => {
-                this.ncRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.ncRecord.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 this.ncRecord.siteCode = tempSiteCode;
                 if (this.ncRecord.siteCodeList && tempSiteCode && this.ncRecord.siteCodeList.indexOf(this.ncRecord.siteCode) < 0) {
                     this.ncRecord.siteCode = "";
@@ -5908,7 +5908,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "moduleType":               "NC",
                 "contract":                 this.ncRecord.ncContract,
                 "useContractToLocation":    this.ncType.useContractToLocation
-            };
+            },
             element.showFindForm(findFormParams);
         });
     }
@@ -5959,7 +5959,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "contract":             this.ncRecord.ncContract,
                 "useProjectToProgram":  this.ncType.useProjectToProgram,
                 "project":              this.ncRecord.ncProject,
-            };
+            },
             element.showFindForm(findFormParams);
         });
     }
@@ -6344,7 +6344,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     checkForDuplicateReceiverData(selectedRowReceiver: RiRecord): boolean {
         let duplicateReceiverExist = false;
-        for (let i = 0; i < this.associatedReceiversGridData.length; i++) {
+        for (let i = 0, i < this.associatedReceiversGridData.length; i++) {
             if (this.associatedReceiversGridData[i].receiverNum == selectedRowReceiver.receiverNum) {
                 duplicateReceiverExist = true;
                 break;
@@ -6369,7 +6369,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let nonconform = lodash.cloneDeep(this.ncRecord);
         this.changeDatesToDbCompatibleFormat(nonconform);
         let ncMultipleReceiverList = [];
-        for (let i = 0; i < this.associatedReceiversGridData.length; i++) {
+        for (let i = 0, i < this.associatedReceiversGridData.length; i++) {
             let ncMutipleReceivers: NcMultipleReceivers = {
                 "ncMultipleReceiversPk": this.associatedReceiversGridData[i].ncMultipleReceiversPk,
                 "ncsn":                  this.associatedReceiversGridData[i].ncsn,
@@ -6440,7 +6440,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     inputSerial(): void {
         var found = false;
         let foundOpts = [];
-        for (var i = 0; i < this.selectedSerials.length; i++) {
+        for (var i = 0, i < this.selectedSerials.length; i++) {
             if (this.selectedSerials[i] == this.inputAssignedSerial) {
                 found = true;
                 foundOpts.push(this.selectedSerials[i]);
@@ -6450,7 +6450,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         }
         if (found == false) {
-            for (i = 0; i < this.unassignedSerials.length; i++) {
+            for (i = 0, i < this.unassignedSerials.length; i++) {
                 if (this.unassignedSerials[i] == $('#inputAssignedSerial').val()) {
                     found = true;
                     foundOpts.push(this.unassignedSerials[i]);
@@ -6466,7 +6466,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             ToIndexMap: string[], selectedOpts: string[]): void {
         //var x = "STAHP HERE";
         if (selectedOpts) {
-            for (let i = 0; i < selectedOpts.length; i++) {
+            for (let i = 0, i < selectedOpts.length; i++) {
                 let elementIndex = FromIndexMap.indexOf(selectedOpts[i]);
                 if (elementIndex > -1) {
                     To.push(From[elementIndex]);
@@ -6508,9 +6508,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     moveGridData(moveData: GSerialAssign, fromGridData: GSerialAssign[], toGridData: GSerialAssign[]): void {
         if (moveData) {
-            for (let i = 0; i < moveData.length; i++) {
+            for (let i = 0, i < moveData.length; i++) {
                 toGridData.push(moveData[i]);
-                for (let j = 0; j < fromGridData.length; j++) {
+                for (let j = 0, j < fromGridData.length; j++) {
                     if (moveData[i] == fromGridData[j]) {
                         fromGridData.splice(j, 1);
                         break;
@@ -6603,12 +6603,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let dataGrid = this.ncLetterListGrid.getGridInstance();
         let selectedNcLineRows = dataGrid.getSelectedRowsData();
         if (!listNullOrEmpty(selectedNcLineRows)) {
-            for (let i = 0; i < selectedNcLineRows.length; i++) {
+            for (let i = 0, i < selectedNcLineRows.length; i++) {
                 selectedNcLetterLines.push(selectedNcLineRows[i].ncLetter);
             }
         }
         let ncMultipleReceiverList: NcMultipleReceivers[] = [];
-        for (let i = 0; i < this.associatedReceiversGridData.length; i++) {
+        for (let i = 0, i < this.associatedReceiversGridData.length; i++) {
             let addedReceiverQty = null;
             if (this.newlyAddedReceiverRow.receiverNum == this.associatedReceiversGridData[i].receiverNum) {
                 addedReceiverQty = this.assignGridData.length;
@@ -6646,7 +6646,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             let nonconform = lodash.cloneDeep(this.ncRecord);
             this.changeDatesToDbCompatibleFormat(nonconform);
             let ncMultipleReceiverList: NcMultipleReceivers[] = [];
-            for (let i = 0; i < this.associatedReceiversGridData.length; i++) {
+            for (let i = 0, i < this.associatedReceiversGridData.length; i++) {
                 let ncMutipleReceivers: NcMultipleReceivers = {
                     "ncMultipleReceiversPk": this.associatedReceiversGridData[i].ncMultipleReceiversPk,
                     "ncsn":                  this.associatedReceiversGridData[i].ncsn,
@@ -6987,14 +6987,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let dataGrid = this.ncLetterListGrid.getGridInstance();
         let selectedNcLineRows = dataGrid.getSelectedRowsData();
         if (!listNullOrEmpty(selectedNcLineRows)) {
-            for (let i = 0; i < selectedNcLineRows.length; i++) {
+            for (let i = 0, i < selectedNcLineRows.length; i++) {
                 selectedNcLetterLines.push(selectedNcLineRows[i].ncLetter);
             }
         }
 
         let serialNumbers = [];
         if (!listNullOrEmpty(this.assignGridData)) {
-            for (let i = 0; i < this.assignGridData.length; i++) {
+            for (let i = 0, i < this.assignGridData.length; i++) {
                 serialNumbers.push(this.assignGridData[i].serialnum);
             }
         }
@@ -7027,7 +7027,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             } else {
                 let serials = data.serialAssignList;
                 let serialNumbers = [];
-                for (let i = 0; i < serials.length; i++) {
+                for (let i = 0, i < serials.length; i++) {
                     serialNumbers.push(serials[i].serialnum);
                 }
                 if (this.isSfeLinkedSerializedNc()) {
@@ -7050,7 +7050,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.setPartExtendedCost();
         this.serialsAlreadyAssigned = (qty > 0);
         this.isTraceBySerial = true;
-        for (let i = 0; i < serialNumbers.length; i++) {
+        for (let i = 0, i < serialNumbers.length; i++) {
             this.createAndUpdateNcSerialMasterList(serialNumbers[i], null, null, null, 1, 0);
         }
     }
@@ -7253,7 +7253,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         params.ncHoldRel = req;
         this.ncIdentificationService.holdOrRelNc(params)
             .subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.handleValidationErrors(message);
                 } else {
@@ -7379,7 +7379,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.stateParams.fromModule == "RI" && (this.isTraceBySerial || this.isTraceByLotDateHeat)) {
             this.traceByLotGridData = [];
             this.traceBySerialGridData = [];
-            for (let i = 0; i < this.serialMasterList.length; i++) {
+            for (let i = 0, i < this.serialMasterList.length; i++) {
                 let element: TraceableElementDTO = {
                     "serialNumber": this.serialMasterList[i].serialNumber,
                     "lotCode":      this.serialMasterList[i].lotCode  || null,
@@ -7395,7 +7395,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         if (this.stateParams.fromModule == "SN" && (this.isTraceBySerial)) {
             this.traceBySerialGridData = [];
-            for (let i = 0; i < this.serialMasterList.length; i++) {
+            for (let i = 0, i < this.serialMasterList.length; i++) {
                 let element: TraceableElementDTO = {
                     "serialNumber": this.serialMasterList[i].serialNumber,
                     "lotCode":      this.serialMasterList[i].lotCode  || null,
@@ -7415,7 +7415,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
         let parentLines: LinkedNcCreationLineLetterType[] = this.stateParams.ncDataInfo.parentLines;
         let promiseList: Promise<Ncline>[] = [];
-        for (let j = 0; j < parentLines.length; j++) {
+        for (let j = 0, j < parentLines.length; j++) {
             if (selectLinesNotSerialNumbers ||
                (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
                 promiseList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit, parentLines[j]));
@@ -7431,7 +7431,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
             this.ncIdentificationService.saveNcDiscrepancy(param_B)
                 .subscribe(data1 => {
-                    let message = data1.message;
+                    let message = data1.message,
                     if (message) {
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
@@ -7462,7 +7462,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
         let parentLines: LinkedNcCreationLineLetterType[] = lodash.get(this.stateParams, "ncDataInfo.parentLines", []);
         let promiseList: Promise<Ncline>[] = [];
-        for (let j = 0; j < parentLines.length; j++) {
+        for (let j = 0, j < parentLines.length; j++) {
             if (selectLinesNotSerialNumbers ||
                (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
                 promiseList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit, 
@@ -7479,7 +7479,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
             return firstValueFrom(this.nonconformanceService.saveNcDiscrepancy(param_B))
                 .then(data1 => {
-                    let message = data1.message;
+                    let message = data1.message,
                     if (message) {
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
@@ -7500,7 +7500,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let parentLines: LinkedNcCreationLineLetterType[] = lodash.get(this.stateParams, "ncDataInfo.ncRecordParams.ncLineList", []);
        
         let promiseList: Promise<Ncline>[] = [];
-        for (let j = 0; j < parentLines.length; j++) {
+        for (let j = 0, j < parentLines.length; j++) {
             promiseList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit, 
                 parentLines[j], parentLines[j].defectQty));
         }
@@ -7514,7 +7514,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             };
             return firstValueFrom(this.nonconformanceService.saveNcDiscrepancy(param_B))
                 .then(data1 => {
-                    let message = data1.message;
+                    let message = data1.message,
                     if (message) {
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
@@ -7756,7 +7756,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "isBlankInstRevised":           false,
             "isSuppressedCriteriaClearing": false
         };
-        for (let i = 0; i < rowData.length; i++) {
+        for (let i = 0, i < rowData.length; i++) {
             if (rowData[i]) {
                 if (!rowData[i].isNewCriteriaRow) {
                     rowData[i].isNewCriteriaRow = false;
@@ -7775,7 +7775,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 }
             }
         }
-        for (let i = 0; i < rowData.length; i++) {
+        for (let i = 0, i < rowData.length; i++) {
             if (rowData[i]) {
 
                 // rowData[i] = lodash.merge({}, saveChecks, rowData[i]); //set some defaults.
@@ -7785,7 +7785,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
 
         return firstValueFrom(this.ncIdentificationService.riSaveRiCriteriaList(saveInspectionRowRequestDTO)).then(data => {
-            let result = data;
+            let result = data,
             if (!result.message) {
                 return true;
             }

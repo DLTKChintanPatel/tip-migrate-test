@@ -49,25 +49,25 @@ interface RskApprovalsData extends RskData {
     ],    
 })
 export class RskApprovalsComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskData: RskApprovalsData;
-    rskRecord: ExtendedRskRecord;
-    rskPwadmin: RskPwadmin;
-    currentRevision: string;
-    rskType: RskTypeHist;
-    isStatusViewOnly: boolean;
-    rskApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    rskApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    rskApprovalsGridHelper: GridHelper;
-    rskApprovalsGridConfig: TipGridConfig<RskAppr>;
-    rskApprovalsGridData: RskAppr[];
-    selectedRowData: RskAppr;
-    commentsAttachSettings: TipAttachmentSettings;
-    updateCommentsAttachSettings: TipAttachmentSettings;
-    previousDescriptionText: string;
-    previousAttachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent;
-    ApprUserName: string;
-    ApprPassword: string;
-    addApprovalGrp: boolean;
+    rskData: RskApprovalsData,
+    rskRecord: ExtendedRskRecord,
+    rskPwadmin: RskPwadmin,
+    currentRevision: string,
+    rskType: RskTypeHist,
+    isStatusViewOnly: boolean,
+    rskApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    rskApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    rskApprovalsGridHelper: GridHelper,
+    rskApprovalsGridConfig: TipGridConfig<RskAppr>,
+    rskApprovalsGridData: RskAppr[],
+    selectedRowData: RskAppr,
+    commentsAttachSettings: TipAttachmentSettings,
+    updateCommentsAttachSettings: TipAttachmentSettings,
+    previousDescriptionText: string,
+    previousAttachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent,
+    ApprUserName: string,
+    ApprPassword: string,
+    addApprovalGrp: boolean,
     thisContext: RskApprovalsComponent = this;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     
@@ -244,7 +244,7 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
     addRequirement(): void {
         this.lockRskRecord(this.rskRecord.rsksn);
         this.reassignFindForm.loadComponent().then(element => {
-            this.addApprovalGrp = true;
+            this.addApprovalGrp = true,
             element.showPersonApprovalFindForm();
         });
     }

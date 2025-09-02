@@ -24,10 +24,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 
 export class LogEventsList extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
 
-    logEventsListService : LogEventsListService;
-    domain : LogEventsDomain;
-    angularDataService : AngularDataService;
-    vari: any[];
+    logEventsListService : LogEventsListService,
+    domain : LogEventsDomain,
+    angularDataService : AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<SnLogEventSummaryDTO> = {};
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

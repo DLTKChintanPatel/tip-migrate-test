@@ -49,20 +49,20 @@ export class TipProcessSubscriptionComponent implements OnInit {
     @Input() dataSource: TipProcessSubscriptionDataSource<SubscriptionRelationRecord, SubscriptionParentInfo>;
     enums = new Enums();
     processSubscriptionGridHelper: GridHelper
-    userData: any;
-    processSubscriptionGridData: SubscriptionRelationRecord[];
-    currentGridResults: SubscriptionRelationRecord[];
-    currentSubscriptionIndex: number;
-    sortOptions: any;
-    filter: any;
-    mapSource: any;
-    modified: boolean;
-    modifiedRow: SubscriptionRelationRecord;
-    savedRow: SubscriptionRelationRecord;
-    firstLoad: boolean;
-    processSubscriptionGridConfig: TipGridConfig<SubscriptionRelationRecord>;
-    parentInfo: SubscriptionParentInfo;
-    subscriptionIdentifiers: GSubscriptionIdent[];
+    userData: any,
+    processSubscriptionGridData: SubscriptionRelationRecord[],
+    currentGridResults: SubscriptionRelationRecord[],
+    currentSubscriptionIndex: number,
+    sortOptions: any,
+    filter: any,
+    mapSource: any,
+    modified: boolean,
+    modifiedRow: SubscriptionRelationRecord,
+    savedRow: SubscriptionRelationRecord,
+    firstLoad: boolean,
+    processSubscriptionGridConfig: TipGridConfig<SubscriptionRelationRecord>,
+    parentInfo: SubscriptionParentInfo,
+    subscriptionIdentifiers: GSubscriptionIdent[],
     processSubscriptionGrid: GridComponent;
     @ViewChild(GridComponent) set subscriptionGridInit(element: GridComponent) {
         this.processSubscriptionGrid = element;
@@ -81,8 +81,8 @@ export class TipProcessSubscriptionComponent implements OnInit {
     @ViewChild(LoginIdFindFormComponent) set loginFindFormInit(e: LoginIdFindFormComponent) {
         this.loginFindForm.componentSetter(e);
     };
-    loginIdRowIndex: any;
-    loginIdRecords: any[];
+    loginIdRowIndex: any,
+    loginIdRecords: any[],
     subscriptionIdentifierLoaded: Promise<void>;
     constructor(private messageDialogBoxService: MessageDialogBoxService,
         private angularDataService: AngularDataService) {
@@ -124,7 +124,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
     loadSubscriptionList() {
         this.dataSource
             .getSubscriptionList(this.userData.businessUnit, this.parentInfo).then(data => {
-                this.processSubscriptionGridData = data;
+                this.processSubscriptionGridData = data,
                 this.mapSource = new DataSource({
                     "store":    lodash.cloneDeep(this.processSubscriptionGridData),
                     "paginate": false
@@ -291,7 +291,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
 
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
-                this.modified = true;
+                this.modified = true,
                 this.modifiedRow = data;
             });
         };

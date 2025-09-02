@@ -21,10 +21,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class DmCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dmCategoryQueryService: DmCategoryQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DmCategoryDomain;
+    dmCategoryQueryService: DmCategoryQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DmCategoryDomain,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(dmCategoryQueryService: DmCategoryQueryService, angularDataService: AngularDataService, 

@@ -20,10 +20,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class IndustrialSecurityClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    industrialSecurityClassificationListService: IndustrialSecurityClassificationListService;
-    domain: IndustrialSecurityClassificationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    industrialSecurityClassificationListService: IndustrialSecurityClassificationListService,
+    domain: IndustrialSecurityClassificationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GtIndustrialSecClassResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

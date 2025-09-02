@@ -23,10 +23,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ApqEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    apqEscalationListService: ApqEscalationListService;
-    domain: ApqEscalationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    apqEscalationListService: ApqEscalationListService,
+    domain: ApqEscalationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<ApqRecord> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

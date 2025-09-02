@@ -22,12 +22,12 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
         FormsModule
     ],  })
   export class MDCategoryCode extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
-    mdCategoryCodeService: MDCategoryCodeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: MDCategoryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    mdCategoryCodeService: MDCategoryCodeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: MDCategoryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     readOnly: boolean;
     constructor(mdCategoryCodeService: MDCategoryCodeService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -56,7 +56,7 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
 
     getLoginIdRelationByModule(allRelations, module) {
         let relationForModule = allRelations.filter(relation => {
-            return relation.appliesToModule == module;
+            return relation.appliesToModule == module,
         });
         return relationForModule;
     }

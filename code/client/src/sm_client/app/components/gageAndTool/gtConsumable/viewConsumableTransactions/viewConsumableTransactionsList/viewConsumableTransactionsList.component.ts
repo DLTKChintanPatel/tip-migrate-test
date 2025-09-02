@@ -24,10 +24,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class ViewConsumableTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    viewConsumableTransactionsListService: ViewConsumableTransactionsListService;
-    domain: ViewConsumableTransactionsDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    viewConsumableTransactionsListService: ViewConsumableTransactionsListService,
+    domain: ViewConsumableTransactionsDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

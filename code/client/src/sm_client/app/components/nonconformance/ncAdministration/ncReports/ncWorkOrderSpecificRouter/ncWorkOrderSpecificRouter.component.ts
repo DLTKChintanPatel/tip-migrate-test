@@ -28,13 +28,13 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     ],    
   })
 export class NcWorkOrderSpecificRouter extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService;
-    angularDataService: AngularDataService;
-    vari: any[];
+    ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService,
+    angularDataService: AngularDataService,
+    vari: any[],
     findFormLoaded : {
         workOrder?: boolean,
     } = {};
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
    // @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -43,8 +43,8 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
         this.workOrderFindForm.componentSetter(element);
     }
-    workOrderMRUValues: string[];
-    record: WorkOrderSpecificRouterRequestDTO;
+    workOrderMRUValues: string[],
+    record: WorkOrderSpecificRouterRequestDTO,
     domain: NcReportsDomain;
     constructor(ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService, angularDataService: AngularDataService,ncReportsDomain: NcReportsDomain,
          messageDialogBoxService: MessageDialogBoxService,

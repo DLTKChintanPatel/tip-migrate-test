@@ -42,14 +42,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   })
 export class WorkInstructionSpecificInstructionsComponent extends WorkInstructionCommonController implements OnInit, OnDestroy  {
 
-    displaySpecInstDetail: boolean;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    detailsState: string;
-    listState: string;
-    customDataCaptureView: any;
-    elementsToSuppress: any;
-    updatedOpSteps: any;
+    displaySpecInstDetail: boolean,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    detailsState: string,
+    listState: string,
+    customDataCaptureView: any,
+    elementsToSuppress: any,
+    updatedOpSteps: any,
     findFormParams: any;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -276,7 +276,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                     "moduleRev":  inst.specInstRev,
                     "moduleName": "SNS",
                     "screenName": "specificInstructions"
-                };
+                },
             });
             let params = {
                 "requestDTOs":  requestDTOs,
@@ -297,7 +297,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                             data.responseDTOList.forEach(response => {
                                 if (response.elements && response.elements.length > 0) {
                                     response.elements.forEach(element => {
-                                        element.embeddedHtml = true;
+                                        element.embeddedHtml = true,
                                         element.isVisible = true;
                                         element.isReadOnly = true;
                                         this.domain.customDataCaptureView.findIndex(cust => cust.elementId == element.elementId);
@@ -475,7 +475,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         }
         let elements: any = editorElement.getElementsByClassName("customElement");
         let redundantElementIds = [];
-        for (let i = 0; i < elements.length; i++) {
+        for (let i = 0, i < elements.length; i++) {
             if (elements[i].id != 0) {
                 saveHtml = saveHtml.replace( elements[i].innerHTML, "" );
                 if(removeSpanElementIfRedundant(saveHtml, elements[i].id, redundantElementIds, this.domain.customDataCaptureView)) {

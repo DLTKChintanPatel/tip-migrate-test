@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class ChangeClassification extends BaseComponentController implements OnInit, OnDestroy{
-    changeClassificationService: ChangeClassificationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChangeClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    changeClassificationService: ChangeClassificationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChangeClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

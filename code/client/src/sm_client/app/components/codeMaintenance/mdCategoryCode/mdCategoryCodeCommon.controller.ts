@@ -10,8 +10,8 @@ import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export class MDCategoryCodeCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    mdCategoryCodeService: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    mdCategoryCodeService: any,
     domain: MDCategoryCodeDomain;
  
     constructor(name: string, mdCategoryCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, mdCategoryCodeDomain: MDCategoryCodeDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -84,13 +84,13 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
 
     removeFromList() {
         let index = this.domain.originalGridData.findIndex(item => {
-            return item.category == this.domain.currentSelectedRecord.category && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+            return item.category == this.domain.currentSelectedRecord.category && item.businessUnit == this.domain.currentSelectedRecord.businessUnit,
         });
         if (index != -1) {
             this.domain.originalGridData.splice(index, 1);
         }
         index = this.domain.currentMDCategoryCodeGridResults.findIndex(item => {
-            return item.category == this.domain.currentSelectedRecord.category && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+            return item.category == this.domain.currentSelectedRecord.category && item.businessUnit == this.domain.currentSelectedRecord.businessUnit,
         });
         if (index != -1) {
             this.domain.currentMDCategoryCodeGridResults.splice(index, 1);
@@ -111,7 +111,7 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
         if (!this.domain.isNew) {
             if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
                 let rowIndex = this.domain.originalGridData.findIndex(item => {
-                    return item.category == record.category && item.businessUnit == record.businessUnit;
+                    return item.category == record.category && item.businessUnit == record.businessUnit,
                 });
                 if (rowIndex != -1) {
                     this.domain.originalGridData[rowIndex] = record;

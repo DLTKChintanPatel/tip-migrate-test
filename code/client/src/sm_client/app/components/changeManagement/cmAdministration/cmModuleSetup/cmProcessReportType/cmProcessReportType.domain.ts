@@ -13,19 +13,19 @@ export type CmProcessReportTypeDomainEventTypes =
   providedIn: 'root',
 })
 export class CmProcessReportTypeDomain extends EventQueueService<CmProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (CmProcessReport) [];
-    recordEdited: boolean;
-    currentSelectedRecord: CmProcessReport;
-    originalGridData: (CmProcessReport) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    viewOnly: boolean;
-    record: any;
-    isFieldReadOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (CmProcessReport) [],
+    recordEdited: boolean,
+    currentSelectedRecord: CmProcessReport,
+    originalGridData: (CmProcessReport) [],
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    viewOnly: boolean,
+    record: any,
+    isFieldReadOnly: boolean,
     isScreenReadOnly: boolean;
 
     constructor () {

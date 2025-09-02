@@ -52,35 +52,35 @@ const USER = new WeakMap();
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 
 class BaseComponentController {
-    vari:any;
-    userData: UserData;
-    messageHandler: any;
-    stateTransitionList: string[];
-    stateToList: string[];
+    vari:any,
+    userData: UserData,
+    messageHandler: any,
+    stateTransitionList: string[],
+    stateToList: string[],
     selectBoxInstance: {};
     selectedGridLayoutConfig: {};
     configListMap: {};
     securityGroups: {};
-    gridConfigList: any;
-    enums: Enums;
-    unloadHandler: () => void;
-    beforeunloadHandler: () => void;
-    hasLanguageLoadedForUnAuthenticated: any;
-    locale: any;
-    language: any;
-    config: any;
-    tempLayoutArray: any;
-    warningMessage: any;
+    gridConfigList: any,
+    enums: Enums,
+    unloadHandler: () => void,
+    beforeunloadHandler: () => void,
+    hasLanguageLoadedForUnAuthenticated: any,
+    locale: any,
+    language: any,
+    config: any,
+    tempLayoutArray: any,
+    warningMessage: any,
     lang: any;
     deregisterTransitionOnStart?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     private eventQueueServiceSubscriptions: Subscription[];
-    supplierRestrictionObj: SupplierRestrictionObj;
-    lookUpMap: any;
-    workOrderStatusList: any;
-    workOrderStatusListWithEmptyString: any;
-    appDomain: AppDomain;
-    angularDataService: AngularDataService;
+    supplierRestrictionObj: SupplierRestrictionObj,
+    lookUpMap: any,
+    workOrderStatusList: any,
+    workOrderStatusListWithEmptyString: any,
+    appDomain: AppDomain,
+    angularDataService: AngularDataService,
     recordLockIsProcessing: boolean;
 
     constructor(public name: string, angularDataService: AngularDataService, public navigationService: NavigationService, domain: DomainInterface|null, public tipSharedService: TipSharedService, private router: Router) {
@@ -224,7 +224,7 @@ class BaseComponentController {
                         let tempLData = null;
                         let availablelanguages = result.langList;
                         let selectedLanguage = null;
-                        for (var i = 0; i < result.langList.length; i++) {
+                        for (var i = 0, i < result.langList.length; i++) {
                             if (result.langList[i].isEnabled == true) {
                                 selectedLanguage = result.langList[i].langLocale;
                             }
@@ -509,17 +509,17 @@ class BaseComponentController {
             if (data) {
                 this.userData = this.angularDataService.getUser().getUserData();
                 //Create a configuration list to display in dropdown list
-                for (var i = 0; i < data.length; i++) {
+                for (var i = 0, i < data.length; i++) {
                     this.gridConfigList[gridContainer].push({ "value": data[i].gUserSettingsPk, "text": data[i].configName });
                 }
                 //Create map of grid config list where id is primary key of gUserSettings and value is grid config object
                 this.tempLayoutArray = data;
-                for (let j = 0; j < this.tempLayoutArray.length; j++) {
+                for (let j = 0, j < this.tempLayoutArray.length; j++) {
                     this.tempLayoutArray[j].ldata = JSON.parse(this.tempLayoutArray[j].ldata);
                     let canEdit = true;
                     let secGroupCount = 0;
                     for (var securityGroup in this.tempLayoutArray[j].securityGroups) {
-                        for (let k = 0; k < this.userData.secGrpToGridConfig.length; k++) {
+                        for (let k = 0, k < this.userData.secGrpToGridConfig.length; k++) {
                             if (this.tempLayoutArray[j].securityGroups[securityGroup] === this.userData.secGrpToGridConfig[k].securityGroup && this.userData.secGrpToGridConfig[k].alllowMaintainPublicGrid) {
                                 secGroupCount++;
                             }
@@ -543,7 +543,7 @@ class BaseComponentController {
         this.securityGroups[gridContainer] = {};
         this.selectedGridLayoutConfig[gridContainer] = {};
         if (this.userData) {
-            for (let i = 0; i < this.userData.secGrpToGridConfig.length; i++) {
+            for (let i = 0, i < this.userData.secGrpToGridConfig.length; i++) {
                 if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
                     let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
                     let isEnabled = (index < 0) ? false : true;
@@ -566,7 +566,7 @@ class BaseComponentController {
         this.selectedGridLayoutConfig[gridContainer].canEdit = this.configListMap[gridContainer][selectedValue].canEdit;
         //Create a map of security group associated to login id and mark value to true if grid config applies to that securtiy group
         this.securityGroups[gridContainer] = {};
-        for (var i = 0; i < this.userData.securityGroups.length; i++) {
+        for (var i = 0, i < this.userData.securityGroups.length; i++) {
             if (this.userData.secGrpToGridConfig[i].alllowMaintainPublicGrid) {
                 let index = this.selectedGridLayoutConfig[gridContainer].securityGroups ? this.selectedGridLayoutConfig[gridContainer].securityGroups.indexOf(this.userData.secGrpToGridConfig[i].securityGroup) : -1;
                 let isEnabled = (index < 0) ? false : true;
@@ -662,7 +662,7 @@ class BaseComponentController {
     //             }
     //             if (!found) {
     //                 self.gridConfigList[gridContainer].push({
-    //                     "value": self.selectedGridLayoutConfig[gridContainer].configPk;
+    //                     "value": self.selectedGridLayoutConfig[gridContainer].configPk,
     //                     "text":  self.selectedGridLayoutConfig[gridContainer].configName
     //                 });
     //                 //Update the selectbox datasource
@@ -748,11 +748,11 @@ class BaseComponentController {
     }
 
     parseValueFromBarcodeString(barCodeString) {
-        let codeEntries = barCodeString.split(';');
+        let codeEntries = barCodeString.split(',');
         let keyValuePair = {};
         if (codeEntries && codeEntries.length > 0) {
             let i = 0;
-            for (; i < codeEntries.length; i++) {
+            for (, i < codeEntries.length; i++) {
                 let codeEntryKeyValuePair = codeEntries[i].split(':');
                 keyValuePair[codeEntryKeyValuePair[0].trim()] = codeEntryKeyValuePair[1];
             }
@@ -1294,7 +1294,7 @@ class BaseComponentController {
             }
         });
         let warningMessages = [];
-        for (let opStepIndex = 0; opStepIndex < opStepsList.length; opStepIndex++) {
+        for (let opStepIndex = 0, opStepIndex < opStepsList.length; opStepIndex++) {
             if (opStepsList[opStepIndex].stepOrderSub === 1 && opStepsList[opStepIndex].launchExternalType === 'P') {
                 let currentStepOrder = opStepsList[opStepIndex].stepOrder;
                 opStepIndex++;
@@ -1319,7 +1319,7 @@ class BaseComponentController {
 
     showWarningForOpStepList(warningMessages: string[]) {
         let warningMessage = warningMessages[0];
-        for (let warningMessageIndex = 1; warningMessageIndex < warningMessages.length; warningMessageIndex++) {
+        for (let warningMessageIndex = 1, warningMessageIndex < warningMessages.length; warningMessageIndex++) {
             warningMessage = warningMessage.concat("\n" + warningMessages[warningMessageIndex]);
         }
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1362,9 +1362,9 @@ class BaseComponentController {
     /** Set the screen in view only mode */
     setScreenViewOnly(allSections) {
         let tempLayoutArray = allSections;
-        for (let j = 0; j < tempLayoutArray.length; j++) {
+        for (let j = 0, j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         temp[i].savedReadOnly = temp[i].isReadOnly ? true : false;
                         temp[i].isReadOnly = true;
@@ -1395,9 +1395,9 @@ class BaseComponentController {
     createAndLoadLookUpMap(allSections) {
         this.lookUpMap = {};
         this.tempLayoutArray = allSections;
-        for (let j = 0; j < this.tempLayoutArray.length; j++) {
+        for (let j = 0, j < this.tempLayoutArray.length; j++) {
             if (this.tempLayoutArray[j]) {
-                for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length; i < len; i++) {
+                for (let i = 0, temp = this.tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         this.lookUpMap[temp[i].id] = temp[i];
                     }
@@ -1607,7 +1607,7 @@ class BaseComponentController {
         if (referenceString) {
             let names = referenceString.split(".");
             names.forEach(name => {
-                obj = obj[name];
+                obj = obj[name],
             });
         } else {
             // TODO: Fix hlog usage - $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');
@@ -1896,7 +1896,7 @@ class BaseComponentController {
             let hasDisCode = objName[listName].some(element => element[listProp[0]] === objName[itemName]);
             if (!hasDisCode) {
                 let newItem = {isItemDeleted: true};
-                for (let i = 0; i < listProp.length; i++) {
+                for (let i = 0, i < listProp.length; i++) {
                     newItem[listProp[i]] = objName[itemName];
                 }
                 objName[listName].push(newItem);
@@ -1942,7 +1942,7 @@ class BaseComponentController {
         let supressedSerialList: string[] = [];
         let validSerialList: Set<string> = new Set();
 
-        for (let i = 0; i < sourceSerialList.length; i++) {
+        for (let i = 0, i < sourceSerialList.length; i++) {
             if(originalSerialGridData.some(item => item.serialNumber === sourceSerialList[i])
             || validSerialList.has(sourceSerialList[i])) {
                 supressedSerialList.push(sourceSerialList[i]);

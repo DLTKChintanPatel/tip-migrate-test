@@ -14,20 +14,20 @@ export type ChangeDispositionDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class ChangeDispositionDomain extends EventQueueService<ChangeDispositionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CmChangeDisposition, ChangeDispositionDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (CmChangeDisposition) [];
-    recordEdited: boolean;
-    currentSelectedRecord: CmChangeDisposition;
-    originalGridData: (CmChangeDisposition) [];
-    newRecord: boolean;
-    queryData: ChangeDispositionQueryData;
-    userData: ChangeDispositionQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (CmChangeDisposition) [],
+    recordEdited: boolean,
+    currentSelectedRecord: CmChangeDisposition,
+    originalGridData: (CmChangeDisposition) [],
+    newRecord: boolean,
+    queryData: ChangeDispositionQueryData,
+    userData: ChangeDispositionQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

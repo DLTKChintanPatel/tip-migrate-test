@@ -27,11 +27,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{
-    machineCodeQueryService: MachineCodeQueryService;
-    angularDataService: AngularDataService;
-    domain: MachineCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    machineCodeQueryService: MachineCodeQueryService,
+    angularDataService: AngularDataService,
+    domain: MachineCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(machineCodeQueryService: MachineCodeQueryService, angularDataService: AngularDataService, machineCodeQueryDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('machineCodeQuery', angularDataService, navigationService, machineCodeQueryDomain, tipSharedService);

@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class StandardTextList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    standardTextListService: StandardTextListService;
-    domain: StandardTextDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    standardTextListService: StandardTextListService,
+    domain: StandardTextDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GStandardText> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

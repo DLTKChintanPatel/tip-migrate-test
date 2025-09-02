@@ -36,12 +36,12 @@ import { CommonModule } from '@angular/common';
     ]
   })
 export class ApqEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    apqEscalationQueryService: ApqEscalationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ApqEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    apqEscalationQueryService: ApqEscalationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ApqEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     apqTypeList: ApqType[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

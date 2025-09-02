@@ -66,7 +66,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
         this.infoDrillDownComponent.componentSetter(element);
     }
     @ViewChild("commentsTextContainer") commentsTextContainerComponent: DxHtmlEditorComponent;
-    personnelMasterService: PersonnelMasterService;
+    personnelMasterService: PersonnelMasterService,
     workCenterMRUValues: string[];
     
     constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, personnelMasterService: PersonnelMasterService, tipSharedService: TipSharedService) {

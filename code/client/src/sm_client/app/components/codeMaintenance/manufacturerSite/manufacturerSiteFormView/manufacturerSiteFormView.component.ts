@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class ManufacturerSiteFormView extends BaseComponentController implements OnInit, OnDestroy {
-    manufacturerSiteFormViewService: ManufacturerSiteFormViewService;
-    angularDataService: AngularDataService;
-    domain: ManufacturerSiteDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newManufacturerSiteRecord: any;
-    record: any;
-    vari: any[];
+    manufacturerSiteFormViewService: ManufacturerSiteFormViewService,
+    angularDataService: AngularDataService,
+    domain: ManufacturerSiteDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newManufacturerSiteRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

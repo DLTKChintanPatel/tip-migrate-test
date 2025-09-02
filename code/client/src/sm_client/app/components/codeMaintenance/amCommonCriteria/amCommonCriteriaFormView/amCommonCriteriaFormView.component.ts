@@ -47,29 +47,29 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   ]
 })
 export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedAmCommCrit> {
-    amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService;
-    angularDataService: AngularDataService;
-    domain: AmCommonCriteriaDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: ExtendedAmCommCrit;
-    vari: any[];
-    readOnly: boolean;
-    skillLevelDesc: string;
-    skillLevelList: GInspSkillLevel[];
-    expanded: boolean;
-    edInstance: any;
-    dmTemplateAttachmentSettings: TipAttachmentSettings;
-    instructionAttachSettings: TipAttachmentSettings;
-    auditTextAttachSettings: TipAttachmentSettings;
-    memoLoading: boolean = false;
-    skillLevelElementArrayList: string[];
-    isToolNumberDisable: boolean;
-    critDate: string;
-    validData: boolean;
-    lookupObj: any;
+    amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService,
+    angularDataService: AngularDataService,
+    domain: AmCommonCriteriaDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: ExtendedAmCommCrit,
+    vari: any[],
+    readOnly: boolean,
+    skillLevelDesc: string,
+    skillLevelList: GInspSkillLevel[],
+    expanded: boolean,
+    edInstance: any,
+    dmTemplateAttachmentSettings: TipAttachmentSettings,
+    instructionAttachSettings: TipAttachmentSettings,
+    auditTextAttachSettings: TipAttachmentSettings,
+    memoLoading: boolean = false,
+    skillLevelElementArrayList: string[],
+    isToolNumberDisable: boolean,
+    critDate: string,
+    validData: boolean,
+    lookupObj: any,
     gridInfo: GridInfo<AmCommCrit> = {};
-    auditMemoText: string;
+    auditMemoText: string,
     allAttachment: TipAttachmentBarComponent[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(TipAuditTrailComponent) auditTrailComponent: TipAuditTrailComponent;
@@ -227,7 +227,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             let ekey = "";
             let dkey = "";
             Object.keys( errors ).forEach( key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if ( valType == 'V' || valType == 'N' ) {
                     this.validData = false;
                     //
@@ -298,7 +298,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
             resultElementArrayList.push( "" );
-            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+            for ( let i = 0, i < objectArrayToBeConverted.length; i++ ) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
         }
@@ -545,7 +545,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.record.critCode, "Criteria DM Template", null);
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;

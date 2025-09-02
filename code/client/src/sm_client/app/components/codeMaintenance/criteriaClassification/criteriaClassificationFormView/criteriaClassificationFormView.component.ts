@@ -26,9 +26,9 @@ import * as lodash from 'lodash'
 
 export class CriteriaClassificationFormView extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
     
-    criteriaClassificationFormViewService: CriteriaClassificationFormViewService;
-    domain: CriteriaClassificationDomain;
-    record: GClassCode;
+    criteriaClassificationFormViewService: CriteriaClassificationFormViewService,
+    domain: CriteriaClassificationDomain,
+    record: GClassCode,
     messageDialogBoxService: MessageDialogBoxService;
     
     constructor(criteriaClassificationFormViewService: CriteriaClassificationFormViewService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

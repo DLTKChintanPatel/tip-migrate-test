@@ -23,11 +23,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class Action extends BaseComponentController implements OnInit, OnDestroy{
-    actionService: ActionService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ActionDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    actionService: ActionService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ActionDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

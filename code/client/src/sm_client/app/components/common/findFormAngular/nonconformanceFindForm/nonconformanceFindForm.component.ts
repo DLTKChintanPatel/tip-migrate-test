@@ -59,11 +59,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 export class NonconformanceFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -84,15 +84,15 @@ export class NonconformanceFindFormComponent implements OnInit {
     @ViewChild(ProductGroupFindFormComponent) productGroupFindForm : ProductGroupFindFormComponent;
 
     moduleType?: string;
-    caNumberMRUValues: string[];
-    partNumberMRUValues: string[];
-    receiverNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    supplierMRUValues: string[];
-    commodityCodeMRUValues: string[];
-    customerMRUValues: string[];
-    workCenterMRUValues: string[];
-    customerNumberMRUValues: string[];
+    caNumberMRUValues: string[],
+    partNumberMRUValues: string[],
+    receiverNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    supplierMRUValues: string[],
+    commodityCodeMRUValues: string[],
+    customerMRUValues: string[],
+    workCenterMRUValues: string[],
+    customerNumberMRUValues: string[],
     ncNumberMRUValues: string[];
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}

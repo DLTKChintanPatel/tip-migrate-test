@@ -62,28 +62,28 @@ type ProcessReportOption = {
     ]
 })
 export class RiskManagementComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    thisContext: any;
-    rskTypeListGridContainer : GRID_CONTAINERS_GENERIC_NAMES;
-    rskTypeListConfigGenericName : GRID_CONTAINERS_GENERIC_NAMES;
+    thisContext: any,
+    rskTypeListGridContainer : GRID_CONTAINERS_GENERIC_NAMES,
+    rskTypeListConfigGenericName : GRID_CONTAINERS_GENERIC_NAMES,
     rskTypeListGridConfig: TipGridConfig<RskType>;
     @ViewChild('rskTypeGrid') rskTypeGrid: GridComponent;
-    rskTypeListGridHelper: GridHelper;
-    rskTypeListGridData: RskType[];
-    rskTypeSelect: RskType;
-    lastRowCLickedId: number;
-    clickTimer: any;
-    processReport: ProcessReportOption;
-    reportTypeList: string[];
-    reportTypeDisable: boolean;
-    printRelAttachDisable: boolean;
-    taskPlanningDisable: boolean;
-    rskTypeToRskProcessReportList: RskTypeRptTypeRel[];
-    rskProcessReportTypeList: RskProcessReport[];
-    rskProcessReport: RskProcessReport;
-    documentReversalRskStatus: string;
-    documentReversalComment: string;
-    documentReversalAskComments: boolean;
-    nextTaskAfterApprovalGroupFindFormClickOk: string;
+    rskTypeListGridHelper: GridHelper,
+    rskTypeListGridData: RskType[],
+    rskTypeSelect: RskType,
+    lastRowCLickedId: number,
+    clickTimer: any,
+    processReport: ProcessReportOption,
+    reportTypeList: string[],
+    reportTypeDisable: boolean,
+    printRelAttachDisable: boolean,
+    taskPlanningDisable: boolean,
+    rskTypeToRskProcessReportList: RskTypeRptTypeRel[],
+    rskProcessReportTypeList: RskProcessReport[],
+    rskProcessReport: RskProcessReport,
+    documentReversalRskStatus: string,
+    documentReversalComment: string,
+    documentReversalAskComments: boolean,
+    nextTaskAfterApprovalGroupFindFormClickOk: string,
     reassignFindFormSettings: { 
         fromModule?: string,
         showCCLoginFld?: boolean,
@@ -271,7 +271,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         let rskType: RskType = this.rskTypeSelect;
         let rskData: RskData = this.getEmptyRskData();
         this.getNewRskRecord(rskType).then(newRecord => {
-            rskData.rskRecord = newRecord;
+            rskData.rskRecord = newRecord,
             rskData.rskType = rskType;
             rskData.isRskViewOnly = false;
             this.setOriginalCurrentRskRecord();
@@ -302,7 +302,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         return new Promise((resolve) => {
             getCustomerName(this.userData.restrictCustomer, this.userData.businessUnit, this.angularDataService)
                 .then(customerName => {
-                    newRskRecord.customerName = customerName;
+                    newRskRecord.customerName = customerName,
                     resolve(newRskRecord);
                 })
                 .catch(error => {

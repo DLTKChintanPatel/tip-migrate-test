@@ -30,11 +30,11 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class ProcedureCodeQuery extends BaseComponentController {
-    procedureCodeQueryService: ProcedureCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ProcedureCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    procedureCodeQueryService: ProcedureCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ProcedureCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(procedureCodeQueryService: ProcedureCodeQueryService, angularDataService: AngularDataService, 

@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
 })
 export class AssetStatus extends BaseComponentController implements OnInit, OnDestroy{
-    assetStatusService: AssetStatusService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    assetStatusService: AssetStatusService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     systemGeneratedAssetStatuses : string[] = ['IE', 'IS', 'L', 'NEW', 'N', 'OC', 'OS', 'TI', 'TO'];
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

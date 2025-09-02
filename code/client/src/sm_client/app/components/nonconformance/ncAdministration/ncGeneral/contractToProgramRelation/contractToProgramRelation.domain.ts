@@ -17,21 +17,21 @@ export type ContractToProgramRelationDomainEventTypes = DomainEventTypes | "CONT
   providedIn: 'root',
 })
 export class ContractToProgramRelationDomain extends EventQueueService<ContractToProgramRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ContractToProgramRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (NcGeneralContractDataDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: NcGeneralContractDataDTO;
-    originalGridData: (NcGeneralContractDataDTO) [];
-    newRecord: boolean;
-    queryData: QueryData;
-    userData: QueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (NcGeneralContractDataDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: NcGeneralContractDataDTO,
+    originalGridData: (NcGeneralContractDataDTO) [],
+    newRecord: boolean,
+    queryData: QueryData,
+    userData: QueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     contractProgramData: (ContractProgramRelDTO) [];
     selected
 

@@ -15,16 +15,16 @@ export type FactoryToDispositionRelationDomainEventTypes = 'FACTORY_CHANGED' | '
     providedIn: 'root',
 })
 export class FactoryToDispositionRelationDomain extends EventQueueService<FactoryToDispositionRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralFactoryDataDTO, FactoryToDispositionRelationDomainEventTypes> {
-    businessUnit: string;
-    originalGridData: (NcGeneralFactoryDataDTO) [];
-    currentGridResults: (NcGeneralFactoryDataDTO) [];
-    currentSelectedRecord: NcGeneralFactoryDataDTO;
-    currentRecordIndex: number;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    newRecord: boolean;
+    businessUnit: string,
+    originalGridData: (NcGeneralFactoryDataDTO) [],
+    currentGridResults: (NcGeneralFactoryDataDTO) [],
+    currentSelectedRecord: NcGeneralFactoryDataDTO,
+    currentRecordIndex: number,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    newRecord: boolean,
     queryData: {
         usingChildren: boolean,
         factoryCode: string,
@@ -35,9 +35,9 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
         factoryCode: string,
         factoryDesc: string
     };
-    dataGrid: GridComponent;
-    viewOnly: boolean;
-    recordEdited: boolean;
+    dataGrid: GridComponent,
+    viewOnly: boolean,
+    recordEdited: boolean,
     factoryDispositionData: FactoryDisposionCommentRelDTO;
     
     constructor() {

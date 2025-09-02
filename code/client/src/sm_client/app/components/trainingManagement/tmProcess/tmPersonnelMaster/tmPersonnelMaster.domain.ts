@@ -28,28 +28,28 @@ export type RevisionInfo = {
     providedIn: 'root',
 })
 export class TmPersonnelMasterDomain extends EventQueueService<TmPersonnelMasterDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    originalGridData: (TmPersonnelDTO) [];
-    currentGridResults: (TmPersonnelDTO) [];
-    currentSelectedRecord: TmPersonnelDTO;
-    currentRecordIndex: number;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    newRecord: boolean;
-    dataGrid: GridComponent;
-    viewOnly: boolean;
-    recordEdited: boolean;
-    saveDataDisable: boolean;
-    lastQuery: QueryRequestDTO;
+    businessUnit: string,
+    originalGridData: (TmPersonnelDTO) [],
+    currentGridResults: (TmPersonnelDTO) [],
+    currentSelectedRecord: TmPersonnelDTO,
+    currentRecordIndex: number,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    newRecord: boolean,
+    dataGrid: GridComponent,
+    viewOnly: boolean,
+    recordEdited: boolean,
+    saveDataDisable: boolean,
+    lastQuery: QueryRequestDTO,
     addCol: {[key: string]: QueryBuilderField;};
-    startMs: any;
-    currentRecord: TmPersonnelDTO;
-    loginIdModified: boolean;
-    tmSetup: TmSetup;
-    tmPwadmin: TmPwadmin;
-    departmentList: GDepartments[];
-    qfQuery: QueryBuilderQueryType;
+    startMs: any,
+    currentRecord: TmPersonnelDTO,
+    loginIdModified: boolean,
+    tmSetup: TmSetup,
+    tmPwadmin: TmPwadmin,
+    departmentList: GDepartments[],
+    qfQuery: QueryBuilderQueryType,
     revisionInfo: RevisionInfo = {};
     newBuRecord: boolean;
     

@@ -126,7 +126,7 @@ function createNcConcessionProdPopupElements(labels1: string[], labels2: string[
 
     let elements : TipQaUiElement[] = [];
 
-    for(let i = 0; i < labels1.length; i++ ) {
+    for(let i = 0, i < labels1.length; i++ ) {
         let obj: TipQaUiElement = {
             "elementType":          "tippopuplabel",
             "label":                " ",

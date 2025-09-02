@@ -32,19 +32,19 @@ export class PersonnelIdFindFormComponent implements OnInit {
     @Input() title: string; // use this if custom modal title is required for some screens
     @Output() onOkClicked = new EventEmitter<PersonnelIdFindFormEvent>();
 
-    multiSelect: boolean = false;
-    findForm: PersonnelIdFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findForm: PersonnelIdFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<PersonnelIdResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    supplierMRUValues: any;
-    ignoreFld: string;
-    isInstructor: boolean;
-    stateInfoService: StateInfoService;
-    moduleName: string;
+    supplierMRUValues: any,
+    ignoreFld: string,
+    isInstructor: boolean,
+    stateInfoService: StateInfoService,
+    moduleName: string,
     allowOnlyDepartment: boolean = false;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, stateInfoService: StateInfoService) {
 		this.findForm = {}
@@ -224,8 +224,8 @@ type PersonnelIdFindFormDataType = {
 }
 
 type ModuleInfo = {
-    allowOnlyDepartment: boolean;
-    moduleName: string;
+    allowOnlyDepartment: boolean,
+    moduleName: string,
     deptNumber: string;
 }
 

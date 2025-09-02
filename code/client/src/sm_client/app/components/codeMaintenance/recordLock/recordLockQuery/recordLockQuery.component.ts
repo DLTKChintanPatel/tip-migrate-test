@@ -29,11 +29,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class RecordLockQuery extends RecordLockCommonController implements OnInit, OnDestroy {
-    recordLockQueryService: RecordLockQueryService;
-    angularDataService: AngularDataService;
-    domain: RecordLockDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    recordLockQueryService: RecordLockQueryService,
+    angularDataService: AngularDataService,
+    domain: RecordLockDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(recordLockQueryService: RecordLockQueryService, angularDataService: AngularDataService, recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('recordLockQuery', angularDataService, navigationService, recordLockDomain, tipSharedService);

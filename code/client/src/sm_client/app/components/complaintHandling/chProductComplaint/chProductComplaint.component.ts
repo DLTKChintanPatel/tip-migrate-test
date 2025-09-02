@@ -144,94 +144,94 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     stateName: string;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    siState: string;
+    stateParams: any,
+    siState: string,
     complaintVisible: boolean;
 
-    serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    traceGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    traceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    letterListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    letterListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    assignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    assignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    traceGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    traceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    letterListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    letterListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    assignGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    assignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES,
     loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
-    traceGridData: TraceOrAssignGridRecord[];
-    traceGridConfig: TipGridConfig<TraceOrAssignGridRecord>;
-    assignGridData: TraceOrAssignGridRecord[];
-    assignGridConfig: TipGridConfig<TraceOrAssignGridRecord>;
-    serialAssignGridData: ChSerialMaster[];
+    traceGridData: TraceOrAssignGridRecord[],
+    traceGridConfig: TipGridConfig<TraceOrAssignGridRecord>,
+    assignGridData: TraceOrAssignGridRecord[],
+    assignGridConfig: TipGridConfig<TraceOrAssignGridRecord>,
+    serialAssignGridData: ChSerialMaster[],
     serialAssignGridConfig: TipGridConfig<ChSerialMaster>;
 
-    assignGridHelper: GridHelper;
-    traceGridHelper: GridHelper;
-    serialAssignGridHelper: GridHelper;
-    loginIdGridHelper: GridHelper;
+    assignGridHelper: GridHelper,
+    traceGridHelper: GridHelper,
+    serialAssignGridHelper: GridHelper,
+    loginIdGridHelper: GridHelper,
     letterListGridHelper: GridHelper;
 
-    sortableOptionsGeneralView : TipUiSortableOptions;
-    sortableOptionsProductInfoView : TipUiSortableOptions;
-    sortableOptionsProductCommentView : TipUiSortableOptions;
-    sortableOptionsComplaintView : TipUiSortableOptions;
-    sortableOptionsProblemDescriptionView: TipUiSortableOptions;
-    generalView: TipQaUiElement[] = [];
-    productInfoView: TipQaUiElement[] = [];
-    productCommentView: TipQaUiElement[] = [];
-    complaintView: TipQaUiElement[] = [];
+    sortableOptionsGeneralView : TipUiSortableOptions,
+    sortableOptionsProductInfoView : TipUiSortableOptions,
+    sortableOptionsProductCommentView : TipUiSortableOptions,
+    sortableOptionsComplaintView : TipUiSortableOptions,
+    sortableOptionsProblemDescriptionView: TipUiSortableOptions,
+    generalView: TipQaUiElement[] = [],
+    productInfoView: TipQaUiElement[] = [],
+    productCommentView: TipQaUiElement[] = [],
+    complaintView: TipQaUiElement[] = [],
     problemDescriptionView: TipQaUiElement[] = [];
 
-    currentNumber: number;
-    letterHighest: string;
-    chProductComplaint: ChProductComplaintExtendedDTO;
-    chProductComplaintOrig: ChProductComplaintExtendedDTO;
-    taskPlanEnable: boolean;
-    taskPlanHide : boolean;
-    processClick : boolean;
-    creatingCH: boolean;
-    userClickedOkayForChDescWarning: number[];
-    userClickedOkayForEventProblemWarning: number[];
-    internalUser: boolean;
-    textLoadedSet: Set<number>;
-    investTextLoadedSet: Set<number>;
-    hasDependency: boolean;
-    canEditWithoutReverse: boolean;
-    preventAutoAllocateExistingLetters: boolean;
-    canEditThisStatus: boolean;
-    dataLoading: boolean;
-    chTypeObject: ChType;
-    chPwAdmin: ChPwadmin;
-    isChNonTraceable: boolean;
-    currentLineIndex: number;
-    savedDataWarningMsgs: WarningMessageType[];
-    invalidField: WarningMessageType;
-    origIdx: number;
-    validData: boolean;
-    isStatusViewOnly: boolean;
-    nextStatusAssignee: string;
-    userAcceptedAllWarnings: boolean;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    assignToTemp: string;
-    creatingCh: boolean;
-    eventObjFor: any;
-    moveData: TraceOrAssignGridRecord[];
-    chSerialMasterListBasedOnLetterForTrace: ChSerialMaster[];
-    chSerialMasterListBasedOnLetterForAssign: ChSerialMaster[];
-    autoAssignSerial: boolean;
-    workOrder: GWorkOrders;
+    currentNumber: number,
+    letterHighest: string,
+    chProductComplaint: ChProductComplaintExtendedDTO,
+    chProductComplaintOrig: ChProductComplaintExtendedDTO,
+    taskPlanEnable: boolean,
+    taskPlanHide : boolean,
+    processClick : boolean,
+    creatingCH: boolean,
+    userClickedOkayForChDescWarning: number[],
+    userClickedOkayForEventProblemWarning: number[],
+    internalUser: boolean,
+    textLoadedSet: Set<number>,
+    investTextLoadedSet: Set<number>,
+    hasDependency: boolean,
+    canEditWithoutReverse: boolean,
+    preventAutoAllocateExistingLetters: boolean,
+    canEditThisStatus: boolean,
+    dataLoading: boolean,
+    chTypeObject: ChType,
+    chPwAdmin: ChPwadmin,
+    isChNonTraceable: boolean,
+    currentLineIndex: number,
+    savedDataWarningMsgs: WarningMessageType[],
+    invalidField: WarningMessageType,
+    origIdx: number,
+    validData: boolean,
+    isStatusViewOnly: boolean,
+    nextStatusAssignee: string,
+    userAcceptedAllWarnings: boolean,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    assignToTemp: string,
+    creatingCh: boolean,
+    eventObjFor: any,
+    moveData: TraceOrAssignGridRecord[],
+    chSerialMasterListBasedOnLetterForTrace: ChSerialMaster[],
+    chSerialMasterListBasedOnLetterForAssign: ChSerialMaster[],
+    autoAssignSerial: boolean,
+    workOrder: GWorkOrders,
     projectList: GProject[];
 
-    letterListGridData: ChLetterListResponseDTO[];
+    letterListGridData: ChLetterListResponseDTO[],
     letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
 
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-    addedNewLine: boolean;
-    moduleName: string;
+    addedNewLine: boolean,
+    moduleName: string,
     popup5WhyData: any;
 
     @ViewChild('serialAssignGrid') serialAssignDataGrid: GridComponent;
@@ -240,7 +240,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     @ViewChild('assignGrid') assignDataGrid: GridComponent;
     @ViewChild('letterListGrid') letterListDataGrid: GridComponent;
 
-    commentAttachSettings: TipAttachmentSettings;
+    commentAttachSettings: TipAttachmentSettings,
     problemAttachSettings: TipAttachmentSettings;
 
     correctiveActionFindFormComponent = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
@@ -307,9 +307,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
 	@ViewChild("closureCommentsEditorComponent") closureCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("closureAttachmentBarComponent") closureAttachmentBarComponent: TipAttachmentBarComponent;
-	closureCommentsModel: string;
-	closureAttachmentSettings: TipAttachmentSettings;
-    prevClsAttachGrp: number;
+	closureCommentsModel: string,
+	closureAttachmentSettings: TipAttachmentSettings,
+    prevClsAttachGrp: number,
     chClosure: ChClosure = {};
 
     constructor(public chProductComplaintService: ChProductComplaintService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public chTypeDomain: ChTypeDomain, private router: Router) {
@@ -544,7 +544,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.chPwAdmin = this.domain.getPwadmin();
         this.preventAutoAllocateExistingLetters = false;
         if (this.chData && this.chData.chProductComplaint) {
-            for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
+            for ( let i = 0, i < this.chData.chProductComplaint.length; i++ ) {
                 this.chData.chProductComplaint[i].product.isTextRevised = 'F';
                 this.chData.chProductComplaint[i].complaint.isTextRevised = 'F';
                 this.chData.chProductComplaint[i].product.isAttachmentRevised = 'F';
@@ -1660,7 +1660,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     handleChProductComplaintPartNumberBarcode (): void {
         this.handleBarcode( this.chProductComplaint.product.partNumber,
             value => {
-                this.chProductComplaint.product.partNumber = value;
+                this.chProductComplaint.product.partNumber = value,
             },
             value => {
                 this.chProductComplaint.product.serialNum = value;
@@ -1771,7 +1771,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if ( validateValue == 'D' ) {
             let alreadyHidden = false;
-            for (let i = 0; i < this.CHDrawerView.length; i++) {
+            for (let i = 0, i < this.CHDrawerView.length; i++) {
                 let hiddenElement = this.CHDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -2047,7 +2047,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     // Need memos loaded so we can do validation correctly
     preloadAllMemos (): Promise<any[]> {
         var promiseList = [];
-        for ( let i = 0; i < this.chData.chProductComplaint.length;i++ ) {
+        for ( let i = 0, i < this.chData.chProductComplaint.length;i++ ) {
             let promise = this.loadMemosForLine( i );
             promiseList.push( promise );
         }
@@ -2220,7 +2220,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             let chlinesQtyTotal: number = 0;
             if ( this.chRecord.chSerials != 'T' ) {
                 //Do this for lot controlled and non serialized
-                for ( let i = 0; i < this.chData.chProductComplaint.length;i++ ) {
+                for ( let i = 0, i < this.chData.chProductComplaint.length;i++ ) {
                     chlinesQtyTotal = chlinesQtyTotal + this.chData.chProductComplaint[i].product.lineQty;
                 }
                 if ( chlinesQtyTotal < this.chRecord.chQtyCh ) {
@@ -2256,7 +2256,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         if ( this.chRecord.chsn && this.chData.chProductComplaint.length > 0 ) {
             // this.chData.chProductComplaint[this.currentNumber] = this.chProductComplaint as ChProductComplaintDTO;
             let chProductComplaintList = lodash.cloneDeep( this.chData.chProductComplaint );
-            for ( let i = 0; i < chProductComplaintList.length; i++ ) {
+            for ( let i = 0, i < chProductComplaintList.length; i++ ) {
                 chProductComplaintList[i].product.dateExpectReturn = dateToFrmtDate( chProductComplaintList[i].product.dateExpectReturn );
                 chProductComplaintList[i].product.dateActualReturn = dateToFrmtDate( chProductComplaintList[i].product.dateActualReturn );
                 chProductComplaintList[i].complaint.dateOfIncident = dateToFrmtDate( chProductComplaintList[i].complaint.dateOfIncident );
@@ -2406,7 +2406,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             fromModule: "CH_APPROVALS"
                         }
                         this.domain.reassignFindFormComponent.loadComponent().then(reassignFindForm => {
-                            this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            this.isCreateApprovalGroup = data.isCreateApprovalGroup,
                             reassignFindForm.showPersonApprovalFindForm();
                         })
                     } else {
@@ -2458,7 +2458,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             let str: string = "";
             let errorMsg: string = "";
             let letterHavingError: string = null;
-            for (let i = 0; i < errors.length; i++) {
+            for (let i = 0, i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     this.validData = false;
 
@@ -2791,7 +2791,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     //             "chLetter":     this.chProductComplaint.product.chLetter
     //         };
     //         this.chProductComplaintService.checkModifyChProductComplaint(params).then(data => {
-    //             this.hasDependency = !data.modifiable;
+    //             this.hasDependency = !data.modifiable,
     //             this.enableDisableFields();
     //         });
     //     } else {
@@ -2825,7 +2825,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     getHighestChProductComplaint (): ChProductComplaintDTO {
         if ( this.chData.chProductComplaint && this.chData.chProductComplaint.length > 0 ) {
             let largestChProductComplaintIndex = 0;
-            for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
+            for ( let i = 0, i < this.chData.chProductComplaint.length; i++ ) {
                 if ( this.getNumberFromLetter( this.chData.chProductComplaint[i].product.chLetter ) > this.getNumberFromLetter( this.chData.chProductComplaint[largestChProductComplaintIndex].product.chLetter ) ) {
                     largestChProductComplaintIndex = i;
                 }
@@ -2871,7 +2871,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     updateMemosTextForLetter (): void {
-        for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
+        for ( let i = 0, i < this.chData.chProductComplaint.length; i++ ) {
             if ( this.chData.chProductComplaint[i].product.isTextRevised == 'T' ) {
                 this.domain.setMemoText( this.chData.chProductComplaint[i].product.productMtsn, this.chData.chProductComplaint[i].product.commentsText );
             }
@@ -3006,7 +3006,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     resetMemoTextFlags (): void {
         if ( this.chData.chProductComplaint ) {
-            for ( let i = 0; i < this.chData.chProductComplaint.length; i++ ) {
+            for ( let i = 0, i < this.chData.chProductComplaint.length; i++ ) {
                 this.chData.chProductComplaint[i].product.isTextRevised = 'F';
                 this.chData.chProductComplaint[i].product.isAttachmentRevised = 'F';
                 this.chData.chProductComplaint[i].complaint.isTextRevised = 'F';
@@ -3345,7 +3345,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     loadAllocateDeallocateTrace ( chSerialMasterListBasedOnLetterForTrace: ChSerialMaster[] ): void {
         this.traceGridData = [];
         if ( chSerialMasterListBasedOnLetterForTrace ) {
-            for ( var i = 0; i < chSerialMasterListBasedOnLetterForTrace.length; i++ ) {
+            for ( var i = 0, i < chSerialMasterListBasedOnLetterForTrace.length; i++ ) {
                 let element: TraceOrAssignGridRecord = {
                     "chsn":            chSerialMasterListBasedOnLetterForTrace[i].chsn,
                     "chLetter":        this.chProductComplaint.product.chLetter,
@@ -3363,7 +3363,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     loadAllocateDeallocateAssign ( chSerialMasterListBasedOnLetterForAssign: ChSerialMaster[] ): void {
         this.assignGridData = [];
         if ( chSerialMasterListBasedOnLetterForAssign ) {
-            for ( var i = 0; i < chSerialMasterListBasedOnLetterForAssign.length; i++ ) {
+            for ( var i = 0, i < chSerialMasterListBasedOnLetterForAssign.length; i++ ) {
                 let element: TraceOrAssignGridRecord = {
                     "chsn":            chSerialMasterListBasedOnLetterForAssign[i].chsn,
                     "chLetter":        this.chProductComplaint.product.chLetter,
@@ -3429,7 +3429,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         if (this.chData.chProductComplaint && this.chData.chProductComplaint.length > 1
             && !this.preventAutoAllocateExistingLetters) {
             // The first letter is already included in the moveData [].
-            for (let i = 1; i < this.chData.chProductComplaint.length; i++) {
+            for (let i = 1, i < this.chData.chProductComplaint.length; i++) {
                 let chProductComplaint = lodash.cloneDeep(this.chData.chProductComplaint[i]);
                 let tempMoveData = lodash.cloneDeep(this.moveData[0]);
                 tempMoveData.chLetter = chProductComplaint.product.chLetter;
@@ -3443,7 +3443,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         let self = this;
         let chSerialProductList: ChSerialProductDTO[] = [];
         if ( moveData ) {
-            for ( var i = 0; i < moveData.length; i++ ) {
+            for ( var i = 0, i < moveData.length; i++ ) {
                 let element: ChSerialProductDTO = {
                     "chsn":            moveData[i].chsn,
                     "chLetter":        moveData[i].chLetter,
@@ -3476,7 +3476,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         let self = this;
         let chSerialProductList: ChSerialProductDTO[] = [];
         if (moveData) {
-            for ( var i = 0;i < moveData.length ; i++ ) {
+            for ( var i = 0,i < moveData.length ; i++ ) {
                 let element: ChSerialProductDTO = {
                     "chsn":         moveData[i].chsn,
                     "chLetter":     moveData[i].chLetter,
@@ -3628,7 +3628,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
             };
             this.chProductComplaintService.processToNextChStatus( params ).subscribe( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -3699,7 +3699,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.locationFindFormComponent.loadComponent().then(locationFindForm => {
             let params = {
                 "moduleType": MODULE_NAME.CH
-            };
+            },
             locationFindForm.showFindForm(params);
         })
     }
@@ -3744,14 +3744,14 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     openSupPartFindForm(): void {
         this.alternateFindFormComponent.loadComponent().then(alternateFindForm => {
-            this.focusId = 'supplierPartNumber';
+            this.focusId = 'supplierPartNumber',
             alternateFindForm.showFindForm(false, this.chProductComplaint.product.partNumber);
         })
     }
 
     openMfgPartFindForm(): void {
         this.alternateFindFormComponent.loadComponent().then(alternateFindForm => {
-            this.focusId = 'mfgPartNumber';
+            this.focusId = 'mfgPartNumber',
             alternateFindForm.showFindForm(false, this.chProductComplaint.product.partNumber);
         });
     }
@@ -3770,8 +3770,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     openProgramFindForm(): void {
         this.programFindFormComponent.loadComponent().then(programFindForm => {
-            let findFormParams: any = {};
-            findFormParams.moduleType = "CH";
+            let findFormParams: any = {},
+            findFormParams.moduleType = "CH",
             findFormParams.useChTypeToProgram = this.chTypeObject.useTypeToProgramRel;
             findFormParams.chType = this.chTypeObject.chType;
             programFindForm.showFindForm(findFormParams);
@@ -4085,7 +4085,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     attachmentGrp: savedLine.product.attachmentGrp ?? 0,
                     moduleType:    commentAttachment.settings.moduleType,
                     businessUnit:  commentAttachment.settings.businessUnit,
-                    seqSuppNum:    this.chRecord.chsn?.toString();
+                    seqSuppNum:    this.chRecord.chsn?.toString(),
                     attachBarName: "Product/Complaint Comments"
                 });
             }
@@ -4215,7 +4215,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         }
 
         chClosureList.forEach(closure => {
-            closure.isTextRevised = 'F';
+            closure.isTextRevised = 'F',
             closure.isAttachmentRevised = 'F';
         });
 

@@ -24,11 +24,11 @@ import { RiParametersService } from '../riParameters.service';
     ]
 })
 export class Default extends RiParametersCommonController implements OnInit, OnDestroy {
-    defaultService: DefaultService;
-    angularDataService: AngularDataService;
-    domain: RiParametersDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    defaultService: DefaultService,
+    angularDataService: AngularDataService,
+    domain: RiParametersDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     inspTypeDfltOptions: { type: string; label: string; }[];
     recOrPartPriorOptions: { type: string; label: string; }[];
     sampMthdDfltOptions: { label: string; method: string; }[];
@@ -77,7 +77,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
             return {
                 "label":  method.planCode + ' - ' + method.planName,
                 "method": method.planCode
-            };
+            },
         });
         this.sampMthdDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.inspLevelDfltOptions = lodash.cloneDeep(this.domain.inspectionLevelList
@@ -87,14 +87,14 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                };
+                },
             });
         this.inspLevelDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.asSampMthdDfltOptions = lodash.cloneDeep(this.domain.methodList.map(method => {
             return {
                 "label":  method.planCode + ' - ' + method.planName,
                 "method": method.planCode
-            };
+            },
         });
         this.asSampMthdDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.riDfltInspLevelOptions = lodash.cloneDeep(this.domain.inspectionLevelList
@@ -104,7 +104,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                };
+                },
             });
         this.riDfltInspLevelOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.getAqlSampleListByPlanCode();
@@ -120,7 +120,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                };
+                },
             });
         this.valueChanged();
     }
@@ -134,7 +134,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
-                };
+                },
             });
         this.valueChanged();
     }
@@ -164,7 +164,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                             "order": index++
                         });
                     }
-                    lodash.sortBy(this.aqlArrayList;(obj)=>{
+                    lodash.sortBy(this.aqlArrayList,(obj)=>{
                         return obj.order;
                     });
                 }
@@ -199,7 +199,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                             "order": index++
                         });
                     }
-                    lodash.sortBy(this.aqlArrayList;(obj)=>{
+                    lodash.sortBy(this.aqlArrayList,(obj)=>{
                         return obj.order;
                     });
                 }

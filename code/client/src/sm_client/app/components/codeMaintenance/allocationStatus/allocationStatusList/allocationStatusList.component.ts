@@ -25,10 +25,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class AllocationStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    allocationStatusListService: AllocationStatusListService;
-    domain: AllocationStatusDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    allocationStatusListService: AllocationStatusListService,
+    domain: AllocationStatusDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TCMAllocationStatus> = {};
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

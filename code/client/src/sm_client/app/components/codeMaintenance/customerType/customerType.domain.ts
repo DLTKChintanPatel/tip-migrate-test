@@ -14,13 +14,13 @@ export type DomainEventTypes = 'CUSTOMER_TYPE_RECORD_CHANGED' | 'SAVE_CUSTOMER_T
 })
 
 export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any> implements DomainInterface {
-    recordEdited: boolean;
-    newRecord: boolean;
-    currentRecordIndex: number;
-    currentSelectedRecord: ChCustomerType;
-    originalGridData: (ChCustomerType)[];
-    originalGridDataResults: (ChCustomerType)[];
-    isScreenReadOnly: boolean;
+    recordEdited: boolean,
+    newRecord: boolean,
+    currentRecordIndex: number,
+    currentSelectedRecord: ChCustomerType,
+    originalGridData: (ChCustomerType)[],
+    originalGridDataResults: (ChCustomerType)[],
+    isScreenReadOnly: boolean,
     queryData: {
         active: boolean,
         usingChildren: boolean,
@@ -33,10 +33,10 @@ export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any>
         customerType: string,
         customerTypeDesc: string,
     };
-    businessUnit: string;
-    saveDataDisable: boolean;
-    mapSource: any;
-    gridSettings: any;
+    businessUnit: string,
+    saveDataDisable: boolean,
+    mapSource: any,
+    gridSettings: any,
     dataGrid: GridComponent;
     constructor () {
         super();

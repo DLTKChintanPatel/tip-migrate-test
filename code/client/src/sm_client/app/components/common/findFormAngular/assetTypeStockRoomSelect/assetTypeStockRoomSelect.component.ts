@@ -32,16 +32,16 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent: FindFormComponent;
     @ViewChild('assetTypeStockRoomSelect', { static: false }) assetTypeStockRoomSelect: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent: FindFormGridComponent;
-    multiSelect: boolean = false;
-    angularDataService: AngularDataService;
-    userData: any;
-    vari: any[];
-    navigationService: NavigationService;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    angularDataService: AngularDataService,
+    userData: any,
+    vari: any[],
+    navigationService: NavigationService,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<AcGtAccess> = {};
-    gtStockRoomListWithDups: any[];
+    gtStockRoomListWithDups: any[],
     stockRoomMap: {};
-    selectedRow: any;
+    selectedRow: any,
     isOKDisabled: boolean;
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, private router: Router) {
@@ -118,7 +118,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
             } else {
                 this.gtStockRoomListWithDups = data?.gtAccess; // list of AcGtAccess records
                 this.stockRoomMap = {};
-                for (let i = 0; i < this.gtStockRoomListWithDups.length; i++) {
+                for (let i = 0, i < this.gtStockRoomListWithDups.length; i++) {
                     let key = this.gtStockRoomListWithDups[i].gtype + this.gtStockRoomListWithDups[i].stockRoom;
                     if (!this.stockRoomMap[key]) {
                         this.stockRoomMap[key] = [];
@@ -128,7 +128,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
                         this.stockRoomMap[key].push(this.gtStockRoomListWithDups[i].acGtsn);
                     }
                 }
-                for (let i = 0; i < gtStockRoomList.length; i++) {
+                for (let i = 0, i < gtStockRoomList.length; i++) {
                     let groupKey = gtStockRoomList[i].gtype + gtStockRoomList[i].stockRoom;
                     gtStockRoomList[i].gtsnGroup = this.stockRoomMap[groupKey];
                 }

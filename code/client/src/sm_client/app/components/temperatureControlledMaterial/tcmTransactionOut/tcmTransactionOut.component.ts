@@ -60,46 +60,46 @@ interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecord
     ],    
 })
 export class TcmTransactionOutComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
-    hideWorkOrderRefresh: boolean;
-    islocateMaterialDisabled: boolean = true;
-    showInventoryItemNumber: boolean = false;
-    visibleItems: IMInventoryTransactionExtendedDTO[];
-    tcmSetup: ImSetup;
-    workOrderMRUValues: string[];
-    nextId: number;
-    screenReadOnly: boolean;
-    transactionGridData: IMInventoryTransactionExtendedDTO[];
-    tcmTransactionOutGridContainer: string;
-    tcmTransactionOutGridConfig: TipGridConfig<IMInventoryTransactionExtendedDTO>;
-    tcmFilteredWorkOrderBomGridContainer: string;
-    tcmFilteredWorkOrderBomGridConfig: TipGridConfig<TcmFilteredWorkOrderBomDTO>;
-    currentSelectedTcmBomRecord: TcmFilteredWorkOrderBomDTO;
-    tcmFilteredWorkOrderBomList: TcmFilteredWorkOrderBomDTO[];
-    availableMaterialGridContainer: string;
-    availableMaterialGridConfig: TipGridConfig<AvailableMaterialRecordDTO>;
-    currentSelectedAvailableMaterialRecord: AvailableMaterialRecordDTO;
-    availableMaterialList: AvailableMaterialRecordDTO[];
-    availableMaterialAvailableQty: number;
-    currentRecord: any;
-    allocationStatusList: string[];
-    inventoryStatusListData: TCMInventoryStatus[];
-    inventoryStatusList: string[]; 
-    locationCodesList: GLocationCodes[];
-    pnList: string[];
+    messageDialogBoxService: MessageDialogBoxService,
+    hideWorkOrderRefresh: boolean,
+    islocateMaterialDisabled: boolean = true,
+    showInventoryItemNumber: boolean = false,
+    visibleItems: IMInventoryTransactionExtendedDTO[],
+    tcmSetup: ImSetup,
+    workOrderMRUValues: string[],
+    nextId: number,
+    screenReadOnly: boolean,
+    transactionGridData: IMInventoryTransactionExtendedDTO[],
+    tcmTransactionOutGridContainer: string,
+    tcmTransactionOutGridConfig: TipGridConfig<IMInventoryTransactionExtendedDTO>,
+    tcmFilteredWorkOrderBomGridContainer: string,
+    tcmFilteredWorkOrderBomGridConfig: TipGridConfig<TcmFilteredWorkOrderBomDTO>,
+    currentSelectedTcmBomRecord: TcmFilteredWorkOrderBomDTO,
+    tcmFilteredWorkOrderBomList: TcmFilteredWorkOrderBomDTO[],
+    availableMaterialGridContainer: string,
+    availableMaterialGridConfig: TipGridConfig<AvailableMaterialRecordDTO>,
+    currentSelectedAvailableMaterialRecord: AvailableMaterialRecordDTO,
+    availableMaterialList: AvailableMaterialRecordDTO[],
+    availableMaterialAvailableQty: number,
+    currentRecord: any,
+    allocationStatusList: string[],
+    inventoryStatusListData: TCMInventoryStatus[],
+    inventoryStatusList: string[],
+    locationCodesList: GLocationCodes[],
+    pnList: string[],
     currentSelectedRecord: {};
-    currentSelectedListRecord: IMInventoryTransactionExtendedDTO;
-    currentListRecordIndex: number;
+    currentSelectedListRecord: IMInventoryTransactionExtendedDTO,
+    currentListRecordIndex: number,
     disabled: { First: boolean; Prev: boolean; Next: boolean; Last: boolean; Delete: boolean; };
-    openContainerTransaction: boolean;
-    selectedInventoryStatus: TCMInventoryStatus;
+    openContainerTransaction: boolean,
+    selectedInventoryStatus: TCMInventoryStatus,
     recordEdited: boolean;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    locationCodeEdited: boolean;
-    validInventoryListAppend: IMInventoryTransactionRecordDTO[];
-    locationCodeDropDownList: string[];
-    tcmTransactionOutGridGenericName: string;
+    locationCodeEdited: boolean,
+    validInventoryListAppend: IMInventoryTransactionRecordDTO[],
+    locationCodeDropDownList: string[],
+    tcmTransactionOutGridGenericName: string,
     tcmTransactionOutGridHelper: GridHelper;
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(e: WorkOrderFindFormComponent) {
         this.workOrderFindForm.componentSetter(e);
@@ -187,7 +187,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
             "businessUnit": this.userData.businessUnit
         };
         this.tcmTransactionOutService.getTcmImSetup(params).subscribe(data => {
-            this.tcmSetup = data.imSetup || {};
+            this.tcmSetup = data.imSetup || {},
         });
     }
 
@@ -401,7 +401,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
                 this.showWarningMessage(data.message, null);
             } else {
                 this.allocationStatusList = data.allocationStatusRecords ? data.allocationStatusRecords.map(row => {
-                    return row.allocStatus;
+                    return row.allocStatus,
                 }).sort() : [];
             }
         });
@@ -739,7 +739,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
             this.currentRecord.partNumber = "";
             this.pnList = [];
             data.forEach(row => {
-                row.id = this.nextId++;
+                row.id = this.nextId++,
                 let findIndex = this.transactionGridData.findIndex(transaction => transaction.inventoryItemNumber == row.inventoryItemNumber && transaction.partNumber == row.partNumber);
                 if (findIndex == -1) {
                     this.transactionGridData.push(row);
@@ -750,7 +750,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
             this.currentRecord.workOrder = '';
             let clonedTransactionGridData = lodash.cloneDeep(this.transactionGridData);
             data.forEach(row => {
-                row.id = this.nextId++;
+                row.id = this.nextId++,
                 let findIndex = clonedTransactionGridData.findIndex(transaction =>
                     transaction.inventoryItemNumber == row.inventoryItemNumber
                     && transaction.parentWorkOrder == row.parentWorkOrder &&
@@ -879,11 +879,11 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
     readFromBarcode(barCodeString: string) {
         let inventoryItemNumberInput = document.getElementById('tcm-itemnumber');
         if (inventoryItemNumberInput === document.activeElement && barCodeString.startsWith("PN:")) {
-            let codeEntries = barCodeString.split(';');
+            let codeEntries = barCodeString.split(',');
             (inventoryItemNumberInput as HTMLInputElement).value = null;
             let isCarriageReturn = barCodeString.slice(-1) === '\n';
             let i = 0;
-            for (i = 0; i < codeEntries.length; i++) {
+            for (i = 0, i < codeEntries.length; i++) {
                 if (codeEntries[i].startsWith('INV:') || codeEntries[i].startsWith(' INV:')) {
                     codeEntries[i] = codeEntries[i].trim();
                     (inventoryItemNumberInput as HTMLInputElement).value = codeEntries[i].substring(4);

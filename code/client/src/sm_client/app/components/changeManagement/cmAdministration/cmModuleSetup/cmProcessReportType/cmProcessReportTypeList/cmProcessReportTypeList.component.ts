@@ -29,17 +29,17 @@ import * as lodash from 'lodash';
     ],    
   })
 export class CmProcessReportTypeList extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmProcessReportTypeListService: CmProcessReportTypeListService;
-    domain: CmProcessReportTypeDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    cmProcessReportTypeListService: CmProcessReportTypeListService,
+    domain: CmProcessReportTypeDomain,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[]
 
-    gridListConfig: TipGridConfig<any>;
-    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>,
+    gridListContainer: string,
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    cmProcessReportTypeGridHelper: GridHelper;
+    cmProcessReportTypeGridHelper: GridHelper,
     cmProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(cmProcessReportTypeListService: CmProcessReportTypeListService, angularDataService: AngularDataService,

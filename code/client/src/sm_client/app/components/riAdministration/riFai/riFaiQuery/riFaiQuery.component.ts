@@ -37,9 +37,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 })
 export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestroy {
     
-    userCanEdit: any;
-    partNumberMRUValues: any;
-    supplierMRUValues: any;
+    userCanEdit: any,
+    partNumberMRUValues: any,
+    supplierMRUValues: any,
     siteCodeList: string[];
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -171,7 +171,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
                 "supplier":     this.domain.userData.vnumber
             };
             this.riFaiQueryService.getSupplierName(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 if (this.siteCodeList && this.domain.userData.siteCode && this.siteCodeList.indexOf(this.domain.userData.siteCode) < 0) {
                     this.domain.userData.siteCode = "";
                 }

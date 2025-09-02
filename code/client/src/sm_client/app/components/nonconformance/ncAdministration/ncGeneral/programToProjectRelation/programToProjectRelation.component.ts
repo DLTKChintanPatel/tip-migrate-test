@@ -23,10 +23,10 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class ProgramToProjectRelation extends BaseComponentController implements OnInit, OnDestroy{
-    programToProjectRelationService: ProgramToProjectRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ProgramToProjectRelationDomain;
+    programToProjectRelationService: ProgramToProjectRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ProgramToProjectRelationDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

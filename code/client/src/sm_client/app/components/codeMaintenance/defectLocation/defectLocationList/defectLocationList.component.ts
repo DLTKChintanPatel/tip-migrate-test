@@ -28,16 +28,16 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     ]
 })
 export class DefectLocationList extends DefectLocationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defectLocationListService: DefectLocationListService;
-    gridListContainer: string;
-    gridListGenericName: string;
-    defectLocationGridData: any[];
-    defectLocationGridDataSource: TipGridDataSource<any>;
-    domain: DefectLocationDomain;
-    gridListConfig: TipGridConfig<any>;
-    defectLocationGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    defectLocationListService: DefectLocationListService,
+    gridListContainer: string,
+    gridListGenericName: string,
+    defectLocationGridData: any[],
+    defectLocationGridDataSource: TipGridDataSource<any>,
+    domain: DefectLocationDomain,
+    gridListConfig: TipGridConfig<any>,
+    defectLocationGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

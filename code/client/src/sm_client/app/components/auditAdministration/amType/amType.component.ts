@@ -29,7 +29,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ]
 })
 export class AmTypeComponent extends AmTypeCommonController implements OnInit, OnDestroy {
-    isScreenReadOnly: boolean;
+    isScreenReadOnly: boolean,
     warningYesNoMessage: string;
 
     constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, private router: Router) {
@@ -369,7 +369,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode
                 , null, null, "AM Type Comments", null);

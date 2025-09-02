@@ -22,11 +22,11 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 })
 
 export class AssetRepairList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    assetRepairListService: AssetRepairListService;
-    domain: AssetRepairDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    firstLoad: boolean;
+    assetRepairListService: AssetRepairListService,
+    domain: AssetRepairDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
+    firstLoad: boolean,
     gridInfo: CodeMaintenanceGridInfo<AssetRepairResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;    
     

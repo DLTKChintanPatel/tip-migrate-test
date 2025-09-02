@@ -15,20 +15,20 @@ export type RiSkipLotGeneralDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiSkipLotTmpl, RiSkipLotGeneralDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RiSkipLotTmpl) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RiSkipLotTmpl;
-    originalGridData: (RiSkipLotTmpl) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (RiSkipLotTmpl) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RiSkipLotTmpl,
+    originalGridData: (RiSkipLotTmpl) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

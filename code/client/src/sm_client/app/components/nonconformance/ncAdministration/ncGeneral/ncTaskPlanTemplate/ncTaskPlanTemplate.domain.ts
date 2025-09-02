@@ -18,23 +18,23 @@ export type NcTaskPlanTemplateDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTemplateDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcTaskPlanTemplateUpper, NcTaskPlanTemplateDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (NcTaskPlanTemplateUpper) [];
-    recordEdited: boolean;
-    relationDataEdited: boolean;
-    currentSelectedRecord: NcTaskPlanTemplateUpper;
-    originalGridData: (NcTaskPlanTemplateUpper) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (NcTaskPlanTemplateUpper) [],
+    recordEdited: boolean,
+    relationDataEdited: boolean,
+    currentSelectedRecord: NcTaskPlanTemplateUpper,
+    originalGridData: (NcTaskPlanTemplateUpper) [],
+    newRecord: boolean,
     queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData
     userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    lowerGridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    lowerGridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     ncTaskPlanTemplateRelationList: TaskPlanTemplateLowerDTO[];
 
     constructor () {

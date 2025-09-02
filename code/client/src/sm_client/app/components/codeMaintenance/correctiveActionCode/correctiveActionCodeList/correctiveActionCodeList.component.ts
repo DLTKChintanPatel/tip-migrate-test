@@ -25,17 +25,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    correctiveActionCodeListService: CorrectiveActionCodeListService;
-    dataSerice: AngularDataService;
-    domain: CorrectiveActionCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    correctiveActionCodeListService: CorrectiveActionCodeListService,
+    dataSerice: AngularDataService,
+    domain: CorrectiveActionCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    correctiveActionCodeGridHelper: GridHelper;
+    correctiveActionCodeGridHelper: GridHelper,
     correctiveActionCodeGridConfig: TipGridConfig<GCaCode>
-    correctiveActionCodeGridDataSource: TipGridDataSource<GCaCode>;
-    gridListGenericName: string;
-    gridListContainer: string;
+    correctiveActionCodeGridDataSource: TipGridDataSource<GCaCode>,
+    gridListGenericName: string,
+    gridListContainer: string,
     correctiveActionCodeGridData: GCaCode [];
 
     constructor(correctiveActionCodeListService: CorrectiveActionCodeListService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,

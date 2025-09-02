@@ -19,10 +19,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class TraceElementStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    traceElementStatusListService: TraceElementStatusListService;
-    domain: TraceElementStatusDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    traceElementStatusListService: TraceElementStatusListService,
+    domain: TraceElementStatusDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TraceElementQueryResponseObj> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

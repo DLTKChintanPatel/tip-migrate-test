@@ -81,20 +81,20 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     
   })
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {
-    documentViewerQueryService: DocumentViewerQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DocumentViewerDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    currentSelectedBusinessUnits: any[] = [];
-    dmViewerBusinessUnitListGridContainer: string;
-    partNumberMRUValues: string[];
-    dmNumberMRUValues: string[];
-    customerNumberMRUValues: string[];
-    dmPwadmin: DmPwadmin;
-    dmViewerBusinessUnitListGridConfig: TipGridConfig<BusinessUnitDTO>;
-    idSwitch: string;
+    documentViewerQueryService: DocumentViewerQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DocumentViewerDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    currentSelectedBusinessUnits: any[] = [],
+    dmViewerBusinessUnitListGridContainer: string,
+    partNumberMRUValues: string[],
+    dmNumberMRUValues: string[],
+    customerNumberMRUValues: string[],
+    dmPwadmin: DmPwadmin,
+    dmViewerBusinessUnitListGridConfig: TipGridConfig<BusinessUnitDTO>,
+    idSwitch: string,
     dmType: DmType;
     
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();

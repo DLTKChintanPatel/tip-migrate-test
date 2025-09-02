@@ -76,19 +76,19 @@ type ProcessReportOption = {
     ],    
 })
 export class ChangeManagementComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmTypeListGridContainer: string;
-    cmTypeListConfigGenericName: string;
-    cmTypeListGridData: CmType[];
-    cmTypeSelect: CmType;
-    cmTypeListGridHelper: GridHelper;
+    cmTypeListGridContainer: string,
+    cmTypeListConfigGenericName: string,
+    cmTypeListGridData: CmType[],
+    cmTypeSelect: CmType,
+    cmTypeListGridHelper: GridHelper,
     cmTypeListGridConfig: TipGridConfig<CmType>;
     @ViewChild('cmTypeGrid') cmTypeGrid: GridComponent;
     dmDocumentFindForm = new LazyLoadedChildHelper<DmDocumentFindFormComponent>();
-    documentReversalCmStatus: string;
-    documentReversalComment: string;
+    documentReversalCmStatus: string,
+    documentReversalComment: string,
     documentReversalAskComments: boolean;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
-    cmRecord: any;
+    cmRecord: any,
     cmTaskPlanGridData: CmTaskPlan[];
     @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
         this.dmDocumentFindForm.componentSetter(element);
@@ -105,8 +105,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         this.auditTrailComponent.componentSetter(element);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    requireGroupForProcess: boolean;
-    nextTaskAfterApprovalGroupFindFormClickOk: string;
+    requireGroupForProcess: boolean,
+    nextTaskAfterApprovalGroupFindFormClickOk: string,
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -119,24 +119,24 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
-    cmProcessReportTypeList: CmProcessReport[];
-    cmProcessReport: CmProcessReport;
-    cmTypeToCmProcessReportList: CmTypeRptTypeRel[];
-    reportTypeList: string[];
-    reportTypeDisable: boolean;
-    printRelAttachDisable: boolean;
-    processReport: ProcessReportOption;
-    thisContext: any;
-    reassignmentSiteCode: string;
-    reassignmentSupplier: string;
-    nextStatusAssignee: string;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    loginIdGridHelper: GridHelper;
-    assignToTemp: string;
-    forceLoginidUse: boolean;
+    cmProcessReportTypeList: CmProcessReport[],
+    cmProcessReport: CmProcessReport,
+    cmTypeToCmProcessReportList: CmTypeRptTypeRel[],
+    reportTypeList: string[],
+    reportTypeDisable: boolean,
+    printRelAttachDisable: boolean,
+    processReport: ProcessReportOption,
+    thisContext: any,
+    reassignmentSiteCode: string,
+    reassignmentSupplier: string,
+    nextStatusAssignee: string,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdGridHelper: GridHelper,
+    assignToTemp: string,
+    forceLoginidUse: boolean,
     isCreateApprovalGroup: boolean;
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
@@ -365,7 +365,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         let cmType = this.cmTypeSelect;
         let cmData = this.getEmptyCmData();
         this.getNewCmRecord(cmType).then(cmRecord => {
-            cmData.cmRecord = cmRecord;
+            cmData.cmRecord = cmRecord,
             cmData.cmRecord = {
                 ...cmData.cmRecord,
                 ...refDocObj
@@ -401,7 +401,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         return new Promise((resolve) => {
             if(!isNullOrEmptyString(newCmRecord.customerNumber)) {
                 getCustomerName(newCmRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
-                    newCmRecord.customerName = customerName;
+                    newCmRecord.customerName = customerName,
                     resolve(newCmRecord);
                 })
                 .catch(error => {
@@ -665,7 +665,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     }
                     this.reassignFindForm
                         .loadComponent().then(element => {
-                            this.isCreateApprovalGroup = data.approvalOrLoginIdRequired;
+                            this.isCreateApprovalGroup = data.approvalOrLoginIdRequired,
                             element.showPersonApprovalFindForm(false, null, isApproval);
                         })
                 } else if (data.message) {
@@ -698,7 +698,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 ...reassignInfoForProcess
             };
             this.changeManagementService.processToNextStatus(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 } else {

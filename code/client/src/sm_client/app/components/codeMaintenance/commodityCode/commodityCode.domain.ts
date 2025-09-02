@@ -15,21 +15,21 @@ export type CommodityCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCommCode, CommodityCodeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GCommCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GCommCode;
-    originalGridData: (GCommCode) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType; 
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GCommCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GCommCode,
+    originalGridData: (GCommCode) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     commRefNum: string;
 
     constructor () {

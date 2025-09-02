@@ -15,20 +15,20 @@ export type TmEscalationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GSkillsToEmp, TmEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GSkillsToEmp) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GSkillsToEmp;
-    originalGridData: (GSkillsToEmp) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GSkillsToEmp) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GSkillsToEmp,
+    originalGridData: (GSkillsToEmp) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

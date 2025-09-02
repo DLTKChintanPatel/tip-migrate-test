@@ -30,29 +30,29 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
         GridComponent,        FormsModule
     ],})
 export class GridView extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    gridViewService: GridViewService;
-    angularDataService: AngularDataService;
-    domain: PurchasingDetailDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    purchasingDetailService: PurchasingDetailService;
-    fromName: string;
-    selectMode : 'single' | 'multiple' | 'none';
-    routeCode: string;
-    inspectionRequired: any;
-    gridContainer: string;
-    purchaseGridGenericName: string;
-    massUpdateRecords: any[];
-    gridConfig: TipGridConfig<PurchasingDetailListResponseDTO>;
-    routeCodeList: GRouteCodeResponseDTO[];
-    mapSource: any;
-    filter: any;
-    sortOptions: any;
+    gridViewService: GridViewService,
+    angularDataService: AngularDataService,
+    domain: PurchasingDetailDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    purchasingDetailService: PurchasingDetailService,
+    fromName: string,
+    selectMode : 'single' | 'multiple' | 'none',
+    routeCode: string,
+    inspectionRequired: any,
+    gridContainer: string,
+    purchaseGridGenericName: string,
+    massUpdateRecords: any[],
+    gridConfig: TipGridConfig<PurchasingDetailListResponseDTO>,
+    routeCodeList: GRouteCodeResponseDTO[],
+    mapSource: any,
+    filter: any,
+    sortOptions: any,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('massUpdate', { static: false }) massUpdate: ElementRef;
-    planningStatus: string;
+    planningStatus: string,
     massUpdateDisabled: boolean;
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
@@ -260,7 +260,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             var dataGrid = this.dataGrid.getGridInstance();
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
-                for (var dataIndex = 0; dataIndex < keys.length; dataIndex++) {
+                for (var dataIndex = 0, dataIndex < keys.length; dataIndex++) {
                     var massUpdateRecord =
                     {
                         "poNumber":         keys[dataIndex].poNumber,
@@ -314,7 +314,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                 "businessUnit": this.userData.businessUnit
             };
             this.purchasingDetailService.getRouteCodeList(params).subscribe(data => {
-                this.routeCodeList = this.purchasingDetailService.routeCodeList;
+                this.routeCodeList = this.purchasingDetailService.routeCodeList,
                 //TODO: add auto complete text box.  The autocomplete results do not display very well in the modal window.
                 //$("#routeCode").autocomplete({
                 //    source: this.routeCodeList

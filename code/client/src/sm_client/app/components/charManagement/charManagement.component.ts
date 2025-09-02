@@ -42,14 +42,14 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
 })
 export class CharManagement extends CharManagementCommonController implements OnInit, OnDestroy{
 
-    charManagementService: CharManagementService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CharManagementDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    charManagementService: CharManagementService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CharManagementDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    fromModule: string;
+    fromModule: string,
     usedIp: boolean = false;
    
     @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
@@ -132,7 +132,7 @@ export class CharManagement extends CharManagementCommonController implements On
     getIpAndCreateTesseractWorker()  {
         if (!this.usedIp) {
             this.getServerIpAddress().then(data => {
-                this.usedIp = true;
+                this.usedIp = true,
                 if (data) {
                     this.createTesseractWorker(data);
                 }
@@ -155,7 +155,7 @@ export class CharManagement extends CharManagementCommonController implements On
             "gzip":       false,
             "logger":     m => console.log(m);
         }).then(worker => {
-            this.domain.tesseractWorker = worker;
+            this.domain.tesseractWorker = worker,
             (async () => {
                 this.showLoadPanel();
                 try {

@@ -35,20 +35,20 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class StockRoomLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    stockRoomLocationFormViewService: StockRoomLocationFormViewService;
-    angularDataService: AngularDataService;
-    domain: StockRoomLocationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newStockRoomLocationRecord: any;
-    record: any;
-    vari: any[];
+    stockRoomLocationFormViewService: StockRoomLocationFormViewService,
+    angularDataService: AngularDataService,
+    domain: StockRoomLocationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newStockRoomLocationRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm : LoginIdFindFormComponent;
 
-    stockRoomObj: GtStockRoomResponseDTO;
+    stockRoomObj: GtStockRoomResponseDTO,
     toolTypeObj: GtType;
     gtStockRoomList?: any;
     toolTypeList?: any;

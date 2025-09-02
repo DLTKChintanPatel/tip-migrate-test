@@ -64,35 +64,35 @@ export type RecordSubscriptions = {
     providedIn: "root"
 })
 export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,any> implements DomainInterface{
-    userData: any;
-    currentGridResults: ApqListResultDTO[];
-    originalApqGridData: ApqListResultDTO[];
-    selectedApqListRow: ApqListResultDTO;
-    allSelectedApqListRows: ApqListResultDTO[];
-    currentApqRecordIndex: number;
-    query: ApqProcessQueryParams;
-    isApqCreating: boolean;
-    isApqUpdating: boolean;
-    headerInfo: ApqProcessHeaderInfo;
-    originalCurrentSelectedRow: ApqListResultDTO;
-    apqPwadmin: ApqPwadmin;
-    lockedSnInCurrentSession: number;
-    currentRecordLockedByOther: boolean;
-    recordLockStatusMessage: string;
-    apqData: ApqData;
-    categoryList: GCategory[];
-    riskAssessmentLevelList: string[];
-    currentTab: string;
-    processEnabled: boolean;
-    userHasEditAccess: boolean;
-    subscribedRecords: RecordSubscriptions[];
-    showTaskPlanningDetail: boolean;
-    apqTaskPlanGridData: ApqTaskPlan[];
-    allAttachmentBarSettings: any[];
+    userData: any,
+    currentGridResults: ApqListResultDTO[],
+    originalApqGridData: ApqListResultDTO[],
+    selectedApqListRow: ApqListResultDTO,
+    allSelectedApqListRows: ApqListResultDTO[],
+    currentApqRecordIndex: number,
+    query: ApqProcessQueryParams,
+    isApqCreating: boolean,
+    isApqUpdating: boolean,
+    headerInfo: ApqProcessHeaderInfo,
+    originalCurrentSelectedRow: ApqListResultDTO,
+    apqPwadmin: ApqPwadmin,
+    lockedSnInCurrentSession: number,
+    currentRecordLockedByOther: boolean,
+    recordLockStatusMessage: string,
+    apqData: ApqData,
+    categoryList: GCategory[],
+    riskAssessmentLevelList: string[],
+    currentTab: string,
+    processEnabled: boolean,
+    userHasEditAccess: boolean,
+    subscribedRecords: RecordSubscriptions[],
+    showTaskPlanningDetail: boolean,
+    apqTaskPlanGridData: ApqTaskPlan[],
+    allAttachmentBarSettings: any[],
     allAttachmentBarComponents: TipAttachmentBarComponent[] = []
-    lockedByOther: any;
-    supplierRestrictionObj: any;
-    defaultContacts: any[];
+    lockedByOther: any,
+    supplierRestrictionObj: any,
+    defaultContacts: any[],
     isRecordRefreshing: boolean = false;
     constructor () {
         super();

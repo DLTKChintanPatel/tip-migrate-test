@@ -44,11 +44,11 @@ import { CommonModule } from '@angular/common';
     
   })
 export class ChVoidComplaintQuery extends BaseComponentController {
-    chVoidComplaintQueryService: ChVoidComplaintQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChVoidComplaintDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    chVoidComplaintQueryService: ChVoidComplaintQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChVoidComplaintDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

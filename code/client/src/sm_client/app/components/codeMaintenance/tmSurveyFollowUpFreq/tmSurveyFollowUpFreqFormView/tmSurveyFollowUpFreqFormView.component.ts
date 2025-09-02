@@ -26,13 +26,13 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class TmSurveyFollowUpFreqFormView extends BaseComponentController implements OnInit, OnDestroy {
-    tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService;
-    angularDataService: AngularDataService;
-    domain: TmSurveyFollowUpFreqDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: TmSurveyFreq;
-    vari: any[];
+    tmSurveyFollowUpFreqFormViewService: TmSurveyFollowUpFreqFormViewService,
+    angularDataService: AngularDataService,
+    domain: TmSurveyFollowUpFreqDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: TmSurveyFreq,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

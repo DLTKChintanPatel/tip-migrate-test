@@ -32,24 +32,24 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 })
 export class loginIdSupplierAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    loginIdSupplierAccessGridContainer: string;
-    loginIdSupplierAccessGenericName: string;
-    supplierHistoryGridContainer: string;
-    supplierHistoryGenericName : string;
-    supplierHistoryData: LoginIdSupplierAccessHistoryDTO[];
+    loginIdSupplierAccessGridContainer: string,
+    loginIdSupplierAccessGenericName: string,
+    supplierHistoryGridContainer: string,
+    supplierHistoryGenericName : string,
+    supplierHistoryData: LoginIdSupplierAccessHistoryDTO[],
     allBusinessUnitsGridContainer: string
-    allBusinessUnitsGenericName: string;
-    allBusinessUnitsData: LoginIdSupplierAccessBusinessUnitDTO[];
-    activateBySiteCode: boolean;
-    loginIdSupplierAccessGridCanEdit: boolean;
-    mapSource: DataSource;
-    loginIdSupplierAccessGridConfig: TipGridConfig<any>;
-    supplierAccessRowData: LoginIdSupplierAccessDTO;
-    loginIdSupplierAccessGridHelper: GridHelper;
-    loginIdSupplierAccessGridData: LoginIdSupplierAccessDTO[];
-    supplierHistoryGridHelper: GridHelper;
-    supplierHistoryGridConfig: TipGridConfig<any>;
-    allBusinessUnitsGridHelper: GridHelper;
+    allBusinessUnitsGenericName: string,
+    allBusinessUnitsData: LoginIdSupplierAccessBusinessUnitDTO[],
+    activateBySiteCode: boolean,
+    loginIdSupplierAccessGridCanEdit: boolean,
+    mapSource: DataSource,
+    loginIdSupplierAccessGridConfig: TipGridConfig<any>,
+    supplierAccessRowData: LoginIdSupplierAccessDTO,
+    loginIdSupplierAccessGridHelper: GridHelper,
+    loginIdSupplierAccessGridData: LoginIdSupplierAccessDTO[],
+    supplierHistoryGridHelper: GridHelper,
+    supplierHistoryGridConfig: TipGridConfig<any>,
+    allBusinessUnitsGridHelper: GridHelper,
     allBusinessUnitsGridConfig: TipGridConfig<any>;
 
     @ViewChild(GridComponent) loginIdSupplierAccessDataGrid: GridComponent;
@@ -230,7 +230,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
             if (e.column && e.column.dataField === "isDefault" && e.data.isDefault === "F" && !this.domain.isScreenReadOnly) {
                 // Set the other items to false as there can only be one default
                 this.loginIdSupplierAccessGridData.forEach(row => {
-                    row.isDefault = 'F';
+                    row.isDefault = 'F',
                 });
                 e.data.isDefault = 'T';
 
@@ -414,7 +414,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         };
         this.supplierHistoryData = [];
         this.loginIdSupplierAccessService.getLoginIdSupplierAccessAuditTrail(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -458,7 +458,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         };
         this.allBusinessUnitsData = [];
         this.loginIdSupplierAccessService.getLoginIdSupplierAccessAllBusinessUnits(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 message = this.vari[0][message] ? this.vari[0][message] : message;
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -489,7 +489,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
                 supplierAccessSavePromise = this.loginIdSupplierAccessService
                     .addSupplierAccess([ defaultItem ], this.domain.currentSelectedLoginIdDetail.loginid).then(() => this.loginIdSupplierAccessService
                         .addSupplierAccess(this.domain.newSupplierAccessList.filter(item => {
-                            return item.isDefault !== 'T';
+                            return item.isDefault !== 'T',
                         }), this.domain.currentSelectedLoginIdDetail.loginid))
                     .catch(error => {
                         // TODO: Fix hlog usage - $log.info(error);

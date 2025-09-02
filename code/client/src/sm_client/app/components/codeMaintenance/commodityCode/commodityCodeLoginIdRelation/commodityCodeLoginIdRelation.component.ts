@@ -34,24 +34,24 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class CommodityCodeLoginIdRelation extends BaseComponentController implements OnInit, OnDestroy {
-    commodityCodeLoginIdRelationService: CommodityCodeLoginIdRelationService;
-    angularDataService: AngularDataService;
-    domain: CommodityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: CommCodeLoginIdRelationDTO;
-    vari: any[];
-    screenIsViewOnly: boolean;
-    commodityCodeLoginIdRelationListData: CommCodeLoginIdRelationDTO[];
-    originalLoginIdRelationData: CommCodeLoginIdRelationDTO[];
-    newRelation: boolean;
-    selectedRelationKey: CommCodeLoginIdRelationDTO;
-    loginIdKey: CommCodeLoginIdRelationDTO;
+    commodityCodeLoginIdRelationService: CommodityCodeLoginIdRelationService,
+    angularDataService: AngularDataService,
+    domain: CommodityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: CommCodeLoginIdRelationDTO,
+    vari: any[],
+    screenIsViewOnly: boolean,
+    commodityCodeLoginIdRelationListData: CommCodeLoginIdRelationDTO[],
+    originalLoginIdRelationData: CommCodeLoginIdRelationDTO[],
+    newRelation: boolean,
+    selectedRelationKey: CommCodeLoginIdRelationDTO,
+    loginIdKey: CommCodeLoginIdRelationDTO,
     relationDataEdit: boolean;
 
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListHelper: GridHelper;
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridListHelper: GridHelper,
     gridListConfig: TipGridConfig<CommCodeLoginIdRelationDTO>;
     
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -209,7 +209,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
                 let params : FindFormLoginIdRequestDTO = {
                     "businessUnit": this.userData.businessUnit
-                };
+                },
                 this.commodityCodeLoginIdRelationService.getLoginIdList(params).subscribe(data => {
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -263,7 +263,7 @@ export class CommodityCodeLoginIdRelation extends BaseComponentController implem
                     "gcommCodeToLoginRelPk": keyData.gcommCodeToLoginRelPk,
                     "loginId":               keyData.loginId,
                     "businessUnit":          this.userData.businessUnit
-                };
+                },
                 this.commodityCodeLoginIdRelationService.saveUpdateCommodityCodeLoginIdRelation(params).subscribe(data => {
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

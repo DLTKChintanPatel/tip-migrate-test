@@ -32,32 +32,32 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
   })
 export class MassUpdateRouteController implements AfterViewInit {
 
-    angularDataService: any;
-    userData: any;
-    enums: Enums = new Enums();
-    messageDialogBoxService: MessageDialogBoxService;
-    upperGridContainer: string;
-    lowerGridContainer: string;
-    lowerGridData: GRouteOperationStepsDetails[];
-    currentStep: GRouteOperationStepsDetails;
-    currentStepSn: number | null;
-    upperToLowerMap: any;
-    vari: any;
-    attachmentSettings: TipAttachmentSettings;
-    instructionData: SFEInstructionDataResponseDTO;
-    specificInstructionText: string | undefined;
-    instructionToUpdate: string | undefined;
-    upperGridData: upperDataObject[];
-    routeCodeList: upperDataObject[];
-    currentRouteCode: upperDataObject;
-    applyOnce: boolean;
-    specificInstruction: any;
-    upperGridConfig: any;
-    lowerGridConfig: any;
-    mtsnToHtmlMap: any;
-    lowerGridHelper: GridHelper;
-    upperGridHelper: GridHelper;
-    upperGridGenericName: string;
+    angularDataService: any,
+    userData: any,
+    enums: Enums = new Enums(),
+    messageDialogBoxService: MessageDialogBoxService,
+    upperGridContainer: string,
+    lowerGridContainer: string,
+    lowerGridData: GRouteOperationStepsDetails[],
+    currentStep: GRouteOperationStepsDetails,
+    currentStepSn: number | null,
+    upperToLowerMap: any,
+    vari: any,
+    attachmentSettings: TipAttachmentSettings,
+    instructionData: SFEInstructionDataResponseDTO,
+    specificInstructionText: string | undefined,
+    instructionToUpdate: string | undefined,
+    upperGridData: upperDataObject[],
+    routeCodeList: upperDataObject[],
+    currentRouteCode: upperDataObject,
+    applyOnce: boolean,
+    specificInstruction: any,
+    upperGridConfig: any,
+    lowerGridConfig: any,
+    mtsnToHtmlMap: any,
+    lowerGridHelper: GridHelper,
+    upperGridHelper: GridHelper,
+    upperGridGenericName: string,
     lowerGridGenericName: string;
 
     @ViewChild("upperGrid") upperGridComponent: GridComponent;
@@ -209,7 +209,7 @@ export class MassUpdateRouteController implements AfterViewInit {
     loadRouteCode() {
         setTimeout(()=>{
             this.upperGridData = this.routeCodeList.map(row => {
-                row.selected = false;
+                row.selected = false,
                 row.updated = false;
                 return row;
             });
@@ -480,7 +480,7 @@ export class MassUpdateRouteController implements AfterViewInit {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     selectedRows.forEach(row => {
-                        row.updated = true;
+                        row.updated = true,
                         row.selected = false;
                     });
                     this.applyOnce = true;

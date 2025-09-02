@@ -62,12 +62,12 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     
 })
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
-    employeeCheckedOutGridContainer: string;
-    printSelection: string;
-    employeeCheckedOutGridConfig: TipGridConfig<any>;
-    API_BASE_URL: string;
+    workOrderMRUValues: string[],
+    workCenterMRUValues: string[],
+    employeeCheckedOutGridContainer: string,
+    printSelection: string,
+    employeeCheckedOutGridConfig: TipGridConfig<any>,
+    API_BASE_URL: string,
     gridHelper: GridHelper;
 
     @ViewChild("checkOutEmployeeCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -277,7 +277,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
                 "toolNums":     this.domain.toolListForLabelPrinting,
             };
             this.outByEmployeeService.getToolForLabelPrinting(params).subscribe(data => {
-                this.domain.employeeCheckedOutTempList = data.toolList ? data.toolList : [];
+                this.domain.employeeCheckedOutTempList = data.toolList ? data.toolList : [],
                 for (let i = 0; i < this.domain.employeeCheckedOutTempList.length; i++) {
                     if (this.domain.employeeCheckedOutTempList[i].lastCalDate) {
                         this.domain.employeeCheckedOutTempList[i].lastCalDate = this.domain.employeeCheckedOutTempList[i].lastCalDate;
@@ -396,7 +396,7 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
                     "toolNum":      entry.toolNum,
                     "calDueDate":   entry.calDueDate,
                     "locationCode": entry.locationCode
-                };
+                },
             } )
         };
     }

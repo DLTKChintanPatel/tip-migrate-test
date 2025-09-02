@@ -26,17 +26,17 @@ import { WorkCenterListService } from './workCenterList.service';
     ]
 })
 export class WorkCenterList extends WorkCenterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    workCenterListService: WorkCenterListService;
-    dataSerice: AngularDataService;
-    domain: WorkCenterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    workCenterListService: WorkCenterListService,
+    dataSerice: AngularDataService,
+    domain: WorkCenterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    workCenterGridHelper: GridHelper;
+    workCenterGridHelper: GridHelper,
     workCenterGridConfig: TipGridConfig<GWorkCenter>
-    workCenterGridDataSource: TipGridDataSource<GWorkCenter>;
-    gridListGenericName: string;
-    gridListContainer: string;
+    workCenterGridDataSource: TipGridDataSource<GWorkCenter>,
+    gridListGenericName: string,
+    gridListContainer: string,
     workCenterGridData: GWorkCenter [];
 
     constructor(workCenterListService: WorkCenterListService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,

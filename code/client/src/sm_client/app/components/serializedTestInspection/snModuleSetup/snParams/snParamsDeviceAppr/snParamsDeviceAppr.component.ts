@@ -20,11 +20,11 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     ]
 })
 export class SnParamsDeviceAppr extends SnParamsCommonController implements OnInit, OnDestroy {
-    screenIsViewOnly: boolean;
-    isScreenReadOnlyGrid: boolean;
-    gridCanEdit: boolean;
-    templateFindFormDataField: string;
-    alreadySelectedTemplateDescription: string;
+    screenIsViewOnly: boolean,
+    isScreenReadOnlyGrid: boolean,
+    gridCanEdit: boolean,
+    templateFindFormDataField: string,
+    alreadySelectedTemplateDescription: string,
     nmpOptions: { id: string; name: string; }[];
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(element: SkillLevelFindFormComponent) {

@@ -22,11 +22,11 @@ import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "src/sm_client/app/comm
         FormsModule
     ]})
 export class SnProcessReportType extends SnProcessReportTypeCommonController implements OnInit, OnDestroy{
-    snProcessReportTypeService: SnProcessReportTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SnProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    snProcessReportTypeService: SnProcessReportTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SnProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(snProcessReportTypeService: SnProcessReportTypeService, angularDataService: AngularDataService,

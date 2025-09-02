@@ -62,21 +62,21 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         "workSupervisor"?: boolean,
         "owner"?: boolean 
     };
-    isFromUIConfig: boolean;
-    fmeRecord: ExtendedFmeRecord;
-    receiving: boolean;
-    updating: boolean;
-    criticalView: TipQaUiElement[];
-    partView: TipQaUiElement[];
-    standardView: TipQaUiElement[];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsPartView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    focusId: string;
-    isOwnerValid: boolean;
-    originalPONumber: string;
-    originalPOLineNumber: number;
+    isFromUIConfig: boolean,
+    fmeRecord: ExtendedFmeRecord,
+    receiving: boolean,
+    updating: boolean,
+    criticalView: TipQaUiElement[],
+    partView: TipQaUiElement[],
+    standardView: TipQaUiElement[],
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsPartView: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    focusId: string,
+    isOwnerValid: boolean,
+    originalPONumber: string,
+    originalPOLineNumber: number,
     originalReleaseNumber: number;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -280,7 +280,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             let uiElementsToEnableDisableFields = this.getUiElementsToFmeTypeValidationFields();
             let uiElementsKey = Object.keys(uiElementsToEnableDisableFields);
             uiElementsKey.forEach(elementId => {
-                let lockAndValidationField = uiElementsToEnableDisableFields[elementId];
+                let lockAndValidationField = uiElementsToEnableDisableFields[elementId],
                 let lockFieldValue = this.domain.getFmeType()[lockAndValidationField.lockField];
                 let validateFieldValue = this.domain.getFmeType()[lockAndValidationField.validationField] ?
                     this.domain.getFmeType()[lockAndValidationField.validationField] : "O";
@@ -350,7 +350,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             let uiElementsToFmeTypeValidationFields = this.getUiElementsToFmeTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToFmeTypeValidationFields);
             uiElementsForValidation.forEach(elementId => {
-                let validationFields = uiElementsToFmeTypeValidationFields[elementId];
+                let validationFields = uiElementsToFmeTypeValidationFields[elementId],
                 if (validationFields.lockField) {
                     this.domain.getFmeType()[validationFields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
@@ -1819,7 +1819,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
         this.fmeIdentificationService.validatePO(params)
             .subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     if (shouldDisplayValidation) {  
                         if (message.indexOf("exception") >= 0) {

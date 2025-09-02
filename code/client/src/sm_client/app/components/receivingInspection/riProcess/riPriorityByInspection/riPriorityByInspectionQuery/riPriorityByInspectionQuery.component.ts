@@ -41,11 +41,11 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
   ]
   })
 export class RiPriorityByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiPriorityByInspectionDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiPriorityByInspectionDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -182,7 +182,7 @@ export class RiPriorityByInspectionQuery extends BaseComponentController impleme
                 supplier:     this.domain.userData.supplier
             };
             this.riPriorityByInspectionQueryService.getSupplierName(params).subscribe(data => {
-                this.siteCodes = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodes = data.siteCodeList ? data.siteCodeList : [],
                 if (this.siteCodes && this.domain.userData.siteCode && this.siteCodes.indexOf(this.domain.userData.siteCode) < 0) {
                     this.domain.userData.siteCode = "";
                 }

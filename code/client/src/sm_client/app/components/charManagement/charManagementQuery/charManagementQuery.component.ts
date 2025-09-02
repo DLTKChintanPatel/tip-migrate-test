@@ -24,11 +24,11 @@ import { CommonModule } from '@angular/common';
     imports: [GenericCodeMaintenanceComponent, FormsModule, CommonModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class CharManagementQuery extends CharManagementCommonController implements OnInit, OnDestroy {
-    charManagementQueryService: CharManagementQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CharManagementDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    charManagementQueryService: CharManagementQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CharManagementDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

@@ -56,14 +56,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ],    
 })
 export class TmClassComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    record: TmTrainingClassRecord;
-    courseTemplateData: TmCourseTemplates;
-    skillLevelData: GInspSkillLevel;
-    durationTypeList: string[];
-    reasonModified: string;
-    disableCourseId: boolean;
-    useTemplate: boolean;
-    classPurposeAttachSettings: TipAttachmentSettings;
+    record: TmTrainingClassRecord,
+    courseTemplateData: TmCourseTemplates,
+    skillLevelData: GInspSkillLevel,
+    durationTypeList: string[],
+    reasonModified: string,
+    disableCourseId: boolean,
+    useTemplate: boolean,
+    classPurposeAttachSettings: TipAttachmentSettings,
     instructorCommentsAttachSettings: TipAttachmentSettings;
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     courseTemplateFindForm = new LazyLoadedChildHelper<CourseTemplateFindFormComponent>();
@@ -650,7 +650,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     getFailedPersonnelIds(personnelIdList: string[]): string {
         let failedPersonnelIds: string  = '' + personnelIdList[0];
-        for (let  i: number = 1; i < personnelIdList.length; i++) {
+        for (let  i: number = 1, i < personnelIdList.length; i++) {
             failedPersonnelIds += (', ' + personnelIdList[i]);
         }
         return failedPersonnelIds;
@@ -679,7 +679,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     isUpdatePersonnelToSkillRelDisable(): boolean {
         let personnelToSkillRelScreenAccess: any = this.userData?.menuAccessMap?.TMfrmGEmpToInspSkills571;
         this.skillLevelData = this.domain.skillLevelList.find(item => {
-            return item.skillLevel == this.record.skillLevel;
+            return item.skillLevel == this.record.skillLevel,
         });
         return this.isTmClassReadOnly();
             || isNullOrEmpty(personnelToSkillRelScreenAccess)

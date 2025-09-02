@@ -59,7 +59,7 @@ export class DataSegmentDetailService {
         );
     }
 
-    getHistoryGridColumns(lang: Map<string, string>, segmentTypeList: { id: string; name: string; }[]) {
+    getHistoryGridColumns(lang: Map<string, string>, segmentTypeList: { id: string, name: string; }[]) {
         let columns: TipGridColumn[] = [
             {
                 "alignment"     : 'center',

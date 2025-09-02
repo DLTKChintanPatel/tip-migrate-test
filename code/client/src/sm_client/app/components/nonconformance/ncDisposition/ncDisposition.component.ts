@@ -136,7 +136,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	@ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
 	@ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
 	@ViewChild('ncTraceableHistoryGrid') ncTraceableHistoryGrid: GridComponent;
-	ncTraceableHistoryGridHelper: GridHelper;
+	ncTraceableHistoryGridHelper: GridHelper,
 	llBomListGridHelper: GridHelper;
 
     @ViewChild("ncDescriptionAttachment") ncDescriptionAttachment: TipAttachmentBarComponent;
@@ -148,17 +148,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     @ViewChild("actionTakenAuditAttachment") actionTakenAuditAttachment: TipAttachmentBarComponent;
     @ViewChild("closureAttachment") closureAttachment: TipAttachmentBarComponent;
     @ViewChild("ncTaskPlanTemplateAttachment") ncTaskPlanTemplateAttachment: TipAttachmentBarComponent;
-	dispositionAttachSettings: TipAttachmentSettings;
-	standardDispoAttachSettings: TipAttachmentSettings;
-	investigationAttachSettings: TipAttachmentSettings;
-	ncDescriptionAttachSettings: TipAttachmentSettings;
-	actionNeededAttachSettings: TipAttachmentSettings;
-	actionTakenAttachSettings: TipAttachmentSettings;
-	addLetterNcDescriptionAttachSettings: TipAttachmentSettings;
-	actionNeededAuditAttachSettings: TipAttachmentSettings;
-	actionTakenAuditAttachSettings: TipAttachmentSettings;
-	closureAttachmentSettings: TipAttachmentSettings;
-	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings;
+	dispositionAttachSettings: TipAttachmentSettings,
+	standardDispoAttachSettings: TipAttachmentSettings,
+	investigationAttachSettings: TipAttachmentSettings,
+	ncDescriptionAttachSettings: TipAttachmentSettings,
+	actionNeededAttachSettings: TipAttachmentSettings,
+	actionTakenAttachSettings: TipAttachmentSettings,
+	addLetterNcDescriptionAttachSettings: TipAttachmentSettings,
+	actionNeededAuditAttachSettings: TipAttachmentSettings,
+	actionTakenAuditAttachSettings: TipAttachmentSettings,
+	closureAttachmentSettings: TipAttachmentSettings,
+	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings,
     ncDescAttachmentSettings: TipAttachmentSettings;
 
     @ViewChild("ncDescriptionComments") ncDescriptionComments: DxHtmlEditorComponent;
@@ -191,174 +191,174 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncTypeListModal.componentSetter(element);
     }
 
-    sortableOptionsGeneralView: TipUiSortableOptions;
-    sortableOptionsSubAssyView: TipUiSortableOptions;
-    sortableOptionsPopupView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    sortableOptionsChildView: TipUiSortableOptions;
-	generalView: TipQaUiElement[] = [];
-	standardView: TipQaUiElement[] = [];
-	subAssyView: TipQaUiElement[] = [];
+    sortableOptionsGeneralView: TipUiSortableOptions,
+    sortableOptionsSubAssyView: TipUiSortableOptions,
+    sortableOptionsPopupView: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    sortableOptionsChildView: TipUiSortableOptions,
+	generalView: TipQaUiElement[] = [],
+	standardView: TipQaUiElement[] = [],
+	subAssyView: TipQaUiElement[] = [],
 	childView: TipQaUiElement[] = [];
 
-	stateName: string;
-	processClick: boolean = false;
-	isCreateApprovalGroup: boolean = false;
-	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-	llBomListGenericName: string;
-	standardDispoGridContainer: string = 'standardDispoGridContainer';
-	serialAssignGridContainer: string = 'serialAssignGridContainer';
-	traceGridContainer: string = 'traceGridContainer';
-	assignGridContainer: string = 'assignGridContainer';
-	loginIdContainer: string = 'loginIdContainer';
-	dispositionManagerGridContainer: string = 'dispositionManagerGridContainer';
-	dispositionManagerAuditGridContainer: string = 'dispositionManagerAuditGridContainer';
-	internalUser: boolean;
-	screenPerm: boolean;
-	serialAssignGridData: NcSerialDisposition[] = [];
-	traceGridData: NcSerialDisposition[] = [];
-	assignGridData: NcSerialDisposition[] = [];
-	serialAssignGridConfig: TipGridConfig<NcSerialDisposition>;
-	traceGridConfig: TipGridConfig<NcSerialDisposition>;
-	assignGridConfig: TipGridConfig<NcSerialDisposition>;
-	userClickedOkayForNcInvestWarning: number[] = [];
+	stateName: string,
+	processClick: boolean = false,
+	isCreateApprovalGroup: boolean = false,
+	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+	llBomListGenericName: string,
+	standardDispoGridContainer: string = 'standardDispoGridContainer',
+	serialAssignGridContainer: string = 'serialAssignGridContainer',
+	traceGridContainer: string = 'traceGridContainer',
+	assignGridContainer: string = 'assignGridContainer',
+	loginIdContainer: string = 'loginIdContainer',
+	dispositionManagerGridContainer: string = 'dispositionManagerGridContainer',
+	dispositionManagerAuditGridContainer: string = 'dispositionManagerAuditGridContainer',
+	internalUser: boolean,
+	screenPerm: boolean,
+	serialAssignGridData: NcSerialDisposition[] = [],
+	traceGridData: NcSerialDisposition[] = [],
+	assignGridData: NcSerialDisposition[] = [],
+	serialAssignGridConfig: TipGridConfig<NcSerialDisposition>,
+	traceGridConfig: TipGridConfig<NcSerialDisposition>,
+	assignGridConfig: TipGridConfig<NcSerialDisposition>,
+	userClickedOkayForNcInvestWarning: number[] = [],
 	currentLetterScope: {currentNumber?: number; letterHighest?: string; highestLine?: string; lineNumber?: number } = {"currentNumber": 0, "letterHighest": ""};
 	ncLineItem: NcLineItem = {};
-	isFirstLoad: boolean = false;
-	taskPlanEnable: boolean = false;
+	isFirstLoad: boolean = false,
+	taskPlanEnable: boolean = false,
 	isStandardTextUsed: boolean = false;
     detailTaskPlanReqChanged = false;
-	hasDependency: boolean = true;
-	dispositionManagerIsIncomplete: boolean = true;
-	ncDescriptionMemoIsReadOnly: boolean = true;
-	actionNeededMemoIsReadOnly: boolean = true;
-	actionTakenMemoIsReadOnly: boolean = true;
-	cannotDelete: boolean = true;
-	useDispositionManager: boolean = false;
-	usePreviousDispositionRecord: boolean = false;
-	isMutipleReceiverAttachedWithNC: boolean = false;
-	textLoadedSet: Set<number> = new Set();
+	hasDependency: boolean = true,
+	dispositionManagerIsIncomplete: boolean = true,
+	ncDescriptionMemoIsReadOnly: boolean = true,
+	actionNeededMemoIsReadOnly: boolean = true,
+	actionTakenMemoIsReadOnly: boolean = true,
+	cannotDelete: boolean = true,
+	useDispositionManager: boolean = false,
+	usePreviousDispositionRecord: boolean = false,
+	isMutipleReceiverAttachedWithNC: boolean = false,
+	textLoadedSet: Set<number> = new Set(),
 	investTextLoadedSet: Set<number> = new Set();
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	fromWOStatus: boolean;
+	stateParams: any,
+	fromWOStatus: boolean,
 	ipStateData: any
-	currentNumber: number;
-	ncsn: number;
-	previousDisposition: string = "";
-	previousActionNeededMemo: string = "";
-	previousActionTakenMemo: string = "";
-	previousOriginalActionNeededMemo: string = "";
-	previousOriginalActionTakenMemo: string = "";
-	taskCodeMessage: string;
-	isMultipleWorkOrderAttachedWithNC: boolean = false;
-	isMultiWorkWithZeroSplit: boolean = false;
-	isQtyReadOnly: boolean = false;
-	isPrefillComment: boolean = false;
-	taskTemplateModalOpened: boolean = false;
-	acceptedWarning: boolean = false;
-	finishedLoadingDefDispDesc: boolean = true;
+	currentNumber: number,
+	ncsn: number,
+	previousDisposition: string = "",
+	previousActionNeededMemo: string = "",
+	previousActionTakenMemo: string = "",
+	previousOriginalActionNeededMemo: string = "",
+	previousOriginalActionTakenMemo: string = "",
+	taskCodeMessage: string,
+	isMultipleWorkOrderAttachedWithNC: boolean = false,
+	isMultiWorkWithZeroSplit: boolean = false,
+	isQtyReadOnly: boolean = false,
+	isPrefillComment: boolean = false,
+	taskTemplateModalOpened: boolean = false,
+	acceptedWarning: boolean = false,
+	finishedLoadingDefDispDesc: boolean = true,
 	defectCodes: DefectCodeResponseDTO[] = [{"defectCode": '', "defLongDesc": ''}];
 	defectCode: DefectCodeResponseDTO = {};
-	dispositionCodes: DispositionCodeResponseDTO[] = [];
-	ncTraceableHistoryGridContainer: string;
-	ncTraceableHistoryGenericName: string;
-	dataLoading: boolean;
-	ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[];
-	serialNumber: string;
-	ncStdDisElement: TipQaUiElement;
-	addApprovalGrp: boolean;
-	letterList: string[];
-	navigateBtnClick: boolean;
-	checkForTaskPlan: boolean;
-    ncDomainData: ExtendedNonconformanceDTO;
-    canEditThisStatus: boolean;
-    canEditWithoutReverse: boolean;
-    isNcNonTraceable: boolean;
-    originalActionNeededMemo: string;
-    originalActionTakenMemo: string;
-    actionNeededMemo: string;
-    actionTakenMemo: string;
-    currentLineIndex: number;
-    onProcess: boolean;
-    origIdx: number;
-    forceProcessChildNc: boolean;
-    showOverWriteTaskPlan: boolean;
-    forceNavigate: boolean;
-    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[];
-    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>;
-    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
-    taskPlanTemplateLower: NcTaskPlanTemplateLower[];
-    taskPlanTemplateUpperGridContainer: string;
-    taskPlanTemplateLowerGridContainer: string;
-    ncTaskTemplateCodeText: string;
-    ncTaskPlanGridData: NcTaskPlanDTO[];
-    llBomListGridData: SnBomLower[];
-    llBomListGridConfig: TipGridConfig<SnBomLower>;
+	dispositionCodes: DispositionCodeResponseDTO[] = [],
+	ncTraceableHistoryGridContainer: string,
+	ncTraceableHistoryGenericName: string,
+	dataLoading: boolean,
+	ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[],
+	serialNumber: string,
+	ncStdDisElement: TipQaUiElement,
+	addApprovalGrp: boolean,
+	letterList: string[],
+	navigateBtnClick: boolean,
+	checkForTaskPlan: boolean,
+    ncDomainData: ExtendedNonconformanceDTO,
+    canEditThisStatus: boolean,
+    canEditWithoutReverse: boolean,
+    isNcNonTraceable: boolean,
+    originalActionNeededMemo: string,
+    originalActionTakenMemo: string,
+    actionNeededMemo: string,
+    actionTakenMemo: string,
+    currentLineIndex: number,
+    onProcess: boolean,
+    origIdx: number,
+    forceProcessChildNc: boolean,
+    showOverWriteTaskPlan: boolean,
+    forceNavigate: boolean,
+    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[],
+    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>,
+    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>,
+    taskPlanTemplateLower: NcTaskPlanTemplateLower[],
+    taskPlanTemplateUpperGridContainer: string,
+    taskPlanTemplateLowerGridContainer: string,
+    ncTaskTemplateCodeText: string,
+    ncTaskPlanGridData: NcTaskPlanDTO[],
+    llBomListGridData: SnBomLower[],
+    llBomListGridConfig: TipGridConfig<SnBomLower>,
     selectLlBomResolve: (value: SnBomLower[] | PromiseLike<SnBomLower[]>) => void
-    llBomModalOkEnabled: boolean;
-    originalNcDescriptionMemo: string;
-    ncDescription: string;
-    originalncDescriptionMemo: string;
-    nextStatusAssignee: string;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    doValidateDispositionCodes: boolean;
-    assignToTemp: string;
-    selectedLetter: string;
-    isStatusViewOnly: boolean;
-    autoAssignSerial: boolean;
-    canDelete: boolean;
-    saveCancelQtyDisable: boolean;
-    isSplitDisabled: boolean;
-    ncDispositionManagerData: ExtendedNcDispositionManager[];
-    dispositionManagerGridConfig: TipGridConfig<ExtendedNcDispositionManager>;
-    dispositionManagerAuditGridConfig: TipGridConfig<ExtendedNcDispositionManager>;
-    selectedDisposition: ExtendedNcDispositionManager;
-    dispositionCode: string;
-    previousNcDescriptionAttachmentGrp: number;
-    previousActionNeededAttachmentGrp: number;
-    previousActionTakenAttachmentGrp: number;
-    disableDisposition: boolean;
-    currentRowIsReadOnly: boolean;
-    actionNeededMemoTextAudit: string;
-    actionTakenMemoTextAudit: string;
-    defectQty: number;
-    addLetterNcDescription: string;
-    letterHighest: string;
-    tempHighestLetter: string;
-    ncLetters: NcLineDTO[];
-    ncLetter: string;
-    taskCode: string;
-    ncLetterLine: number;
-    ncDispositionData: NcDispositionManagerSaveRequestDto;
-    descriptionMtsn: number;
-    descriptionAttachGrp: number;
-    ncDispositionManagerAuditData: NonconformanceDispositionManagerDTO[];
-    moveData: NcSerialDisposition[];
-    ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[];
-    ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[];
-    ncSerialClsList: NcSerialCls[];
-    moveDataTransSn: number[];
-    originalSerialAssignGridData: NcSerialDisposition[];
-    standardDispoGridData: StandardDispDTO[];
-    standardDispoGridConfig: TipGridConfig<StandardDispDTO>;
-    standardDispoModalValue: string;
-	standardDispAttachTemplate: number;
-    continueWithoutSaving: boolean;
-    zoomElement: TipQaUiElement;
-    splitQty: number;
-    ncTraceableHistoryFilterPart: boolean;
-    ncTraceableHistoryFilterDisp: boolean;
-    ncTraceableHistoryData: NcTraceableHistObj[];
-    ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>;
-    closureCommentsModel: string;
-    thisContext: any;
-    dispositionManagerIndex: number;
-    splittedWarningMsgs: string[];
-    prevClsAttachGrp: number;
-    ncLineItemCauseCodesList: GCauseCodesExtended[];
-    isNcNewLineAdded: boolean; 
+    llBomModalOkEnabled: boolean,
+    originalNcDescriptionMemo: string,
+    ncDescription: string,
+    originalncDescriptionMemo: string,
+    nextStatusAssignee: string,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    doValidateDispositionCodes: boolean,
+    assignToTemp: string,
+    selectedLetter: string,
+    isStatusViewOnly: boolean,
+    autoAssignSerial: boolean,
+    canDelete: boolean,
+    saveCancelQtyDisable: boolean,
+    isSplitDisabled: boolean,
+    ncDispositionManagerData: ExtendedNcDispositionManager[],
+    dispositionManagerGridConfig: TipGridConfig<ExtendedNcDispositionManager>,
+    dispositionManagerAuditGridConfig: TipGridConfig<ExtendedNcDispositionManager>,
+    selectedDisposition: ExtendedNcDispositionManager,
+    dispositionCode: string,
+    previousNcDescriptionAttachmentGrp: number,
+    previousActionNeededAttachmentGrp: number,
+    previousActionTakenAttachmentGrp: number,
+    disableDisposition: boolean,
+    currentRowIsReadOnly: boolean,
+    actionNeededMemoTextAudit: string,
+    actionTakenMemoTextAudit: string,
+    defectQty: number,
+    addLetterNcDescription: string,
+    letterHighest: string,
+    tempHighestLetter: string,
+    ncLetters: NcLineDTO[],
+    ncLetter: string,
+    taskCode: string,
+    ncLetterLine: number,
+    ncDispositionData: NcDispositionManagerSaveRequestDto,
+    descriptionMtsn: number,
+    descriptionAttachGrp: number,
+    ncDispositionManagerAuditData: NonconformanceDispositionManagerDTO[],
+    moveData: NcSerialDisposition[],
+    ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[],
+    ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[],
+    ncSerialClsList: NcSerialCls[],
+    moveDataTransSn: number[],
+    originalSerialAssignGridData: NcSerialDisposition[],
+    standardDispoGridData: StandardDispDTO[],
+    standardDispoGridConfig: TipGridConfig<StandardDispDTO>,
+    standardDispoModalValue: string,
+	standardDispAttachTemplate: number,
+    continueWithoutSaving: boolean,
+    zoomElement: TipQaUiElement,
+    splitQty: number,
+    ncTraceableHistoryFilterPart: boolean,
+    ncTraceableHistoryFilterDisp: boolean,
+    ncTraceableHistoryData: NcTraceableHistObj[],
+    ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>,
+    closureCommentsModel: string,
+    thisContext: any,
+    dispositionManagerIndex: number,
+    splittedWarningMsgs: string[],
+    prevClsAttachGrp: number,
+    ncLineItemCauseCodesList: GCauseCodesExtended[],
+    isNcNewLineAdded: boolean,
     processChildNcPending: boolean = false;
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDispositionService: NcDispositionService, private router: Router) {
@@ -407,7 +407,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 		
         this.getDefectCodes().then(data => {
             if (data && data.length) {
-                for (let i = 0; i < data.length; i++) {
+                for (let i = 0, i < data.length; i++) {
                     this.defectCodes.push(data[i]);
                 }
             }
@@ -574,7 +574,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncDataCopy = lodash.cloneDeep(this.ncData);
         this.ncRecord = this.ncData.ncRecord;
         this.getNcTypeTaskPlanTemplates().then(ncTypeTaskPlanTemplates => {
-            this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates;
+            this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates,
         });
         // }
         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
@@ -602,7 +602,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.getDispositionManagerData(nonconformanceGetRequestDto);
                 this.getDispositionCodes(this.ncData.ncTypeObject.useDisToTypRel).then(data => {
                     if (data && data.length) {
-                        for (let i = 0; i < data.length; i++) {
+                        for (let i = 0, i < data.length; i++) {
                             this.dispositionCodes.push(data[i]);
                         }
                     }
@@ -1448,7 +1448,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 let obj : ExtendedStringCodes = {};
                 obj.id = obj.name = "";
                 subtierSupplierData.push(obj);
-                for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
+                for (let i = 0, i < this.ncDomainData.subtierSuppliers.length; i++) {
                     obj.id = obj.name = this.ncDomainData.subtierSuppliers[i];
                     subtierSupplierData.push(obj);
                 }
@@ -1479,7 +1479,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.NCDrawerView.length; i++) {
+            for (let i = 0, i < this.NCDrawerView.length; i++) {
                 let hiddenElement = this.NCDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -1538,7 +1538,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
             this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.ncData?.nclinesD?.length == 0;
-            for (let i = 0; i < this.NCDrawerView.length; i++) {
+            for (let i = 0, i < this.NCDrawerView.length; i++) {
                 //this flag is needed to skip the validation of those which are moved to drawer
                 this.lookUpUIElementById.get(this.NCDrawerView[i].id).isHidden = true;
             }
@@ -1701,7 +1701,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     preloadAllMemos(): Promise<void> {
         var promiseList = [];
         if (this.ncData.nclinesD) {
-            for (let i = 0; i < this.ncData.nclinesD.length; i++) {
+            for (let i = 0, i < this.ncData.nclinesD.length; i++) {
                 let promise = this.loadMemosForLine(i);
                 promiseList.push(promise);
             }
@@ -1857,7 +1857,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "businessUnit":        this.ncRecord.businessUnit
             };
             return firstValueFrom(this.ncDispositionService.getTraceableBOMDrilldown(params)).then(result => {
-                let data = result;
+                let data = result,
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.focusId = null;
@@ -1893,9 +1893,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     validateQty(): boolean {
-        for (let i = 0; i < this.ncData.nclines.length; i++) {
+        for (let i = 0, i < this.ncData.nclines.length; i++) {
             let nclinesDQtyTotal = 0;
-            for (let j = 0; j < this.ncData.nclinesD.length; j++) {
+            for (let j = 0, j < this.ncData.nclinesD.length; j++) {
                 if (this.ncData.nclinesD[j].ncLetter == this.ncData.nclines[i].ncLetter) {
                     nclinesDQtyTotal = nclinesDQtyTotal + this.ncData.nclinesD[j].lineQty;
                 }
@@ -1937,7 +1937,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     saveDispositionData(autoDisplayPopup: boolean): Promise<void> {
         this.domain.saveDispositionCalled = true;
         let ncLineList = lodash.cloneDeep(this.ncData.nclinesD);
-        for (var i = 0; i < ncLineList.length; i++) {
+        for (var i = 0, i < ncLineList.length; i++) {
             ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
 
             if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter && this.ncLineItem.lineNumber == ncLineList[i].lineNumber) {
@@ -1954,7 +1954,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let currentLineD = lodash.cloneDeep(this.ncLineItem);
         this.updateMemosTextForLetter();
         return firstValueFrom(this.ncDispositionService.saveNcDisposition(params)).then(data => {
-            let message = data.message;
+            let message = data.message,
             this.domain.saveDispositionCalled = false;
             if (message && message != "FORCE_TO_CREATE_CHILD_NC") {
                 if (message.indexOf("exception") >= 0) {
@@ -2060,7 +2060,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let promise2 = (!cleanup) ? this.saveConfigFromNcDisposition() : Promise.resolve();
             return Promise.all([ promise, promise1, promise2 ]).then(() => {
                 let ncLineList = lodash.cloneDeep(this.ncData.nclinesD);
-                for (var i = 0; i < ncLineList.length; i++) {
+                for (var i = 0, i < ncLineList.length; i++) {
                     ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
                 }
                 let params = {
@@ -2238,7 +2238,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             };
             if (ncTaskTemplateCodeTextReqDto.mtsn != null && ncTaskTemplateCodeTextReqDto.mtsn != 0) {
                 this.ncDispositionService.getMemoText(ncTaskTemplateCodeTextReqDto).subscribe(data => {
-                        rowData.ncTaskCodeText = data.text;
+                        rowData.ncTaskCodeText = data.text,
                         this.ncTaskTemplateCodeText = data.text;
                     });
             } else {
@@ -2274,7 +2274,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
                 let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then(result => {
-                        rowData.attachGrpTaskPlan = result;
+                        rowData.attachGrpTaskPlan = result,
                     });
                 promiseList.push(promise);
             }
@@ -2289,7 +2289,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 };
                 if (ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0) {
                     let promise = firstValueFrom(this.ncDispositionService.getMemoText(ncTaskCodeTextReqDto)).then(data => {
-                            rowData.ncTaskCodeText = data.text;
+                            rowData.ncTaskCodeText = data.text,
                         });
                     promiseList.push(promise);
                 } else {
@@ -2308,7 +2308,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             return;
         }
 
-        for (var i = 0; i < selectedRows.length; i++) {
+        for (var i = 0, i < selectedRows.length; i++) {
             let taskObject = {
                 "index":                   0,
                 "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
@@ -2372,7 +2372,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         };
 
         return firstValueFrom(this.ncDispositionService.saveNcTaskPlans(request)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
@@ -2382,7 +2382,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.displayErrorMessage();
                 } else {
                     this.updateDmWhereUsedListForTaskPlans(data.ncTaskPlans);
-                    for (let i = 0; i < data.ncTaskPlans.length; i++) {
+                    for (let i = 0, i < data.ncTaskPlans.length; i++) {
                         let taskPlan: NcTaskPlanExtended =  data.ncTaskPlans[i];
                         //Database handles taskComplete and inspectComplete as strings, but we want grid functionality of a boolean cell, so mapping strings to boolean values.
                         taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
@@ -2579,7 +2579,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 } else {
                     this.dispositionManagerIndex = this.dispositionManagerGrid.getGridInstance().getRowIndexByKey(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]);
                     this.saveDispositionManager(this.dispositionManagerGrid.getGridInstance().getSelectedRowsData()[0]).then(data => {
-                        this.ncDispositionManagerData = data;
+                        this.ncDispositionManagerData = data,
                         super.unlockNc(this.ncRecord.ncsn);
                     });
                 }
@@ -2823,7 +2823,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "alreadyCheckedPopupData":    this.ncType.typeCaPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
             };
             this.ncDispositionService.processToNextNcStatus(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
@@ -2858,12 +2858,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     getLineQtyForInsertingLine(letter: string): number {
         let lineQtyTemp = 0;
         let nclineQty = 0;
-        for (let i = 0; i < this.ncData.nclinesD.length; i++) {
+        for (let i = 0, i < this.ncData.nclinesD.length; i++) {
             if (this.ncData.nclinesD[i].ncLetter == letter) {
                 lineQtyTemp = lineQtyTemp + this.ncData.nclinesD[i].lineQty;
             }
         }
-        for (let i = 0; i < this.ncData.nclines.length; i++) {
+        for (let i = 0, i < this.ncData.nclines.length; i++) {
             if (this.ncData.nclines[i].ncLetter == letter) {
                 nclineQty = this.ncData.nclines[i].lineQty;
                 break;
@@ -2874,7 +2874,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     getNcLineForInsertingLine(letter: string): Ncline {
-        for (let i = 0; i < this.ncData.nclines.length; i++) {
+        for (let i = 0, i < this.ncData.nclines.length; i++) {
             if (this.ncData.nclines[i].ncLetter == letter) {
                 return this.ncData.nclines[i];
             }
@@ -2893,7 +2893,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     getCauseCodeForInsertingLine(letter: string): string {
         let causeCode = null;
         if (this.ncData.nclinesCaCo) {
-            for (let i = 0; i < this.ncData.nclinesCaCo.length; i++) {
+            for (let i = 0, i < this.ncData.nclinesCaCo.length; i++) {
                 if (this.ncData.nclinesCaCo[i].ncLetter == letter) {
                     causeCode = this.ncData.nclinesCaCo[i].caCode;
                     break;
@@ -2901,7 +2901,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
         }
         if (!causeCode) {
-            for (let i = 0; i < this.ncData.nclines.length; i++) {
+            for (let i = 0, i < this.ncData.nclines.length; i++) {
                 if (this.ncData.nclines[i].ncLetter == letter) {
                     causeCode = this.ncData.nclines[i].causeCode;
                     break;
@@ -2917,7 +2917,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             return 1;
         } else {
             let lineNumber = 0;
-            for (let i = 0; i < this.ncData.nclinesD.length; i++) {
+            for (let i = 0, i < this.ncData.nclinesD.length; i++) {
                 if (this.ncData.nclinesD[i].ncLetter == letter) {
                     if (lineNumber < this.ncData.nclinesD[i].lineNumber) {
                         lineNumber = this.ncData.nclinesD[i].lineNumber;
@@ -2933,7 +2933,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             return 0;
         } else {
             let index = this.ncData.nclinesD.length - 1;
-            for (let i = 0; i < this.ncData.nclinesD.length; i++) {
+            for (let i = 0, i < this.ncData.nclinesD.length; i++) {
                 if (this.ncData.nclinesD[i].ncLetter == this.selectedLetter) {
                     index = i;
                 }
@@ -2944,7 +2944,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     getLetterLineIndex(letterAndLine: string): number {
         let index = 0;
-        for (let i = 0; i < this.ncData.nclinesD.length; i++) {
+        for (let i = 0, i < this.ncData.nclinesD.length; i++) {
             if (this.ncData.nclinesD[i].letterAndLine == letterAndLine) {
                 index = i;
             }
@@ -3202,7 +3202,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     }
 
     getDispCodeDesc(): void {
-        for (var i = 0; i < this.ncData.ncPreDispCodes.length; i++) {
+        for (var i = 0, i < this.ncData.ncPreDispCodes.length; i++) {
             if (this.ncData.ncPreDispCodes[i].disCode == this.ncLineItem.disposition) {
                 this.ncLineItem.dispDescription = (this.ncLineItem.dispDescription || '') + '\n' + (this.ncData.ncPreDispCodes[i].disLongDesc || '');
             }
@@ -3272,7 +3272,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "lineNumber":   this.ncLineItem.lineNumber
             };
             this.ncDispositionService.checkModifyNclineD(params).subscribe(data => {
-                this.hasDependency = !data.modifiable;
+                this.hasDependency = !data.modifiable,
                 this.canDelete = data.allowDelete;
                 this.enableDisableFields();
             });
@@ -3302,7 +3302,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let higherExists = false;
         let ncLetter = this.ncData.nclinesD[index].ncLetter;
         let lineNumber = this.ncData.nclinesD[index].lineNumber;
-        for (let i = index; i < this.ncData.nclinesD.length; i++) {
+        for (let i = index, i < this.ncData.nclinesD.length; i++) {
             if (this.ncData.nclinesD[i].ncLetter > ncLetter || (this.ncData.nclinesD[i].ncLetter == ncLetter && this.ncData.nclinesD[i].lineNumber > lineNumber)) {
                 higherExists = true;
                 break;
@@ -3353,7 +3353,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     getHighestNCLineFromDM(): NcLineDTO {
         if (!listNullOrEmpty(this.ncData.ncline)) {
             let largestNCLineIndex = 0;
-            for (let i = 0; i < this.ncData.ncline.length; i++) {
+            for (let i = 0, i < this.ncData.ncline.length; i++) {
                 if (this.getNumberFromLetter(this.ncData.ncline[i].ncLetter) > this.getNumberFromLetter(this.ncData.ncline[largestNCLineIndex].ncLetter)) {
                     largestNCLineIndex = i;
                 }
@@ -3496,7 +3496,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     resetMemoTextFlags(): void {
         if (this.ncData.nclinesD) {
-            for (let i = 0; i < this.ncData.nclinesD.length; i++) {
+            for (let i = 0, i < this.ncData.nclinesD.length; i++) {
                 this.ncData.nclinesD[i].isTextRevised = 'F';
                 this.ncData.nclinesD[i].isAttachmentRevised = 'F';
                 this.ncData.nclinesD[i].isInvestTextRevised = 'F';
@@ -4065,7 +4065,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         actionNeededMemoRequest.businessUnit = this.userData.businessUnit;
 
         this.ncDispositionService.getMemoAudit(actionNeededMemoRequest).subscribe(result => {
-                this.actionNeededMemoTextAudit = result.text;
+                this.actionNeededMemoTextAudit = result.text,
             });
         this.actionNeededAttachSettings.attachmentGrp = data.attachmentGrpActionNeeded;
 
@@ -4076,7 +4076,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         actionTakenMemoRequest.businessUnit = this.userData.businessUnit;
 
         this.ncDispositionService.getMemoAudit(actionTakenMemoRequest).subscribe(result => {
-                this.actionTakenMemoTextAudit = result.text;
+                this.actionTakenMemoTextAudit = result.text,
             });
         this.actionTakenAttachSettings.attachmentGrp = data.attachmentGrpActionTaken;
     }
@@ -4109,7 +4109,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             if (result && result.length > 0 &&  result[0].message) {
                 this.tipSharedService.messageDialogBoxService.show(result[0].message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             } else if (result && result.length > 0) {
-                for (let i = 0; i < result.length; i++) {
+                for (let i = 0, i < result.length; i++) {
                     let dispositionManager: ExtendedNcDispositionManager = result[i];
                     dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
                     dispositionManager.actionCompleteIsEditable = this.isActionCompleteEditable(dispositionManager.taskCode);
@@ -4157,7 +4157,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     updateDefectCodeFromSelect(): void {
         let defectDesc = "";
-        for (let i = 0; i < this.defectCodes.length; i++) {
+        for (let i = 0, i < this.defectCodes.length; i++) {
             if (this.defectCodes[i].defectCode === this.defectCode.defectCode) {
                 defectDesc = this.defectCodes[i].defLongDesc;
                 break;
@@ -4353,7 +4353,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     insertDispositionManagerData(dto: NcDispositionManagerSaveRequestDto): Promise<void> {
         return firstValueFrom(this.ncDispositionService.insertDispositionManagerData(dto)).then(result => {
-                for (let i = 0; i < result.length; i++) {
+                for (let i = 0, i < result.length; i++) {
                     let dispositionManager: ExtendedNcDispositionManager = result[i];
                     dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
                     dispositionManager.actionCompleteIsEditable = this.isActionCompleteEditable(dispositionManager.taskCode);
@@ -4372,7 +4372,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     updateDispositionLine(dto: NcDispositionManagerSaveRequestDto): Promise<void> {
         return firstValueFrom(this.ncDispositionService.updateDispositionLine(dto)).then(result => {
-                for (let i = 0; i < result.length; i++) {
+                for (let i = 0, i < result.length; i++) {
                     const dispositionManager: ExtendedNcDispositionManager = result[i];
                     dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
                     dispositionManager.actionCompleteIsEditable = this.isActionCompleteEditable(dispositionManager.taskCode);
@@ -4424,7 +4424,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         actionNeededMemoRequest.businessUnit = this.userData.businessUnit;
 
         this.ncDispositionService.getMemoText(actionNeededMemoRequest).subscribe(result => {
-                this.actionNeededMemo = this.originalActionNeededMemo = result.text;
+                this.actionNeededMemo = this.originalActionNeededMemo = result.text,
             });
         this.actionNeededAttachSettings.attachmentGrp = data.attachmentGrpActionNeeded;
 
@@ -4436,7 +4436,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         actionTakenMemoRequest.businessUnit = this.userData.businessUnit;
 
         this.ncDispositionService.getMemoText(actionTakenMemoRequest).subscribe(result => {
-                this.actionTakenMemo = this.originalActionTakenMemo = result.text;
+                this.actionTakenMemo = this.originalActionTakenMemo = result.text,
             });
         this.actionTakenAttachSettings.attachmentGrp = data.attachmentGrpActionTaken;
 
@@ -4449,7 +4449,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         ncDescriptionMemoRequest.businessUnit = this.userData.businessUnit;
 
         this.ncDispositionService.getMemoText(ncDescriptionMemoRequest).subscribe(result => {
-                this.ncDescription = this.originalNcDescriptionMemo = result.text;
+                this.ncDescription = this.originalNcDescriptionMemo = result.text,
             });
         this.ncDescriptionAttachSettings.attachmentGrp = this.descriptionAttachGrp;
         this.previousNcDescriptionAttachmentGrp = this.descriptionAttachGrp;
@@ -4493,7 +4493,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     saveDispositionManagerData(rowData) {
         this.saveDispositionManager(rowData).then(data => {
-            this.ncDispositionManagerData = data;
+            this.ncDispositionManagerData = data,
         });
     }
 
@@ -4536,7 +4536,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             return firstValueFrom(this.ncDispositionService.saveDispositionManager(dispositionSaveRequest, cleanup)).then(result => {
                 this.updateDmWhereUsedListForDispositionManager();
                 let response: ExtendedNcDispositionManager[] = [];
-                for (let i = 0; i < result.dispositionManagerList.length; i++) {
+                for (let i = 0, i < result.dispositionManagerList.length; i++) {
                     let dispositionManager: ExtendedNcDispositionManager = result.dispositionManagerList[i];
                     dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
                     dispositionManager.actionCompleteIsEditable = this.isActionCompleteEditable(dispositionManager.taskCode);
@@ -4589,7 +4589,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     getAuditTrailData(nonconformanceGetRequestDto: NonconformanceGetRequestDTO): void {
         this.ncDispositionService.getDispositionManagerAuditData(nonconformanceGetRequestDto).subscribe(result => {
-            for (let i = 0; i < result.length; i++) {
+            for (let i = 0, i < result.length; i++) {
                 let dispositionManager: ExtendedNcDispositionManager = result[i];
                 dispositionManager.actionCompleteBool = (dispositionManager.actionComplete === 'T' ? true : false);
                 dispositionManager.actionCompleteIsEditable = this.isActionCompleteEditable(dispositionManager.taskCode);
@@ -4617,7 +4617,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     moveAssignToTrace(): void {
         this.getTransSn(this.moveData);
         if (this.ncSerialClsList && this.ncSerialClsList.length > 0 && this.moveData && this.moveData.length > 0) {
-            for (let k = 0; k < this.ncSerialClsList.length; k++) {
+            for (let k = 0, k < this.ncSerialClsList.length; k++) {
                 if (this.moveDataTransSn.includes(this.ncSerialClsList[k].ncTransactSn)) {
                     this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER_CLOSURE;
                     this.displayErrorMessage(this.warningMessage);
@@ -4637,7 +4637,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     loadAllocateDeallocateTrace(ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[]): void  {
         this.traceGridData = [];
         if (ncSerialMasterListBasedOnLetterForTrace) {
-            for (var i = 0; i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
+            for (var i = 0, i < ncSerialMasterListBasedOnLetterForTrace.length; i++) {
                 let element = {
                     "ncsn":         ncSerialMasterListBasedOnLetterForTrace[i].ncsn,
                     "ncLetter":     this.ncLineItem.ncLetter,
@@ -4657,7 +4657,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     loadAllocateDeallocateAssign(ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[]): void {
         this.assignGridData = [];
         if (ncSerialMasterListBasedOnLetterForAssign) {
-            for (var i = 0; i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
+            for (var i = 0, i < ncSerialMasterListBasedOnLetterForAssign.length; i++) {
                 let element = {
                     "ncsn":         ncSerialMasterListBasedOnLetterForAssign[i].ncsn,
                     "ncLetter":     this.ncLineItem.ncLetter,
@@ -4728,7 +4728,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let ncSerailDispList = [];
         
         if (moveData) {
-            for (var i = 0; i < moveData.length; i++) {
+            for (var i = 0, i < moveData.length; i++) {
                 let element: NcSerialDisp = {
                     "ncsn":         moveData[i].ncsn,
                     "ncLetter":     moveData[i].ncLetter,
@@ -4758,7 +4758,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let ncSerailDispList = [];
         
         if (moveData) {
-            for (var i = 0; i < moveData.length; i++) {
+            for (var i = 0, i < moveData.length; i++) {
                 let element: NcSerialDisp = {
                     "ncsn":         moveData[i].ncsn,
                     "ncLetter":     moveData[i].ncLetter,
@@ -4787,7 +4787,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         if (this.serialAssignGridData) {
             this.dataLoading = true;
             let quantity = 0;
-            for (let i = 0; i < this.serialAssignGridData.length; i++) {
+            for (let i = 0, i < this.serialAssignGridData.length; i++) {
                 quantity = quantity + this.serialAssignGridData[i].quantity;
             }
             //Sometime lineqty gets changed by the save response of previous request. Hence make another request to save data with new quantity
@@ -4856,7 +4856,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let memoTextPromise: Promise<void> = Promise.resolve();
         if (standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0) {
             memoTextPromise = firstValueFrom(this.ncDispositionService.getMemoText(standardDispoMemoReqDto)).then(data => {
-                    this.standardDispoModalValue = data.text;
+                    this.standardDispoModalValue = data.text,
                 });
         } else {
             this.standardDispoModalValue = '';
@@ -4900,7 +4900,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.dispositionAttachSettings.attachmentGrp;
 
             responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then(result => {
-                    this.ncLineItem.attachmentGrp = this.dispositionAttachSettings.attachmentGrp = result;
+                    this.ncLineItem.attachmentGrp = this.dispositionAttachSettings.attachmentGrp = result,
                     this.ncLineItem.isAttachmentRevised = 'T';
                 });
         }
@@ -5377,7 +5377,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        for (var i = 0;i < serialList.length;i++) {
+        for (var i = 0,i < serialList.length;i++) {
             if (serialList[i].sn != undefined && serialList[i].sn != null && serialList[i].sn != "") {
                 sn.push(serialList[i].sn);
             }
@@ -6092,7 +6092,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     handleNcLineItemPartNumberBarcode(): void {
         this.handleBarcode(this.ncLineItem.dispPn,
             value => {
-                this.ncLineItem.dispPn = value;
+                this.ncLineItem.dispPn = value,
             },
             value => {
                 this.ncLineItem.dispPnSn = value;
@@ -6102,7 +6102,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     handleNcLineItemSerialNumberBarcode(): void {
         this.handleBarcode(this.ncLineItem.dispPnSn,
             value => {
-                this.ncLineItem.dispPn = value;
+                this.ncLineItem.dispPn = value,
             },
             value => {
                 this.ncLineItem.dispPnSn = value;
@@ -6313,7 +6313,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let prevLine = this.ncDataCopy.nclinesD?.find(row => row.nclineDPk == savedLine.nclineDPk);
             if (dispositionAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     dispositionAttachment.settings.moduleType;
+                    moduleType:     dispositionAttachment.settings.moduleType,
                     businessUnit:   dispositionAttachment.settings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
                     critTaskSerial: null,
@@ -6328,7 +6328,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     investigationAttachment.settings.moduleType;
+                    moduleType:     investigationAttachment.settings.moduleType,
                     businessUnit:   investigationAttachment.settings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
                     critTaskSerial: null,

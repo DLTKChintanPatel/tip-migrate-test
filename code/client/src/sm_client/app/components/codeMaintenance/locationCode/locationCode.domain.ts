@@ -15,20 +15,20 @@ export type LocationCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GLocationCodes, LocationCodeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GLocationCodes) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GLocationCodes;
-    originalGridData: (GLocationCodes) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GLocationCodes) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GLocationCodes,
+    originalGridData: (GLocationCodes) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

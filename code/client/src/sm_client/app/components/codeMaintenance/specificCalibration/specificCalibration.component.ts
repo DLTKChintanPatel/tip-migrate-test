@@ -32,12 +32,12 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     ],})
 
 export class SpecificCalibrationComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy {
-    messageDialogBoxService: MessageDialogBoxService;
-    warningYesNoMessage: string;
-    focusId: string;
-    yesAction: any;
-    saveFunc: any;
-    validData: boolean;
+    messageDialogBoxService: MessageDialogBoxService,
+    warningYesNoMessage: string,
+    focusId: string,
+    yesAction: any,
+    saveFunc: any,
+    validData: boolean,
     lookupObj: any;
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
@@ -386,7 +386,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             default: {
                 let self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( element => {
-                    return element[0] == self.domain.focusId;
+                    return element[0] == self.domain.focusId,
                 } );
 
                 if ( index > -1 ) {
@@ -444,7 +444,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             let dkey: string = "";
 
             Object.keys( errors ).forEach( key => {
-                let valType: string = errors[key][0];
+                let valType: string = errors[key][0],
                 if ( valType == 'V' || valType == 'N' ) {
                     self.validData = false;
                     //
@@ -546,7 +546,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.domain.instructionsAttachmentComponent, this.domain.dmTemplateAttachmentComponent];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
         });
         this.domain.instructionsAttachmentComponent.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrp;
         this.domain.instructionsAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,

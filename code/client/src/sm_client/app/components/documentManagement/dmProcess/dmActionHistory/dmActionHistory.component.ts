@@ -40,20 +40,20 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     ]
 })
 export class DmActionHistory extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string;
-    screenIsViewOnly: boolean;
-    firstLoad: boolean;
-    repaintGrid: boolean;
-    selectedListRow: DmAging;
-    dmActionHistoryData: DmAging[];
-    dmActionHistoryGridContainer: string;
-    dmActionHistoryGenericName: string;
-    currentDmHistRecordIndex: number;
-    dmRowData: DmAging;
-    dmActionHistoryGridConfig: TipGridConfig<DmAging>;
+    stateName: string,
+    screenIsViewOnly: boolean,
+    firstLoad: boolean,
+    repaintGrid: boolean,
+    selectedListRow: DmAging,
+    dmActionHistoryData: DmAging[],
+    dmActionHistoryGridContainer: string,
+    dmActionHistoryGenericName: string,
+    currentDmHistRecordIndex: number,
+    dmRowData: DmAging,
+    dmActionHistoryGridConfig: TipGridConfig<DmAging>,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    commentsAttachSettings:TipAttachmentSettings;
+    commentsAttachSettings:TipAttachmentSettings,
     currentActionHistoryComments: string;
     @ViewChild("dmActionHistoryComments") dmActionHistoryCommentsComponent: DxHtmlEditorComponent;
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();

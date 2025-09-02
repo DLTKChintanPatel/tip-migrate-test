@@ -24,8 +24,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 export class ProductGroupQuery extends ProductGroupCommonController implements OnInit, OnDestroy {
 
-    productGroupQueryService:  PoductGroupQueryService;
-    domain: ProductGroupDomain;
+    productGroupQueryService:  PoductGroupQueryService,
+    domain: ProductGroupDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(productGroupQueryService:  PoductGroupQueryService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

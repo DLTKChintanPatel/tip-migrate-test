@@ -16,14 +16,14 @@ import { frmtDateToDate } from '../../../utils/dateUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
  
 export class RiSpecificCriteriaCommonController extends BaseComponentController {
-    domain: RiSpecificCriteriaDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    dateTypes: string[];
-    riSpecificCriteriaService: any;
-    displayToleranceWarning: boolean;
-    validData: boolean;
+    domain: RiSpecificCriteriaDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    dateTypes: string[],
+    riSpecificCriteriaService: any,
+    displayToleranceWarning: boolean,
+    validData: boolean,
     lookupObj: { partNumber: string; operationCode: string; processCode: string; supplier: string; manufacturer: string; };
-    readOnly: boolean;
+    readOnly: boolean,
     inspectionLevelDisable: boolean;
 
     constructor(name: string, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, riSpecificCriteriaService: any) {
@@ -361,7 +361,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             let dkey = "";
 
             Object.keys( errors ).forEach( key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if ( valType == 'V' || valType == 'N') {
                     this.validData = false;
                     //
@@ -437,7 +437,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             default:
                 if (yesNo) {
                     let index = this.domain.savedDataWarningMsgs.findIndex( element => {
-                        return element[0] == this.domain.focusId;
+                        return element[0] == this.domain.focusId,
                     } );
                     if ( index > -1 ) {
                         this.domain.savedDataWarningMsgs.splice( index, 1 );
@@ -503,7 +503,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     updateDmWhereUsedList(): void {
         if (lodash.size(this.domain.allAttachmentBarComponents)) {
             this.domain.allAttachmentBarComponents.forEach(att => {
-                att.settings.prevAttachGrp = att.settings.attachmentGrp;
+                att.settings.prevAttachGrp = att.settings.attachmentGrp,
             });
             this.domain.instructionAttachmentBarCommon.settings.attachmentGrp = this.domain.record.attachmentGrp;
             this.domain.dmTemplateAttachmentBarCommon.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;

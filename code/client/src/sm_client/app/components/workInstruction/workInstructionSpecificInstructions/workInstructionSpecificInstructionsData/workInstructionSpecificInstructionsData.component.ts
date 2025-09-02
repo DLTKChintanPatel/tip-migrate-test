@@ -51,64 +51,64 @@ import { FormsModule } from '@angular/forms';
 })
 export class WorkInstructionSpecificInstructionsDataComponent extends BaseComponentController {
 
-    workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService;
-    customElementData: any;
-    domain: WorkInstructionDomain;
-    recordAssetGroupsGridContainer: string;
-    customDataCaptureView: any;
-    visibleAttachSettings: any;
-    specificAttachSettings: any;
-    auditTrailVisibleAttachmentSettings: any;
-    specificInstructionAuditTrailAttachmentSettings: any;
-    isFromMfgPlan: boolean;
-    specificInstructionAuditTrailSelectedRecord: any;
-    mdManufacturingPlanDomain: any;
-    isDataModified: boolean;
-    messageDialogBoxService: MessageDialogBoxService;
-    originalTimeLapseEvents: any;
-    auditTrailCustomDataCaptureView: any;
-    retrievalMethods: any;
-    assetSegmentRecordToAdd: any;
-    segmentRecord: any;
-    customDataCalcGridData: any;
-    enableCustomDataCaptureOriginal: boolean;
-    enableCustomDataCapture: boolean;
-    dateModified: Date | string;
-    whoModified: string;
-    customRecordRev: number | null;
-    assetTypePromtLabel: string;
-    assetTypePromtHeader: string;
-    assetTypeLabel: string;
-    currentRecordIndex: number;
-    timeLapseEventListData: any;
-    selectedRecordAssetRowIndex: number;
-    currentInstOperation: GOperation;
-    recordAssetGroupsGridConfig: any;
-    htmlElementTemp: any;
-    buildElementsList: any;
-    specificInstructionAuditTrailListGridContainer: string;
-    specificInstructionAuditTrailListGenericName: string;
-    specificInstructionAuditTrailListGridData: any;
-    specificInstructionAuditTrailListGridCanEdit: boolean;
-    qyeryButton: boolean;
-    auditTrailFirstLoad: boolean;
-    mapSource: any;
-    customDataCalcGridContainer: string;
-    operationCodeCollections: any;
-    currentSpecificInstructionAuditTrailGridResults: any;
-    customDataCalcGridInstance: any;
-    customDataCalcGridConfig: any;
-    specificInstructionAuditListHelper: GridHelper;
-    opCodeCustomDataCalcGridHelper: GridHelper;
-    customDataCalcGridGenericName: string;
-    timeLapseEventListGridConainer: string;
-    specificInstructionAuditTrailListGridConfig: any;
-    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
-    tinyMceDisabled: boolean;
-    tinyMceLoaded: boolean;
-    tinyMceConfig: any;
-    tinymceFirstLoad: boolean;
-    isAuditTrailGridContentReady: boolean;
+    workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService,
+    customElementData: any,
+    domain: WorkInstructionDomain,
+    recordAssetGroupsGridContainer: string,
+    customDataCaptureView: any,
+    visibleAttachSettings: any,
+    specificAttachSettings: any,
+    auditTrailVisibleAttachmentSettings: any,
+    specificInstructionAuditTrailAttachmentSettings: any,
+    isFromMfgPlan: boolean,
+    specificInstructionAuditTrailSelectedRecord: any,
+    mdManufacturingPlanDomain: any,
+    isDataModified: boolean,
+    messageDialogBoxService: MessageDialogBoxService,
+    originalTimeLapseEvents: any,
+    auditTrailCustomDataCaptureView: any,
+    retrievalMethods: any,
+    assetSegmentRecordToAdd: any,
+    segmentRecord: any,
+    customDataCalcGridData: any,
+    enableCustomDataCaptureOriginal: boolean,
+    enableCustomDataCapture: boolean,
+    dateModified: Date | string,
+    whoModified: string,
+    customRecordRev: number | null,
+    assetTypePromtLabel: string,
+    assetTypePromtHeader: string,
+    assetTypeLabel: string,
+    currentRecordIndex: number,
+    timeLapseEventListData: any,
+    selectedRecordAssetRowIndex: number,
+    currentInstOperation: GOperation,
+    recordAssetGroupsGridConfig: any,
+    htmlElementTemp: any,
+    buildElementsList: any,
+    specificInstructionAuditTrailListGridContainer: string,
+    specificInstructionAuditTrailListGenericName: string,
+    specificInstructionAuditTrailListGridData: any,
+    specificInstructionAuditTrailListGridCanEdit: boolean,
+    qyeryButton: boolean,
+    auditTrailFirstLoad: boolean,
+    mapSource: any,
+    customDataCalcGridContainer: string,
+    operationCodeCollections: any,
+    currentSpecificInstructionAuditTrailGridResults: any,
+    customDataCalcGridInstance: any,
+    customDataCalcGridConfig: any,
+    specificInstructionAuditListHelper: GridHelper,
+    opCodeCustomDataCalcGridHelper: GridHelper,
+    customDataCalcGridGenericName: string,
+    timeLapseEventListGridConainer: string,
+    specificInstructionAuditTrailListGridConfig: any,
+    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds,
+    tinyMceDisabled: boolean,
+    tinyMceLoaded: boolean,
+    tinyMceConfig: any,
+    tinymceFirstLoad: boolean,
+    isAuditTrailGridContentReady: boolean,
     isAuditTrailScreen: boolean;
 
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
@@ -346,7 +346,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     replaceFont(font) {
-        font = font ? font.replace("\"", "").replace("'"; "") : null;
+        font = font ? font.replace("\"", "").replace("'", "") : null;
         if (font) {
             return "Open Sans";
         }
@@ -483,7 +483,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         }
         let operationTimeLapseDataList: any = [];
         let attributes = customDataCaptureView.attributes;
-        for (let i = 0; i < attributes.length; i++) {
+        for (let i = 0, i < attributes.length; i++) {
             let, operationTimeLapseObj: any = {
                 "gOperationPk":              this.domain.workInstructions.selectedOperationStep.goperationPk,
                 "gUiElementPk":              customDataCaptureView.guiElementsPk,
@@ -527,7 +527,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 }
                 if (data.elements && data.elements.length > 0) {
                     data.elements.forEach(element => {
-                        element.embeddedHtml = true;
+                        element.embeddedHtml = true,
                         element.isVisible = true;
                         element.isReadOnly = true;
                         element.updateElement = true;
@@ -556,7 +556,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             }
                         }
                     });
-                    for (var i = 0; i < data.elements.length; i++) {
+                    for (var i = 0, i < data.elements.length; i++) {
                         if (data.elements[i].elementType === 'timeLapseEvent') {
                             await this.prepareTimeLapseEvent(data.elements[i], false);
                         }
@@ -642,7 +642,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     cancelTimeLapseEventChanges (timeLapseDataSegmentPK) {
         let originalTimeLapseDataSegment = this.originalTimeLapseEvents.find(x => x.guiElementsPk === timeLapseDataSegmentPK);
 
-        for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
+        for ( var i = 0,i < this.customDataCaptureView.length;i++ ) {
             if (this.customDataCaptureView[i].guiElementsPk === timeLapseDataSegmentPK) {
                 this.customDataCaptureView[i].attributes = lodash.cloneDeep(originalTimeLapseDataSegment.attributes);
                 this.customDataCaptureView[i].isDataModified = false;
@@ -651,7 +651,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         var isModified = false;
         this.originalTimeLapseEvents.forEach(event => {
-            for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
+            for ( var i = 0,i < this.customDataCaptureView.length;i++ ) {
                 if (this.customDataCaptureView[i].guiElementsPk === event.guiElementsPk && this.customDataCaptureView[i].isDataModified) {
                     isModified = true;
                 }
@@ -683,7 +683,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         const data = await firstValueFrom(this.angularDataService.findCustomElement(params));//.then(data =>{
-        let dataSegmentListGridData = [];
+        let dataSegmentListGridData = [],
         if (data.message) {
             this.warningMessage = data.message;
             showModal('#specificInstructionDetailsWarningModal');
@@ -709,7 +709,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 showModal('#specificInstructionDetailsWarningModal');
             } else {
                 temp = data.routingOpList.map(item => {
-                    item.operationCodeCollectionPk = item.goperationPk;
+                    item.operationCodeCollectionPk = item.goperationPk,
                     delete item.goperationPk;
                     return item;
                 });
@@ -730,7 +730,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         const data = await this.getDataSegments();
         //find segments by matching element Id
-        for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
+        for (var i = 0, i < timeLapseEvent.attributes.length; i++) {
             let element = timeLapseEvent.attributes[i];
             let segment = data.find(x => x.guiElementsPk === element.elementsPk);
             if ( segment ) {
@@ -776,11 +776,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             } else {
                 const data = await this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk,
                 this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk);//.then(data=>{
-                let attributes = timeLapseEvent.attributes;
+                let attributes = timeLapseEvent.attributes,
 
                 data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
 
-                for (let i = 0; i < attributes.length; i++) {
+                for (let i = 0, i < attributes.length; i++) {
                     let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (this.isNullOrEmpty(x.modulePk) || x.modulePk == this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk));
                     if (segment) {
                         attributes[i].stepOrder = segment.stepOrder;
@@ -793,7 +793,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     }
                 }
 
-                for ( let i = 0; i < this.customDataCaptureView.length ;i++) {
+                for ( let i = 0, i < this.customDataCaptureView.length ;i++) {
                     if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
                         this.customDataCaptureView[i] = timeLapseEvent;
                         break;
@@ -1039,7 +1039,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     createHtml(elementToView) {
         let allowAdd = true;
         var fillElements = document.getElementsByClassName("customElement");
-        for (var n = 0; n < fillElements.length; n++) {
+        for (var n = 0, n < fillElements.length; n++) {
             if (this.getElementIdFromID(fillElements[n].id) != 0 && fillElements[n].id == elementToView.id) {
                 let correspondingElemInCustomArray = this.customDataCaptureView.find(elem => elem.elementId == elementToView.id);
                 if (correspondingElemInCustomArray) {
@@ -1089,12 +1089,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "businessUnit":      this.userData.businessUnit
         };
         this.angularDataService.updateRecordsToElementsRelation( params ).pipe(map(response => response.body)).subscribe( data => {
-            let message = data.message;
+            let message = data.message,
             if ( message ) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 showModal( '#generalWorkInstructionDataWarningModal' );
             } else {
-                for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
+                for ( let i = 0, i < this.customDataCaptureView.length; i++ ) {
                     if ( this.customDataCaptureView[i].elementType === 'timeLapseEvent' ) {
                         let operationTimeLapseData = [];
                         operationTimeLapseData = this.getOperationTimeLapseDataList(this.customDataCaptureView[i]);
@@ -1105,7 +1105,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 }
                 if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
                     this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
-                        this.domain.saveDataDisable = true;
+                        this.domain.saveDataDisable = true,
                         if (data.operationUpdated) {
                             this.updateOperationRevisionForTemplates(this.domain.workInstructions.selectedOperationStep);
                             // let formParams = {
@@ -1129,13 +1129,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         // TODO: Fix hlog usage - $log.info("elements ===>", elements);
         let elementIds: any = [];
         let elementList: any = [];
-        for (var i = 0; i < elements.length; i++) {
+        for (var i = 0, i < elements.length; i++) {
             let elementId = Number(this.getElementIdFromID(elements[i].id));
             if (elementIds.indexOf(elementId) === -1 && elementId != 0) {
                 elementIds.push(elementId);
                 var elts = this.customDataCaptureView.filter(x => x.elementId  == elementId);
                 elts.forEach(element => {
-                    let, elementSpecData: any = {};
+                    let, elementSpecData: any = {},
                     elementSpecData.elementId = elementId;
                     let containerElement;
                     if (element.elementType == "customDataCalculation") {
@@ -1156,7 +1156,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined" && element.assetInputType != "undefined")  {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
-                            item.screenName = "specificInstructions";
+                            item.screenName = "specificInstructions",
                             item.GUiElementsId = element.elementId;
                         });
                     }
@@ -1358,7 +1358,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             }
                         }
                     });
-                    for (var i = 0; i < data.elements.length; i++) {
+                    for (var i = 0, i < data.elements.length; i++) {
                         if (data.elements[i].elementType === 'timeLapseEvent') {
                             await this.prepareTimeLapseEvent(data.elements[i], false);
                         }
@@ -1397,9 +1397,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
                 this.angularDataService.getMemoText( specificInstrucionRequestDto ).pipe(map(response => response.body))
                     .subscribe( data => {
-                        let numberPattern = /id="\d+"/g;
+                        let numberPattern = /id="\d+"/g,
                         let ids = data.text.match(numberPattern) || [];
-                        for (let i = 0; i < ids.length ;i++) {
+                        for (let i = 0, i < ids.length ;i++) {
                             let negativeId = ids[i].replace('="', '="-');
                             data.text = data.text.replace(ids[i], negativeId);
                         }
@@ -1844,7 +1844,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     groupsToShow.push(record);
                 }
             });
-            for (let i = 0; i < groupsToShow.length; i++) {
+            for (let i = 0, i < groupsToShow.length; i++) {
                 let elem = lodash.cloneDeep(elementToView);
                 elem.required = groupsToShow[i].isRequired == 'T';
                 elem.drawRedBorder = elem.required;
@@ -1890,7 +1890,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         if (this.domain.customDataCaptureView) {
             let tempData = lodash.cloneDeep(this.domain.customDataCaptureView);
             tempData.forEach(element => {
-                element.embeddedHtml = true;
+                element.embeddedHtml = true,
                 element.isVisible = true;
                 element.isReadOnly = true;
                 element.updateElement = true;
@@ -1910,7 +1910,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     }
                 }
             });
-            for (var i = 0; i < tempData.length; i++) {
+            for (var i = 0, i < tempData.length; i++) {
                 if (tempData[i].elementType === 'timeLapseEvent') {
                     this.prepareTimeLapseEvent(tempData[i], false);
                 }
@@ -2085,7 +2085,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.visibleAttachmentBar, this.specificAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.planNumber = this.domain.workInstructions.specificInstructionsHeader?.planNumber;
             att.settings.planRevision = this.domain.workInstructions.specificInstructionsHeader?.planRevision;
             att.settings.operationCode = this.domain.workInstructions.specificInstructionsHeader?.operationCode;

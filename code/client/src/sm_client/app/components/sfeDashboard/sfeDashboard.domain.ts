@@ -14,9 +14,9 @@ const SFEDASH = new WeakMap();
 })
 
 export class SfeDashboardDomain extends EventQueueService<SfeDashboardDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string;
-    allowDashboardConfig: boolean;
-    operatorData: any;
+    businessUnit: string,
+    allowDashboardConfig: boolean,
+    operatorData: any,
     clicked: any;
     
     constructor() {

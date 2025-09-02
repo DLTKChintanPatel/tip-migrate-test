@@ -21,12 +21,12 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     
 })
 export class IpMainListComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
-    gridContainer: string;
-    ipListGenericName: string;
-    ipMaintenanceListGridConfig: TipGridConfig<IpInspectRecordType>;
+    gridContainer: string,
+    ipListGenericName: string,
+    ipMaintenanceListGridConfig: TipGridConfig<IpInspectRecordType>,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    gridHelper: GridHelper;
+    queryArg: QueryBuilderConfig,
+    gridHelper: GridHelper,
     firstLoad: boolean;
 
     @ViewChild(GridComponent) gridComponent: GridComponent;

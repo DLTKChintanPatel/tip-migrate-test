@@ -32,12 +32,12 @@ import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/d
   })
 export class SecurityGroupList extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild("copyWizard") copyWizardModal: ElementRef;
-    copySource: AcSecurityGroupDTO;
-    copyTarget: AcSecurityGroupDTO;
-    securityGroupListGridContainer: string;
-    securityGroupListGenericName: string;
-    securityGroupListGridCanEdit: boolean;
-    securityGroupGridData: AcSecurityGroupDTO[];
+    copySource: AcSecurityGroupDTO,
+    copyTarget: AcSecurityGroupDTO,
+    securityGroupListGridContainer: string,
+    securityGroupListGenericName: string,
+    securityGroupListGridCanEdit: boolean,
+    securityGroupGridData: AcSecurityGroupDTO[],
     securityGroupListGridConfig: TipGridConfig<AcSecurityGroupDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     securityGroupGridHelper: GridHelper;
@@ -111,7 +111,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
                 } else {
                     if (data.securityGroupList) {
                         this.domain.securityGroupGridData = data.securityGroupList.map(row => {
-                            row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
+                            row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc,
                             return row;
                         });
                         this.domain.currentSecurityGroupGridResults = lodash.cloneDeep(this.domain.securityGroupGridData);

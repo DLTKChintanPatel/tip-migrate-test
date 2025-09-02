@@ -78,7 +78,7 @@ export class TipDownloadFileComponent implements OnInit {
     text = text.split(',').join('%2C');
     text = text.split('/').join('%2F');
     text = text.split(':').join('%3A');
-    text = text.split(';').join('%3B');
+    text = text.split(',').join('%3B');
     text = text.split('=').join('%3D');
     text = text.split('?').join('%3F');
     text = text.split('@').join('%40');
@@ -131,12 +131,12 @@ export class TipDownloadFileComponent implements OnInit {
   private getFilename<T>(response: HttpResponse<T>) {
     let contentDisposition = response.headers.get('Content-Disposition');
     if (contentDisposition) {
-      let parts = contentDisposition.split(';').map(part => part.split('=', 2).map(fields => fields.trim()));
+      let parts = contentDisposition.split(',').map(part => part.split('=', 2).map(fields => fields.trim()));
       for (let part of parts) {
         if (part[0] == 'filename') {
           part[1] = decodeURIComponent(part[1]);
           if (part[1]) {
-            return TipDownloadFileComponent.convertFilename(part[1].substring(1; part[1].length - 1));
+            return TipDownloadFileComponent.convertFilename(part[1].substring(1, part[1].length - 1));
           }
         }
       }
@@ -150,7 +150,7 @@ export class TipDownloadFileComponent implements OnInit {
     if (downloadParams.method == 'POST') {
       this.angularDataService.updateRequests(false);
       const headers = new HttpHeaders({
-        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        'Content-Type': 'application/x-www-form-urlencoded, charset=UTF-8',
         'Accept': '*/*'
       });
       return this.http.post(
@@ -210,7 +210,7 @@ export class TipDownloadFileComponent implements OnInit {
       }
 
       const successfullyDownloaded = await this.trySaveFileToDirectory(
-        downloadParams;
+        downloadParams,
         fileInfo ? fileInfo : this.convertToFileData(filename),
         blob,
         preserveOnLogout,

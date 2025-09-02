@@ -46,31 +46,31 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   ]
 })
 export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    domain: AmSpecificCriteriaDomain;
-    navigationService: NavigationService;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: AmSpecificCriteriaDomain,
+    navigationService: NavigationService,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("instructionAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("dmTemplateAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("instructionHtmlEditor") instructionHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    prevMemoText: string;
-    memoLoading: boolean;
-    instructionAttachSettings: TipAttachmentSettings;
-    dmTemplateAttachSettings: TipAttachmentSettings;
-    auditTextHistAttachSettings: TipAttachmentSettings;
-    gridHistoryContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gridHistoryGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    skillLevelElementArrayList: string[];
-    skillLevelList: GInspSkillLevel;
-    skillLevelDesc: string;
-    auditMemoText: string;
-    amSpecificCriteriaHistoryListGridConfig: TipGridConfig<AmCriteria>;
-    amSpecificCriteriaHistoryList: AmCriteria[];
-    expanded: boolean;
-    amSpecificCriteriaHistoryListGridHelper: GridHelper;
+    prevMemoText: string,
+    memoLoading: boolean,
+    instructionAttachSettings: TipAttachmentSettings,
+    dmTemplateAttachSettings: TipAttachmentSettings,
+    auditTextHistAttachSettings: TipAttachmentSettings,
+    gridHistoryContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gridHistoryGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    skillLevelElementArrayList: string[],
+    skillLevelList: GInspSkillLevel,
+    skillLevelDesc: string,
+    auditMemoText: string,
+    amSpecificCriteriaHistoryListGridConfig: TipGridConfig<AmCriteria>,
+    amSpecificCriteriaHistoryList: AmCriteria[],
+    expanded: boolean,
+    amSpecificCriteriaHistoryListGridHelper: GridHelper,
     dxTextBoxHeight: number;
 
     constructor(private amSpecificCriteriaFormViewService: AmSpecificCriteriaFormViewService, angularDataService: AngularDataService,
@@ -388,7 +388,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             this.auditTextHistAttachSettings.businessUnit = rowData.businessUnit;
             return this.amSpecificCriteriaFormViewService.getMemoText( memoTextReqDto )
                 .subscribe( data => {
-                    this.auditMemoText = data.text;
+                    this.auditMemoText = data.text,
                 });
         } else {
             this.auditMemoText = "";
@@ -441,7 +441,7 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             this.domain.record.critCode, "Criteria DM Template", null);
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrpTemplate;

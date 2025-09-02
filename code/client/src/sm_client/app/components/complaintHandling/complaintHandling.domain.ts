@@ -53,7 +53,7 @@ export type FindFormEventPayload = {
 }
 
 export type WarningMessageType = { 
-    fieldName: string; 
+    fieldName: string,
     letter: string 
 }
 
@@ -63,17 +63,17 @@ export type WarningMessageType = {
 
 export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDomaintEvents> implements DomainInterface {
 
-    chType: string;
-    chTypeObject: ChType;
-    chData: ComplaintHandlingDTO;
-    siState: string;
-    lockedChsn: number;
-    defaultContacts: SupplierContactDTO[];
-    pwAdmin: ChPwadmin;
-    processEnabled: boolean;
-    reassignEnabled: boolean;
-    shouldAutoAllocateSerial: boolean;
-    isStateFromChUIConfig: boolean;
+    chType: string,
+    chTypeObject: ChType,
+    chData: ComplaintHandlingDTO,
+    siState: string,
+    lockedChsn: number,
+    defaultContacts: SupplierContactDTO[],
+    pwAdmin: ChPwadmin,
+    processEnabled: boolean,
+    reassignEnabled: boolean,
+    shouldAutoAllocateSerial: boolean,
+    isStateFromChUIConfig: boolean,
     keyMap: Map<string, string[]>;
     memoMap: Map<string | number, string>;
     userData: UserData;
@@ -83,26 +83,26 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     linkedNcCreationPrompt = new LazyLoadedChildHelper<TipLinkedNcCreationPromptComponent>();
     loginIdFindFormComponet = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    standartTextAppliesToModule: string;
-    supplierRestrictionObj: SupplierRestrictionObj;
-    isShopFloorCh: boolean;
-    externalCreateFlag: boolean;
-    isChUpdating: boolean;
-    isChCreating: boolean;
-    userHasEditAccess: boolean;
-    userHasViewAccessForChType: boolean;
-    relatedChTypeAllowsEdit: boolean;
-    userCanViewProduct: boolean;
-    userCanViewComplaint: boolean;
-    userCanViewEvaluation: boolean;
-    userCanViewCCA: boolean;
-    userCanViewApprovals: boolean;
-    userCanViewClosure: boolean;
-    lockedByOther: boolean;
-    caPwadmin: CaPwadmin;
-    ncPwadmin: NcPwadmin;
-    causeCorrectiveActions: ChCca[];
-    tipSfeClockComponent: TipSfeClockComponent;
+    standartTextAppliesToModule: string,
+    supplierRestrictionObj: SupplierRestrictionObj,
+    isShopFloorCh: boolean,
+    externalCreateFlag: boolean,
+    isChUpdating: boolean,
+    isChCreating: boolean,
+    userHasEditAccess: boolean,
+    userHasViewAccessForChType: boolean,
+    relatedChTypeAllowsEdit: boolean,
+    userCanViewProduct: boolean,
+    userCanViewComplaint: boolean,
+    userCanViewEvaluation: boolean,
+    userCanViewCCA: boolean,
+    userCanViewApprovals: boolean,
+    userCanViewClosure: boolean,
+    lockedByOther: boolean,
+    caPwadmin: CaPwadmin,
+    ncPwadmin: NcPwadmin,
+    causeCorrectiveActions: ChCca[],
+    tipSfeClockComponent: TipSfeClockComponent,
     headerInfo: {
         revision?: number;
         chStatus?: string;
@@ -130,30 +130,30 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {}
-    recordLockStatusMessage: string;
-    externalDomain: ShopFloorExecutionDomain;
-    serialsAddedToCh: boolean;
+    recordLockStatusMessage: string,
+    externalDomain: ShopFloorExecutionDomain,
+    serialsAddedToCh: boolean,
     typeMap: Map<string, string>;
-    typeReportList: string[];
-    sName: string;
+    typeReportList: string[],
+    sName: string,
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
-    sfeWorkOrder: ShopFloorWorkOrderItem;
-    sfeOperation: ShopFloorOperationInfo;
-    sfeClockState: SfeClock;
-    isFromChUIConfig: boolean;
-    currentNumber: number;
-    stateToReturn: string;
-    thisContext: any;
-    query: QueryBuilderQueryType;
+    sfeWorkOrder: ShopFloorWorkOrderItem,
+    sfeOperation: ShopFloorOperationInfo,
+    sfeClockState: SfeClock,
+    isFromChUIConfig: boolean,
+    currentNumber: number,
+    stateToReturn: string,
+    thisContext: any,
+    query: QueryBuilderQueryType,
     sumDelRadioValue: QueryBuilderField = {
         "model":  "SUM",
         "radio1": { "val": "SUM", "display": "SUMMARY", "check": true },
         "radio2": { "val": "DET", "display": "DETAIL", "check": false }
     };
 
-    updateChType: () => void;
-    firstLetterAdded: boolean;
+    updateChType: () => void,
+    firstLetterAdded: boolean,
     isRecordRefreshing: boolean = false;
     private readonly KEY_NAME = 'compositeKey';
 

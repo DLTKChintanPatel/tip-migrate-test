@@ -25,12 +25,12 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
     ]
 })
   export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
-    defectLocationService: DefectLocationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DefectLocationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    defectLocationService: DefectLocationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DefectLocationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     readOnly: boolean;
 
     constructor(defectLocationService: DefectLocationService, angularDataService: AngularDataService,

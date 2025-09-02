@@ -70,52 +70,52 @@ type cureType = {
     ]
 })
 export class ItemMasterQuery extends ItemMasterCommonController implements OnInit, OnDestroy {
-    domain: ItemMasterDomain;
+    domain: ItemMasterDomain,
     itemMasterQueryService: ItemMasterQueryService;
 
-    cureTypeArray: cureType[];
-    mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
-    partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray();
-    handlingEnter: boolean;
+    cureTypeArray: cureType[],
+    mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray(),
+    partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray(),
+    handlingEnter: boolean,
     itemMasterdata: GetItemMasterQueryResponseDTO;
 
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView: TipUiSortableOptions;
-    sortableOptionsRevisionView: TipUiSortableOptions;
-    sortableOptionsDurationView: TipUiSortableOptions;
-    sortableOptionsTraceView: TipUiSortableOptions;
-    sortableOptionsExtraView: TipUiSortableOptions;
-    sortableOptionsTemperatureControlView: TipUiSortableOptions;
-    sortableOptionsRiPlanningView: TipUiSortableOptions;
-    sortableOptionsSoftwareTypeView: TipUiSortableOptions;
-    sortableOptionsItemTypeView: TipUiSortableOptions;
-    sortableOptionsExportView: TipUiSortableOptions;
-    sortableOptionsSnControlView: TipUiSortableOptions;
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsGeneralView: TipUiSortableOptions,
+    sortableOptionsRevisionView: TipUiSortableOptions,
+    sortableOptionsDurationView: TipUiSortableOptions,
+    sortableOptionsTraceView: TipUiSortableOptions,
+    sortableOptionsExtraView: TipUiSortableOptions,
+    sortableOptionsTemperatureControlView: TipUiSortableOptions,
+    sortableOptionsRiPlanningView: TipUiSortableOptions,
+    sortableOptionsSoftwareTypeView: TipUiSortableOptions,
+    sortableOptionsItemTypeView: TipUiSortableOptions,
+    sortableOptionsExportView: TipUiSortableOptions,
+    sortableOptionsSnControlView: TipUiSortableOptions,
     sortableOptionsPrvntWoCloseView: TipUiSortableOptions;
 
-    durationView: TipQaUiElement[] = [];
-    temperatureControlView: TipQaUiElement[] = [];
-    revisionView: TipQaUiElement[] = [];
-    traceView: TipQaUiElement[] = [];
-    extraView: TipQaUiElement[] = [];
-    softwareTypeView: TipQaUiElement[] = [];
-    riPlanningView: TipQaUiElement[] = [];
-    prvntWoCloseView: TipQaUiElement[] = [];
-    itemTypeView: TipQaUiElement[] = [];
-    exportView: TipQaUiElement[] = [];
-    snControlView: TipQaUiElement[] = [];
-    generalView: TipQaUiElement[] = [];
+    durationView: TipQaUiElement[] = [],
+    temperatureControlView: TipQaUiElement[] = [],
+    revisionView: TipQaUiElement[] = [],
+    traceView: TipQaUiElement[] = [],
+    extraView: TipQaUiElement[] = [],
+    softwareTypeView: TipQaUiElement[] = [],
+    riPlanningView: TipQaUiElement[] = [],
+    prvntWoCloseView: TipQaUiElement[] = [],
+    itemTypeView: TipQaUiElement[] = [],
+    exportView: TipQaUiElement[] = [],
+    snControlView: TipQaUiElement[] = [],
+    generalView: TipQaUiElement[] = [],
     adminDrawerView: TipQaUiElement[] = [];
 
     itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group TWJ-8949
     acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group
 
-    isScreenReadOnly: boolean;
-    receiving: boolean;
+    isScreenReadOnly: boolean,
+    receiving: boolean,
     stateInfoService: StateInfoService;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    vari: any[];
+    vari: any[],
     zoomElement: TipQaUiElement;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
@@ -2925,7 +2925,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     dataSegmentFindFormGridClickOK(rows) : void {
         if (rows && rows.length > 0) {
             rows.forEach(row => {
-                this.domain.userData.segmentName = row.label;
+                this.domain.userData.segmentName = row.label,
             });
         }
     }

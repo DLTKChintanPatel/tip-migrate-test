@@ -28,13 +28,13 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ],    
 })
 export class CaTypeActivation extends CaTypeCommonController implements OnInit, OnDestroy {
-    caTypeActivationService: CaTypeActivationService;
-    caTypeService: CaTypeService;
-    domain: CaTypeDomain;
-    angularDataService: AngularDataService;
-    isTypeStyleStandard: boolean;
-    loginIdFindFormFor: any;
-    assigneeFindFor: any;
+    caTypeActivationService: CaTypeActivationService,
+    caTypeService: CaTypeService,
+    domain: CaTypeDomain,
+    angularDataService: AngularDataService,
+    isTypeStyleStandard: boolean,
+    loginIdFindFormFor: any,
+    assigneeFindFor: any,
     moduleType: string;
 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;

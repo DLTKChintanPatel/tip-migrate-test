@@ -70,23 +70,23 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         TipQaUiLabelComponent
     ],})
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
-    adminDrawerView: TipQaUiElement[] = [];
-    criticalView: TipQaUiElement[] = [];
-    partView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
-    receiving: boolean;
-    updating: boolean;
-    goingToStateWithoutSaving:string;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsPartView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    findFormLoaded:any;
-    isFromIpUiConfig: boolean;
-    customElementData:any;
-    customDataDivArray: any;
-    isFromAmUIConfig:boolean;
-    hasCustomElement:boolean;
+    adminDrawerView: TipQaUiElement[] = [],
+    criticalView: TipQaUiElement[] = [],
+    partView: TipQaUiElement[] = [],
+    standardView: TipQaUiElement[] = [],
+    receiving: boolean,
+    updating: boolean,
+    goingToStateWithoutSaving:string,
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsPartView: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    findFormLoaded:any,
+    isFromIpUiConfig: boolean,
+    customElementData:any,
+    customDataDivArray: any,
+    isFromAmUIConfig:boolean,
+    hasCustomElement:boolean,
     tipUiSortableOptions: TipUiSortableOptions;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
@@ -146,20 +146,20 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('inspectionIdentProcessCodeModal', { static: false }) processCodeElement: ElementRef;
     @ViewChild('inspectionIdentSerialModal', { static: false }) inspSerialElement: ElementRef;
-    inspectionIdentSerialGridContainer:string;
-    inspectionIdentSerialGridData:SerialDTO[];
+    inspectionIdentSerialGridContainer:string,
+    inspectionIdentSerialGridData:SerialDTO[],
     inspectionIdentSerialGridConfig: TipGridConfig<SerialDTO>
     inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>
-    canEditIpUiConfig: boolean;
-    historyRecord: boolean;
-    focusId:string;
-    ipIdentService: IpInspectIdentService;
-    sfeRO:boolean;
-    inspectionIdentProcessCodeGridContainer:string;
-    inspectionIdentProcessCodeGridData: IpRecordToProcDTO[];
-    revisionLabelElement:TipQaUiElement;
-    revisedByLabelElement:TipQaUiElement;
-    dateRevisedLabelElement:TipQaUiElement;
+    canEditIpUiConfig: boolean,
+    historyRecord: boolean,
+    focusId:string,
+    ipIdentService: IpInspectIdentService,
+    sfeRO:boolean,
+    inspectionIdentProcessCodeGridContainer:string,
+    inspectionIdentProcessCodeGridData: IpRecordToProcDTO[],
+    revisionLabelElement:TipQaUiElement,
+    revisedByLabelElement:TipQaUiElement,
+    dateRevisedLabelElement:TipQaUiElement,
     viewlooker: TipQaUiElement[];
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
@@ -336,7 +336,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.ipTypeParamsDomain.selectedListRow.warehouseValidate = this.lookUpUIElementById.get("warehouse").validationType;
         this.ipTypeParamsDomain.selectedListRow.woValidate = this.lookUpUIElementById.get("workOrder").validationType;
         this.ipTypeParamsDomain.selectedListRow.operationValidate = this.lookUpUIElementById.get("operationCode").validationType;
-        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById.get("stepOrder"].validationType;
+        // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById.get("stepOrder"].validationType,
         // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById.get("subStepOrder"].validationType;
         // this.ipTypeParamsDomain.selectedListRow.customerNumberValidate = this.lookUpUIElementById.get("stepOrder"].validationType;
         this.ipTypeParamsDomain.selectedListRow.wcValidate = this.lookUpUIElementById.get("workCenter").validationType;
@@ -466,13 +466,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     //**Draw red borders around required fields. */
     drawRedBorders () {
-        //this.lookUpUIElementById.get("??"].drawRedBorder = true;
+        //this.lookUpUIElementById.get("??"].drawRedBorder = true,
     }
 
     /**Draw red asterisk after field label */
     drawAsterisks () {
 
-        // this.lookUpUIElementById.get("??"].isRequired = ipType.workSupervisorValidate == 'V' ? true : false;
+        // this.lookUpUIElementById.get("??"].isRequired = ipType.workSupervisorValidate == 'V' ? true : false,
 
     }
 
@@ -1312,7 +1312,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.setElementState("stepOrder", "F", "O", this.myType.requireStepOrder);
             this.setElementState("stepOrderSub", "F", "O", this.myType.requireStepOrderSub);
             // r nmbr validate
-            // this.lookUpUIElementById.get("contract"].isLocked = this.myType.editContract == "T"? true: false;
+            // this.lookUpUIElementById.get("contract"].isLocked = this.myType.editContract == "T"? true: false,
             // this.lookUpUIElementById.get("dateInsp"].isReadOnly = this.myType.alwDtEntOnLot == "T" ? true : false;
             // this.lookUpUIElementById.get("dateInsp"].isLocked = this.myType.alwDtEntOnLot == "T" ? true : false;
             // r nmbr validate
@@ -1350,7 +1350,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
+            for (let i = 0, i < this.adminDrawerView.length; i++) {
                 let hiddenElement = this.adminDrawerView[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
@@ -1460,7 +1460,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             };
             let self = this;
             super.loadUILayout( params ).then( result =>{
-                let criticalView = [];
+                let criticalView = [],
                 let adminDrawerView = [];
                 if ( result && lodash.isString( result.layoutObject ) ) {
                     let uiLayoutObj = JSON.parse( result.layoutObject );
@@ -1487,14 +1487,14 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView) {
         //find elements that need to be hidden
-        for (var i = 0; i < identAdminDrawerView.length; i++) {
-            for (var c = 0; c < criticalView.length; c++) {
+        for (var i = 0, i < identAdminDrawerView.length; i++) {
+            for (var c = 0, c < criticalView.length; c++) {
                 if (criticalView[c].id == identAdminDrawerView[i].id) {
                     criticalView.splice(c, 1);
                     break;
                 }
             }
-            for (var e = 0; e < adminDrawerView.length; e++) {
+            for (var e = 0, e < adminDrawerView.length; e++) {
                 if (adminDrawerView[e].id == identAdminDrawerView[i].id) {
                     adminDrawerView.splice(e, 1);
                     break;
@@ -1502,10 +1502,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             }
         }
 
-        for (var a = 0; a < identCriticalView.length; a++) {
+        for (var a = 0, a < identCriticalView.length; a++) {
             let found = false;
             if (found == false) {
-                for (var b = 0; b < criticalView.length; b++) {
+                for (var b = 0, b < criticalView.length; b++) {
                     if (criticalView[b].id == identCriticalView[a].id) {
                         found = true;
                         break;
@@ -1513,7 +1513,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 }
             }
             if (found == false) {
-                for (var d = 0; d < adminDrawerView.length; d++) {
+                for (var d = 0, d < adminDrawerView.length; d++) {
                     if (adminDrawerView[d].id == identCriticalView[a].id) {
                         found = true;
                         break;
@@ -1978,7 +1978,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     dataSegmentFindFormGridClickOK (selectedRow) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if ( selectedElements ) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if ( duplicateElement ) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
@@ -2096,7 +2096,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.ipInspectIdentService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2105,7 +2105,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
                             this.adminDrawerView.push(data.elements[i]);

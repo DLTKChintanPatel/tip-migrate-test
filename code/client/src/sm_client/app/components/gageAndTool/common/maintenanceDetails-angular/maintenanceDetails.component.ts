@@ -26,26 +26,26 @@ import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domai
 export class MaintenanceDetailsComponent implements OnInit {
     @Output() onSaveClicked = new EventEmitter<number>();
 
-    maintenanceDetailsUpperGridContainer: string;
-    maintenanceDetailsMiddleGridContainer: string;
-    maintenanceDetailsLowerGridContainer: string;
-    maintenanceDetailsLowerGridGenericName: string;
-    selectedRelationUpper: GtPreventMaintenance;
-    selectedRelationMiddle: GtPreventMaintenance;
-    selectedRelationLower: GtIntervalResult;
-    userData: any;
-    vari: any;
-    maintenanceDetailsUpperGridConfig: TipGridConfig<GtPreventMaintenance>;
-    maintenanceDetailsMiddleGridConfig: TipGridConfig<GtPreventMaintenance>;
-    maintenanceDetailsLowerGridConfig: TipGridConfig<GtIntervalResult>;
-    maintenanceDetailsMiddleGridData: GtPreventMaintenance[];
-    selectedRecordList: GtPreventMaintenance[];
-    maintenanceDetailsUpperGridData: GtPreventMaintenance[];
-    selectedRecord: GtPreventMaintenance;
-    curInterval: number;
-    fromPreventiveMaintenance: any;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
+    maintenanceDetailsUpperGridContainer: string,
+    maintenanceDetailsMiddleGridContainer: string,
+    maintenanceDetailsLowerGridContainer: string,
+    maintenanceDetailsLowerGridGenericName: string,
+    selectedRelationUpper: GtPreventMaintenance,
+    selectedRelationMiddle: GtPreventMaintenance,
+    selectedRelationLower: GtIntervalResult,
+    userData: any,
+    vari: any,
+    maintenanceDetailsUpperGridConfig: TipGridConfig<GtPreventMaintenance>,
+    maintenanceDetailsMiddleGridConfig: TipGridConfig<GtPreventMaintenance>,
+    maintenanceDetailsLowerGridConfig: TipGridConfig<GtIntervalResult>,
+    maintenanceDetailsMiddleGridData: GtPreventMaintenance[],
+    selectedRecordList: GtPreventMaintenance[],
+    maintenanceDetailsUpperGridData: GtPreventMaintenance[],
+    selectedRecord: GtPreventMaintenance,
+    curInterval: number,
+    fromPreventiveMaintenance: any,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
     maintenanceDetailsLowerGridData: GtIntervalResult[];
 
     constructor( tipSharedService: TipSharedService) {

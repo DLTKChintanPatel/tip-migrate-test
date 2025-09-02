@@ -21,10 +21,10 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
     
   })
 export class ProgramToProjectRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    programToProjectRelationListService: ProgramToProjectRelationListService;
-    domain: ProgramToProjectRelationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    programToProjectRelationListService: ProgramToProjectRelationListService,
+    domain: ProgramToProjectRelationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

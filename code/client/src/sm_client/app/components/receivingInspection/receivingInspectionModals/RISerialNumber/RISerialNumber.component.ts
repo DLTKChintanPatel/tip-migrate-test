@@ -27,26 +27,26 @@ import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/tr
     ]
 })
 export class RISerialNumber extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    serialNumberParams: any;
-    currentSelectedSNRecord: any;
-    itemMaster: any;
+    serialNumberParams: any,
+    currentSelectedSNRecord: any,
+    itemMaster: any,
     RISerialGridContainer: string;
     @Input() parentScope: any;
     @Output() saveEvent= new EventEmitter<any>();
     @Output() confirmModalYesEvent= new EventEmitter<any>();
     @Output() confirmModalNoEvent= new EventEmitter<any>();
     @Output() warningModalOkEvent= new EventEmitter<any>();
-    serialGridConfig: TipGridConfig<any>;
+    serialGridConfig: TipGridConfig<any>,
     RISerialData: any[] = [];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riSerialNumber') riSerialNumber: ElementRef;
     @ViewChild('confirmModalRiSerial') confirmModalRiSerial: ElementRef;
     @ViewChild('warningMessRiSerial') warningMessRiSerial: ElementRef;
     @ViewChild('warningModalRiSerial') warningModalRiSerial: ElementRef;
-    invalidSerialRange: boolean;
-    invalidInput: boolean;
-    infoMessage: string;
-    invalidSerialRangeMessage: string;
+    invalidSerialRange: boolean,
+    invalidInput: boolean,
+    infoMessage: string,
+    invalidSerialRangeMessage: string,
     disOkRemoveSerialBtn: boolean;
 
     constructor(public domain: ReceivingInspectionDomain,  public riSerialNumberService: RISerialNumberService,
@@ -243,7 +243,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
         };
 
         this.riSerialNumberService.getSerialNumberRange(params).subscribe(data => {
-            this.invalidSerialRange = false;
+            this.invalidSerialRange = false,
             this.invalidSerialRangeMessage = '';
 
             if (data.message) {
@@ -292,7 +292,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                             "beginningSn":  row,
                             "endingSn":     this.serialNumberParams.endingSerial,
                             "businessUnit": this.domain.currentSelectedRI.businessUnit
-                        };
+                        },
                     });
                     this.serialNumberParams.numberOfSn = this.RISerialData.length;
                     this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;

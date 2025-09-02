@@ -73,47 +73,47 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class ItemMasterList extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    itemMasterListService: ItemMasterListService;
-    messageDialogBoxService: MessageDialogBoxService;
+    itemMasterListService: ItemMasterListService,
+    messageDialogBoxService: MessageDialogBoxService,
     domain: ItemMasterDomain;
 
-    countryCode: string;
-    clearCountryCode: string;
-    clearRouteCode: string;
-    routeNumber: number;
-    routeCode: string;
-    partGroup: string;
-    clearPartGroup: string;
-    serialPattern: string;
-    partFamily: string;
-    clearPartFamily: string;
-    cotsItem: string;
+    countryCode: string,
+    clearCountryCode: string,
+    clearRouteCode: string,
+    routeNumber: number,
+    routeCode: string,
+    partGroup: string,
+    clearPartGroup: string,
+    serialPattern: string,
+    partFamily: string,
+    clearPartFamily: string,
+    cotsItem: string,
     firstLoad: boolean;
 
     gridInfo: CodeMaintenanceGridInfo<GetItemMasterQueryResponseObject> = {};
-    gridContainer: string;
-    gridGenericName: string;
-    pivotContainer: string;
-    pivotGenericName: string;
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<GetItemMasterQueryResponseObject>;
+    gridContainer: string,
+    gridGenericName: string,
+    pivotContainer: string,
+    pivotGenericName: string,
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<GetItemMasterQueryResponseObject>,
     gridDataSource: TipGridDataSource<GetItemMasterQueryResponseObject>;
 
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
     @ViewChild('itemMasterGrid', { static: false }) dataGrid: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 
-    clickTimer: any;
-    lastRowCLickedId: number;
+    clickTimer: any,
+    lastRowCLickedId: number,
     cotsItemArray: string[] = ["", "T", "F"];
 
     @ViewChild('massUpdateModal', {static: false}) massUpdateModal: ElementRef;
     @ViewChild('routeNumberModal', {static: false}) routeNumberModal: ElementRef;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    vari: any;
+    vari: any,
     optionsApplied: boolean;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
@@ -144,10 +144,10 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.routeCodeFindForm.componentSetter(e);
     }
 
-    itemMasterdata: GetItemMasterQueryResponseDTO;
-    isExporting: boolean = false;
-    customStore: CustomStore;
-    isActive: boolean = true;
+    itemMasterdata: GetItemMasterQueryResponseDTO,
+    isExporting: boolean = false,
+    customStore: CustomStore,
+    isActive: boolean = true,
     isPivotGridUpdated: boolean = false;
 
     constructor(itemMasterListService: ItemMasterListService,
@@ -542,7 +542,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         
         // Store current state
         const state = {
-            pageIndex: dataSource.pageIndex();
+            pageIndex: dataSource.pageIndex(),
             pageSize: dataSource.pageSize(),
             selectedRowKeys: grid.getSelectedRowKeys(),
             filterValue: grid.option('filterValue'),

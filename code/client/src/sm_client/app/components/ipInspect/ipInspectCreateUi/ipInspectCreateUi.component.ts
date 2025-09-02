@@ -28,17 +28,17 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         TipZoomMemoFormComponent
     ],})
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {
-    ipIdentService: ipInspectCreateUiService;
-    iptypeparamsdomain: IpTypeParamsDomain;
-    domain: IpInspectDomain;
-    historyRecord:boolean;
-    canEditIpUiConfig: boolean;
-    isFromIpUiConfig: boolean;
-    customElementData:any;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[] = [];
-    receiving: boolean;
+    ipIdentService: ipInspectCreateUiService,
+    iptypeparamsdomain: IpTypeParamsDomain,
+    domain: IpInspectDomain,
+    historyRecord:boolean,
+    canEditIpUiConfig: boolean,
+    isFromIpUiConfig: boolean,
+    customElementData:any,
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    criticalView: TipQaUiElement[] = [],
+    receiving: boolean,
     zoomElement:any;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
@@ -836,7 +836,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.ipIdentService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.showMessageBox( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -844,7 +844,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
                             this.adminDrawerView.push(data.elements[i]);

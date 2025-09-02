@@ -26,15 +26,15 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     ]
 })
 export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
-    subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService;
-    dataSerice: AngularDataService;
-    domain: SubscriptionIdentifierDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    subscriptionIdentifierMRUValues: any;
-    record: GSubscriptionIdent;
-    newRecord: GSubscriptionIdent;
-    readOnly: boolean;
+    subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService,
+    dataSerice: AngularDataService,
+    domain: SubscriptionIdentifierDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    subscriptionIdentifierMRUValues: any,
+    record: GSubscriptionIdent,
+    newRecord: GSubscriptionIdent,
+    readOnly: boolean,
     tipDefault: boolean;
 
     constructor(subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain,

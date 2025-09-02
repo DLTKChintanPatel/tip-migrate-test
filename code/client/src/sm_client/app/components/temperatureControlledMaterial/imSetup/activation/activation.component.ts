@@ -23,7 +23,7 @@ import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
     ],    
 })
 export class Activation extends ImSetupCommonController implements OnInit, OnDestroy {
-    domain: ImSetupDomain;
+    domain: ImSetupDomain,
     gtLocations: GtLocationResponseDTO[];
 
     toolTypeFindForm = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();
@@ -64,7 +64,7 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
                 this.showWarningMessage(data.message);
             } else {
                 this.gtLocations.push({ "location": "", "locationDesc": "" });
-                for (let i = 0; i < data.gtLocationList.length; i++) {
+                for (let i = 0, i < data.gtLocationList.length; i++) {
                     this.gtLocations.push({ "location": data.gtLocationList[i].location, "locationDesc": data.gtLocationList[i].location + (data.gtLocationList[i].locationDesc ? " - " + data.gtLocationList[i].locationDesc : "") });
                 }
             }

@@ -20,11 +20,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     
   })
 export class NcVoid extends BaseComponentController implements OnInit, OnDestroy{
-    ncVoidService: NcVoidService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: NcVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    ncVoidService: NcVoidService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: NcVoidDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

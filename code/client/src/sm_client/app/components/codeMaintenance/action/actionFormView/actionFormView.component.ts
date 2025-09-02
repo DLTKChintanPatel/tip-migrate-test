@@ -18,14 +18,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
-    actionFormViewService: ActionFormViewService;
-    angularDataService: AngularDataService;
-    domain: ActionDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newActionRecord: any;
-    record: any;
-    vari: any[];
+    actionFormViewService: ActionFormViewService,
+    angularDataService: AngularDataService,
+    domain: ActionDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newActionRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

@@ -19,10 +19,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiClauseIdList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    riClauseIdListService: RiClauseIdListService;
-    domain: ClauseToCommonCritDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    riClauseIdListService: RiClauseIdListService,
+    domain: ClauseToCommonCritDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GClauseCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

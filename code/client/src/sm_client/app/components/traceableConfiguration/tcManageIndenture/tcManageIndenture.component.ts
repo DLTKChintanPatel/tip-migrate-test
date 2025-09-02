@@ -63,25 +63,25 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     ]
 })
 export class TcManageIndentureComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
-    tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    tcManageIndentureGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    treeListOptions: TipTreeListConfig<TcIndentureGridDTO>;
-    tcManageIndentureGridHelper: TipTreeListHelper;
-    tcIndenturedGridList: TcIndentureGridDTO[];
-    tcIndenturedNodeList: TraceableIndenturedChartView;
+    tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    tcManageIndentureGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    treeListOptions: TipTreeListConfig<TcIndentureGridDTO>,
+    tcManageIndentureGridHelper: TipTreeListHelper,
+    tcIndenturedGridList: TcIndentureGridDTO[],
+    tcIndenturedNodeList: TraceableIndenturedChartView,
     printEvaluateFields: { ca: boolean; ch: boolean; ip: boolean; nc: boolean; ri: boolean; };
-    showNc: string;
-    chartWidth: string;
-    pageWidth: string;
-    showChartView: string;
+    showNc: string,
+    chartWidth: string,
+    pageWidth: string,
+    showChartView: string,
     nodeMap: Map<string, TraceableIndenturedChartView>;
-    includeBatchData: boolean;
-    includeInstructions: boolean;
-    includeTimeCharges: boolean;
-    printRelatedAttachments: boolean;
-    printRelatedAttachmentsAndLinkedDm: boolean;
-    snSetup: SnSetupDTO;
-    traceableItemsOnly: boolean;
+    includeBatchData: boolean,
+    includeInstructions: boolean,
+    includeTimeCharges: boolean,
+    printRelatedAttachments: boolean,
+    printRelatedAttachmentsAndLinkedDm: boolean,
+    snSetup: SnSetupDTO,
+    traceableItemsOnly: boolean,
     tcManageIndentureTabUrlMap: Map<string, string>;
     isFromShopFloor: boolean;
 
@@ -443,7 +443,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             for (let gUiElement of gUiElementsMap.values()) {
                 gUiElementsList.push(gUiElement);
             }
-            gUiElementsList.sort((a; b) => a.elementId - b.elementId);
+            gUiElementsList.sort((a, b) => a.elementId - b.elementId);
             let newTcIndenturedGridList: TcIndentureGridDTO[] = this.tcIndenturedGridList.slice();
             this.tcIndenturedGridList.forEach(row => {
                 if (row.customDataSegments) {
@@ -451,7 +451,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                     row.customDataSegments.forEach(customDataSegment => {
                         let gUiElement: GUiElementsDTO = gUiElementsMap.get(`${customDataSegment.elementId}`);
                         this.createCustomDataSegmentEntry(customDataSegment, gUiElement).then(data => {
-                            row[`${customDataSegment.elementId}`] = data;
+                            row[`${customDataSegment.elementId}`] = data,
                         });
                         let relSegment: ItemMasterRelSegmentDTO = row.relSegmentList.find(relSegment => relSegment.elementId == customDataSegment.elementId);
                         newTcIndenturedGridList.splice(index + 1, 0, this.createSegmentRow(row, relSegment, customDataSegment, gUiElement));
@@ -498,7 +498,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             }
         }
         this.createCustomDataSegmentEntry(customDataSegment, gUiElement).then(data => {
-            newRow[`${customDataSegment.elementId}`] = data;
+            newRow[`${customDataSegment.elementId}`] = data,
         });
         return newRow;
     }

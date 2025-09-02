@@ -50,20 +50,20 @@ import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/uti
 })
 export class SfeListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    fromState: String;
-    sfeListgridCanEdit: boolean;
-    formattingConditions: ConditionalFormatItem[];
-    clickTimer: any; 
+    fromState: String,
+    sfeListgridCanEdit: boolean,
+    formattingConditions: ConditionalFormatItem[],
+    clickTimer: any,
     loadFunction: Function;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    currentDate: Date;
-    sfeRowData: ShopFloorWorkOrderItem;
-    queryResultPromise: Promise<any>;
-    lastRowCLickedId: number;
-    internalUserOrAdmin: boolean;
-    queryPromise: Promise<any>;
-    isExecutingQuery: boolean;
+    stateParams: any,
+    currentDate: Date,
+    sfeRowData: ShopFloorWorkOrderItem,
+    queryResultPromise: Promise<any>,
+    lastRowCLickedId: number,
+    internalUserOrAdmin: boolean,
+    queryPromise: Promise<any>,
+    isExecutingQuery: boolean,
     showDataCapture: boolean = false;
 
     @ViewChild(SfeQueryBuilderComponent) sfeQueryBuilderComponet: SfeQueryBuilderComponent;
@@ -224,7 +224,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         };
         let self = this;
         this.sfeListService.getModuleSetupData(params).subscribe(result => {
-            let data = result;
+            let data = result,
             if (data) {
                 self.domain.moduleSetup = !!data.tcmPwadmin.conditionalFormattingAllowance;
 
@@ -278,7 +278,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                         if (lodash.size(this.domain.originalOperationGridData) > 0) {
                             // set selected operation to match clock
                             let found = false;
-                            for (let i = 0; i < this.domain.originalOperationGridData.length; i++) {
+                            for (let i = 0, i < this.domain.originalOperationGridData.length; i++) {
                                 let opData = this.domain.originalOperationGridData[i];
                                 if (opData.operationCode === clock.operationCode &&
                                     opData.stepOrder === clock.stepOrder &&
@@ -399,7 +399,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     let hiddenColumns = [];
                     let i;
                     e.component.beginUpdate();
-                    for (i = 0; i < columnCount; i++) {
+                    for (i = 0, i < columnCount; i++) {
                         e.component.columnOption(i, 'selectedFilterOperation', undefined);
                         e.component.columnOption(i, 'sortOrder', undefined);
                         e.component.columnOption(i, 'filterValue', undefined);
@@ -676,7 +676,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                             });
                             self.domain.current.intervals.push(selectedRow.customDataSegments.elapsedTime.timer);
                             self.startOperationIfNotStarted(selectedRow).then(response => {
-                                selectedRow.operationStatus = 'S';
+                                selectedRow.operationStatus = 'S',
                             });
                         }
                     });
@@ -732,7 +732,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     numberProcess(lval: number, compare: string, rarr: number[]): boolean {
         let res = false;
-        for (let i = 0; i < rarr.length; i++) {
+        for (let i = 0, i < rarr.length; i++) {
             let val = rarr[i];
             switch (compare) {
                 case "EQUALS":
@@ -914,7 +914,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 return false;
             case "partNumber":
                 if (data.partNumber) {
-                    for (let i = 0; i < arr.length; i++) {
+                    for (let i = 0, i < arr.length; i++) {
                         let val = arr[i];
                         switch (crit.operationValue) {
                             case "START":
@@ -945,7 +945,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 return false;
             case "timeLapseWarning":
                 if (data.customDataSegments && data.customDataSegments.timeLapseWarning) {
-                    for (let i = 0; i < arr.length; i++) {
+                    for (let i = 0, i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN" && data.customDataSegments.timeLapseWarning.elementValue) {
                             return this.dayRemainProcess(data.customDataSegments.timeLapseWarning.elementValue, val);
@@ -955,7 +955,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 return false;
             case "timeLapseExpirationDate":
                 if (data.customDataSegments && data.customDataSegments.timeLapseExpirationDate) {
-                    for (let i = 0; i < arr.length; i++) {
+                    for (let i = 0, i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN" && data.customDataSegments.timeLapseExpirationDate.elementValue) {
                             return this.dayRemainProcess(data.customDataSegments.timeLapseExpirationDate.elementValue, val);
@@ -965,7 +965,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 return false;
             case "shelfLifeExpirationDate":
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
-                    for (let i = 0; i < arr.length; i++) {
+                    for (let i = 0, i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN") {
                             if (data.matchedSfeMaterialAllocationList == null) {
@@ -982,7 +982,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 return false;
             case "roomTemperatureExpirationDate":
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
-                    for (let i = 0; i < arr.length; i++) {
+                    for (let i = 0, i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN") {
                             if (data.matchedSfeMaterialAllocationList == null) {
@@ -999,7 +999,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 return false;
             case "coolerExpirationDate":
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
-                    for (let i = 0; i < arr.length; i++) {
+                    for (let i = 0, i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN") {
                             if (data.matchedSfeMaterialAllocationList == null) {
@@ -1028,7 +1028,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 return false;
             case "matHandlingExpLifeDate":
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
-                    for (let i = 0; i < arr.length; i++) {
+                    for (let i = 0, i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN") {
                             if (data.matchedSfeMaterialAllocationList == null) {
@@ -1045,7 +1045,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 return false;
             case "shelfLifeWipExpirationDate":
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
-                    for (let i = 0; i < arr.length; i++) {
+                    for (let i = 0, i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN") {
                             if (data.matchedSfeMaterialAllocationList == null) {
@@ -1062,7 +1062,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 return false;
             case "handlingLifeExpirationDate":
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
-                    for (let i = 0; i < arr.length; i++) {
+                    for (let i = 0, i < arr.length; i++) {
                         let val = arr[i];
                         if (crit.operationValue == "DAYREMAIN") {
                             if (data.matchedSfeMaterialAllocationList == null) {
@@ -1079,7 +1079,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 return false;
             case "workOrderWithOpenNC":
                 if (!isNullOrEmptyZeroAsNotNull(data.openNcCount) ) {
-                    for (let i = 0; i < arr.length; i++) {
+                    for (let i = 0, i < arr.length; i++) {
                         let val = arr[i];
                         if (val == "T") {
                             return data.openNcCount > 0;
@@ -1098,7 +1098,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         let relation = group.relation;
         let conditions = group.conditions;
         if (relation == 'AND') {
-            for (let i = 0; i < conditions.length; i++) {
+            for (let i = 0, i < conditions.length; i++) {
                 let obj = conditions[i];
                 let res;
                 if (obj.conditions) {
@@ -1112,7 +1112,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
             return true;
         } else {
-            for (let i = 0; i < conditions.length; i++) {
+            for (let i = 0, i < conditions.length; i++) {
                 let obj = conditions[i];
                 let res;
                 if (obj.conditions) {
@@ -1130,7 +1130,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     formatRows(e: RowPreparedEvent<ShopFloorWorkOrderItem>): void {
         if (this.domain.getQueryType() != 'SFE_TI' && e.rowType == 'data') {
-            for (let i = 0; i < this.formattingConditions.length; i++) {
+            for (let i = 0, i < this.formattingConditions.length; i++) {
                 let cf = this.formattingConditions[i];
                 if ( cf.enabled == 'T') {
                     e.data.matchedSfeMaterialAllocationList = null;
@@ -1170,7 +1170,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             "moduleRev":          row.opcodeRevision
         };
         return firstValueFrom(this.sfeListService.saveCustomElementDataForSn(params)).then(resp => {
-            let message = resp.message;
+            let message = resp.message,
             if (message) {
                 this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 return {};
@@ -1202,7 +1202,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 dataGrid.option("columns", columns as any);
             }
             //Start incrementing elapsed time every minute
-            for (let i = 0; i < self.domain.current.gridData.length; i++) {
+            for (let i = 0, i < self.domain.current.gridData.length; i++) {
                 if (self.domain.current.gridData[i].customDataSegments && self.domain.current.gridData[i].customDataSegments.elapsedTime && self.domain.current.gridData[i].customDataSegments.elapsedTime.elementValue && self.domain.current.gridData[i].customDataSegments.startTime.elementValue && !self.domain.current.gridData[i].customDataSegments.endTime.elementValue) {
                     let intervalSource = interval(60000);
                     self.domain.current.gridData[i].customDataSegments.elapsedTime.timer = intervalSource.subscribe(() => {
@@ -1226,7 +1226,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     };
                     //Add derived column
                     if (key == 'remainingTime') {
-                        newColumn.cellTemplate = function (container; options) {
+                        newColumn.cellTemplate = function (container, options) {
                             if ((options.data.customDataSegments && options.data.customDataSegments.duration && options.data.customDataSegments.duration.elementValue) && (options.data.customDataSegments.endTime && !options.data.customDataSegments.endTime.elementValue) && (options.data.customDataSegments.elapsedTime && options.data.customDataSegments.elapsedTime.elementValue != null)) {
                                 let remainingTime = options.data.customDataSegments.duration.elementValue - options.data.customDataSegments.elapsedTime.elementValue;
                                 options.data.customDataSegments.remainingTime = remainingTime < 0 ? 0 : remainingTime;

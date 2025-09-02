@@ -23,11 +23,11 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class InspectionLevelList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    inspectionLevelListService: InspectionLevelListService;
-    domain: InspectionLevelDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    messageDialogBoxService: MessageDialogBoxService;
+    inspectionLevelListService: InspectionLevelListService,
+    domain: InspectionLevelDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: CodeMaintenanceGridInfo<GSampleLevelsDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

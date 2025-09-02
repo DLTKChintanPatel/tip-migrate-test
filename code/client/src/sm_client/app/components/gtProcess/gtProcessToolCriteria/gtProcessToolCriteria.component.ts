@@ -68,53 +68,53 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         CritAssetUsageEntryComponent
     ],  })
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
-    gtProcessToolCriteriaService: GtProcessToolCriteriaService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: GtProcessDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    gtProcessToolCriteriaService: GtProcessToolCriteriaService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: GtProcessDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    gtToolCriteriaGridContainer: string;
-    gtToolCriteriaGenericName: string;
-    gtToolCriteriaGridData: any[];
-    transparentImage: string;
-    inspectionImage: any;
-    futureRowIndex: number;
-    gtToolUsageGridContainer: string;
-    gtCriteriaGridContainer: string;
-    gtToolListingGridContainer: string;
-    reqToolListingData: any[];
+    gtToolCriteriaGridContainer: string,
+    gtToolCriteriaGenericName: string,
+    gtToolCriteriaGridData: any[],
+    transparentImage: string,
+    inspectionImage: any,
+    futureRowIndex: number,
+    gtToolUsageGridContainer: string,
+    gtCriteriaGridContainer: string,
+    gtToolListingGridContainer: string,
+    reqToolListingData: any[],
     toolNumEntry: { toolNum: string; toolNumDesc: string; toolBeingValidated: boolean; };
-    criteriaToolUsageData: GtResultToolUsage[];
-    gtCritToolData: GtResultToolUsage[];
-    validationData: any;
-    validatingSkillLevel: boolean;
-    validatingSkillLevelValue: any;
-    validatingSkillLevelValueSn: any;
-    findFormLoaded: any;
+    criteriaToolUsageData: GtResultToolUsage[],
+    gtCritToolData: GtResultToolUsage[],
+    validationData: any,
+    validatingSkillLevel: boolean,
+    validatingSkillLevelValue: any,
+    validatingSkillLevelValueSn: any,
+    findFormLoaded: any,
     selectedCriteria: any = {};
-    screenViewOnly: boolean;
-    loggedInUserSkillLevels: string[];
-    resultRemarksAttachSettings: TipAttachmentSettings;
-    gtToolCriteriaGridConfig: TipGridConfig<any>;
-    gtToolCriteriagridCanEdit: boolean;
+    screenViewOnly: boolean,
+    loggedInUserSkillLevels: string[],
+    resultRemarksAttachSettings: TipAttachmentSettings,
+    gtToolCriteriaGridConfig: TipGridConfig<any>,
+    gtToolCriteriagridCanEdit: boolean,
     gridInstance : dxDataGrid<any, any>;
-    selectedRowIndex: number;
-    findingList: GFindingCodes[];
-    actionList: GActionCodes[];
-    showInspectionText: boolean;
-    instructionAttachSettings: TipAttachmentSettings;
-    instructionEditAttachSettings: TipAttachmentSettings;
-    zoom: number;
-    validatingSKillLevelValueSn: any;
-    validatedCriteria: any;
-    selectedGtToolCriteria: any;
+    selectedRowIndex: number,
+    findingList: GFindingCodes[],
+    actionList: GActionCodes[],
+    showInspectionText: boolean,
+    instructionAttachSettings: TipAttachmentSettings,
+    instructionEditAttachSettings: TipAttachmentSettings,
+    zoom: number,
+    validatingSKillLevelValueSn: any,
+    validatedCriteria: any,
+    selectedGtToolCriteria: any,
     insertCriteriaObj: any = {};
-    updateBlankCriteria: boolean;
-    instructionsEditMemo: any;
-    imageSrc: any;
+    updateBlankCriteria: boolean,
+    instructionsEditMemo: any,
+    imageSrc: any,
     sanitizer: DomSanitizer;
 
     gtToolCriteriaGridDataGridHelper:  GridHelper;
@@ -526,7 +526,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     };
                 } else if (e.dataField === 'actionCode') {
                     let selectedFinding = self.findingList.filter( item => {
-                        return item.findingCode === self.selectedCriteria.findingCode;
+                        return item.findingCode === self.selectedCriteria.findingCode,
                     });
                     e.editorOptions.dataSource = {
                         "store":  self.actionList,
@@ -833,7 +833,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             return ( c.critCode === rowData.critCode ) && ( c.critSn === rowData.critSn ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
-            e.passFail = rowData.passFail;
+            e.passFail = rowData.passFail,
             e.beforeCal = rowData.beforeCal;
             e.afterCal = rowData.afterCal;
             e.operationStatus = rowData.operationStatus;
@@ -866,12 +866,12 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 } else {
                     this.inspectionImage = this.transparentImage;
                 }
-                this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.inspectionImage+'');
+                this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*,base64, '+this.inspectionImage+'');
             });
         } else {
             if ( this.selectedCriteria ) {
                 this.inspectionImage = this.transparentImage;
-                this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*;base64, '+this.inspectionImage+'');
+                this.imageSrc = this.sanitizer.bypassSecurityTrustResourceUrl('data:image/*,base64, '+this.inspectionImage+'');
             }
         }
     }
@@ -883,7 +883,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 "rStatus":       "A",
                 "businessUnit":  this.resultRemarksAttachSettings.businessUnit,
                 "attachmentGrp": this.resultRemarksAttachSettings.attachmentGrp
-            };
+            },
             component.showFindForm(false, copyToAttachmentDTO, 'appliesToGtCriteria');
         });
     }
@@ -908,7 +908,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             return ( c.critCode === rowData.critCode ) && ( c.critSn === rowData.critSn ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
-            e.resultText = rowData.resultText;
+            e.resultText = rowData.resultText,
             e.resultAttachmentGrp = rowData.resultAttachmentGrp;
         } );
     }
@@ -999,7 +999,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             return ( c.critCode === rowData.critCode ) && ( c.critSn === rowData.critSn ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
-            e.resultAttachmentGrp = rowData.resultAttachmentGrp;
+            e.resultAttachmentGrp = rowData.resultAttachmentGrp,
         } );
     }
 
@@ -1115,7 +1115,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     recalculateRowOrder () {
-        for ( let i = 0; i < this.gtToolCriteriaGridData.length; i++ ) {
+        for ( let i = 0, i < this.gtToolCriteriaGridData.length; i++ ) {
             this.gtToolCriteriaGridData[i].rowOrder = i + 1;
         }
     }
@@ -1137,7 +1137,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 "toolCriteria": [],
             };
             let findingPopulatedWithoutAction = false;
-            for (var i = 0; i < this.gtToolCriteriaGridData.length; i++) {
+            for (var i = 0, i < this.gtToolCriteriaGridData.length; i++) {
                 var saveChecks = {
                     "isNewCriteriaRow":    false,
                     "isNewMeasurement":    false,
@@ -1500,7 +1500,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             return ( c.critCode === rowData.critCode ) && ( c.critSn === rowData.critSn ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
-            e.instAttachmentGrp = rowData.instAttachmentGrp;
+            e.instAttachmentGrp = rowData.instAttachmentGrp,
             e.instructionText = rowData.instructionText;
             e.critDesc = rowData.critDesc;
         } );
@@ -1736,7 +1736,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             "RStatus":      "A"
         };
         return this.gtProcessToolCriteriaService.listActionCodes(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1753,7 +1753,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             "RStatus":      "A"
         };
         return this.gtProcessToolCriteriaService.listFindingCodes(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1799,7 +1799,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                     attachBarName: "Result",
                     critTaskSerial:savedRow.critCode,
                     partAssetNum:  this.domain.gtSelectRow.toolNum,
-                    seqSuppNum:    this.domain.gtSelectRow.gtsn;
+                    seqSuppNum:    this.domain.gtSelectRow.gtsn,
                 });
             }
         }

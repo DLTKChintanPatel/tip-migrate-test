@@ -57,25 +57,25 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
   ]
 })
 export class DmTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService;
-    angularDataService: AngularDataService;
-    domain: DmTaskPlanTemplateDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    relationDataEdited: boolean;
-    dmTaskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
-    dmTaskPlanTemplateLowerGridHelper: GridHelper;
-    selectedRelation: GTaskPlanTemplateLowerDetailsDTO;
-    selectedRelationCopy: GTaskPlanTemplateLowerDetailsDTO;
-    currentDmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[];
-    updatedDmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[];
-    dmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[];
-    relationNewRecord: boolean;
+    dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService,
+    angularDataService: AngularDataService,
+    domain: DmTaskPlanTemplateDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    relationDataEdited: boolean,
+    dmTaskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>,
+    dmTaskPlanTemplateLowerGridHelper: GridHelper,
+    selectedRelation: GTaskPlanTemplateLowerDetailsDTO,
+    selectedRelationCopy: GTaskPlanTemplateLowerDetailsDTO,
+    currentDmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[],
+    updatedDmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[],
+    dmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[],
+    relationNewRecord: boolean,
     selectedRelationIndex: number;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    dmTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    dmTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    dmTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    dmTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     templateTextUpdated: boolean;
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(e: ReassigneeFindFormComponent) {
@@ -88,12 +88,12 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("instructionAttachment") instructionAttachment: TipAttachmentBarComponent;
     @ViewChild("instructionHtmlEditor") instructionHtmlEditorComponent: DxHtmlEditorComponent;
-    instructionAttachmentSettings: TipAttachmentSettings;
-    memoText: string;
-    record: GTaskPlanTemplateUpper;
-    readOnly: boolean;
-    gridDataSource: TipGridDataSource<GTaskPlanTemplateLowerDetailsDTO>;
-    multiSelectFormViewFindForm: boolean;
+    instructionAttachmentSettings: TipAttachmentSettings,
+    memoText: string,
+    record: GTaskPlanTemplateUpper,
+    readOnly: boolean,
+    gridDataSource: TipGridDataSource<GTaskPlanTemplateLowerDetailsDTO>,
+    multiSelectFormViewFindForm: boolean,
     memoLoading: boolean;
 
     constructor(dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
@@ -359,7 +359,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     updateTrailingRows(lastSequence: number, trailingSequence: number) {
         this.updatedDmTaskPlanTemplateRelationGridData = [];
-        for (let dataIndex = 0; dataIndex < this.currentDmTaskPlanTemplateRelationGridData.length; dataIndex++) {
+        for (let dataIndex = 0, dataIndex < this.currentDmTaskPlanTemplateRelationGridData.length; dataIndex++) {
             if (this.currentDmTaskPlanTemplateRelationGridData[dataIndex].taskSequence > lastSequence) {
                 let currentTaskPlan = lodash.cloneDeep(this.currentDmTaskPlanTemplateRelationGridData[dataIndex]);
                 currentTaskPlan.taskSequence = ++trailingSequence;
@@ -456,7 +456,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         this.updatedDmTaskPlanTemplateRelationGridData = [];
         let valid = true;
         let warningMessage = "";
-        for (var i = 0; i < recordsToSave.length; i++) {
+        for (var i = 0, i < recordsToSave.length; i++) {
             if (recordsToSave[i].taskCode) {
                 recordsToSave[i].templateULSN = this.record.templateULSN;
                 let loginIdRelation: GTaskPlanTemplateLowerDetailsDTO = {
@@ -679,7 +679,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         let unSortedList = lodash.cloneDeep(this.currentDmTaskPlanTemplateRelationGridData);
         let sortedList = unSortedList.sort((a, b) => a.taskSequence - b.taskSequence);
         this.updatedDmTaskPlanTemplateRelationGridData = [];
-        for (let i = 0; i < sortedList.length; i++) {
+        for (let i = 0, i < sortedList.length; i++) {
             sortedList[i].taskSequence = i + 1;
             if (!this.relationNewRecord) {
                 sortedList[i].isUpdating = "T";
@@ -736,7 +736,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                 this.updateTrailingRows(lastSequence, trailingSequence);
             }
             rows.forEach(item => {
-                item.taskSequence = ++lastSequence;
+                item.taskSequence = ++lastSequence,
             });
             this.saveDmTaskPlanTemplateLower(rows);
         } else {
@@ -918,7 +918,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                     whereUsedModule: whereUsedModule,
                     businessUnit:    this.instructionAttachment.settings.businessUnit,
                     critTaskSerial:  savedRow.taskCode,
-                    attachBarName:   "Task Instructions";
+                    attachBarName:   "Task Instructions",
                 });
             }
         };

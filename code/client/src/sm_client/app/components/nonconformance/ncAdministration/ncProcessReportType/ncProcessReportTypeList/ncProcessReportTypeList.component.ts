@@ -28,17 +28,17 @@ import * as lodash from 'lodash';
     ],    
   })
 export class NcProcessReportTypeList extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    ncProcessReportTypeListService: NcProcessReportTypeListService;
-    domain: NcProcessReportTypeDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    ncProcessReportTypeListService: NcProcessReportTypeListService,
+    domain: NcProcessReportTypeDomain,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[]
 
-    gridListConfig: TipGridConfig<any>;
-    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>,
+    gridListContainer: string,
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    ncProcessReportTypeGridHelper: GridHelper;
+    ncProcessReportTypeGridHelper: GridHelper,
     ncProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(ncProcessReportTypeListService: NcProcessReportTypeListService, angularDataService: AngularDataService,

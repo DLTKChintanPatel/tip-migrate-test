@@ -40,14 +40,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PartNumberFindFormComponent
     ],})
 export class MtbfReporting extends SnReportsCommonController implements OnInit, OnDestroy {
-    mtbfReportingService: MtbfReportingService;
-    angularDataService: AngularDataService;
-    domain: SnReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: MtbfReportingRecord;
-    vari: any[];
-    readOnly: boolean;
+    mtbfReportingService: MtbfReportingService,
+    angularDataService: AngularDataService,
+    domain: SnReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: MtbfReportingRecord,
+    vari: any[],
+    readOnly: boolean,
     segmentTypeList: { id: string; name: string; }[];
     eventTypeList: string[];
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
@@ -187,7 +187,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
         ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null;
+            this.record[fieldName] = null,
         });
 
         this.record.reportType = "Hours";

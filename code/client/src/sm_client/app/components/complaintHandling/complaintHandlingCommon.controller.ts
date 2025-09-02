@@ -54,34 +54,34 @@ export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaint
 
 export class ComplaintHandlingCommonController extends BaseComponentController {
 
-    focusId: string;
-    currentStateName: string;
-    previousStateName: string;
-    stateInfoService: StateInfoService;
-    messageDialogBoxService: MessageDialogBoxService;
-    chRecord: ChIdentification;
-    chType: string;
-    chTypeObject: ChType;
-    chData: ComplaintHandlingDTO;
-    chDataCopy: ComplaintHandlingDTO;
-    currentNumber: number;
-    sortableOptionsCHDrawer: TipUiSortableOptions;
-    CHDrawerView: TipQaUiElement[] = [];
-    receiving: boolean;
-    updating: boolean;
+    focusId: string,
+    currentStateName: string,
+    previousStateName: string,
+    stateInfoService: StateInfoService,
+    messageDialogBoxService: MessageDialogBoxService,
+    chRecord: ChIdentification,
+    chType: string,
+    chTypeObject: ChType,
+    chData: ComplaintHandlingDTO,
+    chDataCopy: ComplaintHandlingDTO,
+    currentNumber: number,
+    sortableOptionsCHDrawer: TipUiSortableOptions,
+    CHDrawerView: TipQaUiElement[] = [],
+    receiving: boolean,
+    updating: boolean,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     isCreateApprovalGroup: boolean;
 
     dataSegmentFindFormComponent = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    customElementData: any;
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    customElementData: any,
     customDataDivArray: TipQaUiElementId[];
 
     zoomMemoFormComponent = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
-    zoomElement: ZoomElementDataType;
-    goingToStateWithoutSaving: string;
-    serialToCreateNc: ChSerialEvaluation[];
+    zoomElement: ZoomElementDataType,
+    goingToStateWithoutSaving: string,
+    serialToCreateNc: ChSerialEvaluation[],
     chDomainData: ComplaintHandlingDTO;
 
     ncIdentificationStateRedirectionParams: { 
@@ -90,7 +90,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         ncCreatingFromCH?: boolean;
         fromModule?: string;
     } = {};
-    fiveWhyPopUpTitle: string;
+    fiveWhyPopUpTitle: string,
     recordLockIsProcessing: boolean = false;
 
     constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public complainthandlingservice: ComplaintHandlingService, public chTypeDomain: ChTypeDomain, private router: Router) {
@@ -405,7 +405,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     getCHLine(lines: ChCca[], currentLetter: string): ChCca {
         if (currentLetter != '') {
             if (lines && lines.length > 0) {
-                for (let i = 0; i < lines.length; i++) {
+                for (let i = 0, i < lines.length; i++) {
                     if (lines[i].chLetter === currentLetter) {
                         return lines[i];
                     }
@@ -441,7 +441,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     getHighestCHLine(lines: ChCca[]): ChCca {
         if (lines && lines.length > 0) {
             let largestCHLineIndex: number = 0;
-            for (let i = 0; i < lines.length; i++) {
+            for (let i = 0, i < lines.length; i++) {
                 if (this.getNumberFromLetter(lines[i].chLetter) > this.getNumberFromLetter(lines[largestCHLineIndex].chLetter)) {
                     largestCHLineIndex = i;
                 }
@@ -555,7 +555,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
             "mtsn":         mtsn
         };
         return firstValueFrom(this.complainthandlingservice.getMemoText(ncParams)).then(data => {
-            return data ? data : null;
+            return data ? data : null,
         });
     }
 
@@ -832,7 +832,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.dataSegmentFindFormComponent.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "CH"
-                };
+                },
                 element.showFindForm(findFormParams, false, false, false, true);
             });
     }
@@ -841,7 +841,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     dataSegmentFindFormGridClickOK(selectedRows: DataSegmentFindFormEvent): void {
         let selectedElements = lodash.size(selectedRows) > 0 ? selectedRows: null;
         if (selectedElements) {
-            for (let i = 0; i < selectedElements.length; i++) {
+            for (let i = 0, i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
                     this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB");)
@@ -961,7 +961,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.complainthandlingservice.getAllCustomElements(params)).then(data => {
-                    let message: string = data.message;
+                    let message: string = data.message,
                     if (message) {
                         this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -969,7 +969,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                         if (lodash.size(data.elements) > 0) {
                             this.hasCustomElement = true;
                             this.isCustomElementUpdated = false;
-                            for (let i = 0; i < data.elements.length; i++) {
+                            for (let i = 0, i < data.elements.length; i++) {
                                 data.elements[i].isCustomElement = true;
                                 let newElement: TipQaUiElement = this.prepareElementToDisplay(data.elements[i]);
                                 this.CHDrawerView.push(newElement);
@@ -1001,7 +1001,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "businessUnit": this.chRecord.businessUnit
             };
             return firstValueFrom(this.complainthandlingservice.getSavedCustomElementDataForCh(params)).then(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message) {
                         this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -1017,7 +1017,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     // /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: ChCustomData[], moduleName?: string, isFromOtherModule?: boolean): any {
         if (lodash.size(dataFromDb) > 0) {
-            for (let i = 0; i < dataFromDb.length; i++) {
+            for (let i = 0, i < dataFromDb.length; i++) {
                 for (let value of this.lookUpUIElementById.values()) {
                     if (dataFromDb[i].elementId == value.elementId as number) {
                         switch (value.elementType) {
@@ -1037,7 +1037,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                                         });
                                     } else {
                                         this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                            this.customElementData[dataFromDb[i].elementId] = data.text;
+                                            this.customElementData[dataFromDb[i].elementId] = data.text,
                                             value.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
                                         });
                                     }
@@ -1050,7 +1050,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                                     if (isFromOtherModule) {
                                         this.copyAttachmentFromSourceModuleToDestModule(moduleName as AttachmentModuleName, dataFromDb[i].businessUnit, dataFromDb[i].attachmentGrp,
                                             "CH", this.userData.businessUnit).then(data => {
-                                            value.attachmentSettings.attachmentGrp = data;
+                                            value.attachmentSettings.attachmentGrp = data,
                                         });
                                     } else {
                                         value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
@@ -1093,7 +1093,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "chLetter":           chLetter
             };
             this.complainthandlingservice.saveCustomElementDataForCh(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 }
@@ -1206,7 +1206,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 "businessUnit":      this.userData.businessUnit
             };
             this.complainthandlingservice.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1403,7 +1403,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
     openPopup83(isScreenViewOnly: boolean, chRecord, isRequired, letter) {
         this.domain.popup5WhyComponent.loadComponent().then((element) => {
             let params = {
-                screenIsViewOnly : isScreenViewOnly;
+                screenIsViewOnly : isScreenViewOnly,
                 moduleSn : chRecord.chsn,
                 letter : letter,
                 record : chRecord,

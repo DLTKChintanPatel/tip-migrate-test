@@ -37,34 +37,34 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     
 })
 export class ProgramToProjectRelationProjectCode extends BaseComponentController implements OnInit, OnDestroy {
-    programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService;
-    angularDataService: AngularDataService;
-    domain: ProgramToProjectRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newProgramToProjectRelationRecord: ProgramProjectRelDTO;
-    vari: any[];
+    programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService,
+    angularDataService: AngularDataService,
+    domain: ProgramToProjectRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newProgramToProjectRelationRecord: ProgramProjectRelDTO,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(ProjectFindFormComponent) projectFindFormComponent : ProjectFindFormComponent;
-    programToProjectRelationGridData: ProgramProjectRelDTO[];
-    gridDataCopyBeforeInserting: ProgramProjectRelDTO[];
-    oldRecord: ProgramProjectRelDTO;
-    programToProjectRelationProjectCodeGridContainer: string;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectLocationFindForm: boolean;
-    newRec: number;
-    selectedRelationIndex: number;
-    selectedRelation: ProgramProjectRelDTO;
-    selectedRelationCopy: ProgramProjectRelDTO;
-    LocationGridkey: any;
-    multiSelectProgramFindForm: boolean;
-    programToProjectRelationProjectCodeGridConfig: TipGridConfig<ProgramListRequestDTO>;
-    programToProjectRelationProjectCodeGridHelper: GridHelper;
+    programToProjectRelationGridData: ProgramProjectRelDTO[],
+    gridDataCopyBeforeInserting: ProgramProjectRelDTO[],
+    oldRecord: ProgramProjectRelDTO,
+    programToProjectRelationProjectCodeGridContainer: string,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectLocationFindForm: boolean,
+    newRec: number,
+    selectedRelationIndex: number,
+    selectedRelation: ProgramProjectRelDTO,
+    selectedRelationCopy: ProgramProjectRelDTO,
+    LocationGridkey: any,
+    multiSelectProgramFindForm: boolean,
+    programToProjectRelationProjectCodeGridConfig: TipGridConfig<ProgramListRequestDTO>,
+    programToProjectRelationProjectCodeGridHelper: GridHelper,
     programToProjectRelationProjectCodeGridGenericName: string;
 
     constructor(programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService, angularDataService: AngularDataService,
@@ -397,10 +397,10 @@ export class ProgramToProjectRelationProjectCode extends BaseComponentController
     }
     checkDuplicateFactoryCodeExists(data: any, params: ProgramProjectRelSaveRequestDTO) {
         let exists : boolean = false;
-        for (var i = 0; i < data.length; i++) {
+        for (var i = 0, i < data.length; i++) {
             if (data[i].project) {
                 exists = false;
-                for (var j = 0; j < this.programToProjectRelationGridData.length; j++) {
+                for (var j = 0, j < this.programToProjectRelationGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].project && (this.gridDataCopyBeforeInserting[j].project == data[i].project)) {

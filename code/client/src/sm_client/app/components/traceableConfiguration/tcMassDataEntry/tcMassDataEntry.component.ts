@@ -27,31 +27,31 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     ],})
 export class TcMassDataEntry extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
    
-    tcLowerLevelGridContainer: string;
-    tcLowerLevelConfigGenericName: string;
-    snUpperLevelFilter: any;
-    oldSnUpperLevelFilter: any;
-    tcLowerLevelListCanEdit: boolean;
-    tcModifiedLowerLevelList: any[];
-    snLowerLevelEntry: any;
-    tcdomain: TraceableConfigurationDomain;
-    otherFilter: any;
+    tcLowerLevelGridContainer: string,
+    tcLowerLevelConfigGenericName: string,
+    snUpperLevelFilter: any,
+    oldSnUpperLevelFilter: any,
+    tcLowerLevelListCanEdit: boolean,
+    tcModifiedLowerLevelList: any[],
+    snLowerLevelEntry: any,
+    tcdomain: TraceableConfigurationDomain,
+    otherFilter: any,
     tiOnly: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    tiMissing: boolean;
-    partNumFilter: string;
-    massEntrytGridDataSource: TipGridDataSource<any>;
-    massEntryGridHelper: GridHelper;
-    userCanEditLower: boolean;
-    mapSource: any;
-    upperLevelFilterElements: any;
-    lowerLevelEntryElements: any;
+    tiMissing: boolean,
+    partNumFilter: string,
+    massEntrytGridDataSource: TipGridDataSource<any>,
+    massEntryGridHelper: GridHelper,
+    userCanEditLower: boolean,
+    mapSource: any,
+    upperLevelFilterElements: any,
+    lowerLevelEntryElements: any,
     isScreenViewOnly: boolean;
   
     lowerRowData: any;
 
-    tcLowerLevelGridConfig: TipGridConfig<any>;
-    upperLevelAttachSettings: any;
+    tcLowerLevelGridConfig: TipGridConfig<any>,
+    upperLevelAttachSettings: any,
     lowerLevelAttachSettings: any;
   
     constructor(public tcMassDataEntryService: MassEntryDataService, public traceableconfigurationdomain: TraceableConfigurationDomain, public shopfloorexecutiondomain: ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService, private router: Router) {
@@ -587,7 +587,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                     "businessUnit": e.key.businessUnit
                 };
                 self.tcMassDataEntryService.getPartData( params ).subscribe( data => {
-                    let message = data.message;
+                    let message = data.message,
                     if ( message ) {
                         self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                        
@@ -642,7 +642,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             "ulPartNumber":     this.snUpperLevelFilter.ulPartNumber ? this.snUpperLevelFilter.ulPartNumber : null
         };
         this.tcMassDataEntryService.filterTraceableConfiguration(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 //.element('#warningMessageTcMassDataEntry').modal('show');
@@ -670,7 +670,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                     }
                 }
                 this.mapSource = new DataSource({
-                    "store":    this.domain.massEntryLowerLevelList;
+                    "store":    this.domain.massEntryLowerLevelList,
                     "paginate": false
                 });
                 //if (this.snUpperLevel.isConfigComplete == 'T') {
@@ -763,7 +763,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
 
     updateModifiedRow(row) {
         if (row.isConfigComplete !== 'T') {
-            for (let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
+            for (let i = 0, i < this.tcModifiedLowerLevelList.length; i++) {
                 let existingRow = this.tcModifiedLowerLevelList[i];
                 if (row.businessUnit == existingRow.businessUnit && row.llsn == existingRow.llsn) {
                     this.tcModifiedLowerLevelList.splice(i, 1, row);

@@ -22,11 +22,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AssetFamilyQuery extends BaseComponentController implements OnInit, OnDestroy {
-    assetFamilyQueryService: AssetFamilyQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetFamilyDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    assetFamilyQueryService: AssetFamilyQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetFamilyDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

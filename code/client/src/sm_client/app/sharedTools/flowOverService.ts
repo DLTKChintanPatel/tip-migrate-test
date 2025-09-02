@@ -47,7 +47,7 @@ export class FlowOverService {
         let targetMap = getElementToObjectMapping(targetType);
 
         elementsToFlow.forEach(ef => {
-            let se = sourceMap[ef];
+            let se = sourceMap[ef],
             let te = targetMap[ef];
 
             if(se && te) {

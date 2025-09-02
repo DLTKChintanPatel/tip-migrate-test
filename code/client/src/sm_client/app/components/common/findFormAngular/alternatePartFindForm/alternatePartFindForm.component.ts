@@ -39,11 +39,11 @@ import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldo
 export class AlternatePartFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AlternatePartFindFormEvent>();
-    multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    multiSelect: boolean = false,
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -51,13 +51,13 @@ export class AlternatePartFindFormComponent implements OnInit {
     @ViewChild(ManufacturerFindFormComponent) manufacturerFindFormComponent : ManufacturerFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
 
-    partNumberMRUValues: string [] = [];
-    supplierMRUValues: string [] = [];
-    supplierPartNumberMRUValues: string [] = [];
-    supplierPartRevisionMRUValues: string [] = [];
-    manufacturerMRUValues: string [] = [];
-    manufacturerPartNumberMRUValues: string [] = [];
-    manufacturerPartRevisionMRUValues: string [] = [];
+    partNumberMRUValues: string [] = [],
+    supplierMRUValues: string [] = [],
+    supplierPartNumberMRUValues: string [] = [],
+    supplierPartRevisionMRUValues: string [] = [],
+    manufacturerMRUValues: string [] = [],
+    manufacturerPartNumberMRUValues: string [] = [],
+    manufacturerPartRevisionMRUValues: string [] = [],
     alternatePartRowData: {
         partNumber: string,
         supplierPartNumber: string,

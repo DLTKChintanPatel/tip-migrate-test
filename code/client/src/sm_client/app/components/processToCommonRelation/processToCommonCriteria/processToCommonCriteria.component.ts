@@ -32,25 +32,25 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         GridComponent,        FormsModule
     ],})
 export class ProcessToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    processToCommonCriteriaService: ProcessToCommonCriteriaService;
-    angularDataService: AngularDataService;
-    domain: ProcessToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    newProcessToCommonRelationRecord: any;
+    processToCommonCriteriaService: ProcessToCommonCriteriaService,
+    angularDataService: AngularDataService,
+    domain: ProcessToCommonRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    newProcessToCommonRelationRecord: any,
     vari: any[];
 
-    ipProcessToCommonRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_CRITERIA_GRID_CONTAINER;
-    ipProcessToCommonRelationGridGenericName:  GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME;
-    ipProcessToCommonRelationGridConfig: TipGridConfig<IpProcessToCommonCriteriaResponseDTO>;
-    ipProcessToCommonRelationGridListHelper: GridHelper;
-    ipProcessToCommonCritGridData: IpProcessToCommonCriteriaResponseDTO[] = [];
+    ipProcessToCommonRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_CRITERIA_GRID_CONTAINER,
+    ipProcessToCommonRelationGridGenericName:  GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME,
+    ipProcessToCommonRelationGridConfig: TipGridConfig<IpProcessToCommonCriteriaResponseDTO>,
+    ipProcessToCommonRelationGridListHelper: GridHelper,
+    ipProcessToCommonCritGridData: IpProcessToCommonCriteriaResponseDTO[] = [],
     processToCommonCriteriaOriginalGridData: IpProcessToCommonCriteriaResponseDTO[] = [];
 
-    selectedRelation: IpProcessToCommonCriteriaResponseDTO;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    selectedRelationOriginalData: IpProcessToCommonCriteriaResponseDTO;
+    selectedRelation: IpProcessToCommonCriteriaResponseDTO,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    selectedRelationOriginalData: IpProcessToCommonCriteriaResponseDTO,
     currentCriteriaRowIndex: number;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -318,8 +318,8 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
 
     checkDuplicatedRecordExist( data: IpCommCrit[] ): boolean {
         let recordExist: boolean = false;
-        for (let i = 0; i < data.length; i++) {
-            for (let j = 0; j < this.ipProcessToCommonCritGridData.length; j++) {
+        for (let i = 0, i < data.length; i++) {
+            for (let j = 0, j < this.ipProcessToCommonCritGridData.length; j++) {
                 if (this.ipProcessToCommonCritGridData[j].criteriaCode === data[i].critCode ) {
                     recordExist = true;
                     break;
@@ -334,7 +334,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
 
     checkDuplicatedCritCodeExist( critCode: string, warehouse: string): boolean {
         let recordExist: boolean = false;
-        for (let i = 0; i <this.ipProcessToCommonCritGridData.length; i++) {
+        for (let i = 0, i <this.ipProcessToCommonCritGridData.length; i++) {
             if(this.ipProcessToCommonCritGridData[i].criteriaCode === critCode && this.ipProcessToCommonCritGridData[i].warehouse === warehouse) {
                 return true;
             }
@@ -359,7 +359,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         let params: IpProcessToCommonCriteriaListRequestDTO = {
             "processToCritList": []
         };
-        for (let i = 0; i < selectedCriterias.length; i++) {
+        for (let i = 0, i < selectedCriterias.length; i++) {
             let processToCrit : IpProcessToCommonCriteriaRequestDTO = {
                 "processCode":  this.domain.currentSelectedRecord.processCode.toUpperCase(),
                 "criteriaCode": selectedCriterias[i].critCode,

@@ -50,20 +50,20 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ],})
 
 export class FaiInspectComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    userCanEdit: boolean;
-    userViewOnly: boolean;
-    turnOffPartRev: boolean;
-    turnOffComplete: boolean;
-    opCodeRequired: boolean;
-    noReview: boolean;
-    faiScopeAttachSettings: TipAttachmentSettings;
-    focusId: string;
-    validData: boolean;
-    savedDataWarningMsgs: string[][] = [];
-    ynSelect: string;
-    goingToStateWithoutSaving: string;
-    zoomElement: TipQaUiElement;
-    linkedNCExist: boolean;
+    userCanEdit: boolean,
+    userViewOnly: boolean,
+    turnOffPartRev: boolean,
+    turnOffComplete: boolean,
+    opCodeRequired: boolean,
+    noReview: boolean,
+    faiScopeAttachSettings: TipAttachmentSettings,
+    focusId: string,
+    validData: boolean,
+    savedDataWarningMsgs: string[][] = [],
+    ynSelect: string,
+    goingToStateWithoutSaving: string,
+    zoomElement: TipQaUiElement,
+    linkedNCExist: boolean,
     prevAttachGrp: number;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
@@ -1040,7 +1040,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             let dkey = "";
 
             Object.keys( errors ).forEach( key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if ( valType == 'V' || valType == 'N' ) {
                     this.validData = false;
                     this.lookUpUIElementById.get(key).drawRedBorder = true;

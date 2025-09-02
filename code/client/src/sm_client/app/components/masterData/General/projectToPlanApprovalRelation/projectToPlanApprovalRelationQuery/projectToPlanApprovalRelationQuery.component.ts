@@ -36,10 +36,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
   })
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService;
-    vari: any[];
-    domain: ProjectToPlanApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService,
+    vari: any[],
+    domain: ProjectToPlanApprovalRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

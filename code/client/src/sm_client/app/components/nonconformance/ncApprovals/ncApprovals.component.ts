@@ -62,7 +62,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	
     @ViewChild("updateCommentsAttachment") updateCommentsAttachment: TipAttachmentBarComponent;
     @ViewChild("commentsAttachment") commentsAttachment: TipAttachmentBarComponent;
-	updateCommentsAttachSettings: TipAttachmentSettings;
+	updateCommentsAttachSettings: TipAttachmentSettings,
 	commentsAttachSettings: TipAttachmentSettings;
 
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -71,30 +71,30 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	ncApprovalsGridContainer: string = "ncApprovalsGridContainer";
-	ncApprovalsGridData: NcAppr[] = [];
-	currentRevision: string = "";
-	ncApprovalsgridCanEdit: boolean = false;
-	forceLoginChange: () => void;
-	ncApprovalsGridConfig: TipGridConfig<NcAppr>;
-	ApprUserName: string;
-	addApprovalGrp: boolean;
-	isStatusViewOnly: boolean;
-	selectedRowData: NcAppr;
-	ncRowData: NcAppr;
-	previousComments: string;
-	previousMemoAttachement: number;
-	nextStatusAssignee: string;
-	loginIdGridData: GApprGroupsToLoginRel[];
-	loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-	assignToTemp: string;
-	approveStatus: string;
-	doProcessToNextStatus: boolean;
-	loginIdContainer: string = 'loginIdContainer';
-	nextOrder: number;
-	ApprPassword: string;
-	thisContext: any;
+	stateParams: any,
+	ncApprovalsGridContainer: string = "ncApprovalsGridContainer",
+	ncApprovalsGridData: NcAppr[] = [],
+	currentRevision: string = "",
+	ncApprovalsgridCanEdit: boolean = false,
+	forceLoginChange: () => void,
+	ncApprovalsGridConfig: TipGridConfig<NcAppr>,
+	ApprUserName: string,
+	addApprovalGrp: boolean,
+	isStatusViewOnly: boolean,
+	selectedRowData: NcAppr,
+	ncRowData: NcAppr,
+	previousComments: string,
+	previousMemoAttachement: number,
+	nextStatusAssignee: string,
+	loginIdGridData: GApprGroupsToLoginRel[],
+	loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+	assignToTemp: string,
+	approveStatus: string,
+	doProcessToNextStatus: boolean,
+	loginIdContainer: string = 'loginIdContainer',
+	nextOrder: number,
+	ApprPassword: string,
+	thisContext: any,
     splittedWarningMsgs: string[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncApprovalsService: NcApprovalsService, private router: Router) {
@@ -386,7 +386,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         for (let record of ncApprovalsGridData) {
             if (record.approvalStatus == null || record.approvalStatus != 'ACC') {
                 let dataGrid = this.ncApprovalsGrid.getGridInstance();
-                dataGrid.selectRows([record]; false);
+                dataGrid.selectRows([record], false);
                 dataGrid.refresh();
                 break;
             }
@@ -395,7 +395,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     getCurrentRevision(data: NcAppr[]): void {
         let revisions = [];
-        for (let i = 0; i < data.length; i++) {
+        for (let i = 0, i < data.length; i++) {
             revisions.push(data[i].revision);
         }
         revisions.sort();
@@ -412,7 +412,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         };
         if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
             this.ncApprovalsService.getMemoText(descriptionMemoReqDto).subscribe(data => {
-                    this.ncData.descriptionText = data.text;
+                    this.ncData.descriptionText = data.text,
                     this.previousComments = this.ncData.descriptionText;
                 });
         } else {
@@ -442,7 +442,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 "ncRecord":            coRecordParams
             };
             this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto).subscribe(data => {
-                    this.ncRecord = data.ncRecord;
+                    this.ncRecord = data.ncRecord,
                     this.domain.ncData.ncRecord = this.ncRecord;
                     super.unlockNc(this.ncRecord.ncsn);
                     this.previousComments = this.ncData.descriptionText;
@@ -456,7 +456,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         super.lockNc(this.ncRecord.ncsn);
         this.addApprovalGrp = true;
 		this.reassignFindForm.loadComponent().then(element => {
-                this.addApprovalGrp = true;
+                this.addApprovalGrp = true,
                 element.showPersonApprovalFindForm(false);
             });
     }
@@ -469,13 +469,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     process(canAutoProcess: boolean = false, processButtonPressed: boolean = false): void {
         if (canAutoProcess) {
             let approvedList = [];
-            for (let i = 0; i < this.ncApprovalsGridData.length; i++) {
+            for (let i = 0, i < this.ncApprovalsGridData.length; i++) {
                 if (this.ncApprovalsGridData[i].revision == this.ncRecord.ncRev) {
                     approvedList.push(this.ncApprovalsGridData[i].datetimeAppr);
                 }
             }
             let count = 0;
-            for (let j = 0; j < approvedList.length; j++) {
+            for (let j = 0, j < approvedList.length; j++) {
                 if (approvedList[j] == null) {
                     count = count + 1;
                 }
@@ -711,7 +711,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "ncWhoResp":                  this.userData.loginId
         };
         this.ncApprovalsService.createOrUpdateNcApproval(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -735,7 +735,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     incrementOrd(): void {
         let orders = [];
-        for (var i = 0; i < this.ncApprovalsGridData.length; i++) {
+        for (var i = 0, i < this.ncApprovalsGridData.length; i++) {
             orders.push(this.ncApprovalsGridData[i].asmntOrder);
         }
         orders.sort();

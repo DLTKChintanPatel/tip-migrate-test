@@ -183,60 +183,60 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     @ViewChild('checkOutCommentsContainer') checkOutCommentsComponent: DxHtmlEditorComponent;
     @ViewChild('checkInCommentsContainer') checkInCommentsComponent: DxHtmlEditorComponent;
     
-	criticalView: TipQaUiElement[] = [];
-	projectView: TipQaUiElement[] = [];
-	classificationView: TipQaUiElement[] = [];
-	linkView: TipQaUiElement[] = [];
-	confManagementView: TipQaUiElement[] = [];
+	criticalView: TipQaUiElement[] = [],
+	projectView: TipQaUiElement[] = [],
+	classificationView: TipQaUiElement[] = [],
+	linkView: TipQaUiElement[] = [],
+	confManagementView: TipQaUiElement[] = [],
 	nonconfomView: TipQaUiElement[] = [];
     
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsProjectView: TipUiSortableOptions;
-    sortableOptionsClassificationView: TipUiSortableOptions;
-    sortableOptionsLinkView: TipUiSortableOptions;
-    sortableOptionsNonconformView: TipUiSortableOptions;
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsProjectView: TipUiSortableOptions,
+    sortableOptionsClassificationView: TipUiSortableOptions,
+    sortableOptionsLinkView: TipUiSortableOptions,
+    sortableOptionsNonconformView: TipUiSortableOptions,
     sortableOptionsConfManagementView: TipUiSortableOptions;
 
-    stateName: string;
-    keywordDmGridContainer: string = "keywordDmGridContainer";
-    treeViewListGridContainer: string = "treeViewListGridContainer";
-    dmDocumentToKeywordList: DmDocumentToKeyword[] = [];
-    showChartView: string = "true";
-    dropAutoLink: boolean = false;
+    stateName: string,
+    keywordDmGridContainer: string = "keywordDmGridContainer",
+    treeViewListGridContainer: string = "treeViewListGridContainer",
+    dmDocumentToKeywordList: DmDocumentToKeyword[] = [],
+    showChartView: string = "true",
+    dropAutoLink: boolean = false,
     keywordEditable: boolean = false;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    dmsn: number;
-    keywordDmGridConfig: TipGridConfig<DmDocumentToKeyword>;
-    createdNcsn: number;
-    ncPwadmin: NcPwadmin;
-    screenIsViewOnly: boolean;
-    idSwitch: string;
-    selectedRelationIndex: number;
-    keywordGridEdited: boolean;
-    keywordGridNew: boolean;
-    keyWordRow: DmDocumentToKeyword;
-    userAcceptedAllWarnings: boolean;
-	commentAttachmentSetting: TipAttachmentSettings;
-    commentsForType: string;
-    focusId: string;
-    checkInReqDto: DmDocumentCheckInOutRequestDTO;
-    agingCommentModel: string;
-    activateCheckOut: boolean;
-    activateCheckIn: boolean;
-    attachedDocuments: any[];
-    documentNames: any[];
-    checkInFileChooser: HTMLElement;
-    fileRef: File;
-    disableSubmitBtn: boolean;
-    dmTreeGridList: DocumentFamilyTreeView[];
-    parentDmNumber: number;
-    dmNodeView: DocumentFamilyNodeView;
-    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
-    zoomElement: TipQaUiElement;
-    chartWidth: string = "col-md-12";
-    fileParams: FileFormParamsType;
+    stateParams: any,
+    dmsn: number,
+    keywordDmGridConfig: TipGridConfig<DmDocumentToKeyword>,
+    createdNcsn: number,
+    ncPwadmin: NcPwadmin,
+    screenIsViewOnly: boolean,
+    idSwitch: string,
+    selectedRelationIndex: number,
+    keywordGridEdited: boolean,
+    keywordGridNew: boolean,
+    keyWordRow: DmDocumentToKeyword,
+    userAcceptedAllWarnings: boolean,
+	commentAttachmentSetting: TipAttachmentSettings,
+    commentsForType: string,
+    focusId: string,
+    checkInReqDto: DmDocumentCheckInOutRequestDTO,
+    agingCommentModel: string,
+    activateCheckOut: boolean,
+    activateCheckIn: boolean,
+    attachedDocuments: any[],
+    documentNames: any[],
+    checkInFileChooser: HTMLElement,
+    fileRef: File,
+    disableSubmitBtn: boolean,
+    dmTreeGridList: DocumentFamilyTreeView[],
+    parentDmNumber: number,
+    dmNodeView: DocumentFamilyNodeView,
+    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>,
+    zoomElement: TipQaUiElement,
+    chartWidth: string = "col-md-12",
+    fileParams: FileFormParamsType,
     displayCheckOutModalResolve: (value: {success: boolean, comment: string}) => void;
     displayCheckInModalResolve:(value: {success: boolean, comment: string}) => void;
     displayUndoCheckOutModalResolve:(value: boolean) => void;
@@ -1161,7 +1161,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     displayUndoCheckOutModal(): Promise<boolean>{
         return new Promise(resolve => {
-            this.displayUndoCheckOutModalResolve = resolve;
+            this.displayUndoCheckOutModalResolve = resolve,
             showModal('#undoCheckOutModal');
         });
     }
@@ -1315,7 +1315,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     registerCheckIn(fileHandle: FileSystemFileHandle, comment: string): Promise<boolean> {
         return new Promise<boolean> (resolve => {
             fileHandle.getFile().then(file => {
-                let BYTES_PER_CHUNK = 1000 * 1024;
+                let BYTES_PER_CHUNK = 1000 * 1024,
                 return upload(0, file.size, file.size < BYTES_PER_CHUNK ? file.size : 0 + BYTES_PER_CHUNK, '', file).then(content => {
                     let params: DmDocumentCheckInOutRequestDTO = {
                         "filename":         this.domain.dmData.dmRecord.filename,
@@ -1387,7 +1387,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     return {
                         "directoryHandle": directoryHandle,
                         "fileHandle":      fileHandle
-                    };
+                    },
                 }, () => {
                     return this.messageDialogBoxService.show(this.getVariMessage('FILE_NOT_FOUND'), MESSAGE_DIALOG_BOX.OK).then(() => {
                         return null;
@@ -1490,7 +1490,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         var uploading_file = item;
 
         return upload(start, end, temp_end, content, uploading_file).then(content => {
-            this.checkInReqDto = {};
+            this.checkInReqDto = {},
             copyProperties(attachmentUploadDTO, this.checkInReqDto);
             this.checkInReqDto.attachment = window.btoa(content);
             this.checkInLegacy(true);
@@ -2061,7 +2061,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             //If field is disabled then move that field to side drawer instead of hiding it completely
             if (validateValue == 'D') {
                 let alreadyHidden = false;
-                for (let i = 0; i < this.adminDrawerView.length; i++) {
+                for (let i = 0, i < this.adminDrawerView.length; i++) {
                     let hiddenElement = this.adminDrawerView[i];
                     if (hiddenElement.id === element) {
                         //Field is already in side drawer, then don't do anything
@@ -2290,7 +2290,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "loginId": loginId,
             };
             return firstValueFrom(this.dmParentDocumentService.validateLoginId(params, true)).then(result => {
-                return result.message == null;
+                return result.message == null,
             });
         } else {
             return Promise.resolve(false);
@@ -2306,7 +2306,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "loginId": loginId,
             };
             return firstValueFrom(this.dmParentDocumentService.validateAssignToData(params, true)).then(result => {
-                return result.message == null;
+                return result.message == null,
             });
         } else {
             return Promise.resolve(false);
@@ -2315,8 +2315,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     validateFields(): Promise<boolean> {
         return new Promise(resolve => {
-            let isValid = true;
-            let errorMsg = "";
+            let isValid = true,
+            let errorMsg = "",
             let str = "" ;
             if (this.lookUpUIElementById.get("docTitle").isRequired && isNullOrEmpty(this.domain.dmData.dmRecord.docTitle)) {
                 str = this.vari[0].ENTER_VALID_VARIABLE;

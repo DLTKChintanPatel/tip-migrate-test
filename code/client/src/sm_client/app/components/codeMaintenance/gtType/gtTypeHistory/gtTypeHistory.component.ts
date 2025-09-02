@@ -28,14 +28,14 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
         TipAttachmentBarComponent
     ],  })
 export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	gtTypeHistoryListGridContainer: string;
-	gtTypeHistoryListGenericName: string;
-	gtTypeHistoryList: GtTypeHist[];
-	gtTypeHistoryListGridConfig: TipGridConfig<GtTypeHist>;
-	commentAttachmentSetting: TipAttachmentSettings;
-	commentsForType: string;
-    certificationReportForType: string;
-	gridHelper: GridHelper;
+	gtTypeHistoryListGridContainer: string,
+	gtTypeHistoryListGenericName: string,
+	gtTypeHistoryList: GtTypeHist[],
+	gtTypeHistoryListGridConfig: TipGridConfig<GtTypeHist>,
+	commentAttachmentSetting: TipAttachmentSettings,
+	commentsForType: string,
+    certificationReportForType: string,
+	gridHelper: GridHelper,
     firstload: boolean;
 	@ViewChild("gtTypeHistoryGrid") dataGrid: GridComponent;
 	@ViewChild("gtTypeHistoryAttachment") gtTypeHistoryAttachmentComponent: TipAttachmentBarComponent;
@@ -186,7 +186,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.gtTypeHistoryService.getMemo( memoRequestDto ).subscribe( data => {
-                        this.certificationReportForType = data.memoHtml;
+                        this.certificationReportForType = data.memoHtml,
                     } );
             } else {
                 this.certificationReportForType = "";

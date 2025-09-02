@@ -76,20 +76,20 @@ interface RskIdentificationRskRecord extends ExtendedRskRecord {
     ]
 })
 export class RskIdentificationComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    criticalView: TipQaUiElement[] = [];
-    partView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsPartView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    receiving: boolean;
-    updating: boolean;
-    rskRecord: RskIdentificationRskRecord;
-    isOwnerValid: boolean;
-    warningMessage: string;
-    originalPONumber: string;
-    originalPOLineNumber: number;
+    criticalView: TipQaUiElement[] = [],
+    partView: TipQaUiElement[] = [],
+    standardView: TipQaUiElement[] = [],
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsPartView: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    receiving: boolean,
+    updating: boolean,
+    rskRecord: RskIdentificationRskRecord,
+    isOwnerValid: boolean,
+    warningMessage: string,
+    originalPONumber: string,
+    originalPOLineNumber: number,
     originalReleaseNumber: number;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -270,7 +270,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             let uiElementsToEnableDisableFields = this.getUiElementsToRskTypeValidationFields();
             let uiElementsKey = Object.keys(uiElementsToEnableDisableFields);
             uiElementsKey.forEach(elementId => {
-                let lockAndValidationField = uiElementsToEnableDisableFields[elementId];
+                let lockAndValidationField = uiElementsToEnableDisableFields[elementId],
                 let lockFieldValue = this.domain.getRskType()[lockAndValidationField.lockField];
                 let validateFieldValue = this.domain.getRskType()[lockAndValidationField.validationField] ?
                     this.domain.getRskType()[lockAndValidationField.validationField] : "O";
@@ -340,7 +340,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             let uiElementsToRskTypeValidationFields = this.getUiElementsToRskTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToRskTypeValidationFields);
             uiElementsForValidation.forEach(elementId => {
-                let validationFields = uiElementsToRskTypeValidationFields[elementId];
+                let validationFields = uiElementsToRskTypeValidationFields[elementId],
                 if (validationFields.lockField) {
                     this.domain.getRskType()[validationFields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
@@ -679,7 +679,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             };
             firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params)).then(result => result.body);
                 .then(data => {
-                    let siteCodeList = [];
+                    let siteCodeList = [],
                     if (data.siteCodeList) {
                         siteCodeList = data.siteCodeList;
                     } else if (this.rskRecord.siteCode) {
@@ -1007,7 +1007,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                         "drilldownValue2": fieldData2,
                         "businessUnit":    this.userData.businessUnit,
                         "drilldownType":   type
-                    };
+                    },
                     element.showInfoDrilldown(caption, params);
                 });
         }
@@ -1793,7 +1793,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
         this.rskIdentificationService.validatePO(params)
             .subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     if (shouldDisplayValidation) {  
                         if (message.indexOf("exception") >= 0) {

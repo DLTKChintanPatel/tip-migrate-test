@@ -37,12 +37,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class AssetInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
-    assetinventoryQueryService: AssetInventoryQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetInventoryDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    assetinventoryQueryService: AssetInventoryQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetInventoryDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     supplierMRUValues: string[];
 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -62,7 +62,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
         super.onInit();
 
         if (this.userData.suppliers) {
-            for (var i = 0; i < this.userData.suppliers.length; i++) {
+            for (var i = 0, i < this.userData.suppliers.length; i++) {
                 this.domain.userData.supplierList.push(this.userData.suppliers[i]);
             }
         }
@@ -195,7 +195,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
                 "supplier":     this.domain.userData.supplier
             };
             this.assetinventoryQueryService.getSupplierName(params).subscribe(data=>{
-                this.domain.userData.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.domain.userData.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 this.domain.userData.siteCode = siteCode;
                 this.domain.userData.siteCodeList.sort();
             });

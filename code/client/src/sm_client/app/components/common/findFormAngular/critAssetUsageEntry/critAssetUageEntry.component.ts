@@ -38,53 +38,53 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     @Input() inspectionData: any;
     @Input() riToolUsageData: any;
     @Input() selectedCriteria: any;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    tipSharedService: TipSharedService;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    tipSharedService: TipSharedService,
     critAssetUsageEntryService: CritAssetUsageEntryService
-    name: string;
-    userData: any;
-    vari: any;
-    toolNumEntry: any;
-    selectedCriteriaList: any[];
-    selectedAssetRecordedIndex: number;
-    allAssetsRecordedData: any[];
-    origInspectionCriteriaListData: any[];
-    origAllAssetsRecordedData: any[];
-    assetRecordedGridData: any[];
-    newAssetRecordedData: any[];
-    deletedAssetRecordedData: any[];
-    inspectionCriteriaGridContainer: string;
-    inspectionCriteriaGenericName: string;
-    assetsListingGridContainer: string;
-    assetsListingGenericName: string;
-    assetsRecordedGridContainer: string;
-    assetsRecordedGenericName: string;
-    assetsRecordedHistoryGridContainer: string;
+    name: string,
+    userData: any,
+    vari: any,
+    toolNumEntry: any,
+    selectedCriteriaList: any[],
+    selectedAssetRecordedIndex: number,
+    allAssetsRecordedData: any[],
+    origInspectionCriteriaListData: any[],
+    origAllAssetsRecordedData: any[],
+    assetRecordedGridData: any[],
+    newAssetRecordedData: any[],
+    deletedAssetRecordedData: any[],
+    inspectionCriteriaGridContainer: string,
+    inspectionCriteriaGenericName: string,
+    assetsListingGridContainer: string,
+    assetsListingGenericName: string,
+    assetsRecordedGridContainer: string,
+    assetsRecordedGenericName: string,
+    assetsRecordedHistoryGridContainer: string,
     assetsRecordedHistoryGenericName: string;
     @ViewChild('assetUsageEntry', { static: false }) assetUsageEntry: ElementRef;
 
-    inspectionCriteriaListData: any[];
-    requiredAssetListingAllData: RiCritRequiredTools[];
-    requiredAssetListingData: any[];
-    assetsRecordedAuditTrailListGridData: any[];
-    currentSelectedInspectionCriteria: any;
-    focusId: string;
-    gageValidate: string;
-    inspectionBusinessUnit: any;
-    inspectionSnKey: any;
-    inspectionSnValue: any;
+    inspectionCriteriaListData: any[],
+    requiredAssetListingAllData: RiCritRequiredTools[],
+    requiredAssetListingData: any[],
+    assetsRecordedAuditTrailListGridData: any[],
+    currentSelectedInspectionCriteria: any,
+    focusId: string,
+    gageValidate: string,
+    inspectionBusinessUnit: any,
+    inspectionSnKey: any,
+    inspectionSnValue: any,
     module: string;
     @ViewChild('inspectionCriteriaDataGrid') inspectionCriteriaDataGrid: GridComponent;
     @ViewChild('assetsListingDataGrid') assetsListingDataGrid: GridComponent;
     @ViewChild('assetsRecordedDataGrid') assetsRecordedDataGrid: GridComponent;
     @ViewChild('assetsRecordedHistoryDataGrid') assetsRecordedHistoryDataGrid: GridComponent;
-    assetRecordedGridConfiguration: TipGridConfig<any>;
-    assetListingGridConfiguration: TipGridConfig<any>;
-    assetsRecordedGridConfiguration: TipGridConfig<any>;
-    assetsRecordedAuditTrailListGridConfig: TipGridConfig<any>;
-    assetsRecordedHistoryGridHelper: GridHelper;
+    assetRecordedGridConfiguration: TipGridConfig<any>,
+    assetListingGridConfiguration: TipGridConfig<any>,
+    assetsRecordedGridConfiguration: TipGridConfig<any>,
+    assetsRecordedAuditTrailListGridConfig: TipGridConfig<any>,
+    assetsRecordedHistoryGridHelper: GridHelper,
     inspectionCriteriaGridFirstLoad: boolean;
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -215,7 +215,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     reqToolSatisfied() {
         this.requiredAssetListingData.forEach(item => {
-            item.req_satisfied = false;
+            item.req_satisfied = false,
         });
         if (this.assetRecordedGridData.length > 0 && this.requiredAssetListingData.length > 0) {
             this.compareToolNumAndAssetNum();
@@ -273,7 +273,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         //Check for duplicate entry for this criteria.
         this.toolNumEntry.toolBeingValidated = true;
         return firstValueFrom(this.validateToolNumber(this.toolNumEntry.toolNum, defaultAll)).then(validation => {
-            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc,
             $('#txtToolNumber').focus();
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
@@ -322,7 +322,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         });
         if(!duplicateFound) {
             return this.doToolValidation(toolNum).pipe(map(result => {
-                return result;
+                return result,
             });
         }
         return of(validation);
@@ -370,7 +370,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                     "reasonModified": 'I',
                     "revision":       1,
                     "dateUsed":       currentDbTime
-                };
+                },
                 resultToolUsageDTO[this.inspectionSnKey] = this.inspectionSnValue;
                 this.newAssetRecordedData.push(resultToolUsageDTO);
                 this.assetRecordedGridData.push(resultToolUsageDTO);
@@ -643,7 +643,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 keys = dataGrid.getSelectedRowKeys();
             }
             if (keys.length) {
-                for (let i = 0; i < this.assetRecordedGridData.length; i++) {
+                for (let i = 0, i < this.assetRecordedGridData.length; i++) {
                     if (this.assetRecordedGridData[i].toolNum === keys[0].toolNum) {
                         this.selectedAssetRecordedIndex = i;
                         break;

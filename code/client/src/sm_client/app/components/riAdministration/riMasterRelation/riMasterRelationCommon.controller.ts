@@ -12,9 +12,9 @@ import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dat
 import { RiMasterRelationService } from './riMasterRelation.service';
 
 export class RiMasterRelationCommonController extends BaseComponentController {
-    riMasterRelationService: RiMasterRelationService;
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: RiMasterRelationDomain;
+    riMasterRelationService: RiMasterRelationService,
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: RiMasterRelationDomain,
     dateTypes: string[];
 
     constructor(name: string, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService, 

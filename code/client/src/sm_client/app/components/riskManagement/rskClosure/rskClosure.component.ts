@@ -47,12 +47,12 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
     ]
 })
 export class RskClosureComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskRecord: RskClosureApqRecord;
-    generalView: TipQaUiElement[];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView: TipUiSortableOptions;
-    closureAttachSettings: TipAttachmentSettings;
-    receiving: boolean;
+    rskRecord: RskClosureApqRecord,
+    generalView: TipQaUiElement[],
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsGeneralView: TipUiSortableOptions,
+    closureAttachSettings: TipAttachmentSettings,
+    receiving: boolean,
     updating: boolean;
     
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
@@ -326,7 +326,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     loadMemoTextOfClosureTab(): void {
         this.rskRecord.closureComment = null;
         this.getMemoTextByMtsn(this.rskRecord.closureMtsn).then(data => {
-            this.rskRecord.closureComment = data.text;
+            this.rskRecord.closureComment = data.text,
         });
     }
 
@@ -523,7 +523,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
                 null, "Closure Comments", this.rskRecord.rsksn);
         });

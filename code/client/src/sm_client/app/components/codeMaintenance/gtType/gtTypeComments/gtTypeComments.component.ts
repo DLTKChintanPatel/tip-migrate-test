@@ -23,11 +23,11 @@ import { GtTypeService } from '../gtType.service';
         TipAttachmentBarComponent
     ],  })
 export class GtTypeComments extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	hasSavedAttachmentBars: boolean;
-    commentAttachmentSetting: TipAttachmentSettings;
-    screenIsViewOnly: boolean;
-    gridCanEdit: boolean;
-    isScreenReadOnlyGrid: boolean;
+	hasSavedAttachmentBars: boolean,
+    commentAttachmentSetting: TipAttachmentSettings,
+    screenIsViewOnly: boolean,
+    gridCanEdit: boolean,
+    isScreenReadOnlyGrid: boolean,
     commentsForType: string;
     @ViewChild("gtTypeCommentsAttachment") gtTypeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -108,7 +108,7 @@ export class GtTypeComments extends GtTypeCommonController implements OnInit, On
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.gtTypeCommentsService.getMemo( memoRequestDto ).subscribe( data => {
-                        this.commentsForType = data.memoHtml;
+                        this.commentsForType = data.memoHtml,
                     } );
             } else {
                 this.commentsForType = "";

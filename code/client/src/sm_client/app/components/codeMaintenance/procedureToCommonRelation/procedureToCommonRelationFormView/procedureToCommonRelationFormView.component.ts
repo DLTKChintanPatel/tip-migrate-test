@@ -33,28 +33,28 @@ import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice
     ]
 })
 export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
-    procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService;
-    angularDataService: AngularDataService;
-    domain: ProcedureToCommonRelationDomain;
-    newProcedureToCommonRelationRecord: any;
-    readOnly: boolean;
-    procedureToCommonCodeRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    procedureToCommonCodeRelGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    procedureToCommCodeRelGridConfig: TipGridConfig<GtCommToCritResponseDTO>;
+    procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService,
+    angularDataService: AngularDataService,
+    domain: ProcedureToCommonRelationDomain,
+    newProcedureToCommonRelationRecord: any,
+    readOnly: boolean,
+    procedureToCommonCodeRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    procedureToCommonCodeRelGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    procedureToCommCodeRelGridConfig: TipGridConfig<GtCommToCritResponseDTO>,
     procedureToCommCodeRelGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    selectedRelationIndex: number;
-    oldRecord: GtCommToCritResponseDTO;
-    selectedRelation: GtCommToCritResponseDTO;
-    selectedRelationCopy: GtCommToCritResponseDTO;
-    procedureToCommonRelationGridData: GtCommToCritResponseDTO[];
-    gridDataCopyBeforeInserting: GtCommToCritResponseDTO[];
-    originalProcedureToCommonRelationGridData: GtCommToCritResponseDTO[];
-    relationDataEdited: boolean;
-    newRec: number;
-    multiSelectCommonCritFindForm: boolean;
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    selectedRelationIndex: number,
+    oldRecord: GtCommToCritResponseDTO,
+    selectedRelation: GtCommToCritResponseDTO,
+    selectedRelationCopy: GtCommToCritResponseDTO,
+    procedureToCommonRelationGridData: GtCommToCritResponseDTO[],
+    gridDataCopyBeforeInserting: GtCommToCritResponseDTO[],
+    originalProcedureToCommonRelationGridData: GtCommToCritResponseDTO[],
+    relationDataEdited: boolean,
+    newRec: number,
+    multiSelectCommonCritFindForm: boolean,
     commonCodeGridKey: GtCommToCritResponseDTO;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -192,9 +192,9 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         }
 
         if (this.procedureToCommonRelationGridData.map(item => {
-            return item.critCode;
+            return item.critCode,
         }).indexOf(this.selectedRelation.critCode) != this.procedureToCommonRelationGridData.map(item => {
-            return item.critCode;
+            return item.critCode,
         }).lastIndexOf(this.selectedRelation.critCode)) {
             let warningMessage = this.vari[0].DUPLICATE_PROCEDURE_CODE_EXIST;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -362,7 +362,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
             this.saveCommonCriteria(data);
         } else {
             let exist = false;
-            for (let j = 0;j < this.procedureToCommonRelationGridData.length;j++) {
+            for (let j = 0,j < this.procedureToCommonRelationGridData.length;j++) {
                 if (data[0].critCode === this.procedureToCommonRelationGridData[j].critCode) {
                     exist = true;
                     break;
@@ -387,8 +387,8 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     saveCommonCriteria(data): void {
         let dataToSave = [];
         let exist = false;
-        for (let i = 0; i < data.length; i++) {
-            for (let j = 0; j < this.procedureToCommonRelationGridData.length; j++) {
+        for (let i = 0, i < data.length; i++) {
+            for (let j = 0, j < this.procedureToCommonRelationGridData.length; j++) {
                 if (data[i].critCode === this.procedureToCommonRelationGridData[j].critCode) {
                     exist = true;
                     break;

@@ -4,8 +4,8 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 
 export interface BreadcrumbItem {
-  label: string;
-  url: string;
+  label: string,
+  url: string,
     active: boolean;
 }
 

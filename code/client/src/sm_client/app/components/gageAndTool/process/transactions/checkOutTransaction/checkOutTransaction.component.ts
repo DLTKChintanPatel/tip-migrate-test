@@ -43,11 +43,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ],    
 })
 export class CheckOutTransactionComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
-    checkOutDataResponse: GtTransactionOutResponseDTO;
-    warningToolFailedMsg: string;
-    newcalDueDate: string;
-    recalcList: string;
+    messageDialogBoxService: MessageDialogBoxService,
+    checkOutDataResponse: GtTransactionOutResponseDTO,
+    warningToolFailedMsg: string,
+    newcalDueDate: string,
+    recalcList: string,
     fieldLabels: any;
 
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -98,7 +98,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
             "gtType":       this.userData.gtData.gtype
         };
         this.checkOutTransactionService.getGtType(params).subscribe(data => {
-            this.domain.gtSetup = data.gtType;
+            this.domain.gtSetup = data.gtType,
         });
     }
 
@@ -748,7 +748,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         }
     }
 
-    generateMessageBasedOnFailureInfo(toolInfoObj: GtCheckoutPreventValidInfo; messageInfoProp: string): string {
+    generateMessageBasedOnFailureInfo(toolInfoObj: GtCheckoutPreventValidInfo, messageInfoProp: string): string {
         let message: string = "\n";
         switch (toolInfoObj[messageInfoProp]) {
             case "TOOL_DOES_NOT_EXIST":

@@ -18,24 +18,24 @@ export type DmTaskPlanTemplateDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTemplateDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GTaskPlanTemplateUpper, DmTaskPlanTemplateDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GTaskPlanTemplateUpper) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GTaskPlanTemplateUpper;
-    originalGridData: (GTaskPlanTemplateUpper) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GTaskPlanTemplateUpper) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GTaskPlanTemplateUpper,
+    originalGridData: (GTaskPlanTemplateUpper) [],
+    newRecord: boolean,
     queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string, appliesToDM: boolean, appliesToAPQ: boolean, appliesToCM: boolean}; //Add properties, or create a separate type for queryData
     userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string, appliesToDM: boolean, appliesToAPQ: boolean, appliesToCM: boolean};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    lowerGridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    dmTaskPlanTemplateRelationList: GTaskPlanTemplateLowerDetailsDTO[];
-    fromModule: string;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    lowerGridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    dmTaskPlanTemplateRelationList: GTaskPlanTemplateLowerDetailsDTO[],
+    fromModule: string,
     fromModuleChanged: boolean;
 
     constructor (private navigationService : NavigationService) {

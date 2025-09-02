@@ -26,11 +26,11 @@ import { showModal } from '../../../../utils/htmlComponentUtils';
         DxCheckBoxModule,        FormsModule
     ],  })
 export class ProjectQuery extends ProjectCommonController implements OnInit, OnDestroy {
-    projectQueryService: ProjectQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ProjectDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    projectQueryService: ProjectQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ProjectDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     constructor(projectQueryService: ProjectQueryService, angularDataService: AngularDataService, projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
             super("projectQuery",projectQueryService, angularDataService,messageDialogBoxService, navigationService, projectDomain, tipSharedService);
@@ -87,7 +87,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
                         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     let modifiedData = data.contractList.map(row => {
-                        row.appliesToFracas = row.appliesToFracas == 'T' ? true : false;
+                        row.appliesToFracas = row.appliesToFracas == 'T' ? true : false,
                         row.useProjMrbAppr = row.useProjMrbAppr == 'T' ? true : false;
                         row.contractType = row.contractType ? row.contractType : '';
                         return row;

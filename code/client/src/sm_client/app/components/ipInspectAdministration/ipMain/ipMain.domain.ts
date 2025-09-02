@@ -20,30 +20,30 @@ type IpMainEventType = "PREP_QUERYBUILDER" | "IP_RECORD_CREATE"
 })
 export class IpMainDomain extends EventQueueService<IpMainEventType,any> implements DomainInterface {
    
-    ipTypes: IpType[];
-    inspectDetails: IpInspectDetailsType;
-    origDetails: IpInspectDetailsType;
-    ipSelectRow: IpInspectRecordType;
-    ipMaintenanceListGridData: IpInspectRecordType[];
-    currentIpGridResults: IpInspectRecordType[];
-    flagChange : boolean;
-    createIP : boolean;
-    readOnly : boolean;
-    inactiveList : boolean;
+    ipTypes: IpType[],
+    inspectDetails: IpInspectDetailsType,
+    origDetails: IpInspectDetailsType,
+    ipSelectRow: IpInspectRecordType,
+    ipMaintenanceListGridData: IpInspectRecordType[],
+    currentIpGridResults: IpInspectRecordType[],
+    flagChange : boolean,
+    createIP : boolean,
+    readOnly : boolean,
+    inactiveList : boolean,
     queryCheckBoxData: {waitingInspection?: boolean, startedInspection?: boolean, completedInspection?: boolean};
-    ipMapSource: DataSource;
-    currentIpRecordIndex: number;
-    recordEdited: boolean;
-    selectedWO: GWorkOrders;
-    serialNumbers: string[];
-    qfQuery: QueryBuilderQueryType;
-    part: ItemMasterDTO;
-    operation: OperationCodeResponseDTO;
-    focusId: string;
+    ipMapSource: DataSource,
+    currentIpRecordIndex: number,
+    recordEdited: boolean,
+    selectedWO: GWorkOrders,
+    serialNumbers: string[],
+    qfQuery: QueryBuilderQueryType,
+    part: ItemMasterDTO,
+    operation: OperationCodeResponseDTO,
+    focusId: string,
     lookupObj: Map<string|number, TipQaUiElement>;
-    savedDataWarningMsgs: string[][];
-    businessUnit: string;
-    stepQty: number;
+    savedDataWarningMsgs: string[][],
+    businessUnit: string,
+    stepQty: number,
     ipSetup: IpSetup;
 
     constructor() {

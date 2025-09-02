@@ -43,41 +43,41 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
         RouteCodeFindFormComponent
     ],})
 export class PoLine extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    poLineService: PoLineService;
-    angularDataService: AngularDataService;
-    domain: PurchasingDetailDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    router: Router;
-    vari: any[];
-    purchasingDetailService: PurchasingDetailService;
-    poLineNoteAttachSettings: TipAttachmentSettings;
-    clauseNotesAttachSettings: TipAttachmentSettings;
-    selectedClauseNote: any;
-    canEditAndIsActivePO: boolean;
-    purchaseType: any;
-    mapSource: any;
-    gridContainer: string;
-    purchasePOLineGenericName: string;
-    gridConfig: any;
-    MIN_MEASUREMENT: number;
-    MAX_MEASUREMENT: number;
-    purchaseOrderLineNotes: any[];
-    clauseNotes: any[];
+    poLineService: PoLineService,
+    angularDataService: AngularDataService,
+    domain: PurchasingDetailDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    router: Router,
+    vari: any[],
+    purchasingDetailService: PurchasingDetailService,
+    poLineNoteAttachSettings: TipAttachmentSettings,
+    clauseNotesAttachSettings: TipAttachmentSettings,
+    selectedClauseNote: any,
+    canEditAndIsActivePO: boolean,
+    purchaseType: any,
+    mapSource: any,
+    gridContainer: string,
+    purchasePOLineGenericName: string,
+    gridConfig: any,
+    MIN_MEASUREMENT: number,
+    MAX_MEASUREMENT: number,
+    purchaseOrderLineNotes: any[],
+    clauseNotes: any[],
     partNumber: any;
     @ViewChild('purchasingDetailsCLauseGrid') dataGrid: GridComponent;
     gridHelper: GridHelper;
 
     zoomMemoFormComponent = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
-    gridKey: any;
-    clauseCode: any;
-    clauseDesc: any;
-    origBusinessUnit: any;
-    businessUnit: any;
-    oldRecord: any;
-    selectedRelation: any;
-    selectedRelationIndex: number;
-    relationNewRecord: boolean;
-    relationDataEdited: boolean;
+    gridKey: any,
+    clauseCode: any,
+    clauseDesc: any,
+    origBusinessUnit: any,
+    businessUnit: any,
+    oldRecord: any,
+    selectedRelation: any,
+    selectedRelationIndex: number,
+    relationNewRecord: boolean,
+    relationDataEdited: boolean,
     selectedRelationOriginalData: any;
     @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormInit(element: TipZoomMemoFormComponent) {
         this.zoomMemoFormComponent.componentSetter(element);
@@ -490,7 +490,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                         self.purchasingDetailService.currentPOLine.clauses.splice(idx, 1);
                     } else {
                         // find the right index
-                        for (var i = 0; i < self.purchasingDetailService.clauseList.length; i++) {
+                        for (var i = 0, i < self.purchasingDetailService.clauseList.length; i++) {
                             if (self.purchasingDetailService.currentPOLine.clauses[i].riPoLineItemClausePk === pk) {
                                 // TODO: Fix hlog usage - $log.info("delete RowIndex: " + i);
                                 self.purchasingDetailService.currentPOLine.clauses.splice(i, 1);
@@ -539,7 +539,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     selectClause(val, e) {
         let dataGrid = this.dataGrid.getGridInstance();
         let self = this;
-        for (let i = 0; i < self.purchasingDetailService.clauseList.length; i++) {
+        for (let i = 0, i < self.purchasingDetailService.clauseList.length; i++) {
             let clauseInfo: PurchasingDetailClauseListResponseDTO = self.purchasingDetailService.clauseList[i];
             if (clauseInfo.clauseCode !== val) {
                 continue;
@@ -601,7 +601,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                     dataGrid.saveEditData();
                     //
                     var cl = self.purchasingDetailService.currentPOLine.clauses;
-                    for (var i = 0; i < cl.length; i++) {
+                    for (var i = 0, i < cl.length; i++) {
                         var c = cl[i];
                         if (c.clauseCode !== this.selectedRelation.clauseCode) {
                             continue;

@@ -22,15 +22,15 @@ import { RiskManagementModuleService } from "./riskManagementModule.service";
 export class RiskManagementModuleComponent {
 
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    securityGroup: string;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    securityGroup: string,
     selectedModule: string;
 
     @ViewChild('riskManagementModule') riskManagementModule: ElementRef;
-    dataToConvert: string[];
+    dataToConvert: string[],
     riskManagement: rskPwadminExtended;
 
     constructor(private riskManagementModuleService: RiskManagementModuleService, private tipSharedService: TipSharedService) {

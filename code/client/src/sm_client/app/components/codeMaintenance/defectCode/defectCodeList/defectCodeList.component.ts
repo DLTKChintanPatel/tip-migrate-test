@@ -26,17 +26,17 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
         GridComponent,        FormsModule
     ],  })
 export class DefectCodeList extends DefectCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defectCodeListService: DefectCodeListService;
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridDataResults: any[];
-    domain: DefectCodeDomain;
-    gridListConfig: TipGridConfig<any>;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    defectCodeRowData: any;
-    vari: any[];
-    defectCodeGridHelper: GridHelper;
+    defectCodeListService: DefectCodeListService,
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridDataResults: any[],
+    domain: DefectCodeDomain,
+    gridListConfig: TipGridConfig<any>,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    defectCodeRowData: any,
+    vari: any[],
+    defectCodeGridHelper: GridHelper,
     defectCodeGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

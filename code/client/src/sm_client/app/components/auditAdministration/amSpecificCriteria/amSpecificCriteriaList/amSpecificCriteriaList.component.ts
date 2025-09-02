@@ -19,10 +19,10 @@ import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.
     imports: [GenericCodeMaintenanceListComponent]
   })
 export class AmSpecificCriteriaList extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    amSpecificCriteriaListService: AmSpecificCriteriaListService;
-    domain: AmSpecificCriteriaDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    amSpecificCriteriaListService: AmSpecificCriteriaListService,
+    domain: AmSpecificCriteriaDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<AmCriteria> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

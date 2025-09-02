@@ -13,29 +13,29 @@ export type RskTypeDomainEventTypes = "RSK_TYPE_RECORD_CHANGED" | "RSK_SHOW_HIST
     providedIn: 'root',
 })
 export class RskTypeDomain extends EventQueueService<RskTypeDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    rskTypeGridData: RskTypeHist[];
-    rskTypeGridResults: RskTypeHist[];
-    currentSelectedRecord: RskTypeHist;
-    currentRecordIndex: number;
-    rskTypeGridDataSource: TipGridDataSource<RskTypeHist>;
-    gridSettings: any;
-    savedRskTypeGridData: RskTypeHist[];
-    savedRskTypeGridResults: RskTypeHist[];
-    savedCurrentRecordIndex: number;
-    savedCurrentSelectedRecord: RskTypeHist;
+    businessUnit: string,
+    rskTypeGridData: RskTypeHist[],
+    rskTypeGridResults: RskTypeHist[],
+    currentSelectedRecord: RskTypeHist,
+    currentRecordIndex: number,
+    rskTypeGridDataSource: TipGridDataSource<RskTypeHist>,
+    gridSettings: any,
+    savedRskTypeGridData: RskTypeHist[],
+    savedRskTypeGridResults: RskTypeHist[],
+    savedCurrentRecordIndex: number,
+    savedCurrentSelectedRecord: RskTypeHist,
     savedGridSettings: {};
-    currentSelectedRecordOriginalData: RskTypeHist;
-    showHistory: boolean;
-    newRecord: boolean;
-    recordEdited: boolean;
-    saveDataDisable: boolean;
-    isScreenReadOnly: boolean;
-    savedIsScreenReadOnly: boolean;
-    relationDataEdited: boolean;
-    isCommentsUpdated: boolean;
-    comments: string;
-    localizationService: LocalizationService;
+    currentSelectedRecordOriginalData: RskTypeHist,
+    showHistory: boolean,
+    newRecord: boolean,
+    recordEdited: boolean,
+    saveDataDisable: boolean,
+    isScreenReadOnly: boolean,
+    savedIsScreenReadOnly: boolean,
+    relationDataEdited: boolean,
+    isCommentsUpdated: boolean,
+    comments: string,
+    localizationService: LocalizationService,
     allAttachmentBars: TipAttachmentBarComponent[];
 
     constructor() {

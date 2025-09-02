@@ -23,7 +23,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 })
 export class CmTypeActivationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     cmStyleList: { value: string; label: string; }[];
-    loginIdFindFormFor: string;
+    loginIdFindFormFor: string,
     assigneeFindFormFor: string;
     thisContext = this;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

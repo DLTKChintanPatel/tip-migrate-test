@@ -48,32 +48,32 @@ import { EncryptDecryptService } from "../../../../../sharedTools/encryptdecrypt
 })
 export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     
-    interfaceProfiles: InterfaceProfileToBuDTOExt[];
-    mrpTypes: string[];
-    allowProfileAdd: boolean;
-    acPwadmin: AcPwadmin;
-    queryData: InterfaceProfileToBuDTOExt;
-    mrpVersions: string[];
-    isProfileEditable: boolean;
-    srCategoryResults: SrCategoryDTO[];
-    srCategoryList: string[];
-    ipTypeCodeList: string[];
-    ipTypeCodeResults: IpType[];
-    exportDefaultDclDml: string;
-    exportOptionalDeletionTracking: string;
+    interfaceProfiles: InterfaceProfileToBuDTOExt[],
+    mrpTypes: string[],
+    allowProfileAdd: boolean,
+    acPwadmin: AcPwadmin,
+    queryData: InterfaceProfileToBuDTOExt,
+    mrpVersions: string[],
+    isProfileEditable: boolean,
+    srCategoryResults: SrCategoryDTO[],
+    srCategoryList: string[],
+    ipTypeCodeList: string[],
+    ipTypeCodeResults: IpType[],
+    exportDefaultDclDml: string,
+    exportOptionalDeletionTracking: string,
     deltekWebServiceConfigObject: DeltekWebServiceConfigObject = {};
     deltekWebServiceMethodObject: DeltekWebServiceMethodObject = {};
-    usernameLabel: string;
-    passwordLable: string;
-    connectionLabel: string;
-    interfaceProfileEdited: InterfaceProfileToBuDTOExt;
-    agentAdministrationInfoList: AgentAdministrationDTO[];
-    agentAdministrationUpdated: boolean;
-    costpointViewVersion: string;
-    oracleViewVersion: string;
-    interfaceDBType: string[];
-    authModes: string[];
-    screenIsViewOnly: boolean;
+    usernameLabel: string,
+    passwordLable: string,
+    connectionLabel: string,
+    interfaceProfileEdited: InterfaceProfileToBuDTOExt,
+    agentAdministrationInfoList: AgentAdministrationDTO[],
+    agentAdministrationUpdated: boolean,
+    costpointViewVersion: string,
+    oracleViewVersion: string,
+    interfaceDBType: string[],
+    authModes: string[],
+    screenIsViewOnly: boolean,
     authTypes: {bearerSamlToken: string, basicAuth: string};
     samlProviders: {okta: string, azure: string, other: string};
     encryptDecryptService: EncryptDecryptService;
@@ -571,7 +571,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             if (data.srCategoryList) {
                 this.srCategoryResults = data.srCategoryList;
                 this.srCategoryList = [];
-                for (var i = 0; i < this.srCategoryResults.length; i++) {
+                for (var i = 0, i < this.srCategoryResults.length; i++) {
                     this.srCategoryList.push(this.srCategoryResults[i].srCategory);
                 }
                 this.srCategoryList.sort();
@@ -583,10 +583,10 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     getIpTypeCodeList() {
         this.businessUnitGeneralInterfaceService.getIPTypeList().subscribe(data => {
-            this.ipTypeCodeList = [''];
+            this.ipTypeCodeList = [''],
             if (data.types) {
                 this.ipTypeCodeResults = data.types;
-                for (var i = 0; i < this.ipTypeCodeResults.length; i++) {
+                for (var i = 0, i < this.ipTypeCodeResults.length; i++) {
                     this.ipTypeCodeList.push(this.ipTypeCodeResults[i].typeCode);
                 }
             }
@@ -683,7 +683,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     saveDeltekWebServiceConfiguration() {
         let paramList = this.deltekWebServiceConfigObject.outboundAgents.map(agent => {
-            let agentOptionsString = agent.interfaceOptionsString;
+            let agentOptionsString = agent.interfaceOptionsString,
             let agentOptionsJson = JSON.parse(agentOptionsString);
             let agentOption: any = {};
             agentOption =

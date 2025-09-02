@@ -15,12 +15,12 @@ export type RiMaintainLocByInspectionDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintainLocByInspectionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiMaintainLocByInspDTO, RiMaintainLocByInspectionDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RiMaintainLocByInspDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RiMaintainLocByInspDTO;
-    originalGridData: (RiMaintainLocByInspDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (RiMaintainLocByInspDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RiMaintainLocByInspDTO,
+    originalGridData: (RiMaintainLocByInspDTO) [],
+    newRecord: boolean,
     queryData: {
         receiverNum: string,
         partNumber: string,
@@ -45,12 +45,12 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
         warehouse: string,
         factoryCode: string
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

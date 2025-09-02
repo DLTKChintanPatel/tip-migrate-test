@@ -36,8 +36,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class GtPmHistory extends BaseComponentController implements OnInit, OnDestroy {
-    vari: any[];
-    workCenterMRUValues: string[];
+    vari: any[],
+    workCenterMRUValues: string[],
     record: QueryValues = {};
     reportType: ReportType = {};
 

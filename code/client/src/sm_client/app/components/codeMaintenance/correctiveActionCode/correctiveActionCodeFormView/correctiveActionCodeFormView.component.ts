@@ -23,14 +23,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
-    correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService;
-    dataSerice: AngularDataService;
-    domain: CorrectiveActionCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    correctiveActionCodeMRUValues: any;
-    record: GCaCode;
-    newRecord: GCaCode;
+    correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService,
+    dataSerice: AngularDataService,
+    domain: CorrectiveActionCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    correctiveActionCodeMRUValues: any,
+    record: GCaCode,
+    newRecord: GCaCode,
     readOnly: boolean;
 
     constructor(correctiveActionCodeFormViewService: CorrectiveActionCodeFormViewService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,

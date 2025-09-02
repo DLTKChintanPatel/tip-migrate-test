@@ -34,13 +34,13 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class ChEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    chEscalationQueryService: ChEscalationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    chNumberMRUList: string[];
+    chEscalationQueryService: ChEscalationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    chNumberMRUList: string[],
     toggleBtn: string;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

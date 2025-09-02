@@ -34,22 +34,22 @@ import {firstValueFrom} from "../../../../utils/observableUtils";
         GridComponent,        FormsModule
     ],})
 export class EventsPartNumberRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: EventsDomain;
+    domain: EventsDomain,
     eventsPartNumberRelationService: EventsPartNumberRelationService;
 
-    eventPartNumberRelListGridContainer: string;
-    eventPartNumberRelListGenericName: string;
-    gridHelper: GridHelper;
-    eventPartNumberRelListGridConfig: TipGridConfig<EventPartNumberRelDTO>;
-    allEventPartNumberRelList: EventPartNumberRelDTOarray;
-    eventPartNumberRelList: EventPartNumberRelDTOarray;
+    eventPartNumberRelListGridContainer: string,
+    eventPartNumberRelListGenericName: string,
+    gridHelper: GridHelper,
+    eventPartNumberRelListGridConfig: TipGridConfig<EventPartNumberRelDTO>,
+    allEventPartNumberRelList: EventPartNumberRelDTOarray,
+    eventPartNumberRelList: EventPartNumberRelDTOarray,
     eventRecord: SnEvent;
 
-    isScreenReadOnly: boolean;
-    active: boolean;
-    deleteReactivateEnabled: boolean;
-    isDataModified: boolean;
-    dataLoading: boolean;
+    isScreenReadOnly: boolean,
+    active: boolean,
+    deleteReactivateEnabled: boolean,
+    isDataModified: boolean,
+    dataLoading: boolean,
     eventsPartNumberRelationGridSetting: any;
 
     messageDialogBoxService: MessageDialogBoxService;
@@ -132,7 +132,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
                 let params = {
                     "forceTraceBySerialNumber":    'T',
                     "forceIntervalControlledItem": 'T'
-                };
+                },
                 component.showFindForm(true, params);
             });
         }, 0);
@@ -145,7 +145,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
                 let params : GetIntervalControlRequestDTO = {
                     "businessUnit": row.businessUnit,
                     "partNumber":   row.partNumber
-                };
+                },
                 return firstValueFrom(this.eventsPartNumberRelationService.getIntervalControl(params)).then(data => {
                     let eventPartNumberRel = {
                         "eventType":        this.eventRecord.eventType,
@@ -160,7 +160,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
                         "controlTypeUse":   'F',
                         "lifeLimitHours":   'F',
                         "lifeLimitUse":     'F'
-                    };
+                    },
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -209,7 +209,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     deleteRecord(reactivate): void {
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.getSelectedRowsData().forEach(row => {
-            row.rstatus = reactivate ? 'A' : 'I';
+            row.rstatus = reactivate ? 'A' : 'I',
         });
         this.dataChanged();
         this.applyRStatusFilter();

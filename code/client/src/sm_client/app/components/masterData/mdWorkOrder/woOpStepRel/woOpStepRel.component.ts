@@ -53,31 +53,31 @@ export type WoOpStepRelAuditParam = {
 export class WOOpStepRelComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     isScreenReadOnly: boolean;;
-    viewOnly: boolean;
-    stepOrderAttachSettings: TipAttachmentSettings;
-    auditTrailRouteRev: number;
-    maxRouteRev: number;
-    woOpStepRelGridCanEdit: boolean;
-    gridCanEdit: boolean;
-    workOrderStepGridContainer: string;
-    workOrderStepGridGenericName: string;
-    operationCodes: GOperation[];
-    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>;
-    allowEditRouteFromHost: boolean;
-    opStepListGridData: WoOpStepResultTextDTO[];
-    opStepListGridDataCopy: WoOpStepResultTextDTO[];
-    opRecordedEdited: boolean;
-    opNewRecord: boolean;
-    newRec: number;
-    continueModel: Function;
-    updatedOpSteps: WoOpStepResultTextDTO[];
-    selectedStepIndex: number;
-    operationNotes: string;
+    viewOnly: boolean,
+    stepOrderAttachSettings: TipAttachmentSettings,
+    auditTrailRouteRev: number,
+    maxRouteRev: number,
+    woOpStepRelGridCanEdit: boolean,
+    gridCanEdit: boolean,
+    workOrderStepGridContainer: string,
+    workOrderStepGridGenericName: string,
+    operationCodes: GOperation[],
+    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>,
+    allowEditRouteFromHost: boolean,
+    opStepListGridData: WoOpStepResultTextDTO[],
+    opStepListGridDataCopy: WoOpStepResultTextDTO[],
+    opRecordedEdited: boolean,
+    opNewRecord: boolean,
+    newRec: number,
+    continueModel: Function,
+    updatedOpSteps: WoOpStepResultTextDTO[],
+    selectedStepIndex: number,
+    operationNotes: string,
     selectedStep: WoOpStepResultTextDTO = {};
-    workOrderStepGridHelper: GridHelper;
+    workOrderStepGridHelper: GridHelper,
     selectedStepCopy: WoOpStepResultTextDTO = {};
-    gridKey: WoOpStepResultTextDTO;
-    index: number;
+    gridKey: WoOpStepResultTextDTO,
+    index: number,
     lookUpParams: any = {};
     isApplied: boolean;
     // We use a negative placeholderGroupId to uniquely track the order of newly added steps, ensuring they don't conflict with the group ids of already saved steps.
@@ -208,7 +208,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 datagrid.beginUpdate();
                 for (let column of columns) {
                     datagrid.columnOption(column, 'allowEditing', this.domain.selectedListRow.planNumber == 0);
-                    datagrid.columnOption(column, 'cssClass'; this.domain.selectedListRow.planNumber != 0 ? 'readonly' : null);
+                    datagrid.columnOption(column, 'cssClass', this.domain.selectedListRow.planNumber != 0 ? 'readonly' : null);
                 }
                 datagrid.endUpdate();
             }
@@ -271,7 +271,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         if (data.stepOrder) {
             if (data.operationCode) {
                 var duplicate = 0;
-                for (var i = 0; i < this.opStepListGridData.length; i++) {
+                for (var i = 0, i < this.opStepListGridData.length; i++) {
                     if (this.opStepListGridData[i].stepOrder == data.stepOrder &&
                         this.opStepListGridData[i].stepOrderSub == data.stepOrderSub) {
                         duplicate++;
@@ -326,7 +326,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     updateSaveStepsList(selectedStep: WoOpStepResultTextDTO): void {      
         if (this.opNewRecord) {
             let isAlreadyInStashes: boolean = false;
-            for (let i = 0; i < this.updatedOpSteps.length; i++) {
+            for (let i = 0, i < this.updatedOpSteps.length; i++) {
                 if (this.updatedOpSteps[i].stepOrder == selectedStep.stepOrder && this.updatedOpSteps[i].stepOrderSub == selectedStep.stepOrderSub) { 
                         // If an user deletes an existing step order relation and before hitting Apply adds another row with same unique combination (same step order and step order sub)
                         // then we can just merge these two operations to a single row like an update works. - ticket-2135279
@@ -347,7 +347,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             }            
         } else {
             let recordAdded = false;
-            for (let i = 0; i < this.updatedOpSteps.length; i++) {
+            for (let i = 0, i < this.updatedOpSteps.length; i++) {
                 if (this.updatedOpSteps[i].groupId == selectedStep.groupId) {
                     if (selectedStep.groupId < 0 && selectedStep.RStatus == "I") {
                         this.updatedOpSteps.splice(i, 1);
@@ -411,9 +411,9 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         };
         this.nonconformanceService.getNcRecordList(request)
             .subscribe(data => {
-                let doesNcExist = false;
+                let doesNcExist = false,
                 if(!data.message) {
-                    for(var i = 0;i < data.ncList.length; i++) {
+                    for(var i = 0,i < data.ncList.length; i++) {
                         if(data.ncList[i].ncStatus != 'VD') {
                             doesNcExist = true;
                         }
@@ -452,7 +452,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     applyStepRelation(): void {
         let allowSave = true;
-        for (let i = 0; i < this.opStepListGridData.length; i++) {
+        for (let i = 0, i < this.opStepListGridData.length; i++) {
             if (this.RowValidation(this.opStepListGridData[i]) == false) {
                 allowSave = false;
             }
@@ -503,7 +503,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         this.opStepListGridDataCopy = lodash.cloneDeep(this.opStepListGridData);
                         this.domain.newRecord = false;
 
-                        for (var j = 0; j < this.opStepListGridData.length; j++) {
+                        for (var j = 0, j < this.opStepListGridData.length; j++) {
                             if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder) {
                                 this.selectedStepIndex = j;
                             }
@@ -1059,7 +1059,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
                     moduleType:    this.stepOrderAttachComponent.settings.moduleType,
                     businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
-                    operationCode: savedOpStep.operationCode;
+                    operationCode: savedOpStep.operationCode,
                 });
             }
         };

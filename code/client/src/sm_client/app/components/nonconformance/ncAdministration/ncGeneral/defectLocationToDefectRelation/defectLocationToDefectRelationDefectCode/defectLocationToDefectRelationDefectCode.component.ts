@@ -38,26 +38,26 @@ interface DefectCodeToSave extends GDefectCodes {
     ],    
 })
 export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
-    defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService;
-    angularDataService: AngularDataService;
-    domain: DefectLocationToDefectRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListConfig: TipGridConfig<DefectLocationDefectRelDTO>;
-    gridListHelper: GridHelper;
-    defectLocationToDefectRelationGridData: DefectLocationDefectRelDTO[];
-    gridDataCopyBeforeInserting: DefectLocationDefectRelDTO[];
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectDefectCodeFindForm: boolean;
-    oldRecord: DefectLocationDefectRelDTO;
-    selectedRelation: DefectLocationDefectRelDTO;
-    selectedRelationCopy: DefectLocationDefectRelDTO;
-    selectedRelationIndex: number;
+    defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService,
+    angularDataService: AngularDataService,
+    domain: DefectLocationToDefectRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridListConfig: TipGridConfig<DefectLocationDefectRelDTO>,
+    gridListHelper: GridHelper,
+    defectLocationToDefectRelationGridData: DefectLocationDefectRelDTO[],
+    gridDataCopyBeforeInserting: DefectLocationDefectRelDTO[],
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectDefectCodeFindForm: boolean,
+    oldRecord: DefectLocationDefectRelDTO,
+    selectedRelation: DefectLocationDefectRelDTO,
+    selectedRelationCopy: DefectLocationDefectRelDTO,
+    selectedRelationIndex: number,
     defectGridkey: DefectLocationDefectRelDTO;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -269,7 +269,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
 
     isNewDefectCodeAlreadyExists(newDefectCode: string) {
         let exists = false;
-        for (let j = 0; j < this.defectLocationToDefectRelationGridData.length; j++) {
+        for (let j = 0, j < this.defectLocationToDefectRelationGridData.length; j++) {
             exists = this.multiSelectDefectCodeFindForm ? this.defectLocationToDefectRelationGridData[j].defectCode == newDefectCode 
                 : this.gridDataCopyBeforeInserting[j].defectCode == newDefectCode;
             if (exists) {
@@ -289,7 +289,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
         };
 
         let exists = false;
-        for (let i = 0; i < recordsToSave.length; i++) {
+        for (let i = 0, i < recordsToSave.length; i++) {
             if (recordsToSave[i].defectCode) {
                 exists = this.isNewDefectCodeAlreadyExists(recordsToSave[i].defectCode);
                 if (!exists) {

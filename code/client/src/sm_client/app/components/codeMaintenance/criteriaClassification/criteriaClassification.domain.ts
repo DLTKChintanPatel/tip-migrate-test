@@ -14,19 +14,19 @@ export type criterialClassificationDomainEventTypes =
 })
 export class CriteriaClassificationDomain extends EventQueueService<criterialClassificationDomainEventTypes, any> implements DomainInterface {
 
-    mapSource: DataSource;
-    active: boolean;
-    queryData: Query;
-    userData: Query;
-    recordEdited: boolean;
-    newRecord: boolean;
-    originalGridData: (GClassCode)[];
-    originalGridDataResults: (GClassCode)[];
-    currentRecordIndex: number;
-    currentSelectedRecord: GClassCode;
-    businessUnit: string;
-    isScreenReadOnly: boolean;
-    criterialClassificationGridState: any;
+    mapSource: DataSource,
+    active: boolean,
+    queryData: Query,
+    userData: Query,
+    recordEdited: boolean,
+    newRecord: boolean,
+    originalGridData: (GClassCode)[],
+    originalGridDataResults: (GClassCode)[],
+    currentRecordIndex: number,
+    currentSelectedRecord: GClassCode,
+    businessUnit: string,
+    isScreenReadOnly: boolean,
+    criterialClassificationGridState: any,
     dataGrid: any;
 
     constructor () {

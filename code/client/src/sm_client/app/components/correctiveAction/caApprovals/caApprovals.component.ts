@@ -59,45 +59,45 @@ import DataSource from "devextreme/data/data_source";
 export class CaApprovalsComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	caApprovalsGridContainer: string = "caApprovalsGridContainer";
-	caApprovalsGridData: CaAppr[] = [];
-	caApprovalsGridResult: CaAppr[] = [];
-	currentRevision: string = "";
-	caApprovalsgridCanEdit: boolean = false;
-	correctHistList: CorrectHist[];
-	caApprovalsGridConfig: TipGridConfig<CaAppr>;
-	forceLoginChange: () => void;
-	ApprUserName: string;
-	addApprovalGrp: boolean;
-	isStatusViewOnly: boolean;
-	selectedRowData: CaAppr;
-	ncRowData: CaAppr;
-	previousComments: string;
-	previousMemoAttachement: number;
-	nextStatusAssignee: string;
-	assignToTemp: string;
-	approveStatus: string;
-	doProcessToNextStatus: boolean;
-	forceLoginIdApprContainer: string = 'forceLoginIdApprContainer';
-	forceLoginIdApprGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-	forceLoginIdApprGridData: GApprGroupsToLoginRel[];
-	nextOrder: number;
-	ApprPassword: string;
-	thisContext: any;
-	apprRejectReasons: any[];
-	commentsReadOnly: boolean;
-	caRowData: CaAppr;
-	assignToNext: any;
-	forceLoginIdApprAction: Function;
-	changeApprovalType: string;
-	apprRejectReason: any;
-	apprRejectComment: string;
-	apprRejectReasonConfirmed: boolean;
-	reqApprRejectReason: boolean;
-	reqApprRejectComment: boolean;
-	apprRejectCommentConfirmed: boolean;
-	mapSource: DataSource;
+	stateParams: any,
+	caApprovalsGridContainer: string = "caApprovalsGridContainer",
+	caApprovalsGridData: CaAppr[] = [],
+	caApprovalsGridResult: CaAppr[] = [],
+	currentRevision: string = "",
+	caApprovalsgridCanEdit: boolean = false,
+	correctHistList: CorrectHist[],
+	caApprovalsGridConfig: TipGridConfig<CaAppr>,
+	forceLoginChange: () => void,
+	ApprUserName: string,
+	addApprovalGrp: boolean,
+	isStatusViewOnly: boolean,
+	selectedRowData: CaAppr,
+	ncRowData: CaAppr,
+	previousComments: string,
+	previousMemoAttachement: number,
+	nextStatusAssignee: string,
+	assignToTemp: string,
+	approveStatus: string,
+	doProcessToNextStatus: boolean,
+	forceLoginIdApprContainer: string = 'forceLoginIdApprContainer',
+	forceLoginIdApprGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+	forceLoginIdApprGridData: GApprGroupsToLoginRel[],
+	nextOrder: number,
+	ApprPassword: string,
+	thisContext: any,
+	apprRejectReasons: any[],
+	commentsReadOnly: boolean,
+	caRowData: CaAppr,
+	assignToNext: any,
+	forceLoginIdApprAction: Function,
+	changeApprovalType: string,
+	apprRejectReason: any,
+	apprRejectComment: string,
+	apprRejectReasonConfirmed: boolean,
+	reqApprRejectReason: boolean,
+	reqApprRejectComment: boolean,
+	apprRejectCommentConfirmed: boolean,
+	mapSource: DataSource,
 	isReverse: boolean = false;
 
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -110,7 +110,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	@ViewChild("updateCommentsAttachment") updateCommentsAttachment: TipAttachmentBarComponent;
 	@ViewChild("commentsAttachment") commentsAttachment: TipAttachmentBarComponent;
 	@ViewChild("apprRejectComments") apprRejectComments: DxHtmlEditorComponent;
-	updateCommentsAttachSettings: TipAttachmentSettings;
+	updateCommentsAttachSettings: TipAttachmentSettings,
 	commentsAttachSettings: TipAttachmentSettings;
 
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -338,7 +338,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 							"businessUnit": item.businessUnit
 						};
 						this.caApprovalsService.getMemoText(descriptionMemoReqDto).subscribe(data => {
-							this.caData.currentDescriptionText = data.text;
+							this.caData.currentDescriptionText = data.text,
 						});
 						break;
 					}
@@ -418,7 +418,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"businessUnit": this.userData.businessUnit
 		};
 		this.caApprovalsService.getMemoText(descriptionMemoReqDto).subscribe(data => {
-				this.caData.descriptionText = data.text;
+				this.caData.descriptionText = data.text,
 			});
 	}
 
@@ -442,7 +442,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	checkAllApproved() {
-		for (let i = 0; i < this.caApprovalsGridData.length; i++) {
+		for (let i = 0, i < this.caApprovalsGridData.length; i++) {
 			if (this.caApprovalsGridData[i].revision == this.caRecord.caRev) {
 				if (isNullOrEmpty(this.caApprovalsGridData[i].datetimeAppr)) {
 					return false;
@@ -469,7 +469,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 		};
 		this.caApprovalsService.createOrUpdateCaApproval(params).subscribe(data => {
-			let message = data.message;
+			let message = data.message,
 			if (message) {
 				if (message.indexOf("exception") >= 0) {
 					this.warningMessage = message;
@@ -489,7 +489,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	incrementOrd(): void {
 		let orders = [];
-		for (var i = 0; i < this.caApprovalsGridData.length; i++) {
+		for (var i = 0, i < this.caApprovalsGridData.length; i++) {
 			orders.push(this.caApprovalsGridData[i].asmntOrder);
 		}
 		orders.sort();
@@ -553,7 +553,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"reassignTo": reassignTo,
 		};
 		this.correctiveActionService.processCa(params).subscribe(data => {
-			let message = data.message;
+			let message = data.message,
 			if (message === "ASSIGN_LOGIN") {
 				this.forceLoginIdOpen(data.loginIdList);
 			} else if (message) {
@@ -615,7 +615,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	addRequirement(): void {
 		this.lockCaRecord(this.caRecord.casn);
 		this.reassignFindForm.loadComponent().then(element => {
-				this.addApprovalGrp = true;
+				this.addApprovalGrp = true,
 				element.showPersonApprovalFindForm(false);
 			});
 	}

@@ -29,17 +29,17 @@ import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dt
     ],    
   })
 export class CaProcessReportTypeList extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    caProcessReportTypeListService: CaProcessReportTypeListService;
-    domain: CaProcessReportTypeDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    caProcessReportTypeListService: CaProcessReportTypeListService,
+    domain: CaProcessReportTypeDomain,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[]
 
-    gridListConfig: TipGridConfig<any>;
-    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>,
+    gridListContainer: string,
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    caProcessReportTypeGridHelper: GridHelper;
+    caProcessReportTypeGridHelper: GridHelper,
     caProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(caProcessReportTypeListService: CaProcessReportTypeListService, angularDataService: AngularDataService,

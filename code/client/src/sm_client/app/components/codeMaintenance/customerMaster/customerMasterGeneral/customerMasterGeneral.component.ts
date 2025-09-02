@@ -25,13 +25,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class CustomerMasterGeneral extends CustomerMasterCommonController implements OnInit, OnDestroy {
-    domain: CustomerMasterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: CustomerMasterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     customerMasterGeneralService: CustomerMasterGeneralService
 
-    copyGeneralData: GCustomer;
-    generalDataObj: GCustomer;
-    accessType: string;
+    copyGeneralData: GCustomer,
+    generalDataObj: GCustomer,
+    accessType: string,
     currentScreenViewOnly: boolean;
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();

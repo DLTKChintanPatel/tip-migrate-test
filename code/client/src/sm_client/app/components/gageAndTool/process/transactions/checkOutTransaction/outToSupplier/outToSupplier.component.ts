@@ -47,8 +47,8 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 
 export class OutToSupplierComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    supplierMRUValues: string[];
-    siteCodeList: string[];
+    supplierMRUValues: string[],
+    siteCodeList: string[],
     infoDrillDownSupplierType: INFO_DRILLDOWN_TYPE;
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 
@@ -153,7 +153,7 @@ export class OutToSupplierComponent extends CheckOutTransactionCommonController 
                 "supplier":     this.domain.outToSupplierInfo.supplier
             };
             this.outToSupplierService.getSupplierName(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 this.domain.supplierName = data.supplierName;
                 // Assign back previous siteCode
                 this.domain.outToSupplierInfo.siteCode = siteCode;

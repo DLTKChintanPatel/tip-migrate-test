@@ -60,43 +60,43 @@ export type CaSupRecPopUpInitParamType = {
 export class CaSupplierRecoveryPopUpComponent extends BaseComponentController implements OnInit {
 	@Output() onOkClicked = new EventEmitter<void>();
 
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    caSupplierRecoveryContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    caSupplierRecoveryGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    headerAuditGridContainer: string;
-    detailAuditGridContainer: string;
-    caSupplierRecoveryDetailGridData: CaSuprecPopDetailDTO[];
-    caSupplierRecoveryPopupData: ExtdCaSuprecPopHeader;
-    caSupplierRecoveryPopupAuditData: CaSuprecPopHeaderAudit[];
-    caSupplierRecoveryDetailAuditData: CaSuprecPopDetailAudit[];
-    caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[];
-    newRec: number;
-    recordEdited: boolean;
-    isSummaryRemarksModified: boolean;
-    gridDataEdited: boolean;
-    isItemRemarksModified: boolean;
-    saveDataDisable: boolean;
-    newGridRecord: boolean;
-    summaryRemarksAttachmentSettings: TipAttachmentSettings;
-    itemRemarksAttachmentSettings: TipAttachmentSettings;
-    selectedRecordIndex: number;
-    selectedRecord: CaSuprecPopDetailDTO;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    caSupplierRecoveryContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    caSupplierRecoveryGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    headerAuditGridContainer: string,
+    detailAuditGridContainer: string,
+    caSupplierRecoveryDetailGridData: CaSuprecPopDetailDTO[],
+    caSupplierRecoveryPopupData: ExtdCaSuprecPopHeader,
+    caSupplierRecoveryPopupAuditData: CaSuprecPopHeaderAudit[],
+    caSupplierRecoveryDetailAuditData: CaSuprecPopDetailAudit[],
+    caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[],
+    newRec: number,
+    recordEdited: boolean,
+    isSummaryRemarksModified: boolean,
+    gridDataEdited: boolean,
+    isItemRemarksModified: boolean,
+    saveDataDisable: boolean,
+    newGridRecord: boolean,
+    summaryRemarksAttachmentSettings: TipAttachmentSettings,
+    itemRemarksAttachmentSettings: TipAttachmentSettings,
+    selectedRecordIndex: number,
+    selectedRecord: CaSuprecPopDetailDTO,
     disableDeleteButton: boolean;
     @ViewChild("itemRemarksMemoContainer") itemRemarksMemoContainerComponent: DxHtmlEditorComponent;
     @ViewChild("summaryRemarksMemoContainer") summaryRemarksMemoContainerComponent: DxHtmlEditorComponent;
     @ViewChild("summaryRemarksAttachmentComponent") summaryRemarksAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("itemRemarksAttachmentComponent") itemRemarksAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('caSupplierRecoveryGrid') caSupplierRecoveryDataGrid: GridComponent;
-    isStatusViewOnly: boolean;
-    caLineItem: CaLineItem;
-    caRecord: ExtendedCaRecord;
-    caSupplierRecoveryGridConfig: TipGridConfig<CaSuprecPopDetailDTO>;
-    isRecordReadOnly: boolean;
-    summaryRemarks: string;
-    defaultDocumentType: string;
-    itemSpecificRemarks: string;
-    selectedRecordCopy: CaSuprecPopDetailDTO;
+    isStatusViewOnly: boolean,
+    caLineItem: CaLineItem,
+    caRecord: ExtendedCaRecord,
+    caSupplierRecoveryGridConfig: TipGridConfig<CaSuprecPopDetailDTO>,
+    isRecordReadOnly: boolean,
+    summaryRemarks: string,
+    defaultDocumentType: string,
+    itemSpecificRemarks: string,
+    selectedRecordCopy: CaSuprecPopDetailDTO,
     gridDataCopyBeforeInserting: CaSuprecPopDetailDTO[];
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     caSupplierRecoveryGridHelper: GridHelper;
@@ -441,7 +441,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
     getDefaultDocumentType(): void {
         this.defaultDocumentType = "";
-        for (let i = 0; i < this.caSupplierRecoveryPopupCodes.length; i++) {
+        for (let i = 0, i < this.caSupplierRecoveryPopupCodes.length; i++) {
             if (this.caSupplierRecoveryPopupCodes[i].isDefault == "T") {
                 this.defaultDocumentType = this.caSupplierRecoveryPopupCodes[i].codeId;
             }
@@ -473,7 +473,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             };
 
             this.angularDataService.getMemoText(params).pipe(map(response => response.body)).subscribe( data => {
-                this.summaryRemarks = data.text;
+                this.summaryRemarks = data.text,
             });
         }
     }
@@ -487,7 +487,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         };
 
         this.angularDataService.getMemoText(params).pipe(map(response => response.body)).subscribe( data => {
-            this.itemSpecificRemarks = data.text;
+            this.itemSpecificRemarks = data.text,
         });
     }
 
@@ -571,7 +571,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.gridDataEdited == false) {
                 let currentSelectedRecord = this.caSupplierRecoveryDetailGridData.filter(record => {
-                    return record.caSuprecPopDetailPk === e.selectedRowsData[0].caSuprecPopDetailPk;
+                    return record.caSuprecPopDetailPk === e.selectedRowsData[0].caSuprecPopDetailPk,
                 });
                 this.selectedRecordIndex = this.caSupplierRecoveryDetailGridData.indexOf(currentSelectedRecord[0]);
                 this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex];

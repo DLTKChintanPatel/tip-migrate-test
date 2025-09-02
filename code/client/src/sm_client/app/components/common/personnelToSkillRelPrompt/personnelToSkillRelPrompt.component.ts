@@ -26,18 +26,18 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
     @Input() vari: any;
     @ViewChild('personnelToSkillRelationRelUpdatePrompt') personnelToSkillRelationRelUpdatePrompt: ElementRef; 
     @ViewChild(GridComponent) materialExpirationWarningMessageGridComponent: GridComponent;
-    name: string;
-    tipSharedService: TipSharedService;
-    skillRelationListGridContainer: string;
-    skillRelationListGridConfig: TipGridConfig<SkillRelationRecord>;
-    skillRelationListGridData: SkillRelationRecord[];
-    updateType: string;
-    includeHistory: boolean;
-    businessUnit: string;
-    pisn: number;
-    currentLoginId: string;
-    updatedLoginId: string;
-    currentPersonnelId: string;
+    name: string,
+    tipSharedService: TipSharedService,
+    skillRelationListGridContainer: string,
+    skillRelationListGridConfig: TipGridConfig<SkillRelationRecord>,
+    skillRelationListGridData: SkillRelationRecord[],
+    updateType: string,
+    includeHistory: boolean,
+    businessUnit: string,
+    pisn: number,
+    currentLoginId: string,
+    updatedLoginId: string,
+    currentPersonnelId: string,
     updatedPersonnelId: string;
     
     constructor(tipSharedService: TipSharedService) {

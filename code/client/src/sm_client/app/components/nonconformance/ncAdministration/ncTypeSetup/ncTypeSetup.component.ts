@@ -32,12 +32,12 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     ],    
   })
 export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    ncTypeSetupDomain: NcTypeSetupDomain;
-    navigationService: NavigationService;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    useHistory: boolean | null;
-    domain: NcTypeSetupDomain;
+    ncTypeSetupDomain: NcTypeSetupDomain,
+    navigationService: NavigationService,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    useHistory: boolean | null,
+    domain: NcTypeSetupDomain,
     typeHist: NcTypeHistDTO;
 
     constructor(public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -185,7 +185,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                 "useHistory":    this.useHistory
             };
             this.ncTypeSetupService.saveOrUpdateNcType(params).subscribe(data =>{
-                let warningMessage = "";
+                let warningMessage = "",
                 if (data.message == "NC_TYPE_EXIST") {
                     warningMessage = this.vari[0].NC_TYPE_EXIST;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -427,7 +427,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBars.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.ncType.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.ncType.typeCode,
                 null, null, "Type Comments", null);

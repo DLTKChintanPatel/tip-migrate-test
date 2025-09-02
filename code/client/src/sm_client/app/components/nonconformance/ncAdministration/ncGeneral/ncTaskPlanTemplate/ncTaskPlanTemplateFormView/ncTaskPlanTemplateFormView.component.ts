@@ -54,27 +54,27 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     
 })
 export class NcTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
-    ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService;
-    angularDataService: AngularDataService;
-    domain: NcTaskPlanTemplateDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    ncTaskPlanTemplateLowerGridConfig: TipGridConfig<TaskPlanTemplateLowerDTO>;
-    ncTaskPlanTemplateLowerGridHelper: GridHelper;
-    selectedRelation: TaskPlanTemplateLowerDTO;
-    selectedRelationCopy: TaskPlanTemplateLowerDTO;
-    currentNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[];
-    updatedNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[];
-    ncTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[];
-    relationNewRecord: boolean;
+    ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService,
+    angularDataService: AngularDataService,
+    domain: NcTaskPlanTemplateDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    ncTaskPlanTemplateLowerGridConfig: TipGridConfig<TaskPlanTemplateLowerDTO>,
+    ncTaskPlanTemplateLowerGridHelper: GridHelper,
+    selectedRelation: TaskPlanTemplateLowerDTO,
+    selectedRelationCopy: TaskPlanTemplateLowerDTO,
+    currentNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[],
+    updatedNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[],
+    ncTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[],
+    relationNewRecord: boolean,
     selectedRelationIndex: number;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    ncTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    ncTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    ncTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    ncTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     templateTextUpdated: boolean;
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    disabledDeleteRelationBtn: boolean = false;
+    disabledDeleteRelationBtn: boolean = false,
     taskPlanTypeList: { id: string; name: any; }[];
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(e: ReassigneeFindFormComponent) {
         this.reassigneeFindForm.componentSetter(e);
@@ -86,11 +86,11 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("ncTaskCodeAttachment") ncTaskCodeAttachment: TipAttachmentBarComponent;
     @ViewChild("ncTaskCodeHtmlEditor") ncTaskCodeHtmlEditorComponent: DxHtmlEditorComponent;
-    ncTaskCodeAttachmentSettings: TipAttachmentSettings;
-    memoText: string;
-    record: NcTaskPlanTemplateUpper;
-    readOnly: boolean;
-    gridDataSource: TipGridDataSource<TaskPlanTemplateLowerDTO>;
+    ncTaskCodeAttachmentSettings: TipAttachmentSettings,
+    memoText: string,
+    record: NcTaskPlanTemplateUpper,
+    readOnly: boolean,
+    gridDataSource: TipGridDataSource<TaskPlanTemplateLowerDTO>,
     multiSelectFormViewFindForm: boolean;
 
     constructor(ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
@@ -438,7 +438,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 
     isTaskCodeAlreadyExists(taskCode: string) {
         let exists = false;
-        for (let j = 0; j < this.currentNcTaskPlanTemplateRelationGridData.length; j++) {
+        for (let j = 0, j < this.currentNcTaskPlanTemplateRelationGridData.length; j++) {
             if (j == this.selectedRelationIndex) {
                 continue;
             }
@@ -807,7 +807,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                     moduleType:     this.ncTaskCodeAttachment.settings.moduleType,
                     businessUnit:   savedRow.businessUnit,
                     critTaskSerial: savedRow.taskCode,
-                    attachBarName:  "Corrective Action/Preventive Action Description";
+                    attachBarName:  "Corrective Action/Preventive Action Description",
                 });
             }
         };

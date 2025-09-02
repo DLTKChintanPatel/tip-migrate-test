@@ -23,11 +23,11 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
     ],  })
 
 export class PlanningType extends PlanningTypeCommonController implements OnInit, OnDestroy {
-    planningTypeService: PlanningTypeService;
-    vari: any[];
-    domain: PlanningTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    planningTypeService: PlanningTypeService,
+    vari: any[],
+    domain: PlanningTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     readOnly: boolean;
     constructor(planningTypeService: PlanningTypeService, planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("planningType", planningTypeService,messageDialogBoxService, navigationService, planningTypeDomain, tipSharedService);
@@ -126,13 +126,13 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
 
     removeFromGrid() {
         let index = this.domain.originalGridData.findIndex(item => {
-            return item.planningType == this.domain.currentSelectedRecord.planningType && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+            return item.planningType == this.domain.currentSelectedRecord.planningType && item.businessUnit == this.domain.currentSelectedRecord.businessUnit,
         });
         if (index != -1) {
             this.domain.originalGridData.splice(index, 1);
         }
         index = this.domain.originalGridDataResults.findIndex(item => {
-            return item.planningType == this.domain.currentSelectedRecord.planningType && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+            return item.planningType == this.domain.currentSelectedRecord.planningType && item.businessUnit == this.domain.currentSelectedRecord.businessUnit,
         });
         if (index != -1) {
             this.domain.originalGridDataResults.splice(index, 1);

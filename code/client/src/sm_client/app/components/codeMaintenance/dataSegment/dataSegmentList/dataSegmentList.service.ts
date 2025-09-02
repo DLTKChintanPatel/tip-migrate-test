@@ -29,7 +29,7 @@ export class DataSegmentListService {
         return levelTypes;
     }
 
-    getListGridColumns(lang: Map<string, string>, segmentTypeList: { id: string; name: string; }[], self: any) {
+    getListGridColumns(lang: Map<string, string>, segmentTypeList: { id: string, name: string; }[], self: any) {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',

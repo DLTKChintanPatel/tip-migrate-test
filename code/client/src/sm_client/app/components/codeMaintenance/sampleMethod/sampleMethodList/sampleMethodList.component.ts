@@ -24,10 +24,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class SampleMethodList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    sampleMethodListService: SampleMethodListService;
-    domain: SampleMethodDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    sampleMethodListService: SampleMethodListService,
+    domain: SampleMethodDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GSamplePlansDTO> = {};
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

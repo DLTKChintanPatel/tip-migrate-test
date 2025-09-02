@@ -10,9 +10,9 @@ import * as lodash from 'lodash';
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 
 export class RiFaiCommonController extends BaseComponentController {
-    domain: RiFaiDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    currentModified: boolean;
+    domain: RiFaiDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    currentModified: boolean,
     isNewRecord: boolean;
 
     constructor(name: string, public riFaiDomain: RiFaiDomain , tipSharedService: TipSharedService, public riFaiService: RiFaiService) {
@@ -77,7 +77,7 @@ export class RiFaiCommonController extends BaseComponentController {
                 "supplier":     this.domain.currentRecord.vnumber
             };
             this.riFaiService.getSupplierName(params).subscribe(data => {
-                this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 if (this.domain.siteCodeList && this.domain.currentRecord.siteCode && this.domain.siteCodeList.indexOf(this.domain.currentRecord.siteCode) < 0) {
                     this.domain.userData.siteCode = "";
                 }

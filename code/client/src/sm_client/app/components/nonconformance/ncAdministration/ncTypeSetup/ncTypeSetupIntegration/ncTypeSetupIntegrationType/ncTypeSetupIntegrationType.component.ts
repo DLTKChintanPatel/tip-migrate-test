@@ -19,8 +19,8 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
     ],    
   })
 export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain;
-    screenIsViewOnly: boolean;
+    domain: NcTypeSetupDomain,
+    screenIsViewOnly: boolean,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(ncTypeSetupIntegrationTypeService: NcTypeSetupIntegrationTypeService, ncTypeSetupDomain: NcTypeSetupDomain, 

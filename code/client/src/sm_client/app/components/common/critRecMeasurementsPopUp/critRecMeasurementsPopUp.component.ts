@@ -18,10 +18,10 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 export class TipCritRecMeasurementPopUpComponent extends baseComponentController implements OnInit,OnDestroy{
     @Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any>();
-    zoom:number;
-    charDimData: charDimDataType;
-    moduleType:string;
-    attachment:any;
+    zoom:number,
+    charDimData: charDimDataType,
+    moduleType:string,
+    attachment:any,
     imageUrl:any;
     @ViewChild('critRecMeasurementPopUp', { static: false }) critRecMeasurementPopUp: ElementRef;
     constructor(public tipSharedService:TipSharedService, public sanitizer: DomSanitizer) {

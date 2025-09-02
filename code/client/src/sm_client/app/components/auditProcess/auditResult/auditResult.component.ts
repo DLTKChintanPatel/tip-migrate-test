@@ -118,47 +118,47 @@ type CriteriaMemoType = {
         TipQaUiLabelComponent
     ],})
 export class AuditResultComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridContainer: string;
-    generatingCaSelectListGridContainer: string;
-    caTypeListGridContainer: string;
-    auditResultGenericName: string;
-    gridConfig: TipGridConfig<CriteriaDetailsResponseDTOModified>;
-    fromState: string;
-    auditCriteriaGridData: CriteriaDetailsResponseDTOModified[];
-    auditToCaListGridData: Correct[];
-    params: any;
+    gridContainer: string,
+    generatingCaSelectListGridContainer: string,
+    caTypeListGridContainer: string,
+    auditResultGenericName: string,
+    gridConfig: TipGridConfig<CriteriaDetailsResponseDTOModified>,
+    fromState: string,
+    auditCriteriaGridData: CriteriaDetailsResponseDTOModified[],
+    auditToCaListGridData: Correct[],
+    params: any,
     hasRequiredSkill: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    stateName: string;
-    unsavedDataIsOk: boolean;
-    dataChanged: boolean;
-    uiDataSource: AmType;
-    isAuditApprReq: string;
-    gridCanEdit: boolean;
-    isRecordViewOnly: boolean;
-    instructionText: string;
-    placeholderText: string;
-    internalUser: boolean;
-    resultAttachSettings: TipAttachmentSettings;
-    instructionAttachSettings: TipAttachmentSettings;
-    auditorsRemarksAttachSettings: TipAttachmentSettings;
-    selRowKey: CriteriaDetailsResponseDTOModified;
-    selRowData: CriteriaDetailsResponseDTOModified;
-    auditCriteriaGridHelper: GridHelper;
-    auditToCaListGridHelper: GridHelper;
-    caTypeListGridHelper: GridHelper;
-    isFirstLoad: boolean;
-    auditCriteriaAndDetails: SavedCriteriaListResponseDTO;
-    sortableObptions: TipUiSortableOptions;
-    sortableObptions2: TipUiSortableOptions;
-    sortableObptions3: TipUiSortableOptions;
-    criteriaSectionElements: TipQaUiElement[] = [];
-    resultSectionElements: TipQaUiElement[] = [];
-    gridConfigForAuditToCaList: TipGridConfig<Correct>;
-    auditToCaListGridContainer: string;
-    auditToCaListGeneraicName: string;
-    selectedRows: CriteriaDetailsResponseDTOModified;
+    stateParams: any,
+    stateName: string,
+    unsavedDataIsOk: boolean,
+    dataChanged: boolean,
+    uiDataSource: AmType,
+    isAuditApprReq: string,
+    gridCanEdit: boolean,
+    isRecordViewOnly: boolean,
+    instructionText: string,
+    placeholderText: string,
+    internalUser: boolean,
+    resultAttachSettings: TipAttachmentSettings,
+    instructionAttachSettings: TipAttachmentSettings,
+    auditorsRemarksAttachSettings: TipAttachmentSettings,
+    selRowKey: CriteriaDetailsResponseDTOModified,
+    selRowData: CriteriaDetailsResponseDTOModified,
+    auditCriteriaGridHelper: GridHelper,
+    auditToCaListGridHelper: GridHelper,
+    caTypeListGridHelper: GridHelper,
+    isFirstLoad: boolean,
+    auditCriteriaAndDetails: SavedCriteriaListResponseDTO,
+    sortableObptions: TipUiSortableOptions,
+    sortableObptions2: TipUiSortableOptions,
+    sortableObptions3: TipUiSortableOptions,
+    criteriaSectionElements: TipQaUiElement[] = [],
+    resultSectionElements: TipQaUiElement[] = [],
+    gridConfigForAuditToCaList: TipGridConfig<Correct>,
+    auditToCaListGridContainer: string,
+    auditToCaListGeneraicName: string,
+    selectedRows: CriteriaDetailsResponseDTOModified,
     totalPossibleScoreElement: TipQaUiElement = {};
     totalScoreElement: TipQaUiElement = {};
     totalPossibleWeightedScoreElement: TipQaUiElement = {};
@@ -170,22 +170,22 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     auditApprovedLabelElement: TipQaUiElement = {};
     whoApprovedLabelElement: TipQaUiElement = {};
     dateApprovedLabelElement: TipQaUiElement = {};
-    resultText: string;
-    rowDataToSave: UpdateCriteriaRequestDTO;
-    updatedRow: CriteriaDetailsResponseDTOModified;
-    auditorsRemarksText: string;
-    caTypeListGridGenericName: string;
-    caTypeListGridData: CaType[];
-    caTypeListGridConfig: TipGridConfig<CaType>;
-    customDataDivArrayforCA: number[];
-    customElementsDataforCA: AmCustomData[];
-    generatingCaSelectListGridData: CriteriaDetailsResponseDTOModified[];
-    attachmentGrp: number;
-    gridInstance: any;
+    resultText: string,
+    rowDataToSave: UpdateCriteriaRequestDTO,
+    updatedRow: CriteriaDetailsResponseDTOModified,
+    auditorsRemarksText: string,
+    caTypeListGridGenericName: string,
+    caTypeListGridData: CaType[],
+    caTypeListGridConfig: TipGridConfig<CaType>,
+    customDataDivArrayforCA: number[],
+    customElementsDataforCA: AmCustomData[],
+    generatingCaSelectListGridData: CriteriaDetailsResponseDTOModified[],
+    attachmentGrp: number,
+    gridInstance: any,
     insertCriteriaObj: InsertCriteriaObjType = {};
-    reassignmentSiteCode: string;
-    reassignmentSupplier: string;
-    generatingCaSelectListGridConfig: TipGridConfig<CriteriaDetailsResponseDTOModified>;
+    reassignmentSiteCode: string,
+    reassignmentSupplier: string,
+    generatingCaSelectListGridConfig: TipGridConfig<CriteriaDetailsResponseDTOModified>,
     reassignFindFormSettings: {
         fromModule?: string,
         approvalOnly?:boolean,
@@ -194,8 +194,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         showCCLoginFld?: boolean,
         parentType?: any;
     } = {};
-    clickNo: Function;
-    clickYes: Function;
+    clickNo: Function,
+    clickYes: Function,
     pfCodeToStatus: Map<string, string>;
     standartTextAppliesTo: string;
 
@@ -558,7 +558,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.hasRequiredSkill = true;
                 if (rowData.amResult.skillLevel) {
                     var hasSkill = this.auditCriteriaAndDetails.employeeSkills.some(skill => {
-                        return skill === rowData.amResult.skillLevel;
+                        return skill === rowData.amResult.skillLevel,
                     });
                     if (!hasSkill) {
                         if ( !self1.isFirstLoad ) {
@@ -647,7 +647,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     goToCA(index: number) {
         if (this.auditCriteriaGridData[index] && this.auditCriteriaGridData[index].amResult.caNumber && this.auditToCaListGridData.length > 0) {
-            for (var i = 0; i < this.auditToCaListGridData.length;i++) {
+            for (var i = 0, i < this.auditToCaListGridData.length;i++) {
                 if (this.auditCriteriaGridData[index].amResult.caNumber == this.auditToCaListGridData[i].canumber) {
                     let params = {
                         "casn":                   this.auditToCaListGridData[i].casn,
@@ -1378,7 +1378,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         if (auditorRemarksMemoReqDto.mtsn != null && auditorRemarksMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(auditorRemarksMemoReqDto).subscribe(data => {
-                    this.uiDataSource.auditorsRemarks = data.text;
+                    this.uiDataSource.auditorsRemarks = data.text,
                     this.auditorsRemarksText = data.text;
                 });
         } else {
@@ -1420,14 +1420,14 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         }
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && (rowData.rStatus == 'A' || rowData.amResult.critType == 'X')) {
             this.auditResultService.getMemoText(instMemoReqDto).subscribe(data => {
-                    this.uiDataSource.instructionText = data.text;
+                    this.uiDataSource.instructionText = data.text,
                     rowData.instructionText = data.text;
                 });
         } else if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && rowData.rStatus == 'I') {
             instMemoReqDto.moduleType = "AM";
             instMemoReqDto.rStatus = "A";
             this.auditResultService.getMemoHistText(instMemoReqDto).subscribe(data => {
-                    this.uiDataSource.instructionText = data.text;
+                    this.uiDataSource.instructionText = data.text,
                     rowData.instructionText = data.text;
                 });
         } else {
@@ -1440,7 +1440,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(resultMemoReqDto).subscribe(data => {
-                    this.uiDataSource.resultText = data.text;
+                    this.uiDataSource.resultText = data.text,
                     rowData.resultText = data.text;
                     this.resultText = data.text;
                 });
@@ -1465,7 +1465,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     }
                 }
                 if (offendingRecords.length > 0) {
-                    this.warningMessage = this.getVariMessage('AUDIT_CANNOT_BE_COMPLETED_CA_DOCUMENTS_ARE_OPEN').replace('%1%', offendingRecords.join('; '));
+                    this.warningMessage = this.getVariMessage('AUDIT_CANNOT_BE_COMPLETED_CA_DOCUMENTS_ARE_OPEN').replace('%1%', offendingRecords.join(', '));
                     showModal('#warningMessAm');
                     return;
                 }
@@ -1479,7 +1479,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 }
                 if (offendingRecords.length > 0) {
                     if (this.auditCriteriaAndDetails.amType.allowCompleteWithoutCa == 'M') {
-                        this.warningMessage = this.getVariMessage('CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW_BUT_NONE_IS_RECORDED_CONTINUE').replace('%1%', offendingRecords.join('; '));
+                        this.warningMessage = this.getVariMessage('CA_RECORD_IS_REQUIRED_FOR_CRITERIA_ROW_BUT_NONE_IS_RECORDED_CONTINUE').replace('%1%', offendingRecords.join(', '));
                         this.clickNo = () => {};
                         this.clickYes = () => {
                             this.continueComplete();
@@ -1551,7 +1551,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
             if (offendingRecords.length > 0) {
                 if (this.auditCriteriaAndDetails.amType.reqPassFail == 'M') {
-                    this.warningMessage = this.getVariMessage('PASS_FAIL_VALUE_REQUIRED_ON_CRITERIA_ROW_CONTINUE').replace('%1%', offendingRecords.join('; '));
+                    this.warningMessage = this.getVariMessage('PASS_FAIL_VALUE_REQUIRED_ON_CRITERIA_ROW_CONTINUE').replace('%1%', offendingRecords.join(', '));
                     this.clickNo = () => {};
                     this.clickYes = () => {
                         this.continueComplete1();
@@ -1947,7 +1947,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(resultMemoReqDto).subscribe(data => {
-                    CriteriaMemo.resultText = data.text;
+                    CriteriaMemo.resultText = data.text,
                     resultText = data.text;
                     this.getResultInstructions(criteriaCode, CriteriaMemo, criteria, i, resultText);
                 });
@@ -1966,7 +1966,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
             this.auditResultService.getMemoText(instMemoReqDto).subscribe(data => {
-                    CriteriaMemo.instructionText = data.text;
+                    CriteriaMemo.instructionText = data.text,
                     instructionText = data.text;
                     this.storeMemoTextIndexeddb(CriteriaMemo, criteria, i, resultText, instructionText);
                 });
@@ -2031,7 +2031,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             var store = tx.objectStore(criteria.auditRecord.amsn);
             var addCriteria = store.add(criteria, "criteria");
             addCriteria.onsuccess = function () {
-                for (var i = 0; i < criteria.criteriaDetailsResponseListDTO.length; i++) {
+                for (var i = 0, i < criteria.criteriaDetailsResponseListDTO.length; i++) {
                     _this.getCriteriaSectionMemoTextIndexeddb(criteria.criteriaDetailsResponseListDTO[i], criteria, i);
                 }
             };
@@ -2177,7 +2177,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         let displayGenerateCa = false;
         this.convertToTorFValues();
         if (this.auditCriteriaGridData) {
-            for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
+            for (let i = 0,i < this.auditCriteriaGridData.length;i++) {
                 if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
                     this.auditCriteriaGridData[i].amResult.caRequired = "T";
                     if (this.auditCriteriaGridData[i].amResult.caNumber == null || this.auditCriteriaGridData[i].amResult.caNumber === "") {
@@ -2203,7 +2203,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     convertToTorFValues() {
         // Somehow it will setting caRequired to "true" or "false". Have to convert back to T and F
         if (this.auditCriteriaGridData) {
-            for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
+            for (let i = 0,i < this.auditCriteriaGridData.length;i++) {
                 let value: any = this.auditCriteriaGridData[i].amResult.caRequired;
                 if (value === "T" || value === true) {
                     this.auditCriteriaGridData[i].amResult.caRequired = "T";
@@ -2216,7 +2216,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     generateCA() {
         let element: CriteriaDetailsResponseDTOModified[] = [];
-        for (let i = 0;i < this.auditCriteriaGridData.length;i++) {
+        for (let i = 0,i < this.auditCriteriaGridData.length;i++) {
             if (this.auditCriteriaGridData[i].amResult.caRequired == "T") {
                 if (this.auditCriteriaGridData[i].amResult.caNumber == null) {
                     element.push(this.auditCriteriaGridData[i]);
@@ -2361,11 +2361,11 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.auditResultService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (!message) {
                     this.customDataDivArrayforCA = [];
                     if (data.elements && data.elements.length > 0) {
-                        for (let i = 0; i < data.elements.length; i++) {
+                        for (let i = 0, i < data.elements.length; i++) {
                             if (data.elements[i].canFlowOver == "T") {
                                 this.customDataDivArrayforCA.push(data.elements[i].elementId);
                             }
@@ -2389,7 +2389,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "businessUnit": this.domain.amRecord.businessUnit
             };
             return firstValueFrom(this.auditResultService.getSavedCustomElementDataForAm(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.displayErrorMessage(this.warningMessage);
@@ -2407,7 +2407,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     saveCustomElementsAttachment() {
         if (this.customElementsDataforCA && this.customElementsDataforCA.length > 0) {
             let processPromiseList = [];
-            for (let index = 0; index < this.customElementsDataforCA.length; index++) {
+            for (let index = 0, index < this.customElementsDataforCA.length; index++) {
                 this.attachmentGrp = 0;
                 if (this.customElementsDataforCA[index].attachmentGrp > 0) {
                     let promise = this.copyAttachmentGrpFrmCustomData(this.customElementsDataforCA[index], "AM").then(()=>{
@@ -2457,7 +2457,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 }
             };
             responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO )).then( data => {
-                    this.attachmentGrp = data;
+                    this.attachmentGrp = data,
                 });
         }
         return responsePromise;
@@ -2538,7 +2538,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         let selectedCriterias = dataGrid.getSelectedRowsData();
                         let amResultList = [];
                         if (selectedCriterias) {
-                            for (let i = 0; i < selectedCriterias.length; i++) {
+                            for (let i = 0, i < selectedCriterias.length; i++) {
                                 amResultList.push(selectedCriterias[i].amResult);
                             }
                         }
@@ -2590,11 +2590,11 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
         let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
 
-        for (let i = 0;i < criteriaList.length;i++) {
+        for (let i = 0,i < criteriaList.length;i++) {
             let attachListToCombine: AttachmentRequestDTO[] = [];
             if (this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T') {
                 let attachment = {
-                    attachmentGrp:  criteriaList[i].amResult ? criteriaList[i].amResult.instAttachmentGrp : 0;
+                    attachmentGrp:  criteriaList[i].amResult ? criteriaList[i].amResult.instAttachmentGrp : 0,
                     businessUnit:   criteriaList[i].amResult ? criteriaList[i].amResult.businessUnit : "",
                     moduleType:     "AM"
                 };
@@ -2622,7 +2622,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             }
             const data = await firstValueFrom(this.auditResultService.getCombinedAttachmentGrp(params));
             let combinedAttachGrpList = data.combinedAttachmentGrpList;
-            for ( let i = 0; i < criteriaList.length; i++) {
+            for ( let i = 0, i < criteriaList.length; i++) {
                 listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
             }
         }
@@ -2633,7 +2633,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         let selectedCriterias = dataGrid.getSelectedRowsData();
 
         let caLineDList = [];
-        for (let i = 0;i < selectedCriterias.length;i++) {
+        for (let i = 0,i < selectedCriterias.length;i++) {
             let descriptionText = "";
             if (this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T') {
                 if (selectedCriterias[i].instructionText && selectedCriterias[i].instructionText.trim() != "") {
@@ -3018,7 +3018,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             };
             if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && this.selRowData.amResult.critType == 'X') {
                 this.auditResultService.getMemoText(instMemoReqDto).subscribe(data => {
-                        this.insertCriteriaObj.blankInstructions = data.text;
+                        this.insertCriteriaObj.blankInstructions = data.text,
                     });
             }
         }

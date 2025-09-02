@@ -118,28 +118,28 @@ export interface NonconformanceListDto  {
     ]
 })
 export class IpInspectResultComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
-    angularDataService: AngularDataService;
-    ipListService: ipInspectResultService;
-    messageDialogBoxService: MessageDialogBoxService;
-    stateInfoService: StateInfoService;
-    ipInspectResultGridContainer: string;
-    ipInspectResultNonTraceGridContainer: string;
-    selectCriteriaGridContainer: string;
-    createNcPromptGridContainer: string;
-    ncTypeListGridContainer: string;
-    traceableHistoryListGridContainer: string;
-    traceableRecord: boolean;
-    modalContinue: Function;
-    modalNo: Function;
-    allowPrintLabel: boolean;
-    inspectionViewOnly: boolean;
-    serializedRecord: boolean;
-    isCreateNcDisable: boolean;
-    originalInspectorRemarks: string;
-    currentInspectorRemarks: string;
-    findFormLoaded: any;
-    totalNcQtyInLinkedNC: number;
-    disableIpCompletionButtons: boolean;
+    angularDataService: AngularDataService,
+    ipListService: ipInspectResultService,
+    messageDialogBoxService: MessageDialogBoxService,
+    stateInfoService: StateInfoService,
+    ipInspectResultGridContainer: string,
+    ipInspectResultNonTraceGridContainer: string,
+    selectCriteriaGridContainer: string,
+    createNcPromptGridContainer: string,
+    ncTypeListGridContainer: string,
+    traceableHistoryListGridContainer: string,
+    traceableRecord: boolean,
+    modalContinue: Function,
+    modalNo: Function,
+    allowPrintLabel: boolean,
+    inspectionViewOnly: boolean,
+    serializedRecord: boolean,
+    isCreateNcDisable: boolean,
+    originalInspectorRemarks: string,
+    currentInspectorRemarks: string,
+    findFormLoaded: any,
+    totalNcQtyInLinkedNC: number,
+    disableIpCompletionButtons: boolean,
     quantities: {
         "openQuantity":       number,
         "qtyAcceptedChanged": number,
@@ -150,57 +150,57 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         "qtyMrbNew":          number
     }
 
-    ncExists: boolean;
-    serialList: SerialDTO[] = [];
-    failedCriteria: ExtendedInspectionCriteriaDTO[] = [];
-    criteriaSelectGridData: ExtendedInspectionCriteriaDTO[] = [];
-    ncTypeListGridData: NcTypeExtDTO[] = [];
-    failedCritList: any[] = [];
-    selectedCriteria: ExtendedInspectionCriteriaDTO[] = [];
-    openNcList: Nonconform[] = [];
-    hasSelected: boolean;
-    ipInspectResultgridCanEdit: boolean;
-    ipInspectResultGridConfig: TipGridConfig<SerialDTO>;
-    ipInspectResultGridData: SerialDTO[];
-    createConfigRowsData: ExtendedSerialDTO[];
-    ipInspectResultNonTracegridCanEdit: boolean;
-    ipInspectResultNonTraceGridConfig: TipGridConfig<LinkedNcDTO>;
-    ipInspectResultNonTraceGridData: LinkedNcDTO[] = [];
-    tOpen: boolean;
-    tScrap: boolean;
-    tNcr: boolean;
-    tAccept: boolean;
-    canCreateConfig: boolean;
+    ncExists: boolean,
+    serialList: SerialDTO[] = [],
+    failedCriteria: ExtendedInspectionCriteriaDTO[] = [],
+    criteriaSelectGridData: ExtendedInspectionCriteriaDTO[] = [],
+    ncTypeListGridData: NcTypeExtDTO[] = [],
+    failedCritList: any[] = [],
+    selectedCriteria: ExtendedInspectionCriteriaDTO[] = [],
+    openNcList: Nonconform[] = [],
+    hasSelected: boolean,
+    ipInspectResultgridCanEdit: boolean,
+    ipInspectResultGridConfig: TipGridConfig<SerialDTO>,
+    ipInspectResultGridData: SerialDTO[],
+    createConfigRowsData: ExtendedSerialDTO[],
+    ipInspectResultNonTracegridCanEdit: boolean,
+    ipInspectResultNonTraceGridConfig: TipGridConfig<LinkedNcDTO>,
+    ipInspectResultNonTraceGridData: LinkedNcDTO[] = [],
+    tOpen: boolean,
+    tScrap: boolean,
+    tNcr: boolean,
+    tAccept: boolean,
+    canCreateConfig: boolean,
     uidEnabled: boolean;
 
-    faiPartTypes: BasicDropdownElement[];
-    faiFaiTypes: BasicDropdownElement[];
-    saveFai: boolean;
-    instructionRemarksEdited: Function;
+    faiPartTypes: BasicDropdownElement[],
+    faiFaiTypes: BasicDropdownElement[],
+    saveFai: boolean,
+    instructionRemarksEdited: Function,
     ignoreActionItemValidationWhenCompleting: boolean;
 
-    selectBOMPartRevContainer: string;
-    bomPartRevGridConfig: TipGridConfig<any>;
-    inspectionData: IPInspectionResponseDTOExtended;
-    specificCriteriaDTOList: InspectionCriteriaDTO[];
-    inspectorRemarksAttachSettings: TipAttachmentSettings;
-    traceHistoryAttachSettings: TipAttachmentSettings;
-    ipResultTransRow: SerialDTO;
-    multipleSelected: number;
-    BOMPartRevRowSelectedData: any;
-    multipleTCBom: boolean;
-    configurationPartRev: string;
-    splitCount: number;
-    warnDispatch: string;
-    isFromIpUiConfig: boolean;
-    combinedArrayofAllSection: any;
-    traceableViewList: any[];
-    nonTraceableViewList: any[];
-    viewList: any[];
-    traceableView1: TipQaUiElement[];
-    traceableView2: TipQaUiElement[];
-    nonTraceableView1: TipQaUiElement[];
-    nonTraceableView2: TipQaUiElement[];
+    selectBOMPartRevContainer: string,
+    bomPartRevGridConfig: TipGridConfig<any>,
+    inspectionData: IPInspectionResponseDTOExtended,
+    specificCriteriaDTOList: InspectionCriteriaDTO[],
+    inspectorRemarksAttachSettings: TipAttachmentSettings,
+    traceHistoryAttachSettings: TipAttachmentSettings,
+    ipResultTransRow: SerialDTO,
+    multipleSelected: number,
+    BOMPartRevRowSelectedData: any,
+    multipleTCBom: boolean,
+    configurationPartRev: string,
+    splitCount: number,
+    warnDispatch: string,
+    isFromIpUiConfig: boolean,
+    combinedArrayofAllSection: any,
+    traceableViewList: any[],
+    nonTraceableViewList: any[],
+    viewList: any[],
+    traceableView1: TipQaUiElement[],
+    traceableView2: TipQaUiElement[],
+    nonTraceableView1: TipQaUiElement[],
+    nonTraceableView2: TipQaUiElement[],
     nonTraceableView3: TipQaUiElement[];
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
@@ -243,63 +243,63 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
     @ViewChild("traceHistoryAttach") traceHistoryAttach: TipAttachmentBarComponent;
     @ViewChild("ncTypeGrid") ncTypeGrid: GridComponent;
-    snSetup: any;
-    inspByFlag: boolean;
-    critListMessage: string;
-    warnMessage: string;
-    faiComplete: boolean;
-    faiPartType: string;
-    faiFaiType: string;
-    faiSerialNumber: string;
-    spcSetup: SpcSetupDTO;
-    faiPartialReason: string;
-    faiSupplierCode: string;
-    faiPONumber: string;
-    ClockOffCompletingSFEOP: boolean;
-    savedDataWarningMsgs: string[];
-    serialUpdated: boolean;
-    createNcPromptGridConfiguration: TipGridConfig<Nonconform>;
-    saveMode: string;
-    processMode: string;
-    ncStatus: string;
-    ncNumber: string;
-    ncsn: number;
-    selectCriteriaGridConfig: TipGridConfig<InspectionCriteriaDTO>;
-    allCriteriaUsed: boolean;
-    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
-    selectedNcType: NcTypeExtDTO;
-    lotQty: number;
-    inspectionQty: number;
-    ncQty: number;
-    tempNonconformanceListDto: NonconformanceListDto;
-    snPwadmin: SnPwadmin;
-    fromState: string;
-    tccTopView: TipQaUiElement[];
-    tccMiddleView: TipQaUiElement[];
-    tccBottomView: TipQaUiElement[];
-    tccData: any;
-    defaultOperationWarningMessage: string;
-    enableDefaultOperationCodeForNewTC: boolean;
-    defaultOperationCode: string;
-    promptWhenSNAssignTCCreateIsInited: boolean;
-    partRevWarningMessage: string;
-    snBOMUpperList: SnBomUpper[];
-    onlyCreateSNUpper: boolean;
-    bomPartRevExits: boolean;
-    skipOperationCodeValidation: boolean;
-    skipBomUpperLevelValidation: boolean;
-    failedSerialList: string[];
-    validationWarningMessage: string;
-    operationCodeField: boolean;
-    NO_TRACEABLE_BOM_FOR_PN: boolean;
-    serialNumberValidationFailed: boolean;
-    traceableHistoryListGridConfig: TipGridConfig<IpTraceableHistoryResponseDTO>;
-    traceableHistoryListGridData: IpTraceableHistoryResponseDTO[];
-    selectTraceHistRow: IpTraceableHistoryResponseDTO;
-    traceHistoryMemoText: string;
-    moduleTypeForStandardRemark: string;
-    inspectorRemarkFirstLoad: boolean;
-    linkedNCExist: boolean;
+    snSetup: any,
+    inspByFlag: boolean,
+    critListMessage: string,
+    warnMessage: string,
+    faiComplete: boolean,
+    faiPartType: string,
+    faiFaiType: string,
+    faiSerialNumber: string,
+    spcSetup: SpcSetupDTO,
+    faiPartialReason: string,
+    faiSupplierCode: string,
+    faiPONumber: string,
+    ClockOffCompletingSFEOP: boolean,
+    savedDataWarningMsgs: string[],
+    serialUpdated: boolean,
+    createNcPromptGridConfiguration: TipGridConfig<Nonconform>,
+    saveMode: string,
+    processMode: string,
+    ncStatus: string,
+    ncNumber: string,
+    ncsn: number,
+    selectCriteriaGridConfig: TipGridConfig<InspectionCriteriaDTO>,
+    allCriteriaUsed: boolean,
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
+    selectedNcType: NcTypeExtDTO,
+    lotQty: number,
+    inspectionQty: number,
+    ncQty: number,
+    tempNonconformanceListDto: NonconformanceListDto,
+    snPwadmin: SnPwadmin,
+    fromState: string,
+    tccTopView: TipQaUiElement[],
+    tccMiddleView: TipQaUiElement[],
+    tccBottomView: TipQaUiElement[],
+    tccData: any,
+    defaultOperationWarningMessage: string,
+    enableDefaultOperationCodeForNewTC: boolean,
+    defaultOperationCode: string,
+    promptWhenSNAssignTCCreateIsInited: boolean,
+    partRevWarningMessage: string,
+    snBOMUpperList: SnBomUpper[],
+    onlyCreateSNUpper: boolean,
+    bomPartRevExits: boolean,
+    skipOperationCodeValidation: boolean,
+    skipBomUpperLevelValidation: boolean,
+    failedSerialList: string[],
+    validationWarningMessage: string,
+    operationCodeField: boolean,
+    NO_TRACEABLE_BOM_FOR_PN: boolean,
+    serialNumberValidationFailed: boolean,
+    traceableHistoryListGridConfig: TipGridConfig<IpTraceableHistoryResponseDTO>,
+    traceableHistoryListGridData: IpTraceableHistoryResponseDTO[],
+    selectTraceHistRow: IpTraceableHistoryResponseDTO,
+    traceHistoryMemoText: string,
+    moduleTypeForStandardRemark: string,
+    inspectorRemarkFirstLoad: boolean,
+    linkedNCExist: boolean,
     acceptedIpTransactPkList: number[];
     prevInspectorsAttachGrp; number;
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
@@ -455,7 +455,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             return this.getInspectionData().then( data => {
                 this.traceableRecord = ( this.domain.inspectDetails.serialList && this.domain.inspectDetails.serialList.length > 0 ) ? true : false; //to decide which is traceable
                 if ( this.traceableRecord ) {
-                    for ( let i = 0; i < this.domain.inspectDetails.serialList.length; i++ ) {
+                    for ( let i = 0, i < this.domain.inspectDetails.serialList.length; i++ ) {
                         if ( this.domain.inspectDetails.serialList[i].serialNum ) {
                             this.serializedRecord = true; // are we serialized?
                             break;
@@ -742,12 +742,12 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
         var i = 0;
         if ( traceableRecord ) {
-            for ( i = 0; i < this.traceableViewList.length; i++ ) {
+            for ( i = 0, i < this.traceableViewList.length; i++ ) {
                 this.combinedArrayofAllSection = this.combinedArrayofAllSection.concat( this.traceableViewList[i] );
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.traceableViewList[i] );
             }
         } else {
-            for ( i = 0; i < this.nonTraceableViewList.length; i++ ) {
+            for ( i = 0, i < this.nonTraceableViewList.length; i++ ) {
                 this.combinedArrayofAllSection = this.combinedArrayofAllSection.concat( this.nonTraceableViewList[i] );
                 uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.nonTraceableViewList[i] );
             }
@@ -758,7 +758,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     assignViewList () {
-        for ( var i = 0; i < this.viewList.length; i++ ) {
+        for ( var i = 0, i < this.viewList.length; i++ ) {
             this.combinedArrayofAllSection = this.combinedArrayofAllSection.concat( this.viewList[i] );
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( this.viewList[i] );
         }
@@ -1322,7 +1322,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let specificCriteriaList = this.domain.inspectDetails.specificCriteriaDTOList;
         let failedcriteriaCodes: string[] = [];
 
-        for (var i = 0; i < specificCriteriaList.length; i++) {
+        for (var i = 0, i < specificCriteriaList.length; i++) {
             if (specificCriteriaList[i].planCode == "1916" && specificCriteriaList[i].measurementType == "V"
             && specificCriteriaList[i].critIs100PctRequired == "T"
             && (specificCriteriaList[i].passQty + specificCriteriaList[i].failQty) < this.inspectionData.ipRec.lotQty) {
@@ -1350,10 +1350,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.critListMessage = "";
             this.warnMessage = "";
             let validateToolsEntered = this.domain.ipSetup.toolNumbersEntered ? this.domain.ipSetup.toolNumbersEntered : null;
-            for (let i = 0; i < specificCriteriaList.length; i++) {
+            for (let i = 0, i < specificCriteriaList.length; i++) {
                 if (specificCriteriaList[i].toolNumbersRequired == "T") {
                     let toolUsedCount = 0;
-                    for (let j = 0; j < this.inspectionData.ipToolUsageData.length; j++) {
+                    for (let j = 0, j < this.inspectionData.ipToolUsageData.length; j++) {
                         if (this.inspectionData.ipToolUsageData[j].critSn == specificCriteriaList[i].critSN) {
                             toolUsedCount++;
                         }
@@ -1419,7 +1419,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     normalizeAllReqAsset(critRequiredToolsData) {
         critRequiredToolsData.forEach(item => {
-            item.req_satisfied = false;
+            item.req_satisfied = false,
         });
     }
 
@@ -1478,7 +1478,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
            //Check for missing criteria status
         if ( this.inspectionData.ipTypeObj.statusRequired == "T" ) {
             let criteriaCodes = [];
-            for ( let b = 0;b < this.inspectionData.specificCriteriaDTOList.length;b++ ) {
+            for ( let b = 0,b < this.inspectionData.specificCriteriaDTOList.length;b++ ) {
                 if ( this.inspectionData.specificCriteriaDTOList[b].operationStatus == null ) {
                     criteriaCodes.push( this.inspectionData.specificCriteriaDTOList[b].critCode );
                 }
@@ -1492,8 +1492,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         //check for failed criteria without open nc's
         if ( !fromCreateNc && this.inspectionData.ipTypeObj.preventCompleteWoNc == "T" ) {
             let criteriaCodes = [];
-            for ( let c = 0;c < this.ipInspectResultGridData.length;c++ ) {
-                for ( var a = 0;a < this.inspectionData.specificCriteriaDTOList.length;a++ ) {
+            for ( let c = 0,c < this.ipInspectResultGridData.length;c++ ) {
+                for ( var a = 0,a < this.inspectionData.specificCriteriaDTOList.length;a++ ) {
                     if ( this.ipInspectResultGridData[c].serialNum == this.inspectionData.specificCriteriaDTOList[a].critSN.toString() && this.inspectionData.specificCriteriaDTOList[a].failQty > 0  && (this.ipInspectResultGridData[c].childNcsn == null || this.ipInspectResultGridData[c].childNcsn == 0)) {
                         criteriaCodes.push( this.inspectionData.specificCriteriaDTOList[a].critCode );
                     }
@@ -1525,7 +1525,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
         if(!fromCreateNc && this.inspectionData.ipTypeObj.requireSerialMeasurements === "T" && this.traceableRecord) {
             let isValid = true;
-            for(let i= 0;i < this.specificCriteriaDTOList.length ; i++) {
+            for(let i= 0,i < this.specificCriteriaDTOList.length ; i++) {
                 if(this.inspectionData.specificCriteriaDTOList[i].measure && isNullOrEmptyZeroAsNotNull(this.inspectionData.specificCriteriaDTOList[i].serialNumber)) {
                     isValid = false;
                     break;
@@ -1543,7 +1543,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         //Suppress required Criteria Measurements when used
         let failedMeasureCriteriaCodes = [];
 
-        for (var i = 0; i < rows.length; i++) {
+        for (var i = 0, i < rows.length; i++) {
             if (rows[i].measurementRequired == true) {
                 if (rows[i].measure == null) {
                     failedMeasureCriteriaCodes.push(rows[i].critCode);
@@ -1574,7 +1574,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         let openNcList = data.ncList.filter((record) => record.ncStatus != 'CLS');
                         if (openNcList.length > 0) {
                             let openNcnumberumberList = [];
-                            for (let i = 0; i < openNcList.length; i++) {
+                            for (let i = 0, i < openNcList.length; i++) {
                                 openNcnumberumberList.push(openNcList[i].ncnumber);
                             }
                             if (this.inspectionData.ipTypeObj.checkForOpenNc == 'M' )  {
@@ -1633,13 +1633,13 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     if ( data.ncList && data.ncList.length > 0 ) {
                         let ncsnList = [];
                         let serialList = [];
-                        for ( let i = 0 ; i < data.ncList.length ; i++ ) {
+                        for ( let i = 0 , i < data.ncList.length ; i++ ) {
                             if (data.ncList[i].ncStatus != "CLS") {
                                 ncsnList.push( data.ncList[i].ncsn );
                                 //TODO message indicates serial numbers, but we don't have them in this result set
                             }
                         }
-                        for (let i = 0 ; i < data.serialMasterList.length ; i++ ) {
+                        for (let i = 0 , i < data.serialMasterList.length ; i++ ) {
                             serialList.push(data.serialMasterList[i].sn);
                         }
                         serialList = serialList.filter( function( item, index, inputArray ) {
@@ -1760,7 +1760,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
                             if (!spcCritSnMap.has(result.spcCritSn)) {
                                 promises.push(this.initializeSpcSession(result));
-                                spcCritSnMap.set(result.spcCritSn; [ result.measure ]);
+                                spcCritSnMap.set(result.spcCritSn, [ result.measure ]);
                             } else {
                                 spcCritSnMap.get(result.spcCritSn).push(result.measure);
                             }
@@ -2074,7 +2074,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                 this.domain.externalDomain.offClockOffWarn = true;
                                 this.domain.tipSfeClockComponent.loadComponent().then(element => {
                                     element.runClockOff(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
-                                        this.domain.externalDomain.offClockOffWarn = false;
+                                        this.domain.externalDomain.offClockOffWarn = false,
                                         if ( result.clockedOff ) {
                                             this.getFinalClockState();
                                         }
@@ -2131,7 +2131,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             let ekey = "";
 
             Object.keys( errors ).forEach( key => {
-                ekey = errors[key][1];
+                ekey = errors[key][1],
                 str = this.vari[0][ekey];
                 errorMsg += ( str.replace( "%1%", key ) + '\n' );
             } );
@@ -2233,7 +2233,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     selectedRow.mrpStatus = action;
                 }
                 if (selectedRows.length > 1) {
-                    dataGrid.selectRows(selectedRows; false);
+                    dataGrid.selectRows(selectedRows, false);
                 } else {
                     setTimeout(() => {
                         dataGrid.selectRows(selectedRows[0] as any[], false);
@@ -2254,7 +2254,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         if (selectedRows.length > 0) {
             for (let selectedRow of selectedRows) {
                 let qty = selectedRow.quantity;
-                this.decrementQtyBasedOnAction(selectedRow.mrpStatus; qty);
+                this.decrementQtyBasedOnAction(selectedRow.mrpStatus, qty);
                 this.calculateOpenQuantity();
                 //this.domain.inspectDetails.ipRec.openQuantity += qty;
             }
@@ -2263,7 +2263,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     selectedRow.mrpStatus = 'O';
                 }
                 if (selectedRows.length > 1) {
-                    dataGrid.selectRows(selectedRows; false);
+                    dataGrid.selectRows(selectedRows, false);
                 } else {
                     setTimeout(() => {
                         dataGrid.selectRows(selectedRows[0], false);
@@ -2509,7 +2509,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     "serialNumber":    entry.serialNum,
                     "childNcsn":       entry.childNcsn,
                     "childNcsnStatus": entry.childNcsnStatus
-                };
+                },
             } )
         };
     }
@@ -2526,7 +2526,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 //if the serial number doesn't have a childncsn then the criteria can be used for nc generation.
                 let childNcsn = 0;
                 let found = false;
-                for ( let i = 0; i < this.serialList.length && !found; i++ ) {
+                for ( let i = 0, i < this.serialList.length && !found; i++ ) {
                     if ( this.serialList[i].serialNum === c.serialNumber ) {
                         found = true;
                         childNcsn = this.serialList[i].childNcsn;
@@ -2665,7 +2665,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let selectedSerialNumber = selectedRows.map(row => row.serialNum);
         //If we are looping back from NC Create, exculde NCs already used.
         let unUsed = this.failedCriteria.filter( row =>{
-            return row.consumed === false;
+            return row.consumed === false,
         } );
 
         this.criteriaSelectGridData = unUsed;
@@ -2765,7 +2765,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let keyList = [];
         //Create a list of keys and tracked if used in the relation.
         this.criteriaSelectGridData.forEach( row =>{
-            row.marked = false;
+            row.marked = false,
             keyList.push( row );
         } );
         if ( e.currentSelectedRowKeys.length > 0 ) {
@@ -2952,7 +2952,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             } );
             //Has the user selected all the criteria?
             this.allCriteriaUsed = this.criteriaSelectGridData.every( row => {
-                return row.consumed === true;
+                return row.consumed === true,
             } );
             this.generateNC();
         }
@@ -2975,7 +2975,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 "critCode": row.critCode,
                 "critSN":   row.critSN,
                 "critType": row.critType
-            };
+            },
             var diff = !lodash.isEqual( crit, prevCrit );
             if ( diff ) {
                 prevCrit = crit;
@@ -3033,10 +3033,10 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
         let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
         criteriaList.forEach(criterion => {           
-            let attachListToCombine: AttachmentRequestDTO[] = [];
+            let attachListToCombine: AttachmentRequestDTO[] = [],
             if(this.inspectionData.ipTypeObj.critInstToNc === 'T') {
                 let attachment = {
-                    attachmentGrp:  criterion.attachmentGrp ? criterion.attachmentGrp : 0;
+                    attachmentGrp:  criterion.attachmentGrp ? criterion.attachmentGrp : 0,
                     businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
                     moduleType:     "IP"
                 };
@@ -3044,7 +3044,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
             if(this.inspectionData.ipTypeObj.critRmrkToNc === 'T') {
                 let attachment = {
-                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0;
+                    attachmentGrp:  criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
                     businessUnit:   criterion.businessUnit ? criterion.businessUnit : "",
                     moduleType:     "IP"
                 }
@@ -3063,7 +3063,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             }
             const data = await firstValueFrom(this.ipInspectResultService.getCombinedAttachmentGrp(params));
             let combinedAttachGrpList = data.combinedAttachmentGrpList;
-            for ( let i = 0; i < criteriaList.length; i++) {
+            for ( let i = 0, i < criteriaList.length; i++) {
                 listToPopulateWithAttachmentGrp[i].attachmentGrp = combinedAttachGrpList[i];
             }
             return Promise.resolve();
@@ -3091,7 +3091,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         //Make a list of unique serial numbers for the TraceableElements.
         let traceableElements: TraceableElementDTO[] = [];
         mrbSerials.forEach( row => {
-            let transactSN;
+            let transactSN,
 
             if (row.serialNum) {
                 transactSN = lodash.find( this.serialList, { 'serialNum': row.serialNum } );
@@ -3125,7 +3125,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         uniqueCriteriaList.forEach( row =>{
             if ( instructionsList ) { //null because this.ipRecordData.ipTypeObj.critInstToNc is "F"alse.
                 const arow = instructionsList.instructions.filter( textRow =>{
-                    return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev;
+                    return textRow.critType === row.critType && textRow.critSN === row.critSN && textRow.critCode === row.critCode && textRow.critRev === row.critRev,
                 } );
                 row.instructions = "";
                 if ( lodash.isArray( arow ) && arow.length > 0 ) {
@@ -3158,7 +3158,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     .concat( row.critDesc ).concat( " | Min: " ).concat( row.specMin ).concat( " | Target: " ).concat( row.target );
                     .concat( " | Max: " ).concat( row.specMax ).concat( "</p>\n" );
                 let measurements = this.domain.inspectDetails.specificCriteriaDTOList.filter( c => {
-                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
+                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType,
                 } );
                 measurements.forEach( m =>{
                     if ( m.serialNumber ) {
@@ -3231,7 +3231,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 nonconformanceListDto.ncQty = nonconformanceListDto.defects[0].failQty;
             } else { //For lot qty > 1, if any failed criteria has failed the entire lot, then the NC's qty NC will be the lot qty.
                 let failedFullQty = nonconformanceListDto.defects.some( defect =>{
-                    return defect.failQty == this.inspectionData.ipRec.lotQty;
+                    return defect.failQty == this.inspectionData.ipRec.lotQty,
                 } );
                 if ( failedFullQty ) {
                     nonconformanceListDto.ncQty = this.inspectionData.ipRec.lotQty;
@@ -3385,7 +3385,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     hasAllSerialsWithoutConfiguration ( selectedRows ) {
         let createConfig = true;
-        for ( let i = 0; i < selectedRows.length && createConfig; i++ ) {
+        for ( let i = 0, i < selectedRows.length && createConfig; i++ ) {
             createConfig = selectedRows[i].configCreated === 'T' ? false : true;
         }
         if ( createConfig && selectedRows.length == 0 ) {
@@ -3645,7 +3645,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "partRevision": this.domain.inspectDetails.ipRec.partRevision
         };
         return this.ipInspectResultService.getConfigurationPartRev( params ).subscribe( data =>{
-            this.configurationPartRev = data.partRev ? data.partRev : this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup.substPartRev;
+            this.configurationPartRev = data.partRev ? data.partRev : this.domain.inspectDetails.ipRec.partRevision ? this.domain.inspectDetails.ipRec.partRevision : this.snSetup.substPartRev,
             if ( data.message ) {
                 if ( data.message == "NO_TC_BOM_FOUND" ) {
                     this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
@@ -3879,7 +3879,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             let dataGrid = this.ipInspectResultGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
             if ( this.failedSerialList.length > 0 ) {
-                for ( let i = 0; i < selectedRows.length ; i++ ) {
+                for ( let i = 0, i < selectedRows.length ; i++ ) {
                     if ( selectedRows[i].serialNum == this.failedSerialList[0] ) {
                         dataGrid.selectRows( selectedRows[i], false );
                     }
@@ -3922,7 +3922,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     getSnSetup () {
         return this.ipInspectResultService.getSnSetup().subscribe( data => {
-            let message = data.message;
+            let message = data.message,
             if ( message ) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -4000,7 +4000,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 "rStatus":       "A",
                 "businessUnit":  this.inspectorRemarksAttachSettings.businessUnit,
                 "attachmentGrp": this.inspectorRemarksAttachSettings.attachmentGrp
-            };
+            },
             element.showFindForm(false, true, copyToAttachmentDTO);
         })
     }
@@ -4052,7 +4052,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     getCritSnForSpc() {
         let critSn: number[] = [];
         let mp = new Map();
-        for (let i = 0;i < this.specificCriteriaDTOList.length;i++) {
+        for (let i = 0,i < this.specificCriteriaDTOList.length;i++) {
             let sn = this.specificCriteriaDTOList[i].spcCritSn;
             if (!isObjectNullOrEmpty(sn) && !mp.has(sn)) {
                 mp.set(sn, 1);
@@ -4187,7 +4187,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let checkCriteriaForSerialNumbers = [];
         if(this.inspectionData.ipTypeObj.requireSerialMeasurements === "T") {
             checkCriteriaForSerialNumbers = this.selectedCriteria.filter(criteria => {
-                return criteria.measurementType === "V";
+                return criteria.measurementType === "V",
             })
         }
         if(checkCriteriaForSerialNumbers.length > 0) {
@@ -4267,7 +4267,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         //Require Pass or Fail Total to be Greater than or equal to the Recommended Sample Size
         let failedcriteriaCodes: string[] = [];
 
-        for (var i = 0; i < rows.length; i++) {
+        for (var i = 0, i < rows.length; i++) {
             if ((rows[i].passQty + rows[i].failQty) < rows[i].sampleSize) {
                 failedcriteriaCodes.push(rows[i].critCode);
             }

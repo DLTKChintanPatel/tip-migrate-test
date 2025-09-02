@@ -21,10 +21,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class DmVoidDocumentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dmVoidDocumentListService: DmVoidDocumentListService;
-    domain: DmVoidDocumentDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    dmVoidDocumentListService: DmVoidDocumentListService,
+    domain: DmVoidDocumentDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

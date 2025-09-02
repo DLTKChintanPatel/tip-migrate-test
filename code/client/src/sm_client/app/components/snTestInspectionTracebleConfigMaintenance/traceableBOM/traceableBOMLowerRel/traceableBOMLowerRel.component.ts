@@ -37,21 +37,21 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 })
 export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    traceableBOMLowerRelService: TraceableBOMLowerRelService;
-    domain: TraceableBOMDomain;
-    gridContainer: string;
-    gridGenericName: string;
-    isFilteredOrSorted: boolean;
-    firstLoad: boolean = true;
-    sortOptions: any;
-    filter: any;
-    gridConfig: TipGridConfig<SnBomLower>;
-    mapSource: DataSource;
-    commentsAttachSettings: TipAttachmentSettings;
-    orgSelectRowStatus: SnBomLower;
-    traceableOnly: any;
-    gridHelper: GridHelper;
-    rowIndex: number;
+    traceableBOMLowerRelService: TraceableBOMLowerRelService,
+    domain: TraceableBOMDomain,
+    gridContainer: string,
+    gridGenericName: string,
+    isFilteredOrSorted: boolean,
+    firstLoad: boolean = true,
+    sortOptions: any,
+    filter: any,
+    gridConfig: TipGridConfig<SnBomLower>,
+    mapSource: DataSource,
+    commentsAttachSettings: TipAttachmentSettings,
+    orgSelectRowStatus: SnBomLower,
+    traceableOnly: any,
+    gridHelper: GridHelper,
+    rowIndex: number,
     partFindDataField: string;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -541,7 +541,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                     'traceByUid',
                     'traceByShelfLife',
                     'traceByInventoryItemNumber'
-                ];
+                ],
 
                 for (let traceField of traceFields) {
                     if (itemData[traceField] === 'T') {

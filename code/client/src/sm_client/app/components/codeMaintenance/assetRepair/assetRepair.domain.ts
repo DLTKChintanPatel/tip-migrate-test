@@ -17,26 +17,26 @@ export type AssetRepairDomainEventTypes = DomainEventTypes;
 
 //const AP = new WeakMap();
 export class AssetRepairDomain extends EventQueueService<AssetRepairDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtRepair, AssetRepairDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtRepair) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtRepair;
-    originalGridData: (GtRepair) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GtRepair) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtRepair,
+    originalGridData: (GtRepair) [],
+    newRecord: boolean,
     queryData: { active: boolean; toolNum: string; workOrder: string; repairStartDate: string; repairHrs: string; repairEndDate: string; repairCost: number; repairCode: string; loginid: string; repairedBy: string; ncsn: number; categoryCode: string; purchaseOrder: string; replaceByToolNum: string; ncRequired: boolean; replaceAction: boolean};
     userData: { active: boolean; toolNum: string; workOrder: string; repairStartDate: string; repairHrs: string; repairEndDate: string; repairCost: number; repairCode: string; loginid: string; repairedBy: string; ncsn: number; categoryCode: string; purchaseOrder: string; replaceByToolNum: string; ncRequired: boolean; replaceAction: boolean};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     gtSetup: any;
     
     recordToSave: any;
     repairCodeListFormatted?: (objType)[];
-    repairCodeList: any;
+    repairCodeList: any,
     active: boolean;
 
     constructor () {

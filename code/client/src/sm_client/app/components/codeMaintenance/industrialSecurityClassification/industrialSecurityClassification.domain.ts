@@ -14,20 +14,20 @@ export type IndustrialSecurityClassificationDomainEventTypes = DomainEventTypes;
   providedIn: 'root',
 })
 export class IndustrialSecurityClassificationDomain extends EventQueueService<IndustrialSecurityClassificationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtIndustrialSecClassResponseDTO, IndustrialSecurityClassificationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtIndustrialSecClassResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtIndustrialSecClassResponseDTO;
-    originalGridData: (GtIndustrialSecClassResponseDTO) [];
-    newRecord: boolean;
-    queryData: IndustrialSecurityClassificationQueryData;
-    userData: IndustrialSecurityClassificationQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GtIndustrialSecClassResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtIndustrialSecClassResponseDTO,
+    originalGridData: (GtIndustrialSecClassResponseDTO) [],
+    newRecord: boolean,
+    queryData: IndustrialSecurityClassificationQueryData,
+    userData: IndustrialSecurityClassificationQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

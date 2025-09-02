@@ -27,9 +27,9 @@ import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmP
 export class PersonnelTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<TmPersonnelType[]>();
-    multiSelect: boolean = false;
-    findFormData: PersonnelTypeFindFormType;
-    userData: any;
+    multiSelect: boolean = false,
+    findFormData: PersonnelTypeFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<TmPersonnelType> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class SpecificCriteriaList extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    specificCriteriaListService: SpecificCriteriaListService;
-    domain: SpecificCriteriaDomain;
-    angularDataService: AngularDataService;
-    vari: anyarray;
+    specificCriteriaListService: SpecificCriteriaListService,
+    domain: SpecificCriteriaDomain,
+    angularDataService: AngularDataService,
+    vari: anyarray,
     gridInfo: CodeMaintenanceGridInfo<IpCriteria> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

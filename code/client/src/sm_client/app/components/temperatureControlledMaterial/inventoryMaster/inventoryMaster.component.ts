@@ -63,18 +63,18 @@ interface TcmInventoryRequalificationType extends TcmInventoryRequalification {
     ],    
 })
 export class InventoryMasterComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    requalificationCommentText: string;
-    inventoryMasterListGridContainer: string;
-    copyRecordGeneratorGridContainer: string;
-    copyRecordGeneratorGridConfig: TipGridConfig<CopyInventoryRecordDTO>;
-    qrImage: HTMLImageElement;
-    yesNoModalMessageList: string[];
-    receiveNumberWarnMessages: string[];
-    selectedInventoryData: TCMInventoryRecordDTOExtenedType[];
-    requalificationAttachSettings: TipAttachmentSettings;
-    changeStatusAttachmentSettings: TipAttachmentSettings;
-    memoEdited: boolean;
-    warningMessageYesNoCancel: string;
+    requalificationCommentText: string,
+    inventoryMasterListGridContainer: string,
+    copyRecordGeneratorGridContainer: string,
+    copyRecordGeneratorGridConfig: TipGridConfig<CopyInventoryRecordDTO>,
+    qrImage: HTMLImageElement,
+    yesNoModalMessageList: string[],
+    receiveNumberWarnMessages: string[],
+    selectedInventoryData: TCMInventoryRecordDTOExtenedType[],
+    requalificationAttachSettings: TipAttachmentSettings,
+    changeStatusAttachmentSettings: TipAttachmentSettings,
+    memoEdited: boolean,
+    warningMessageYesNoCancel: string,
     associatedRecordValue: string;
 
     @ViewChild(GridComponent) copyRecordGeneratorGridComponent: GridComponent;
@@ -185,7 +185,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         }
         let selectedInventorySize = lodash.size(this.selectedInventoryData);
         let inventoryList: TcmLabelDTO[] = [];
-        for (let inventoryItem = 0; inventoryItem < selectedInventorySize; inventoryItem++) {
+        for (let inventoryItem = 0, inventoryItem < selectedInventorySize; inventoryItem++) {
             let params: TcmLabelDTO = {
                 "inventoryItemNumber":          this.selectedInventoryData[inventoryItem].inventoryItemNumber,
                 "description":                  this.selectedInventoryData[inventoryItem].partDesc ?? '',
@@ -220,7 +220,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     getActiveStatuses() {
         this.inventoryMasterService.getInvAndInInventoryStatuses({ "businessUnit": this.userData.businessUnit })
             .subscribe(data => {
-                this.domain.defaultForNewStatus = data.defaultStatus;
+                this.domain.defaultForNewStatus = data.defaultStatus,
             });
 
         let params = {
@@ -830,7 +830,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             : this.domain.currentSelectedIM.workOrder;
 
         this.getAssociatedrecordNumbers().then(result => {
-            this.domain.associatedContainerQty = result.associatedContainerQty;
+            this.domain.associatedContainerQty = result.associatedContainerQty,
             this.domain.associatedRecordQty = result.associatedRecordQty ?? 0;
             this.updateCopyModalCalculation(0, 0); // updates grandTotal value in copy modal
             showModal('#copyRecordModal');
@@ -915,7 +915,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     prepareConditionForQueryBuilderParams(columnVal: string, operationVal: string, criteriaVal: string) {
         let tempCondition = {
-            columnValue: columnVal;
+            columnValue: columnVal,
             operationValue: operationVal,
             criteriaValue: [ criteriaVal ]
         };
@@ -972,11 +972,11 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                     let duplicateIndex = -1;
                     let containerListSize = containerList.length;
 
-                    for (let index1 = 0; index1 < containerListSize; index1++) {
+                    for (let index1 = 0, index1 < containerListSize; index1++) {
                         if (containerList[index1] == this.domain.currentSelectedIM.container) {
                             duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : lodash.min([ duplicateIndex, index1 ]);
                         }
-                        for (let index2 = index1 + 1; index2 < containerListSize; index2++) {
+                        for (let index2 = index1 + 1, index2 < containerListSize; index2++) {
                             if (containerList[index1] == containerList[index2]) {
                                 duplicateIndex = duplicateIndex < 0 ? max([ duplicateIndex, index1 ]) : lodash.min([ duplicateIndex, index1 ]);
                             }
@@ -1024,7 +1024,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     generateContainerForCopyInventories() {
         this.checkAndGetNextContainerValue().then(container => {
-            let nextAutoIncrementContainer = container;
+            let nextAutoIncrementContainer = container,
             let createMethod = this.domain.containerCreateMethod;
             for (let noOfRecord = 1; noOfRecord <= this.domain.numberOfCopies; noOfRecord++) {
                 let container = createMethod == "I" ? nextAutoIncrementContainer : this.domain.currentSelectedIM.container;

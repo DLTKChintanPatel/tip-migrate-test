@@ -39,27 +39,27 @@ interface ProgramCodeToSave extends GProgramCode {
     ]   
 })
 export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
-    projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService;
-    angularDataService: AngularDataService;
-    domain: ProjectToProgramRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    relationDataEdited: boolean = false;
-    relationNewRecord: boolean = false;
-    programGridkey: ProjectProgramRelDTO = null;
-    selectedRelation: ProjectProgramRelDTO = null;
-    multiSelectProgramFindForm: boolean = false;
+    projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService,
+    angularDataService: AngularDataService,
+    domain: ProjectToProgramRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    relationDataEdited: boolean = false,
+    relationNewRecord: boolean = false,
+    programGridkey: ProjectProgramRelDTO = null,
+    selectedRelation: ProjectProgramRelDTO = null,
+    multiSelectProgramFindForm: boolean = false,
     oldRecord: ProjectProgramRelDTO = {};
-    programCodeList: (GProgramCode) [];
-    originalProjectToProgramRelationGridData: (ProjectProgramRelDTO) [] = [];
-    projectToProgramRelationGridData: (ProjectProgramRelDTO) [] = [];
-    selectedRelationCopy: ProjectProgramRelDTO;
-    selectedRelationIndex: number;
-    disableDeleteButton: boolean = false;
-    projectToProgramRelGridHelper: GridHelper;
-    projectToProgramRelGridContainer: string;
-    projectToProgramRelGridConfig: TipGridConfig<ProjectProgramRelDTO>;
+    programCodeList: (GProgramCode) [],
+    originalProjectToProgramRelationGridData: (ProjectProgramRelDTO) [] = [],
+    projectToProgramRelationGridData: (ProjectProgramRelDTO) [] = [],
+    selectedRelationCopy: ProjectProgramRelDTO,
+    selectedRelationIndex: number,
+    disableDeleteButton: boolean = false,
+    projectToProgramRelGridHelper: GridHelper,
+    projectToProgramRelGridContainer: string,
+    projectToProgramRelGridConfig: TipGridConfig<ProjectProgramRelDTO>,
     projectToProgramRelGridGenericName: string;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -311,7 +311,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
     isNewProgramCodeAlreadyExists(newProgramCode: string) {
         let exists = false;
-        for (let j = 0; j < this.projectToProgramRelationGridData.length; j++) {
+        for (let j = 0, j < this.projectToProgramRelationGridData.length; j++) {
             exists = this.multiSelectProgramFindForm ? this.projectToProgramRelationGridData[j].programCode == newProgramCode 
                 : this.originalProjectToProgramRelationGridData[j].programCode == newProgramCode;
             if (exists) {
@@ -331,7 +331,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         };
 
         let exists = false;
-        for (let i = 0; i < recordsToSave.length; i++) {
+        for (let i = 0, i < recordsToSave.length; i++) {
             if (recordsToSave[i].programCode) {
                 exists = this.isNewProgramCodeAlreadyExists(recordsToSave[i].programCode);
                 if (!exists) {

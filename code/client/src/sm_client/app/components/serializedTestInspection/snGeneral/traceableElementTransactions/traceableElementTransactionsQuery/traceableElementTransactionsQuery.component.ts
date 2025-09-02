@@ -68,17 +68,17 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class TraceableElementTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
-    traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TraceableElementTransactionsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
-    ncNumberMRUValues: string[];
-    supplierMRUValues: string[];
+    traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TraceableElementTransactionsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    workCenterMRUValues: string[],
+    ncNumberMRUValues: string[],
+    supplierMRUValues: string[],
     fldName: string;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     lookupParams: any;
@@ -532,8 +532,8 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
                 "supplier":     this.domain.queryData.supplier
             };
             this.traceableElementTransactionsQueryService.validateSupplier(params).subscribe(data => {
-                this.domain.siteCodeList = data.siteCodeList || [];
-                this.domain.queryData.siteCode = "";
+                this.domain.siteCodeList = data.siteCodeList || [],
+                this.domain.queryData.siteCode = "",
                 if (this.domain.siteCodeList && this.domain.queryData.siteCode && this.domain.siteCodeList.indexOf(this.domain.queryData.siteCode) < 0) {
                     this.domain.queryData.siteCode = "";
                 }

@@ -44,31 +44,31 @@ export interface GtTstStationResponseDTOExtendedType extends GtTstStationRespons
     ]
 })
 export class GtMasterTestStationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridTestStationListContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gridTestStationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    testStationAuditTrailGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    testStationAuditTrailGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    gridDataCopyBeforeInserting: GtTstStationResponseDTO[];
-    relationDataEdited: boolean;
-    tabViewOnly: boolean;
-    gridCanEdit: boolean;
-    gtMasterTestStationListGridData: GtTstStationResponseDTO[];
-    useAsTestStation: boolean;
-    testStationNewRecord: boolean = false;
-    currentTestStationSelectedRecord: GtTstStationResponseDTOExtendedType;
-    multiSelectProgramFindForm: boolean;
-    disableDeleteButton: boolean;
-    relationNewRecord: boolean;
-    masterTestStationRecordIndex: number;
-    currentTestStationSelectedRecordCopy: GtTstStationResponseDTO;
-    LocationGridkey: GtTstStationResponseDTOExtendedType;    
-    oldRecord: GtTstStationResponseDTOExtendedType;    
-    goingToStateWithoutSaving: string;
-    testStationAuditTrailData: GtTestStaionAuditTrailObj[];
-    assetNumberList: GtMaster[];
-    testStationListGridHelper: GridHelper;
-    testStationAuditTrailGridHelper: GridHelper;
-    testStationListConfig: TipGridConfig<GtTstStationResponseDTO>;
+    gridTestStationListContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gridTestStationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    testStationAuditTrailGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    testStationAuditTrailGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    gridDataCopyBeforeInserting: GtTstStationResponseDTO[],
+    relationDataEdited: boolean,
+    tabViewOnly: boolean,
+    gridCanEdit: boolean,
+    gtMasterTestStationListGridData: GtTstStationResponseDTO[],
+    useAsTestStation: boolean,
+    testStationNewRecord: boolean = false,
+    currentTestStationSelectedRecord: GtTstStationResponseDTOExtendedType,
+    multiSelectProgramFindForm: boolean,
+    disableDeleteButton: boolean,
+    relationNewRecord: boolean,
+    masterTestStationRecordIndex: number,
+    currentTestStationSelectedRecordCopy: GtTstStationResponseDTO,
+    LocationGridkey: GtTstStationResponseDTOExtendedType,
+    oldRecord: GtTstStationResponseDTOExtendedType,
+    goingToStateWithoutSaving: string,
+    testStationAuditTrailData: GtTestStaionAuditTrailObj[],
+    assetNumberList: GtMaster[],
+    testStationListGridHelper: GridHelper,
+    testStationAuditTrailGridHelper: GridHelper,
+    testStationListConfig: TipGridConfig<GtTstStationResponseDTO>,
     testStationAuditTrailGridConfig: TipGridConfig<GtTstStationResponseDTO>;
     
     @ViewChild('testStationListGrid') testStationListGridComponent: GridComponent;
@@ -308,7 +308,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             "singleSelection":         !this.multiSelectProgramFindForm
         };
         let exists: boolean;
-        for (let i = 0; i < data.length; i++) {
+        for (let i = 0, i < data.length; i++) {
             if (this.multiSelectProgramFindForm) {
                 data[i].subToolNum = lodash.cloneDeep(data[i].toolNum);
                 data[i].isNew = true;
@@ -316,7 +316,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             if (!isNullOrEmpty(data[i].subToolNum)) {
                 exists = false;
                 let duplicateCnt = 0;
-                for (let j = 0; j < this.gtMasterTestStationListGridData.length; j++) {
+                for (let j = 0, j < this.gtMasterTestStationListGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectProgramFindForm && data[i].isNew && this.gridDataCopyBeforeInserting[j].subToolNum && (this.gridDataCopyBeforeInserting[j].subToolNum == data[i].subToolNum)) {
