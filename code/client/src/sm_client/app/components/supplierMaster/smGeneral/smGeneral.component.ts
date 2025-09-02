@@ -3,7 +3,8 @@ import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicCom
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import lodash, { isNull } from "lodash";
+import * as lodash from 'lodash';
+import { isNull } from 'lodash';
 import * as $ from 'jquery';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";

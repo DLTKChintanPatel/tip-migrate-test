@@ -125,7 +125,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -136,7 +136,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             }
 
@@ -152,7 +152,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -163,7 +163,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             }
 
@@ -273,7 +273,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         this.smPartCertificationService.getPnCertParams(request).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message }) });
+                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
             } else {
                 this.pnCertParams = data;
                 this.isSkipLotEnabled = (this.pnCertParams.useInSkipLot == 'T' && this.pnCertParams.skipLotUseSupplier == 'T') ? true : false;
@@ -290,7 +290,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         const data = await firstValueFrom(this.smPartCertificationService.getHostOrganizationList(codeRequestDTO));
         // TODO: Fix hlog usage - $log.info('Received: ', data);
         if (data.message) {
-            this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message }) });
+            this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message) } });
         } else {
             this.buRecord = data.buRecord;
             if (this.buRecord.hostOrganizationAslDefault) {
@@ -605,7 +605,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
     }
 
     clickCancel(): void {
-        this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+        this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
     }
 
     insertRow(): void {
