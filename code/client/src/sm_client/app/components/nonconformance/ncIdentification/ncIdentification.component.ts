@@ -6464,17 +6464,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    manageAssignedUnassignedSerials([]From: GSerialAssign[], []FromIndexMap: string[], []To: GSerialAssign[], 
-            []ToIndexMap: string[], selectedOpts: string[]): void {
+    manageAssignedUnassignedSerials(From: GSerialAssign[], FromIndexMap: string[], To: GSerialAssign[], 
+            ToIndexMap: string[], selectedOpts: string[]): void {
         //var x = "STAHP HERE";
         if (selectedOpts) {
             for (let i = 0; i < selectedOpts.length; i++) {
-                let elementIndex = []FromIndexMap.indexOf(selectedOpts[i]);
+                let elementIndex = FromIndexMap.indexOf(selectedOpts[i]);
                 if (elementIndex > -1) {
-                    []To.push([]From[elementIndex]);
-                    []From.splice(elementIndex, 1);
-                    []ToIndexMap.push([]FromIndexMap[elementIndex]);
-                    []FromIndexMap.splice(elementIndex, 1);
+                    To.push(From[elementIndex]);
+                    From.splice(elementIndex, 1);
+                    ToIndexMap.push(FromIndexMap[elementIndex]);
+                    FromIndexMap.splice(elementIndex, 1);
                 }
             }
         }
