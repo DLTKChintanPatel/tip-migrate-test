@@ -38,8 +38,10 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
-    ],})
+        GridComponent,
+        FormsModule
+    ]
+})
 export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmItemDTO, DmProcessDomain, DmAssociatedPartNumbersService> {
 
@@ -87,7 +89,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.domain.relationDataEdited = false;
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         this.setEditingAccess();
-        this.supplierPartNumberGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER
+        this.supplierPartNumberGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_EVALUATION_SUPPLIER_PART_NUMBER_GRID_CONTAINER;
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
             this.vari = this.angularDataService.returnLanguage();
@@ -95,13 +97,13 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
     }
 
-    ngAfterViewInit() {
+    ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridContainerGenericName, this.dataGrid.getGridInstance());
         this.gridConfig = this.getGridConfig();
         this.loadGridData();
@@ -120,7 +122,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         }
     }
 
-    checkStatus(){
+    checkStatus(): boolean {
         return !(this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "OBS" || this.domain.dmData.dmRecord.dmStatus === "VD");
     }
 
@@ -299,7 +301,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         this.selectMultipleRelation = false;
     }
 
-    partNumberFindFormGridClickOK(res: PartNumberFindFormEvent) {
+    partNumberFindFormGridClickOK(res: PartNumberFindFormEvent): void {
         this.domain.relationDataEdited = true;
         if (!this.selectMultipleRelation) {
             this.showManualPartNumberChangeInGrid(res[0]);
@@ -438,7 +440,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         });
     }
 
-    deleteRelation() {
+    deleteRelation(): void {
         // Use appropriate params
         let params: GDmItemMasterRel = {
             "partNumber":   this.gridData[this.selectedRelationIndex].partNumber,
@@ -455,7 +457,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         });
     }
 
-    removeFromRelationGrid() {
+    removeFromRelationGrid(): void {
         if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
             if (index != -1) {
@@ -477,7 +479,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         }
     }
 
-    valueChanged(e: ValueChangedEvent) {
+    valueChanged(e: ValueChangedEvent): void {
         this.selectedRelation.partNumber = e.value.toUpperCase();
         this.domain.relationDataEdited = true;
         if (this.selectedRelation.partNumber) {
@@ -538,7 +540,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         return true;
     }
 
-    showManualPartNumberChangeInGrid( rec: any) {
+    showManualPartNumberChangeInGrid(rec: any): void {
         this.gridData[this.selectedRelationIndex].partNumber = rec.partNumber;
             this.gridData[this.selectedRelationIndex].partDesc = rec.partDesc;
             this.gridData[this.selectedRelationIndex].designAuthority = rec.designAuthority;

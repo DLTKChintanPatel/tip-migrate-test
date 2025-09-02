@@ -509,7 +509,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
-                this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]);
             } else {
                 this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
             }  

@@ -35,8 +35,10 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
-    ],})
+        GridComponent,
+        FormsModule
+    ]
+})
 export class DmAssociatedCustomers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmCustomersDTO, DmProcessDomain, DmAssociatedCustomerService> {
 
@@ -86,7 +88,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
@@ -112,7 +114,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         }
     }
 
-    checkStatus(){
+    checkStatus(): boolean {
         return !(this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "OBS" || this.domain.dmData.dmRecord.dmStatus === "VD");
     }
 
@@ -411,11 +413,11 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         this.domain.relationDataEdited = true;
     }
 
-    openCustomerFindForm() {
+    openCustomerFindForm(): void {
         this.customerFindForm.loadComponent().then(element => element.showFindForm());
     }
 
-    customerFindFormGridClickOK(res: CustomerFindFormEvent) {
+    customerFindFormGridClickOK(res: CustomerFindFormEvent): void {
         this.gridData[this.selectedRelationIndex].customerNumber = res[0].customer;
         this.gridData[this.selectedRelationIndex].customerName = res[0].customerName;
         this.gridData[this.selectedRelationIndex].siteId = res[0].siteId;
