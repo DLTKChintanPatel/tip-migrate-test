@@ -1809,7 +1809,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     resolve("");
                 }).catch(msg => {
                     reject(msg);
-                });;
+                });
             }, () => {
                 reject("nclines not valid");
             });

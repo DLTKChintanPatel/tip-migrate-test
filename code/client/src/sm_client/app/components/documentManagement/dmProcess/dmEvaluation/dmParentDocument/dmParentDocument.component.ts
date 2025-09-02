@@ -438,11 +438,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
                     }
                 }
             });
@@ -1715,7 +1715,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     showTaskPlanning(): void {
         this.saveData(true);
-        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmtaskplan')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmtaskplan')]);
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {

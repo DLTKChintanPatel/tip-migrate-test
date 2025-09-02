@@ -325,7 +325,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     let data = {
                         "params": this.domain.lastQuery
                     };
-                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmlist')]), { queryParams: { "data": data } });
+                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmlist')], { queryParams: { "data": data } });
                 }
             }
             this.isObsoleteFlag = false;
@@ -888,7 +888,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                         if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
                             this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                         } else {
-                            this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]));
+                            this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]);
                         }
                     });
                 }
@@ -898,7 +898,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
                 this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
             } else {
-                this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]);
             }
         }
     }
@@ -1216,11 +1216,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     if (this.domain.dmData.dmRecord.dmStatus == "WE") {
                         this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')], { queryParams: {} });
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmapprovals')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmapprovals')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus == "REL") {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmreleaseddocument')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmreleaseddocument')]);
                     }
                 } else {
                     this.showWarningMessage("UNABLE_TO_PROCESS_DM_DUE_TO_UNKNOWN_ERROR");
@@ -1488,11 +1488,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.domain.makeDmCopy();
 
                 if (params.toState == "WE") {
-                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]);
                 } else if (params.toState == "WA") {
-                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmapprovals')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmapprovals')]);
                 } else if (params.toState == "WR") {
-                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]);
                 }
 
                 this.domain.dispatchEvent("SELECTED_ROW_CHANGED");

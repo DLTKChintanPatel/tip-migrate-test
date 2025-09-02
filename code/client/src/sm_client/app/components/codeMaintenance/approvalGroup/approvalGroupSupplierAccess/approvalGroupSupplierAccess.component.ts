@@ -141,7 +141,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.approvalGroupSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
+                this.domain.approvalGroupSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._[] : [];
 
                 if (filter || sortOptions) {
                     this.mapSource.load()

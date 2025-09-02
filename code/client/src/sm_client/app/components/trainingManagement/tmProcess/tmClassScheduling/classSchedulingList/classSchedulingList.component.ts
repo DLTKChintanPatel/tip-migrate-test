@@ -198,7 +198,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
 
     getClassPurpose(record: TmTrainingClassRecord): void {
         if (record && record.tcMtsn && record.tcMtsn > 0) {
-            let, params: MemoRequestDTO = {};
+            let  params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
             params.mtsn = record.tcMtsn;
@@ -215,7 +215,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
 
     getInstructorComments(record: TmTrainingClassRecord): void {
         if (record && record.tiMtsn && record.tiMtsn > 0) {
-            let, params: MemoRequestDTO = {};
+            let  params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
             params.mtsn = record.tiMtsn;

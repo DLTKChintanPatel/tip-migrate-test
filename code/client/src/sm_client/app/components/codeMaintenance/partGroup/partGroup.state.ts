@@ -13,5 +13,5 @@ export const partGroupRoute: Route = {
 UI-Router: name: "app.codemaintenance.partgroup"
 UI-Router: url: "/partgroup"
 UI-Router: abstract: true
-Angular Router: path: "partgroup" with children array
+Angular Router: path: "partgroup" with children []
 */

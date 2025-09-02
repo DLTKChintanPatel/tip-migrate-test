@@ -220,7 +220,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
 
     getRskTypeListGrid (): TipGridConfig<RskType> {
         let self = this;
-        let gridConfig = GridComponent.getGridDefaultConfig(this.rskTypeListGridContainer);;
+        let gridConfig = GridComponent.getGridDefaultConfig(this.rskTypeListGridContainer);
         gridConfig.columns = this.riskManagementService.getRskTypeListGridColumns( this.vari[0] );
         gridConfig.editing = {
             "mode": 'row'

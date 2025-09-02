@@ -1,6 +1,7 @@
 import BaseComponentController from "../../../../baseComponent.controller";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {GlobalProductParametersDomain} from "./globalProductParameters.domain";
+import {Router} from '@angular/router';
 import * as lodash from 'lodash';
 import {map} from "rxjs/operators";
 import {
@@ -20,7 +21,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
 
     navToTab(url: string, params?: any, reload?: boolean): void {
         if (reload) {
-            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: params, {reload:url} });
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: params });
         } else {
             this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: params });
         }

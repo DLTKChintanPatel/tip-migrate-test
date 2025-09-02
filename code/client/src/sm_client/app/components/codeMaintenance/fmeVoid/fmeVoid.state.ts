@@ -13,5 +13,5 @@ export const fmeVoidRoute: Route = {
 UI-Router: name: "app.fmevoid"
 UI-Router: url: "/fmevoid"
 UI-Router: abstract: true
-Angular Router: path: "fmevoid" with children array
+Angular Router: path: "fmevoid" with children []
 */

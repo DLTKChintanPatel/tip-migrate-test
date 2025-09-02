@@ -146,7 +146,7 @@ export class ManufacturerList extends ManufacturerCommonController implements On
             //         this.changeSelectedRow();
             //     }
 
-            //     this.domain.currentManufacturerGridResults = this.mapSource.store()._array;
+            //     this.domain.currentManufacturerGridResults = this.mapSource.store()._[];
 
             //     if (filter || sortOptions) {
             //         this.mapSource.load()

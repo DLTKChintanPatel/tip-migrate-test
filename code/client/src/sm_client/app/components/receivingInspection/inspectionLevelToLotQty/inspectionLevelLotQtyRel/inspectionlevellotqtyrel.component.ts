@@ -160,7 +160,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.inspectionLevelLotQtyRelGridData = self.mapSource.store()._array;
+                self.domain.inspectionLevelLotQtyRelGridData = self.mapSource.store()._[];
 
                 if (filter || sortOptions || self.isFilteredOrSorted) {
                     self.isFilteredOrSorted = filter || sortOptions;

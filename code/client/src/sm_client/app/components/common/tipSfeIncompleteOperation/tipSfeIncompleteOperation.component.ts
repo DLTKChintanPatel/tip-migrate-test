@@ -47,7 +47,7 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
         var customGridConfig = {
             "dataSource": {
                 "store": {
-                    "type": "array",
+                    "type": "[]",
                     "key":  "operationCode",
                     "data": this.gridData
                 }
@@ -101,7 +101,7 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
                             ],
                             "dataSource": {
                                 "store": {
-                                    "type": "array",
+                                    "type": "[]",
                                     "key":  "serialNumber",
                                     "data": ChildData.serialList
                                 }

@@ -19,10 +19,10 @@ export type EventsDomainEventTypes = DomainEventTypes
 })
 export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SnEvent, EventsDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (SnEvent) [];
+    currentGridResults: (SnEvent) array;
     recordEdited: boolean;
     currentSelectedRecord: SnEvent;
-    originalGridData: (SnEvent) [];
+    originalGridData: (SnEvent) array;
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;eventType: string; description: string;};
     businessUnit: string;
@@ -30,7 +30,7 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    tabInfoList: TabInfoarray;
     viewOnly: boolean;
 
     accessType: string;
@@ -98,12 +98,12 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
         };
         this.recordEdited = false;
         this.newRecord = false;
-        this.originalGridData = [];
-        this.currentGridResults = [];
+        this.originalGridData = array;
+        this.currentGridResults = array;
         this.currentSelectedRecord = null;
         this.saveDataDisable = true;
-        this.originalGridData = [];
-        this.currentGridResults = [];
+        this.originalGridData = array;
+        this.currentGridResults = array;
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }
@@ -145,11 +145,11 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: SnEvent[]) {
+    setOriginalGridData(originalGridData: SnEventarray) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: SnEvent[]) {
+    setCurrentGridResults(currentGridResults: SnEventarray) {
         this.currentGridResults = currentGridResults;
     }
 

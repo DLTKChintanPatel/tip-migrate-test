@@ -13,5 +13,5 @@ export const gtMasterRoute: Route = {
 UI-Router: name: "app.gtmaster"
 UI-Router: url: "/gtmaster"
 UI-Router: abstract: true
-Angular Router: path: "gtmaster" with children array
+Angular Router: path: "gtmaster" with children []
 */

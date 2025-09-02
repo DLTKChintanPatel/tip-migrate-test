@@ -13,5 +13,5 @@ export const eventLocationRoute: Route = {
 UI-Router: name: "app.codemaintenance.eventlocation"
 UI-Router: url: "/eventlocation"
 UI-Router: abstract: true
-Angular Router: path: "eventlocation" with children array
+Angular Router: path: "eventlocation" with children []
 */

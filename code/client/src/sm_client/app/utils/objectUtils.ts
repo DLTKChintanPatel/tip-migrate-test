@@ -48,7 +48,7 @@ export function isMapNullOrUndefinedOrEmpty(map: Map<any, any>): boolean {
 export function getJsonObjFromUrl(url: string): any {
     const params = new URLSearchParams(url);
     // Initialize an empty object to store the parsed data
-    const, parsedObject: any = {};
+    const parsedObject: any = {};
     params.forEach((value, key) => {
         const decodedValue = decodeURIComponent(value);
             parsedObject[key] = decodedValue;

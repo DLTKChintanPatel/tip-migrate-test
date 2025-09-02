@@ -162,7 +162,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                 let params = {
                     "mtsn":         e.data.agingMtsn,
                     "businessUnit": e.data.businessUnit
-                };;
+                };
                 this.setSelectedRow(e.data);
             }
         };

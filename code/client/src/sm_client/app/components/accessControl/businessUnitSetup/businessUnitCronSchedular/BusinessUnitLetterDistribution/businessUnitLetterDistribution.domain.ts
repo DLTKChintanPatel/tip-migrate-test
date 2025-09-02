@@ -10,7 +10,7 @@ type EventType = "INITIALIZE_LETTER_DISTRIBUTION_CRON" | "SAVE_LETTER_DISTRIBUTI
 })
 export class BusinessUnitLetterDistributionDomain extends EventQueueService<EventType,any> implements DomainInterface {
 
-    recordEdited: boolean;;
+    recordEdited: boolean;
     agentData: AgentInfoDTO;
     
     constructor() {

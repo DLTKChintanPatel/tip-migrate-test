@@ -159,8 +159,8 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         }
     }
 
-    remove(array, element) {
-        return array.filter(e => e !== element);
+    remove([], element) {
+        return [].filter(e => e !== element);
     }
 
     dayCancelChanges() {

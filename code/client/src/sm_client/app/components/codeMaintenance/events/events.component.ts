@@ -28,7 +28,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class EventsComponent extends EventsCommonController implements OnInit, OnDestroy{
     eventsService: EventsService;
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     domain: EventsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;

@@ -13,5 +13,5 @@ export const factoryCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.factorycode"
 UI-Router: url: "/factorycode"
 UI-Router: abstract: true
-Angular Router: path: "factorycode" with children array
+Angular Router: path: "factorycode" with children []
 */
