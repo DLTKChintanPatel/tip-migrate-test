@@ -1,13 +1,18 @@
 import { TIP_POPUP_IDS } from "../../../common/enums-angular";
 import { TipQaUiElement } from "../../tip-qa-ui/tip-qa-ui.types";
-import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
+import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component";
+import { GridComponent } from "../../grid/grid.component";
+import { TipGridColumn } from "../../grid/grid.types";
+import { stubTrue } from "lodash";
+
 
 export const caEnvironmentalPopup: TipPopupUiElement = {
     "popupId":          TIP_POPUP_IDS.CA_ENVIRONMENTAL_POPUP,
     "popupTitle":       "CA_ENVIRONMENTAL_POPUP",
-    "model":            "caEnvironmentalPopupList",
+    "model":            "caEnvironmentPopupList",
     "moduleType":       "CA",
     "auditTrail":       false,
+    "saveGridDataOnOk": false,
     "elements":         [],
 
     prepareElements(self: TipPopupComponent) {
@@ -333,9 +338,98 @@ export const caEnvironmentalPopup: TipPopupUiElement = {
                         "cssClassParent":       "col-sm-6 margin-b-10"
                     }
                 ]
+            },
+            {
+                "id":                   "witnessGroup",
+                "elementType":          "tippopupgroupbox",
+                "displayGrouBoxTitle":  "WITNESS",
+                "isVisible":            true,
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "subElements":          [
+                    {
+                        "id":                   "witnessGrid",
+                        "elementType":          "grid",
+                        "isVisible":            true,
+                        "gridPopup": {
+                            "resultsPropertyName": "caEnvironmentWitnessList",
+                            "getGridColumns": getWitnessGridColumns,
+                            "editable": true,
+                            "showCrudButtons": true,
+                            "enableNavigation": true,
+                            "selectedIndex": 0,
+                            "originalGridData": [],
+                            "currentGridData": [],
+                            "gridDataEdited": false,
+                            "newGridRecord": false,
+                            "saveDataDisable": true,
+                            "selectedRecordCopy": null,
+                            "selectedRecordIndex": -1,
+                            "createNewRecord": (self: TipPopupComponent) => ({
+                                personnelId: '',
+                                firstname: '',
+                                lastname: '',
+                                deptNum: '',
+                                phoneNum: '',
+                                businessUnit: self.currentPopupData?.businessUnit || '',
+                                casn: self.currentPopupData?.casn || 0,
+                                caLetter: self.currentPopupData?.caLetter || ''
+                            }),
+                            "personnelIdFieldMapping": {
+                                "personnelId": "personnelId",
+                                "firstname": "firstname", 
+                                "lastname": "lastname",
+                                "deptNum": "deptNum"
+                            }
+                        }
+                    }
+                ]
             }
         ];
        
         this.elements = elementList;        
     }
 }
+
+function getWitnessGridColumns(lang: Map<string, string>): TipGridColumn[] {
+    return [
+        {
+            "alignment": 'center',
+            "dataField": 'personnelId',
+            "caption": lang['PERSONNEL_ID'],
+            "allowEditing": true,
+            "editCellTemplate": 'personnelIdEditTemplate',
+            "cellTemplate": "personnelIdViewTemplate",
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'firstname',
+            "caption": lang['FIRST_NAME'],
+            "allowEditing": true
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'lastname', 
+            "caption": lang['LAST_NAME'],
+            "allowEditing": true
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'deptNum',
+            "caption": lang['DEPARTMENT_NUMBER'],
+            "allowEditing": true
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'phoneNum',
+            "caption": lang['PHONE_NUMBER'],
+            "allowEditing": true
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'jobCode',
+            "caption": lang['JOB_CODE'],
+            "allowEditing": true
+        }
+    ];
+}
+
