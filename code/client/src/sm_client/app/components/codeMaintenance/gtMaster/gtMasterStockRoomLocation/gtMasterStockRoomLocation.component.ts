@@ -146,7 +146,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
             "store":    this.originalGridData.slice(),
             "paginate": false
         });
-        this.gtAssetToStockRoomLocationGridData = (this.mapSource.store() as any)._array.slice();
+        this.gtAssetToStockRoomLocationGridData = (this.mapSource.store() as any)_array.slice();
         this.sortOptions = null;
         this.filter = null;
     }

@@ -245,7 +245,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
 
-            this.domain.setCurrentGridResults((this.mapSource.store() as any)._array);
+            this.domain.setCurrentGridResults((this.mapSource.store() as any)_array);
 
             let this_ = this;
             if (filter || sortOptions) {

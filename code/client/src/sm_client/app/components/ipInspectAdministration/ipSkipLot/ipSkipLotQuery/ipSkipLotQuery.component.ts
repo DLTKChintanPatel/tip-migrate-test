@@ -33,8 +33,8 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
     partNumberMRUValues: string[];
     ipSkipLotQueryService: IpSkipLotQueryService;
     partNumberFindFormComponent= new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();;
-    partGroupFindFormComponent= new LazyLoadedChildHelper<PartGroupFindFormComponent>();;
+    operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();
+    partGroupFindFormComponent= new LazyLoadedChildHelper<PartGroupFindFormComponent>();
     angularDataService: AngularDataService;
     operationFindFormParams: {};
 

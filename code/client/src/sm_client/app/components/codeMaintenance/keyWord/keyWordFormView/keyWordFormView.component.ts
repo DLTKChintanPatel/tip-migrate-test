@@ -28,7 +28,7 @@ export class KeyWordFormView extends BaseComponentController implements OnInit, 
     navigationService: NavigationService;
     newKeyWordRecord: any;
     record: any;
-    vari: any[];
+    vari: anyarray;
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

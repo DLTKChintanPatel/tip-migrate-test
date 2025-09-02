@@ -13,5 +13,5 @@ export const itemMasterRoute: Route = {
 UI-Router: name: "app.itemmaster"
 UI-Router: url: "/itemmaster"
 UI-Router: abstract: true
-Angular Router: path: "itemmaster" with children array
+Angular Router: path: "itemmaster" with children []
 */

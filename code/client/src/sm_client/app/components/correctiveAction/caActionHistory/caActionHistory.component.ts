@@ -73,7 +73,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		this.applyMenuItemAccess();
 
 		if (!listNullOrEmpty(this.userData.suppliers)) {
-			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState()]));
+			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState())]);
 		}
 
 		if (this.caRecordRec) {
@@ -187,7 +187,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 				let params = {
 					"mtsn": e.data.agingMtsn,
 					"businessUnit": e.data.businessUnit
-				};;
+				};
 				this.setSelectedRow(e.data);
 			}
 		};

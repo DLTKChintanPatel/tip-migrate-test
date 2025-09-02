@@ -87,7 +87,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         });
 
         if (!listNullOrEmpty(this.userData.suppliers)) {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState()]));
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState())]);
         }
     }
 
@@ -162,7 +162,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                 let params = {
                     "mtsn":         e.data.agingMtsn,
                     "businessUnit": e.data.businessUnit
-                };;
+                };
                 this.setSelectedRow(e.data);
             }
         };

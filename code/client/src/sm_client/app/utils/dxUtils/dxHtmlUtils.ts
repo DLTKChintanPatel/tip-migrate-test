@@ -1,10 +1,11 @@
-import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";import { Properties } from "devextreme/ui/html_editor";
+import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
+import { Properties } from "devextreme/ui/html_editor";
 // TODO: Replace with proper logging service
 // TODO: Fix hlog declaration removed
 import * as lodash from 'lodash'; // TODO: Fix esModuleInterop
 
 export function getDefaultHtmlEditorConfig() {
-    let, editorConfig: Properties = {
+    let editorConfig: Properties = {
         "height":        500,
         // Bug #2372777: Enable URL input fields in image dialog
         "imageUpload": {

@@ -54,7 +54,7 @@ let inputElem = null;
 })
 export class SpecificCriteria extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     domain: SpecificCriteriaDomain;
     specificCriteriaService: SpecificCriteriaService;
     navigationService: NavigationService;
@@ -85,15 +85,15 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     newSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     prevSpecCritGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     prevSpecCritGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specCritWizList: IpCriteria[];
+    specCritWizList: IpCriteriaarray;
     specCritWizListGridConfig: TipGridConfig<IpCriteria>;
     specCritWizDataGridHelper: GridHelper;
     newSpecCritWizDataGridHelper: GridHelper;
     prevSpecCritWizDataGridHelper: GridHelper;
     newSpecCritGridConfig: TipGridConfig<IpCriteria>;
     prevSpecCritGridConfig: TipGridConfig<IpCriteria>;
-    selectedCritCopyFromList: IpCriteria[];
-    prevSpecCritList: IpCriteria[];
+    selectedCritCopyFromList: IpCriteriaarray;
+    prevSpecCritList: IpCriteriaarray;
     showError: boolean;
     uploadedCritRecord: IpCriteria;
     tabUrlMap: Map<string, string> = new Map();
@@ -121,9 +121,9 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         this.domain.fromWorkInstruction = this.tipSharedService.stateInfoService.getCurrentState().includes('workinstruction');
         this.domain.updateTabInfo();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.prevSpecCritList = [];
-        this.domain.newSpecCritList = [];
-        this.specCritWizList = [];
+        this.prevSpecCritList = array;
+        this.domain.newSpecCritList = array;
+        this.specCritWizList = array;
         this.domain.isCritCreated = false;
         this.domain.disableCopyHeader = true;
         this.showError = false;
@@ -264,12 +264,12 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 
     initializeWizardObjs() {
         this.domain.copyWizQuery = {};
-        this.specCritWizList = [];
+        this.specCritWizList = array;
         this.domain.newHeaderObj = {};
-        this.selectedCritCopyFromList = [];
+        this.selectedCritCopyFromList = array;
         this.domain.isCritCreated = false;
-        this.prevSpecCritList = [];
-        this.domain.newSpecCritList = [];
+        this.prevSpecCritList = array;
+        this.domain.newSpecCritList = array;
         document.getElementById('critQueryResultTab').style.display = 'none';
         document.getElementById('newHeaderTab').style.display = 'none';
         document.getElementById('copyCriteriaResultTab').style.display = 'none';
@@ -300,11 +300,11 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
                 });
             } else {
                 $("#critQueryResultTab").show();
-                this.specCritWizList = [];
+                this.specCritWizList = array;
                 this.domain.newHeaderObj = {};
-                this.selectedCritCopyFromList = [];
+                this.selectedCritCopyFromList = array;
                 this.domain.isCritCreated = false;
-                this.specCritWizList = data.ipCriteriaList ?  data.ipCriteriaList : [];
+                this.specCritWizList = data.ipCriteriaList ?  data.ipCriteriaList : array;
                 let element:HTMLElement = document.getElementById('fndContResultCopyFrom') as HTMLElement;
                 element.click();
                 // setTimeout(() => {
@@ -547,7 +547,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
                         this.handleFocus(warningMessage);
                     });
                 } else {
-                    let savedCriteriaRecords = data.ipCriteriaList ? data.ipCriteriaList : [];
+                    let savedCriteriaRecords = data.ipCriteriaList ? data.ipCriteriaList : array;
                     savedCriteriaRecords.forEach(criteria => {
                         this.domain.currentGridResults.push( criteria.critRecord );
                         this.uploadedCritRecord = criteria.critRecord;

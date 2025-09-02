@@ -105,7 +105,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                 } );
             }
             this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
             });
         }
     }
@@ -126,7 +126,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             } );
         }
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
         });
         this.loadData();
     }

@@ -13,5 +13,5 @@ export const designAuthorityRoute: Route = {
 UI-Router: name: "app.codemaintenance.designauthority"
 UI-Router: url: "/designauthority"
 UI-Router: abstract: true
-Angular Router: path: "designauthority" with children array
+Angular Router: path: "designauthority" with children []
 */

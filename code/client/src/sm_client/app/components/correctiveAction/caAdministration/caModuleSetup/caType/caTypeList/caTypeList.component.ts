@@ -163,7 +163,7 @@ export class CaTypeList extends CaTypeCommonController implements OnInit, OnDest
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.caTypeGridResults = self.domain.mapSource.store()._array;
+                self.domain.caTypeGridResults = self.domain.mapSource.store()_array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()

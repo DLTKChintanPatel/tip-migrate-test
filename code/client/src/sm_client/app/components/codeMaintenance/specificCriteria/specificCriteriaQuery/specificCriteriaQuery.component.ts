@@ -54,7 +54,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   })
 export class SpecificCriteriaQuery extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     domain: SpecificCriteriaDomain;
     specificCriteriaQueryService: SpecificCriteriaQueryService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -88,8 +88,8 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         this.skillLevelFindForm.componentSetter(e);
     }
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    critStatusArray: string[];
-    accountabilityArray: string[];
+    critStatusArray: stringarray;
+    accountabilityArray: stringarray;
     findFormTarget: string;
     selectedField: string;
 

@@ -43,7 +43,7 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
             "paginate": false
         });
         
-        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
+        this.domain.gridDataResults = this.domain.mapSource.store()_array.slice();
         this.sortOptions = null;
         this.filter = null;
     }

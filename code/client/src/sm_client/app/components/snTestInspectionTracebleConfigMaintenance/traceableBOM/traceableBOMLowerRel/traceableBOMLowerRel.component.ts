@@ -212,7 +212,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             let newSortOptions = getAllSortOptions(e.component);
             let isFilterOrSortChanged = this.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions);
 
-            this.domain.traceableBOMLowerGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
+            this.domain.traceableBOMLowerGridResults = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
 
             if (isFilterOrSortChanged) {
                 this.filter = newFilter;

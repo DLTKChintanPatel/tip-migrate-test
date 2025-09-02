@@ -354,7 +354,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     getDepartmentList() {
         // TODO: Fix hlog usage - $log.info('departmentList');
         if (!this.domain.departmentList || this.domain.departmentList.length == 0) {
-            let, params: CodeMaintenanceDepartmentListRequestDTO = {
+            let  params: CodeMaintenanceDepartmentListRequestDTO = {
                 "rStatus":      "A",
                 "businessUnit": this.userData.businessUnit,
                 "includeChild": false

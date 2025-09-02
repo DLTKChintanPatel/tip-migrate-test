@@ -158,7 +158,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.lastRowCLickedId == e.rowIndex && this.rerouteOnDoubleClick) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.businessunitsetup.businessunitactivation')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.businessunitsetup.businessunitactivation')]);
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
                     this.rerouteOnDoubleClick = true;

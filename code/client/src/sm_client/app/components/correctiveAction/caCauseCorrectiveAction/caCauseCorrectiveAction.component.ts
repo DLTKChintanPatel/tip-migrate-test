@@ -1719,9 +1719,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
                         if(response) {
                             if (this.getMenuAccessMatch('CAtsApprovals336') == 'N') {
-                                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
                             } else {
-                                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')]), { queryParams: params });
+                                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')], { queryParams: params });
                             }
                         }
                     });
@@ -2346,7 +2346,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                     this.domain.setSelectedListRow(this.caData.caResults);
                     this.domain.setHeaderInfo( this.caData.caResults);
-                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')]), { queryParams: params });
+                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')], { queryParams: params });
                 }
             } );
         }
@@ -2361,10 +2361,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
         if (this.isEditingRecord()) {
             this.saveData().then(() => {
-                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cataskplan')]), { queryParams: params });
+                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cataskplan')], { queryParams: params });
             });
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cataskplan')]), { queryParams: params });
+            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cataskplan')], { queryParams: params });
         }
     }
 

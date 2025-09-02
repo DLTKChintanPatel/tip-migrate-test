@@ -399,7 +399,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 return super.loadUILayout(params).then(result => {
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
-                        // this.domain.uiLayout = result;                         if (uiLayoutObj) {
+                        // this.domain.uiLayout = result;
+                        if (uiLayoutObj) {
                             // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
@@ -1786,4 +1787,4 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         this.dmWhereUsedDataChanged = true;
         this.dataModified();
     }
-}// Missing CommonModule export
+}

@@ -83,7 +83,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
         if (record && this.validateFields(record)) {
             let recordToSave = lodash.cloneDeep(record);
             this.convertDate(recordToSave);
-            let, params: TmPersonnelMasterSaveUpdateDTO = {
+            let  params: TmPersonnelMasterSaveUpdateDTO = {
                 "isNew":                  this.domain.newRecord,
                 "tmPersonnelDTO":         recordToSave,
                 "businessUnit":           this.userData.businessUnit,
@@ -123,7 +123,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                         let deletedRecordIndex: number = this.domain.originalGridData.findIndex(row => row.loginid == recordToSave?.loginid);
                         if (this.isDeleteLoginIdRecords && deletedRecordIndex != -1) {
                             this.domain.originalGridData[deletedRecordIndex] = data.tmPersonnelDTO;
-                            let, index: number = this.domain.currentGridResults.findIndex(row => row.loginid == recordToSave?.loginid);
+                            let  index: number = this.domain.currentGridResults.findIndex(row => row.loginid == recordToSave?.loginid);
                             if (index != -1) {
                                 this.domain.currentGridResults[index] = data.tmPersonnelDTO;
                             }

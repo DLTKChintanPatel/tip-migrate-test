@@ -45,7 +45,7 @@ type DmDocumentDownloadRequestDTO = {
         TipTreeListComponent,
         FormsModule,
         RouterModule,
-        RouterOutlet,
+        RouterOutlet 
         TipNodeViewComponent,
         TipDownloadFileComponent
     ],

@@ -1,0 +1,43 @@
+import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { LogEvents } from "./logEvents.component";
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import {LogEventsViewEventModule} from "./logEventsViewEvent/logEventsViewEvent.module";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import {FormsModule} from "@angular/forms";
+import {LogEventsListModule} from "./logEventsList/logEventsList.module";
+import {LogEventsQueryModule} from "./logEventsQuery/logEventsQuery.module";
+import {LogEventsLogEventModule} from "./logEventsLogEvent/logEventsLogEvent.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        LogEventsViewEventModule,
+        GridModule,
+        LogEventsListModule,
+        LogEventsQueryModule,
+        LogEventsLogEventModule,
+        TipAttributeDirectivesModule,
+        LogEvents
+    ],
+})
+
+class LogEventsModule{ }
+
+export { LogEventsModule };

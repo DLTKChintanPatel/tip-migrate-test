@@ -32,7 +32,7 @@ import { CommonModule } from '@angular/common';
 export class EventsQueryComponent extends EventsCommonController {
     eventsQueryService: EventsQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     domain: EventsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -58,7 +58,7 @@ export class EventsQueryComponent extends EventsCommonController {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.eventList || [];
+                    this.domain.originalGridData = data.eventList || array;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);

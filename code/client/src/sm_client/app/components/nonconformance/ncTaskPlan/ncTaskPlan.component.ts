@@ -423,7 +423,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 				let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
+				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
 
                 if (filter || sortOptions) {
                     this.mapSource.load()

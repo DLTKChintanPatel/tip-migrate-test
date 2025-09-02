@@ -404,7 +404,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentRINonTraceableResultResults = self.mapSource.store()._array;
+                self.domain.currentRINonTraceableResultResults = self.mapSource.store()_array;
 
                 if (filter || sortOptions) {
                     self.mapSource.load()

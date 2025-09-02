@@ -827,7 +827,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
         this.lockCmRecord(this.cmRecord.cmsn);
         let selectedRows: GTaskCode[] = this.cmTaskCodeGrid.getGridInstance().getSelectedRowsData();
         hideModal('#CmTaskCodeModal');
-        let lastSequence: number = Math.max(this.findLastSequenceNumber(), 1);;
+        let lastSequence: number = Math.max(this.findLastSequenceNumber(), 1);
         let row: CmTaskPlanDTO = this.getSelectedRow();
         if (row) {
             lastSequence = row.taskSequence;

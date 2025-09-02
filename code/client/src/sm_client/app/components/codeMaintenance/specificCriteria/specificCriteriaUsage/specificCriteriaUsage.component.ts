@@ -30,7 +30,7 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
     specificCriteriaUsageGridHelper: GridHelper;
     specificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     specificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCriteriaUsage: CriteriaUsageDTO[];
+    specificCriteriaUsage: CriteriaUsageDTOarray;
 
     constructor(specificCriteriaUsageService: SpecificCriteriaUsageService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
         super("specificCriteriaUsage", specificCriteriaDomain, tipSharedService, specificCriteriaUsageService);

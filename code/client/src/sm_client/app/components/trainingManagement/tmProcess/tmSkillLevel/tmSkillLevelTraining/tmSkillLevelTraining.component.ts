@@ -376,7 +376,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     }
 
     getApplicableProcGridConfig(self: TmSkillLevelTraining): TipGridConfig<TmSkillToProc> {
-        let, gridConfig: TipGridConfig<TmSkillToProc> = GridComponent.getGridDefaultConfig(this.applicableProcListGridContainer); //Load default config from Grid Component
+        let  gridConfig: TipGridConfig<TmSkillToProc> = GridComponent.getGridDefaultConfig(this.applicableProcListGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.tmSkillLevelTrainingService.getApplicableColumnList( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -515,7 +515,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     }
 
     getPreqSkillsReqGridConfig(self: TmSkillLevelTraining): TipGridConfig<TmSkillToPrereqSkill> {
-        let, gridConfig: TipGridConfig<TmSkillToPrereqSkill> = GridComponent.getGridDefaultConfig(this.preqSkillsReqListGridContainer); //Load default config from Grid Component
+        let  gridConfig: TipGridConfig<TmSkillToPrereqSkill> = GridComponent.getGridDefaultConfig(this.preqSkillsReqListGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.tmSkillLevelTrainingService.getPreqSkillGridColumnsList( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -663,7 +663,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     }
 
     getCourseTempListGridConfig(self: TmSkillLevelTraining): TipGridConfig<TmSkillToCourseTemplate> {
-        let, gridConfig: TipGridConfig<TmSkillToCourseTemplate> = GridComponent.getGridDefaultConfig(this.courseTempListGridContainer);//Load default config from Grid Component
+        let  gridConfig: TipGridConfig<TmSkillToCourseTemplate> = GridComponent.getGridDefaultConfig(this.courseTempListGridContainer);//Load default config from Grid Component
         gridConfig.columns = this.tmSkillLevelTrainingService.getCourseTempGridColumnsList( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -810,7 +810,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
 
     // Common delete call
     deleteWarn (dataGrid: dxDataGrid, deleteFunction: Function): void {
-        let, selectedRows: TmSkillLevelTrainingGridRecord[] = dataGrid.getSelectedRowsData();
+        let  selectedRows: TmSkillLevelTrainingGridRecord[] = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
             this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == MESSAGE_DIALOG_BOX.YES) {

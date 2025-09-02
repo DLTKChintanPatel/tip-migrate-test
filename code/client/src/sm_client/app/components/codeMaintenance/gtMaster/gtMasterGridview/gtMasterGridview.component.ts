@@ -293,7 +293,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentGridResults = (this.domain.mapSource.store() as any)._array.slice();
+                this.domain.currentGridResults = (this.domain.mapSource.store() as any)_array.slice();
 
                 if (filter || sortOptions) {
                     this.domain.mapSource.load().then((items) => {

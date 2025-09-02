@@ -235,7 +235,7 @@ export class PoNumberFindFormComponent implements AfterViewInit {
         
         let useParamsFilter = true;
         const customStore = new CustomStore({
-            // Define composite key as an array of fields
+            // Define composite key as an [] of fields
             "key": ["poNumber", "releaseNum", "poLine"],
             "load": (loadOptions) => {
                 // 2025-06-05: Enhanced to use same validation logic as setupCustomStoreForQuery
