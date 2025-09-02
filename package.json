@@ -1,0 +1,72 @@
+{
+  "name": "tip-static-analysis-engine",
+  "version": "1.0.0",
+  "description": "Comprehensive Static Code Analysis Engine for TIP (Total Integrated Quality) System",
+  "main": "dist/index.js",
+  "bin": {
+    "tip-analyze": "dist/cli.js",
+    "tip-static-analysis": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "start": "node dist/cli.js",
+    "dev": "ts-node src/cli.ts",
+    "analyze": "ts-node src/cli.ts analyze",
+    "analyze:java": "ts-node src/cli.ts analyze --java-only",
+    "analyze:frontend": "ts-node src/cli.ts analyze --frontend-only",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "clean": "rimraf dist",
+    "prepare": "npm run build",
+    "demo": "ts-node src/cli.ts analyze --project-path ./code --output ./demo-report.html --verbose"
+  },
+  "keywords": [
+    "static-analysis",
+    "code-quality",
+    "typescript",
+    "java",
+    "angular",
+    "angularjs",
+    "spring-boot",
+    "ast",
+    "dependency-analysis",
+    "call-graph",
+    "architecture-compliance",
+    "technical-debt",
+    "code-metrics",
+    "quality-management"
+  ],
+  "author": "Claude AI Agent",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.0.0",
+    "glob": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "jest": "^29.0.0",
+    "@types/jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "ts-node": "^10.0.0",
+    "typescript": "^5.0.0",
+    "rimraf": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tip-qa/static-analysis-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tip-qa/static-analysis-engine/issues"
+  },
+  "homepage": "https://github.com/tip-qa/static-analysis-engine#readme"
+}
