@@ -51,7 +51,7 @@ export class DmCategoryQuery extends BaseComponentController implements OnInit, 
             "businessUnit":   this.userData.businessUnit,
             "queryLbu":       this.domain.userData.usingChildren
         };
-        this.dmCategoryQueryService.getDmCategoryList(params)
+        this.dmCategoryQueryService.getDmCategoryList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;

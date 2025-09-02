@@ -73,7 +73,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
     triggerDelete() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
@@ -90,7 +90,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
         };
         params.workRecord.RStatus = "I";
 
-        this.workCenterService.saveUpdateWorkCenter( params ).toPromise()
+        this.workCenterService.saveUpdateWorkCenter( params ).toPromise();
             .then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
@@ -107,7 +107,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     triggerReactivate() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reactivateSegment();
@@ -124,7 +124,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
         };
         params.workRecord.RStatus = "A";
 
-        this.workCenterService.saveUpdateWorkCenter( params ).toPromise()
+        this.workCenterService.saveUpdateWorkCenter( params ).toPromise();
             .then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
@@ -194,6 +194,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     }
 
     navToQueryTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workcenter.workcenterquery')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workcenter.workcenterquery')]);
     }
 }// Missing CommonModule export

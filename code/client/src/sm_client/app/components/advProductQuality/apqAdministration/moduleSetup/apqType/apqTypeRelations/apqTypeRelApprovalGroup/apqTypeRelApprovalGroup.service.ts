@@ -13,17 +13,17 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getApqTypeApprGroupRelList(params)
+        return this.angularDataService.getApqTypeApprGroupRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveApqApprGroupRelRecord(params)
+        return this.angularDataService.updateSaveApqApprGroupRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteApqTypeApprGroupRelRecord(params)
+        return this.angularDataService.deleteApqTypeApprGroupRelRecord(params);
             .pipe(map(response => response.body));
     }
 

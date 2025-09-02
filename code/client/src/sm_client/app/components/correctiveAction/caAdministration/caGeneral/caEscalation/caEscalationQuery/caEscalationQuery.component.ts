@@ -70,7 +70,7 @@ export class CaEscalationQuery extends BaseComponentController {
             let request = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.caEscalationQueryService.getCaTypeCurrentList(request)
+            this.caEscalationQueryService.getCaTypeCurrentList(request);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
@@ -100,7 +100,7 @@ export class CaEscalationQuery extends BaseComponentController {
             "selectedNcStatus":    this.domain.userData.selectedStatus,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
-        this.caEscalationQueryService.getCaListForEsca(params)
+        this.caEscalationQueryService.getCaListForEsca(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'caEscalationList: ', data );
                 if (data.message) {

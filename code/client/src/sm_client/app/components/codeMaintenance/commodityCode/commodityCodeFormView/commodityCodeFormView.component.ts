@@ -65,14 +65,14 @@ export class CommodityCodeFormView extends BaseComponentController implements On
             } else {
                 let warningMessage = this.vari[0].ENTER_COMMODITY_CODE;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.doFocus("commRefNum")
+                    this.doFocus("commRefNum");
                 })
                 return true;
             }
         } else {
             let warningMessage = this.vari[0].OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.doFocus("opportunityCount")
+                this.doFocus("opportunityCount");
             })
         }
         return false;
@@ -90,7 +90,7 @@ export class CommodityCodeFormView extends BaseComponentController implements On
             "isReactivating": false
         };
 
-        this.commodityCodeFormViewService.saveUpdateCommodityCode( params )
+        this.commodityCodeFormViewService.saveUpdateCommodityCode( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
@@ -124,7 +124,7 @@ export class CommodityCodeFormView extends BaseComponentController implements On
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -76,7 +76,7 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
             },
             "queryLbu": this.domain.userData.usingChildren
         };
-        this.defectLocationQueryService.getDefectLocationList( params )
+        this.defectLocationQueryService.getDefectLocationList( params );
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'getDefectLocationList: ', data );
                 if ( data.message ) {

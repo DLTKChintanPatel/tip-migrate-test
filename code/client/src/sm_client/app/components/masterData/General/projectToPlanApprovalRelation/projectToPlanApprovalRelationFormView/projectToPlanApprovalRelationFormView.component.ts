@@ -107,7 +107,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     loadProjectToApprovalRelation() {
-        let notLoad = this.loginIdApprovalGridData && !this.objectIsEmpty(this.domain.currentSelectedRecord)
+        let notLoad = this.loginIdApprovalGridData && !this.objectIsEmpty(this.domain.currentSelectedRecord);
             && this.loginIdApprovalGridData.length > 0 && this.loginIdApprovalGridData[0].project == this.domain.currentSelectedRecord.project;
         if (!notLoad) {
             let params: GdProjectToLoginListRequestDTO = {
@@ -314,7 +314,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     deleteRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteloginIdRelation();
@@ -406,7 +406,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

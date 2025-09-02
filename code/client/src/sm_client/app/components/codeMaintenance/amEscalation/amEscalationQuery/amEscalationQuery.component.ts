@@ -84,7 +84,7 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 if(data.escRecords && data.escRecords.length) {
-                    this.domain.setCurrentGridResults(data.escRecords)
+                    this.domain.setCurrentGridResults(data.escRecords);
                     this.domain.setOriginalGridData(data.escRecords);
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];

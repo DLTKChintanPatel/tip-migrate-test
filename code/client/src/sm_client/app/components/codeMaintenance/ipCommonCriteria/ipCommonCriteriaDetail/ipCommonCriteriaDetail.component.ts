@@ -448,7 +448,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     checkAssetName(value: string) {
         let index = lodash.findIndex(this.ipCommonCriteriaDomain.requiredToolsList, (data => {
             return data.assetName === value;
-        }));
+        });
 
         return index != -1;
     }
@@ -800,7 +800,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return  firstValueFrom(this.ipCommonCriteriaDetailService.getMemoText( memoTextReqDto ))
+            return  firstValueFrom(this.ipCommonCriteriaDetailService.getMemoText( memoTextReqDto ));
                 .then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.instructionMemoText = data.memoHtml;
@@ -865,7 +865,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
                     resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
-                        "label": lodash.get(objectArrayToBeConverted[i], fieldName,"") + ' - ' + lodash.get(objectArrayToBeConverted[i], fieldDesc, "")
+                        "label": lodash.get(objectArrayToBeConverted[i], fieldName,"") + ' - ' + lodash.get(objectArrayToBeConverted[i], fieldDesc, "");
                     } );
                 }
                 resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
@@ -1239,7 +1239,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             }
         };
         
-        gridConfig.stateStoring = this.ipCommonCritHistGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.ipCommonCritHistGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.ipCommonCritHistGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
 
@@ -1286,9 +1286,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 "drilldownType":  type
             };
             
-            this.infoDrillDown.loadComponent()
+            this.infoDrillDown.loadComponent();
             .then(element => {
-                element.showInfoDrilldown(caption, params)
+                element.showInfoDrilldown(caption, params);
             })
         }
     }
@@ -1399,7 +1399,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             e.component.selectRows([e.key], false);
         }
 
-        gridConfig.stateStoring = this.customDataCalcGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.customDataCalcGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.customDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
 
@@ -1535,7 +1535,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         let self = this;
         if (rowKeys.length > 0) {
             let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         lodash.forEach(rowKeys, (row, key) => {
@@ -1713,7 +1713,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.ipCommonCriteriaDomain.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -150,7 +150,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         console.log("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 console.log("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !this.allowNavigationOnSaveButtonEnabled && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -341,7 +341,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             "continueWithoutValidation": contDespiteFails,
         };
 
-        this.assetRepairFormViewService.saveUpdateAssetRepair(params)
+        this.assetRepairFormViewService.saveUpdateAssetRepair(params);
             .subscribe(data => {
                 console.log('saveUpdateAssetRepair: ', data);
                 this.allowNavigationOnSaveButtonEnabled = false;
@@ -376,7 +376,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
                 "status":       "A",
                 "businessUnit": this.userData.businessUnit
             };
-            this.assetRepairFormViewService.getRepairCodeList( params )
+            this.assetRepairFormViewService.getRepairCodeList( params );
                 .subscribe( data => {
                     console.log( 'getRepairCodeList: ', data );
                     if ( !data.message ) {
@@ -403,7 +403,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
         };
 
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            this.assetRepairFormViewService.getMemoText(memoTextReqDto)
+            this.assetRepairFormViewService.getMemoText(memoTextReqDto);
                 .subscribe(data => {
                     if (data?.memoHtml !== null && data?.memoHtml !== "") {
                         this.record.commentText = data.memoHtml;
@@ -484,7 +484,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             "screenName":                  "GT_REPAIR"
         };
         setTimeout(() => {
-            this.linkedNcCreationPrompt.openLinkedNcCreationPrompt(params)
+            this.linkedNcCreationPrompt.openLinkedNcCreationPrompt(params);
         }, 0);
     }
 

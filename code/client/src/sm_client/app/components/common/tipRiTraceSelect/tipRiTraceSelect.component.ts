@@ -166,7 +166,7 @@ export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
         let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
         if (rows.length > 0) {
             this.clearFields();
-            this.riTraceSelectGridClickOK(rows[0])
+            this.riTraceSelectGridClickOK(rows[0]);
             this.hideRiTraceSelect();
         } else {
             this.messageDialogBoxService.show(this.lang.PLEASE_SELECT_A_ROW_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);

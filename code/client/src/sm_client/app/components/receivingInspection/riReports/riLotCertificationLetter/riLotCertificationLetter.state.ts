@@ -12,7 +12,7 @@ import {RiLotCertificationLetter} from './riLotCertificationLetter.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RiLotCertificationLetter} from './riLotCertificationLetter.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rilotcertificationletter'])
+// this.router.navigate(['/rilotcertificationletter']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riLotCertificationLetter')])
+// this.router.navigate([this.navigationService.getRouteForState('riLotCertificationLetter')]);

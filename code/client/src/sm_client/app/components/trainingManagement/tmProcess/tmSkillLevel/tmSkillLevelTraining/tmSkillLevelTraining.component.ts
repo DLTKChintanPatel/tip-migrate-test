@@ -283,7 +283,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
                     "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                    this.tmSkillLevelService.getMemo( memoRequestDto )
+                    this.tmSkillLevelService.getMemo( memoRequestDto );
                         .subscribe( response => {
                             this.trainingText = response.memoHtml;
                         } );
@@ -827,7 +827,7 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
             let datagrid = this.preqSkillReqListDataGrid.getGridInstance();
             this.skillToPrereqSkillgridDataKey = datagrid.getKeyByRowIndex(index);
             this.tmSkillLevelFindFormComponent.loadComponent().then(skillLevelFindForm => {
-                skillLevelFindForm.showFindForm()
+                skillLevelFindForm.showFindForm();
             });
         }
     }

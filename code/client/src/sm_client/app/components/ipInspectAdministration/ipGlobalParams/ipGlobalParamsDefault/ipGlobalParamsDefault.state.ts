@@ -12,7 +12,7 @@ import { IpGlobalParamsDefault } from "./ipGlobalParamsDefault.component";
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { IpGlobalParamsDefault } from "./ipGlobalParamsDefault.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ipglobalparamsdefault'])
+// this.router.navigate(['/ipglobalparamsdefault']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsDefault')])
+// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsDefault')]);

@@ -37,7 +37,7 @@ export class IpMasterRelationCommonController extends BaseComponentController {
 
     getPwAdmin() {
         if (this.objectIsEmpty(this.domain.ipPwAdmin)) {
-            return this.ipMasterRelationService.getIPPwAdmin()
+            return this.ipMasterRelationService.getIPPwAdmin();
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {

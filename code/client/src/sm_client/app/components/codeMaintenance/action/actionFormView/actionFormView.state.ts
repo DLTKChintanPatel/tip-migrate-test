@@ -12,7 +12,7 @@ import {ActionFormView} from './actionFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ActionFormView} from './actionFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/actionformview'])
+// this.router.navigate(['/actionformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('actionFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('actionFormView')]);

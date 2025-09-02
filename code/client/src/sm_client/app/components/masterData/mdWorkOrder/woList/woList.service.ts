@@ -43,7 +43,7 @@ export class WOListService {
                     return WOListService.calcCellValue(data,lang);
                 },
                 "calculateFilterExpression": function (filterValue, selectedFilterOperation,target){
-                    return WOListService.calculateFilterExp(filterValue, selectedFilterOperation,this.dataField,lang)
+                    return WOListService.calculateFilterExp(filterValue, selectedFilterOperation,this.dataField,lang);
                 }
             },
             {

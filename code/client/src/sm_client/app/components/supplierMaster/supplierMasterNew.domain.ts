@@ -88,7 +88,7 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
     }
 
     onBusinessUnitUpdated(userData: UserData) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
     
     setUserData(userData: UserData) {

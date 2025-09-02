@@ -367,7 +367,7 @@ export class CheckOutTransactionCommonController extends BaseComponentController
     async resetDatesAndScreenData (commentEditable: boolean = false): Promise<void> {
         await Promise.all([
             this.getCurrentDBTime(),
-            this.getDateOfExpectedReturn()
+            this.getDateOfExpectedReturn();
         ]);
         this.resetScreenData(commentEditable);
     }

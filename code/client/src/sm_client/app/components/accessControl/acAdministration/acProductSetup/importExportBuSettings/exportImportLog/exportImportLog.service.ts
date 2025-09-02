@@ -41,7 +41,7 @@ export class ExportImportLogService {
     }
 
     getExportImportLogs(params: BaseCursorRequestDTO): Observable<ExportImportLogsResponseDTO> {
-        return this.angularDataService.getExportImportLogs(params)
+        return this.angularDataService.getExportImportLogs(params);
             .pipe(map(response => response.body));
     }
 }

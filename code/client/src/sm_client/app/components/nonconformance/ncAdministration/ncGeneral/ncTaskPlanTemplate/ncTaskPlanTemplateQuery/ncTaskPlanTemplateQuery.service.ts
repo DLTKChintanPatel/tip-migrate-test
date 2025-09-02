@@ -15,7 +15,7 @@ export class NcTaskPlanTemplateQueryService {
   }
 
   getTemplateNameList(params: TemplateNameListRequestDTO) {
-    return this.angularDataService.getTemplateNameList(params)
+    return this.angularDataService.getTemplateNameList(params);
       .pipe(map(response => response.body));
   }
 }

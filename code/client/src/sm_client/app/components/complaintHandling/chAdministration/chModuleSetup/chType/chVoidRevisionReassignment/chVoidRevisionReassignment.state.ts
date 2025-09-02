@@ -12,7 +12,7 @@ import { ChVoidRevisionReassignmentComponent } from "./chVoidRevisionReassignmen
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChVoidRevisionReassignmentComponent } from "./chVoidRevisionReassignmen
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chvoidrevisionreassignment'])
+// this.router.navigate(['/chvoidrevisionreassignment']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chVoidRevisionReassignment')])
+// this.router.navigate([this.navigationService.getRouteForState('chVoidRevisionReassignment')]);

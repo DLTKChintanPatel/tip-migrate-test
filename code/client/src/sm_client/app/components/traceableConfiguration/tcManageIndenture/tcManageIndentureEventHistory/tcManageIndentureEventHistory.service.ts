@@ -17,12 +17,12 @@ export class TcManageIndentureEventHistoryService {
     constructor(public angularDataService: AngularDataService) {}
 
     getEventAuditAtRevision(params: EventAuditAtRevisionRequestDTO): Observable<EventAuditAtRevisionResponseDTO> {
-        return this.angularDataService.getEventAuditAtRevision(params)
+        return this.angularDataService.getEventAuditAtRevision(params);
             .pipe(map(response => response.body));
     }
 
     getEventList(params: EventListRequestDTO): Observable<EventListResponseDTO> {
-        return this.angularDataService.getEventList(params)
+        return this.angularDataService.getEventList(params);
             .pipe(map(response => response.body));
     }
 

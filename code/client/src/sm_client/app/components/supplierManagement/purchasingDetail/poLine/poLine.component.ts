@@ -176,7 +176,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                             "attachmentSettings":      this.poLineNoteAttachSettings,
                             "attachmentSaveEvent":     this.savePOLineNoteAttachments.bind(this),
                             "ngChangeEvent":           this.needUpdateForPurchaseOrderLineNotes.bind(this),
-                            "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
+                            "zoomMemoEvent":           this.openZoomMemoForm.bind(this);
                         }
                     ];
                     this.clauseNotes = [
@@ -191,7 +191,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                             "attachmentSettings":      this.clauseNotesAttachSettings,
                             "attachmentSaveEvent":     "",
                             "ngChangeEvent":           "",
-                            "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
+                            "zoomMemoEvent":           this.openZoomMemoForm.bind(this);
                         }
                     ];
                 this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
@@ -219,7 +219,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 "attachmentSettings":      this.poLineNoteAttachSettings,
                 "attachmentSaveEvent":     this.savePOLineNoteAttachments.bind(this),
                 "ngChangeEvent":           this.needUpdateForPurchaseOrderLineNotes.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this);
             }
         ];
         this.clauseNotes = [
@@ -234,7 +234,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 "attachmentSettings":      this.clauseNotesAttachSettings,
                 "attachmentSaveEvent":     "",
                 "ngChangeEvent":           "",
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
+                "zoomMemoEvent":           this.openZoomMemoForm.bind(this);
             }
         ];
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.purchaseOrderLineNotes);
@@ -715,7 +715,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.purchasingDetailService.canSave || this.purchasingDetailService.activeSave) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

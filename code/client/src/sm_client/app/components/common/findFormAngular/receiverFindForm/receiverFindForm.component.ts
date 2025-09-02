@@ -296,7 +296,7 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     }
 
     receiverGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

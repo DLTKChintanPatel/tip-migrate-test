@@ -22,22 +22,22 @@ export class RiSpecificCriteriaFormViewService {
     }
 
     getDescriptionListsData(params: DefaultListsForCriteriaRequestDTO) {
-        return this.angularDataService.getDescriptionListsData(params)
+        return this.angularDataService.getDescriptionListsData(params);
           .pipe(map(response => response.body));
     }
 
     getMemoText(params : MemoRequestDTO) {
-        return this.angularDataService.getMemoText(params)
+        return this.angularDataService.getMemoText(params);
             .pipe(map(response => response.body));
     }
 
     getMemoHistText(params : MemoRequestDTO) {
-        return this.angularDataService.getMemoHistText(params)
+        return this.angularDataService.getMemoHistText(params);
             .pipe(map(response => response.body));
     }
 
     getAqlSampleList(params : GetAQLListRequestDTO) {
-        return this.angularDataService.getAqlSampleList(params)
+        return this.angularDataService.getAqlSampleList(params);
             .pipe(map(response => response.body));
     }
 
@@ -47,7 +47,7 @@ export class RiSpecificCriteriaFormViewService {
     }
 
     getAllCustomElements(params : CustomElementGetRequestDTO) {
-        return this.angularDataService.getAllCustomElements(params)
+        return this.angularDataService.getAllCustomElements(params);
             .pipe(map(response => response.body));
     }
 
@@ -56,12 +56,12 @@ export class RiSpecificCriteriaFormViewService {
     }
 
     getRiCriteriaReqToolList(params: RiCriteriaReqToolListRequestDTO) {
-        return this.angularDataService.getRiCriteriaReqToolList(params)
+        return this.angularDataService.getRiCriteriaReqToolList(params);
         .pipe(map(response => response.body));
     }
 
     saveRiCriteriaRecord(params: SaveDeleteRiSpecCritRequestDTO) {
-        return this.angularDataService.saveRiCriteriaRecord(params)
+        return this.angularDataService.saveRiCriteriaRecord(params);
         .pipe(map(response => response.body));
     }
 

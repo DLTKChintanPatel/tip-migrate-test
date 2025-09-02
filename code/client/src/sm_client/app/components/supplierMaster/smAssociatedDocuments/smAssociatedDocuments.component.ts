@@ -192,7 +192,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         let associatedDocumentsRequestDTO: DmDocumentRequestDTO = {
             "businessUnit":   this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.domain.getCurrentSiteCode()
+            "siteCode":       this.domain.getCurrentSiteCode();
         };
         this.smAssociatedDocumentsService.getDmDocumentList(associatedDocumentsRequestDTO).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);

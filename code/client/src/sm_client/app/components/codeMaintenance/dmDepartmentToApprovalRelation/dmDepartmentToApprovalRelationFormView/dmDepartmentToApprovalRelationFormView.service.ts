@@ -20,17 +20,17 @@ export class DmDepartmentToApprovalRelationFormViewService {
     }
 
     getGDepartmentToApprovalList(params: GDepartmentsRequestDTO) {
-        return this.angularDataService.getGDepartmentToApprovalList(params)
+        return this.angularDataService.getGDepartmentToApprovalList(params);
         .pipe(map(response => response.body));;
     }
 
     deleteGDeptToApprovalRecord(params: GDepartmentToAprovalRequestDTO) {
-    return this.angularDataService.deleteGDeptToApprovalRecord(params)
+    return this.angularDataService.deleteGDeptToApprovalRecord(params);
     .pipe(map(response => response.body));;
     }
 
     updateGDepartmentToApprovalList(params: UpdateDerpartmentToApprovalRelationRequestDTO ) {
-    return this.angularDataService.updateGDepartmentToApprovalList(params)
+    return this.angularDataService.updateGDepartmentToApprovalList(params);
     .pipe(map(response => response.body));;
     }
 

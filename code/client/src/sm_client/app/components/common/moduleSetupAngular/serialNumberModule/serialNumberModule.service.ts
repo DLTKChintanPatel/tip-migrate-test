@@ -14,12 +14,12 @@ export class SerialNumberModuleService{
     }
 
     getModuleSetupDataForSN(params) {
-        return this.angularDataService.getModuleSetupDataForSN(params)
+        return this.angularDataService.getModuleSetupDataForSN(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateSerialNumberModule(params) {
-        return this.angularDataService.saveOrUpdateSerialNumberModule(params)
+        return this.angularDataService.saveOrUpdateSerialNumberModule(params);
             .pipe(map(response => response.body));
     }
 

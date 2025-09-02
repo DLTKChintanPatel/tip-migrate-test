@@ -229,7 +229,7 @@ export class ReceivingInspectionService {
     }
 
     getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO): Observable<CombineAttachmentResponseDTO> {
-        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body));
     }
 
     getPurchasingDetailsColumns(lang: Map<string, string> ) {

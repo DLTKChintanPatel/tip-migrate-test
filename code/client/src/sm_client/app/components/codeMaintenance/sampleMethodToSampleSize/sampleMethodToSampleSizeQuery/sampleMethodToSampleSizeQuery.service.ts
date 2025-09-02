@@ -14,7 +14,7 @@ export class SampleMethodToSampleSizeQueryService {
     }
 
     getFullSampleMethodListForCodeMaintenance(params: SampleMethodListRequestDTO) {
-        return this.angularDataService.getFullSampleMethodListForCodeMaintenance(params)
+        return this.angularDataService.getFullSampleMethodListForCodeMaintenance(params);
         .pipe(map(response => response.body));
     }
 }

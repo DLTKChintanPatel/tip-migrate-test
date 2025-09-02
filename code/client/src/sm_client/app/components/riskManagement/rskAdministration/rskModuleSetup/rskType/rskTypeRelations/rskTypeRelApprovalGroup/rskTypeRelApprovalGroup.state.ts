@@ -12,7 +12,7 @@ import { RskTypeRelApprovalGroup } from './rskTypeRelApprovalGroup.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RskTypeRelApprovalGroup } from './rskTypeRelApprovalGroup.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rsktyperelapprovalgroup'])
+// this.router.navigate(['/rsktyperelapprovalgroup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeRelApprovalGroup')])
+// this.router.navigate([this.navigationService.getRouteForState('rskTypeRelApprovalGroup')]);

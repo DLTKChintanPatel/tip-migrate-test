@@ -62,7 +62,7 @@ export class SkipLot extends RiParametersCommonController implements OnInit, OnD
     }
 
     openLoginIdForm() {
-        this.loginIdFindFormComponent.loadComponent()
+        this.loginIdFindFormComponent.loadComponent();
         .then(component => {
             component.showFindForm();
         });

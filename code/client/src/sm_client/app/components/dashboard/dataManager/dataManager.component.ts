@@ -425,7 +425,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         this.normalizeQueryConditionsData();
        
         this
-            .fetchFieldsForQueryType(this.addDataSet.dataSource)
+            .fetchFieldsForQueryType(this.addDataSet.dataSource);
             .then(res => {
                 this.fieldsForQueryType = data;
                 // this.addDataSet.remainingColumns = this.filterRemainingColumns(res); // to do
@@ -440,7 +440,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     loadDataSources(): void {
         this
             .dataManagerService
-            .getDataManagerDataSources()
+            .getDataManagerDataSources();
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('loadDataSources Received: ', data);
                 if (data && data.message) {
@@ -502,7 +502,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             .dataManagerService
             .getFieldsForQueryType({
                 "queryType": queryType
-            }));
+            });
     }
 
     fetchOperatorsForQueryType(queryType: string) {
@@ -607,7 +607,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     loadDataManagerGrid() {
-          this.dataManagerService.getQueries()
+          this.dataManagerService.getQueries();
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('loadDataManagerGrid Received: ', data);
                 if (data && data[0].message) { // to do
@@ -817,7 +817,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             "dropdownselection": "columns",
             "bindValue":         "column" + this.bindCounter,
             "width":             'col-xs-12 col-sm-6 col-md-3',
-            "ngChangeEvent":   this.onColumnChange.bind(this)
+            "ngChangeEvent":   this.onColumnChange.bind(this);
         };
         columnField.ngChangeEvent = (bindValue, id) => {
             this.onColumnChange(bindValue, id);
@@ -835,7 +835,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             "dropdownselection": "",
             "bindValue":         "operation" + this.bindCounter,
             "width":             'col-xs-12 col-sm-6 col-md-4',
-            "ngChangeEvent":  this.onOperationChange.bind(this)
+            "ngChangeEvent":  this.onOperationChange.bind(this);
         };
         operationField.ngChangeEvent = (bindValue, id) => {
             this.onOperationChange(bindValue, id);
@@ -854,7 +854,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             "bindValue":        "criteria" + this.bindCounter,
             "displayLabelID":   "BLANK",
             "width":            'col-xs-12 col-sm-6 col-md-4',
-            "ngClickEvent": this.deleteCondition.bind(this)
+            "ngClickEvent": this.deleteCondition.bind(this);
         };
        
         this.queryView.push(criteriaField);
@@ -961,7 +961,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
                 "drawRedBorder":    false,
                 "width":            'col-xs-12 col-sm-6 col-md-4 col-sm-2',
                 // bindValue: "criteria" + this.bindCounter,
-                "ngClickEvent":  this.deleteCondition.bind(this)
+                "ngClickEvent":  this.deleteCondition.bind(this);
             };
 
         this.queryView = [];
@@ -1348,7 +1348,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
 
     addFreeformQuery() {
         let warningMessage = this.vari[0].FREEFORM_QUERY_MODAL_TYPE_QUESTION;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.isDrillDown = "T";
@@ -1474,7 +1474,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     goBackToDashboard() {
-        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
     }
 
     testDefinedQuery() {

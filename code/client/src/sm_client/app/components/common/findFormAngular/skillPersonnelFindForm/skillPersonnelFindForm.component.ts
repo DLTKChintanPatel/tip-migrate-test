@@ -53,7 +53,7 @@ export class SkillPersonnelFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -142,7 +142,7 @@ export class SkillPersonnelFindFormComponent implements OnInit {
         return moment(dateSkillExpires).isBefore(currentDate);
     }
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.hideFindForm();
     }
 

@@ -193,7 +193,7 @@ export class ItemMasterUiConfigDomain extends EventQueueService<ItemMasterUiConf
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

@@ -72,7 +72,7 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
             nextEscDateTo: this.domain.userData.nextEscDateTo,
             businessUnit: this.userData.businessUnit
         };
-        this.tmEscalationQueryService.getTmEscalationList(params)
+        this.tmEscalationQueryService.getTmEscalationList(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info('tmEscalationList: ', data);
                 if ( data.message ) {

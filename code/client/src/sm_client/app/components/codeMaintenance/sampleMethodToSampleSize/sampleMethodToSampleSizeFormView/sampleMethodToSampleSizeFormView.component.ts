@@ -111,7 +111,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             this.domain.getCurrentSampleSizeIndex.bind(this.domain),
             this.domain.setCurrentSampleMethodToSampleSizeGridResults.bind(this.domain),
             this.domain.setCurrentSampleSizeRecord.bind(this.domain),
-            this.domain.setCurrentSampleSizeIndex.bind(this.domain)
+            this.domain.setCurrentSampleSizeIndex.bind(this.domain);
         );
     }
 
@@ -145,10 +145,10 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             this.domain.firstLoad = false;
             this.sampleSizeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.sampleSizeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.sampleSizeGridDataSource.storeState(e.component, this.domain.setSampleSizeGridListState.bind(this.domain));
@@ -317,7 +317,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         };
         params.aqlSample.rStatus = 'I';
 
-        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params)
+        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params);
         .subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -376,7 +376,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             "businessUnit": this.userData.businessUnit
         };
 
-        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params)
+        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params);
         .subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {

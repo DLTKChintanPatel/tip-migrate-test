@@ -63,7 +63,7 @@ export class FactoryToOperationRelationQuery extends BaseComponentController imp
             factoryDesc:  this.domain.userData.factoryDesc ? this.domain.userData.factoryDesc : "",
             queryLbu:     this.domain.userData.usingChildren
         };
-        this.factoryToOperationRelationQueryService.getNcFactoryList(params)
+        this.factoryToOperationRelationQueryService.getNcFactoryList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('FactoryList: ', data);
                 if (data?.message) {

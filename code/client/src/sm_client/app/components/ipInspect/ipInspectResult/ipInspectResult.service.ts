@@ -165,7 +165,7 @@ export class ipInspectResultService {
     }
 
     getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
-        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body));
     }
 
     getDispositionListColumns ( lang, self) {

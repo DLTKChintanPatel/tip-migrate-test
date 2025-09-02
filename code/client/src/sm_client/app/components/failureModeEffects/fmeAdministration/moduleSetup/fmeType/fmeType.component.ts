@@ -93,7 +93,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         this.domain.saveDataDisable = false;
         this.domain.isScreenReadOnly = false;
         this.domain.currentSelectedRecord = this.getNewFmeType();
-        this.router.navigate([this.navigationService.getRouteForState('app.fmetype.fmetypeactivation')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.fmetype.fmetypeactivation')]);
     }
 
     openDeleteConfirmModal() {

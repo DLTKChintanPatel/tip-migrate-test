@@ -172,9 +172,9 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                     if (this.fmeMapSource) {
                         this.fmeMapSource.filter(this.filter ? this.filter : null);
                         this.fmeMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                        this.domain.currentGridResults = this.fmeMapSource.store() ? (this.fmeMapSource.store() as any)_array.slice() : [];
+                        this.domain.currentGridResults = this.fmeMapSource.store() ? (this.fmeMapSource.store() as any)._array.slice() : [];
                         if (newFilter || newSortOptions) {
-                            this.fmeMapSource.load()
+                            this.fmeMapSource.load();
                                 .then((items) => {
                                     // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     this.domain.currentGridResults = items;
@@ -249,14 +249,14 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
     }
 
     queryData(queryParams: QueryParamsType) {
-        this.loadFmeList(queryParams.params)
+        this.loadFmeList(queryParams.params);
     }
 
     loadFmeList (params: QueryBuilderQueryType) {
         this.domain.currentFmeRecordIndex = 0;
         this.domain.query = params;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-        this.fmeListService.queryFmeList( params )
+        this.fmeListService.queryFmeList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'loadFmeList Received: ', data );
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {

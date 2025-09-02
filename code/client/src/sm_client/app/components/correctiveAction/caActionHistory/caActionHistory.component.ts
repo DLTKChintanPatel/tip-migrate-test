@@ -178,7 +178,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 			if (!keys.length) {
 				e.component.selectRowsByIndexes([0]);
 				let selKey = e.component.getSelectedRowKeys()[0];
-				this.setSelectedRow(selKey)
+				this.setSelectedRow(selKey);
 			}
 		};
 		gridConfig.onRowClick = (e) => {

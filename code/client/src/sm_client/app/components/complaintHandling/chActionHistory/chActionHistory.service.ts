@@ -18,7 +18,7 @@ export class ChActionHistoryService {
 
     }
     getActionHistoryList(request: ChBaseDTO): Observable<ChActionHistoryResponseDTO> {
-        return this.angularDataService.getChActionHistoryList(request)
+        return this.angularDataService.getChActionHistoryList(request);
             .pipe(map(response => response.body));
     }
 
@@ -125,7 +125,7 @@ export class ChActionHistoryService {
         //mtsn
         params.moduleType = "CH";
         params.rStatus = "A";
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 

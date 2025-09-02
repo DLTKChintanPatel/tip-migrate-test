@@ -190,7 +190,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         await Promise.all([
             this.loadGVendor(),
             this.loadSupplierStatusList(),
-            this.loadHostOrganizationList()
+            this.loadHostOrganizationList();
         ]);
     }
 
@@ -291,7 +291,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         gridConfig.selection = { "mode": 'single' };
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.isGridEditable.bind(this)
+            "allowUpdating": this.isGridEditable.bind(this);
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -516,9 +516,9 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     private showDmModalAndDelete(rowKeys: PartStatusResponseDTO[]): void {
-        let partStatusRecords: PartStatusSaveRequestDTO [] = rowKeys.map(item => ({...item}));
+        let partStatusRecords: PartStatusSaveRequestDTO [] = rowKeys.map(item => ({...item});
         this.isPartStatusDeleting = true;
-        this.validateRelationWithDmAndSmUsingPn(partStatusRecords)
+        this.validateRelationWithDmAndSmUsingPn(partStatusRecords);
             .then(() => {
                 this.dmDocumentGridConfig.selection = this.getDmGridSelectionForDelete();
                 showModal('#dmDocumentModal');
@@ -673,7 +673,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     drilldownRevisedBy(drilldownValue: string): void {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(drilldownValue, this.getVariMessage('REVISED_BY'), INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            element.viewInfoDrilldown(drilldownValue, this.getVariMessage('REVISED_BY'), INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 

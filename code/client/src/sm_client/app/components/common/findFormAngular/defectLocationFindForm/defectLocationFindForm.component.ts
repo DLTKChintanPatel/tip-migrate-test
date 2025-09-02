@@ -51,7 +51,7 @@ export class DefectLocationFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -109,7 +109,7 @@ export class DefectLocationFindFormComponent implements OnInit {
     }
 
     defectLocationGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

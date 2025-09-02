@@ -128,7 +128,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openLoginIdFindFormModal() {
         this.loginIdFindFormComponent
-            .loadComponent()
+            .loadComponent();
             .then(element => {
                 element.showFindForm();
             });
@@ -141,7 +141,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openWorkCenterFindFormModal() {
         this.workCenterFindFormComponent
-            .loadComponent()
+            .loadComponent();
             .then(element => {
                 element.showFindForm();
             });
@@ -156,7 +156,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openPersonnelTypeFindFormModal() {
         this.personnelTypeFindFormComponent
-            .loadComponent()
+            .loadComponent();
             .then(element => {
                 element.showFindForm();
             });
@@ -171,7 +171,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     openPersonnelClassFindFormModal() {
         this.personnelClassFindFormComponent
-            .loadComponent()
+            .loadComponent();
             .then(element => {
                 element.showFindForm();
             });
@@ -208,7 +208,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
                 "drilldownType":  type
             };
             this.infoDrillDownComponent
-                .loadComponent()
+                .loadComponent();
                 .then(element => {
                     element.showInfoDrilldown(caption, params);
                 });
@@ -219,7 +219,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !this.domain.isTransitionInEditModeAllowed(transitionInfo.goingToState)) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');

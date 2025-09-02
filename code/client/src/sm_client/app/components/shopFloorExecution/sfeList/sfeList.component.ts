@@ -191,7 +191,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.setQueryType(origQueryType);
             });
         }
-        this.conditionFormatComponent.setupConditionFormat()
+        this.conditionFormatComponent.setupConditionFormat();
         if(this.domain.isFromDashboard == true) {
             this.refreshData();
         }
@@ -372,10 +372,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.current.mapSource.filter(filter ? filter : null);
                 this.domain.current.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.setCurrentGridResults(this.domain.current.mapSource.store() ? (this.domain.current.mapSource.store() as any)_array : []);
+                this.domain.setCurrentGridResults(this.domain.current.mapSource.store() ? (this.domain.current.mapSource.store() as any)._array : []);
 
                 if (filter || sortOptions) {
-                    this.domain.current.mapSource.load()
+                    this.domain.current.mapSource.load();
                         .then((items) => {
                             this.domain.setCurrentGridResults(items);
                             if (this.domain.showGroupOperationList) {
@@ -474,7 +474,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         if ( this.domain.getQueryType() != "SFE_TI") {
             gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
                 this.getTcmImSetup(e);
-            }));
+            });
             gridConfig.toolbar.items.unshift(GridHelper.getSfeShowRouteOperationCheckboxConfig(this.vari[0], 
                 this.domain.current.showRouteOperations ? this.domain.current.showRouteOperations : false,
                 (data) => {

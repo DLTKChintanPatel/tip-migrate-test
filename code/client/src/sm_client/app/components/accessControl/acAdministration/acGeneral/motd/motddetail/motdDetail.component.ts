@@ -248,7 +248,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                     });
                 promises.push(promise);
             });
-        Promise.all(promises)
+        Promise.all(promises);
             .then(() => this.changeRecordTo(this.domain.selectedRow));
     }
 
@@ -368,7 +368,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 "appliesToSpr":    this.record.appliesToSpr == true ? 'T' : 'F',
                 "appliesToSfe":    this.record.appliesToSfe == true ? 'T' : 'F',
                 "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F',
-                "gMotdExt":        this.getParamForExtensionToSave(this.record, this.gtDataSource)
+                "gMotdExt":        this.getParamForExtensionToSave(this.record, this.gtDataSource);
             }
         };
         delete params.motd.expireDateValue;
@@ -416,7 +416,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
 
                 this.domain.selectedRow = motd;
                 this.updateDmWhereUsedList();
-                this.updateDmWhereAfterTitleUpdate(prevTitle, motd.motdTitle)
+                this.updateDmWhereAfterTitleUpdate(prevTitle, motd.motdTitle);
                 this.changeRecordTo(this.domain.selectedRow);
                 this.clearDomainFlags();
             }
@@ -470,7 +470,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         this.motdPopUpLoaded = true;
         let popupList = [];
         popupList.push(this.record);
-        this.motdPopUpComponent.loadComponent()
+        this.motdPopUpComponent.loadComponent();
         .then( component => {
             component.popMotdPopUp(popupList);
         });
@@ -485,7 +485,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.motdDetailService.getMemoText( motdTextParams )
+            this.motdDetailService.getMemoText( motdTextParams );
                 .subscribe( data => {
                     this.record.motdCommentText = data.text;
                 } );

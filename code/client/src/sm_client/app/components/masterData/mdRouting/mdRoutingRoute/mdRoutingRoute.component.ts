@@ -191,7 +191,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         };
         this.oldRouteCode = lodash.cloneDeep(this.domain.routingData.routeCode); // for mass update
         let routingPrevSn = this.routeCode.grouteCodePk;
-        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body ))
+        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body ));
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
@@ -236,7 +236,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             "businessUnit": this.userData.businessUnit,
             "routeCode":    this.historyRecord,
         };
-        this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ))
+        this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ));
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
@@ -263,7 +263,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

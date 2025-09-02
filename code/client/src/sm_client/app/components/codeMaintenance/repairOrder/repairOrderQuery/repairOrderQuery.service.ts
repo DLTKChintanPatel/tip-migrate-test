@@ -15,7 +15,7 @@ export class RepairOrderQueryService {
   }
 
   getRepairOrderList(params: RepairOrderListRequestDTO) {
-    return this.angularDataService.getRepairOrderList(params)
+    return this.angularDataService.getRepairOrderList(params);
       .pipe(map(response => response.body));
   }
 }

@@ -63,7 +63,7 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.tmJobToSkillQueryService.getTmJobCodeList(params)
+        this.tmJobToSkillQueryService.getTmJobCodeList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('tmJobToSkillList: ', data);
                 if (data.message) {

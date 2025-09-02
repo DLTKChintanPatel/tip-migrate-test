@@ -84,7 +84,7 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
             "businessUnit":   this.userData.businessUnit,
             "queryLbu":       this.domain.userData.usingChildren
         };
-        this.criteriaStatusQueryService.getCriteriaStatusList( params )
+        this.criteriaStatusQueryService.getCriteriaStatusList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'criteriaStatusList: ', data );
                 if ( data.message ) {

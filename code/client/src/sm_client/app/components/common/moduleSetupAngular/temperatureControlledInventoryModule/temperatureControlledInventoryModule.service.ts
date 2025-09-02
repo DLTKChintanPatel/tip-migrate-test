@@ -13,12 +13,12 @@ export class TemperatureControlledInventoryModuleService {
     }
 
     getModuleSetupData(params: ModuleSetupRequestDTO) {
-        return this.angularDataService.getModuleSetupDataForTCM(params)
+        return this.angularDataService.getModuleSetupDataForTCM(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateTemperatureControlledInventoryModule(params: TcmPwAdminResponseDTO) {
-        return this.angularDataService.saveOrUpdateTemperatureControlledInventoryModule(params)
+        return this.angularDataService.saveOrUpdateTemperatureControlledInventoryModule(params);
             .pipe(map(response => response.body));
     }
 }

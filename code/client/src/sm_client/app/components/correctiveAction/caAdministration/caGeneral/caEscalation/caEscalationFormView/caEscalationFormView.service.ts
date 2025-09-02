@@ -21,12 +21,12 @@ export class CaEscalationFormViewService {
     }
 
     saveCaEscalationData(params: SaveCaEscalationDataRequestDTO) {
-        return this.angularDataService.saveCaEscalationData(params)
+        return this.angularDataService.saveCaEscalationData(params);
             .pipe(map(response => response.body));
     }
 
     getCaTaskPlans(params: CaTaskPlanRequestDTO) {
-        return this.angularDataService.getCaTaskPlans(params)
+        return this.angularDataService.getCaTaskPlans(params);
             .pipe(map(response => response.body));
     }
 

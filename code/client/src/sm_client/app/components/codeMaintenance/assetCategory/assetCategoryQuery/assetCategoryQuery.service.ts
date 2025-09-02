@@ -15,7 +15,7 @@ export class AssetCategoryQueryService {
   }
 
   listAssetCategory( params: GtCategoryRequestDTO ) {
-    return this.angularDataService.listAssetCategory(params)
+    return this.angularDataService.listAssetCategory(params);
       .pipe(map(response => response.body));
   }
 }

@@ -76,7 +76,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
                     this.prepareGetGridConfigParams(gridContainer),
                     this.getGridColumns(),
                     this.multiSelect,
-                    this.clickProjectOkFunction.bind(this)
+                    this.clickProjectOkFunction.bind(this);
               );
 
           return gridConfig;
@@ -189,7 +189,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
       }
 
     clickProjectOkFunction() {
-          this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+          this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
           this.findFormComponent.hideFindForm();
       }
 
@@ -199,7 +199,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
       }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

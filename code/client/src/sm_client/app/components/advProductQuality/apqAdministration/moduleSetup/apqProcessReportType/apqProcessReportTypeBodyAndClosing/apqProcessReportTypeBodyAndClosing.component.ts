@@ -65,8 +65,8 @@ export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeComm
     }
 
     ngAfterViewInit(): void {
-        this.setEditorConfigForClose()
-        this.getEditorConfigForFooter()
+        this.setEditorConfigForClose();
+        this.getEditorConfigForFooter();
     }
 
     ngOnDestroy(): void {

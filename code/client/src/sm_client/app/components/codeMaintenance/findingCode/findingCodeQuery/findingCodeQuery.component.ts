@@ -67,7 +67,7 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
             "businessUnit":             this.userData.businessUnit,
             "queryLbu":                 this.domain.userData.includeChild
         };
-        this.findingCodeQueryService.getFindingCodeList( params )
+        this.findingCodeQueryService.getFindingCodeList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'findingCodeList: ', data );
                 if ( data.message ) {
@@ -84,7 +84,7 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.findingcode.findingcodelist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.findingcode.findingcodelist')]);
                 }
             } );
     }

@@ -720,7 +720,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     disableMassCompletion() {
         return (this.isScreenViewOnly || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length == 0
-            || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory()
+            || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory();
             || (objectIsEmpty(this.domain.tcSelectedRow) || this.domain.tcSelectedRow.rstatus == 'D'));
     }
 
@@ -771,7 +771,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         setTimeout(() => {
 
             this.assetNumberFindForm.loadComponent().then(element=>{
-                element.showFindForm(false, gtData)
+                element.showFindForm(false, gtData);
             })
         }, 0);
     }

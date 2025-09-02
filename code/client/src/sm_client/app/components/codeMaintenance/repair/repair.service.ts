@@ -15,7 +15,7 @@ export class RepairService {
     this.angularDataService = angularDataService;
   }
   deleteRepair(params: GtRepairCdRequestDTO) {
-    return this.angularDataService.deleteRepair(params)
+    return this.angularDataService.deleteRepair(params);
       .pipe(map(response => response.body));
   }
 

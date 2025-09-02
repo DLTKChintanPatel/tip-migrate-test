@@ -13,12 +13,12 @@ export class ReceivingInspectionModuleService {
     }
 
     getModuleSetupDataForRI(params: ModuleSetupRequestDTO) {
-        return this.angularDataService.getModuleSetupDataForRI(params)
+        return this.angularDataService.getModuleSetupDataForRI(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateReceivingInspectionModule(params) {
-        return this.angularDataService.saveOrUpdateReceivingInspectionModule(params)
+        return this.angularDataService.saveOrUpdateReceivingInspectionModule(params);
             .pipe(map(response => response.body));
     }
 }

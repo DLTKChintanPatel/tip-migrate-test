@@ -49,78 +49,78 @@ export class MotdDetailService {
         let pwAdminPropertyName = "pwAdmin";
         switch (module) {
             case "AM":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getAMPwadmin()
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getAMPwadmin();
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "pwadmin";
                 break;
             case "CH":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getChPwAdmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getChPwAdmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "chPwadmin";
                 break;
             case "CA":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getCaPwAdmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getCaPwAdmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "caPwadmin";
                 break;
             case "DM":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getDmPwAdmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getDmPwAdmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "dmPwadmin";
                 break;
             case "IP":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getIPPwAdmin()
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getIPPwAdmin();
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "ipPwadmin";
                 break;
             case "NC":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getNcPwAdmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getNcPwAdmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "ncPwAdmin";
                 break;
             case "RI":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getRiPwAdmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getRiPwAdmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "riPwadmin";
                 break;
             case "SN":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getSnPwAdmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getSnPwAdmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "snPwadmin";
                 break;
             case "SFE":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getSFEPwAdmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getSFEPwAdmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "sfePwAdmin";
                 break;
             case "SPC":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getSpcPwAdmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getSpcPwAdmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "spcPwadmin";
                 break;
             case "SR":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getSrPwAdmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getSrPwAdmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "srPwadmin";
                 break;
             case "TM":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getTmPwadmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getTmPwadmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "tmPwadmin";
                 break;
             case "APQ":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getApqPwAdmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getApqPwAdmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "apqPwadmin";
                 break;
             case "RSK":
-                pwAdminPromise = firstValueFrom(this.angularDataService.getRskPwAdmin(params)
-                .pipe(map(response => response.body)))
+                pwAdminPromise = firstValueFrom(this.angularDataService.getRskPwAdmin(params);
+                .pipe(map(response => response.body)));
                 pwAdminPropertyName = "rskPwadmin";
                 break;
                 case "GT":
 
-                    pwAdminPromise = firstValueFrom(this.angularDataService.getAllGtPwadminList(params)
+                    pwAdminPromise = firstValueFrom(this.angularDataService.getAllGtPwadminList(params);
                     .pipe(map(response => response.body))).then(result => {
                         return  {"pwadmin": {"modSpecificMotd": result.gtMotdEnabled ? "T" : "F"}};
                     });
@@ -133,7 +133,7 @@ export class MotdDetailService {
             .then(data => ({
                 ...data,
                 "modSpecificMotd": data[pwAdminPropertyName].modSpecificMotd == "T",
-            }));
+            });
     }
 
 }

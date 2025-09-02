@@ -112,7 +112,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
     }
 
     getDmHeaderPageListGridConfig(self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.dmHeaderPageListGridContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.dmHeaderPageListGridContainer);
         gridConfig.columns = self.dmHeaderPageListService.getDmHeaderPageListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -146,10 +146,10 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.dmHeaderPageGridResults = self.domain.mapSource.store()_array;
+                self.domain.dmHeaderPageGridResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
-                    self.domain.mapSource.load()
+                    self.domain.mapSource.load();
                         .done(function (items) {
                             console.info('My filtered datasource', items);
                             self.domain.dmHeaderPageGridResults = items;
@@ -171,7 +171,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.dmheaderpage.dmheaderpagegeneral')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.dmheaderpage.dmheaderpagegeneral')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);

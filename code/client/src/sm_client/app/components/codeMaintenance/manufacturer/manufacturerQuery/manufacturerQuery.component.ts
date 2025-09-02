@@ -94,7 +94,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
             businessUnit:         this.userData.businessUnit,
             queryLbu:             this.domain.userData.usingChildren
         }
-        this.manufacturerQueryService.getManufacturerList(params)
+        this.manufacturerQueryService.getManufacturerList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('manufacturerList: ', data);
                 if (data.message) {

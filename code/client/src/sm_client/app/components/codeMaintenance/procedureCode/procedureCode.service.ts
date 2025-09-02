@@ -15,7 +15,7 @@ export class ProcedureCodeService {
     this.angularDataService = angularDataService;
   }
   deleteProcedureCode(params: GtCommCodeRequestDTO) {
-    return this.angularDataService.deleteProcedureCode(params)
+    return this.angularDataService.deleteProcedureCode(params);
       .pipe(map(response => response.body));
   }
 

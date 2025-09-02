@@ -18,17 +18,17 @@ export class SupplierStatusFormViewService {
     }
 
     getIntegratedInterfaceInformation(params: InterfaceProfileRequestDTO) {
-        return this.angularDataService.getInterFaceProfile(params)
+        return this.angularDataService.getInterFaceProfile(params);
             .pipe(map(response => response.body));
     }
 
     updateSupplierStatus(params: SupplierStatusCodeUpdateRequestDTO) {
-        return this.angularDataService.updateSupplierStatus(params)
+        return this.angularDataService.updateSupplierStatus(params);
             .pipe(map(response => response.body));
     }
 
     createSupplierStatus(params: SupplierStatusCreateRequestDTO) {
-        return this.angularDataService.createSupplierStatus(params)
+        return this.angularDataService.createSupplierStatus(params);
             .pipe(map(response => response.body));
     }
 }

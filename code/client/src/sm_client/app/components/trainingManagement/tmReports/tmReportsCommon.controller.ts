@@ -31,7 +31,7 @@ export class TmReportsCommonController extends BaseComponentController {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            return this.tmReportsService.getTmPwadmin(params)
+            return this.tmReportsService.getTmPwadmin(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

@@ -12,7 +12,7 @@ import { CheckInTransactionByEmployeeComponent } from "./byEmployee.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CheckInTransactionByEmployeeComponent } from "./byEmployee.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/transferinbyemployee'])
+// this.router.navigate(['/transferinbyemployee']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('checkInTransactionByEmployee')])
+// this.router.navigate([this.navigationService.getRouteForState('checkInTransactionByEmployee')]);

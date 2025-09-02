@@ -43,7 +43,7 @@ export class PartGroupFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -54,7 +54,7 @@ export class PartGroupFindFormComponent implements OnInit {
                 gridContainer, 
                 this.getPartGroupListGridColumns(), 
                 this.multiSelect, 
-                this.partGroupGridClickOK.bind(this)
+                this.partGroupGridClickOK.bind(this);
                 ),
             "gridData":         []
         }
@@ -90,7 +90,7 @@ export class PartGroupFindFormComponent implements OnInit {
             "businessUnit": this.userData.businessUnit
         };
 
-        this.angularDataService.findPartGroupList(params)
+        this.angularDataService.findPartGroupList(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -103,7 +103,7 @@ export class PartGroupFindFormComponent implements OnInit {
     }
 
     partGroupGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

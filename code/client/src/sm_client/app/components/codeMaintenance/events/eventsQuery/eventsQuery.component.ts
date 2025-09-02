@@ -53,7 +53,7 @@ export class EventsQueryComponent extends EventsCommonController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.eventsQueryService.getEventList(params)
+        this.eventsQueryService.getEventList(params);
             .subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

@@ -254,7 +254,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
             this.gridData.push(newRelation);
             this.selectedRelationIndex = this.gridData.length - 1;
             this.selectedRelation = this.gridData[this.gridData.length - 1];
-            let dataGrid = this.dataGrid.getGridInstance()
+            let dataGrid = this.dataGrid.getGridInstance();
             dataGrid.selectRowsByIndexes([this.selectedRelationIndex]);
         }
     }
@@ -310,7 +310,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
             "updateSchedule": true,
             "updateOptions":  false
         };
-        this.riWarningRecipientService.saveAgentsInfo(params)
+        this.riWarningRecipientService.saveAgentsInfo(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

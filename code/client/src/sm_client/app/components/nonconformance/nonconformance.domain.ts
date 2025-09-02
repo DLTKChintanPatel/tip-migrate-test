@@ -213,7 +213,7 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
     }
     
     onBusinessUnitUpdated(userData: any): void {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any): void {

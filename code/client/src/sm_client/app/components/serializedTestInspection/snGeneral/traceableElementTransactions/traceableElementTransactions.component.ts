@@ -206,7 +206,7 @@ export class TraceableElementTransactions extends BaseComponentController {
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_ELEMENT_TRANSACTIONS);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.saveDataToDb(false, true);
@@ -294,7 +294,7 @@ export class TraceableElementTransactions extends BaseComponentController {
                                 }
                             }
                             if (!this.domain.originalGridData || this.domain.originalGridData.length == 0 ) {
-                                this.router.navigate([this.navigationService.getRouteForState('app.traceableelementtransactions.traceableelementtransactionsquery')]));
+                                this.router.navigate([this.navigationService.getRouteForState('app.traceableelementtransactions.traceableelementtransactionsquery')]);
                             }
                             this.domain.dispatchEvent('DELETE_RECORD');
                             return;

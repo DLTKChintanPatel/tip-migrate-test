@@ -13,22 +13,22 @@ export class NcTypeSetupDefectCodeRelationService implements RelationTabServiceI
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getNcTypeToDefectCodeList(params)
+        return this.angularDataService.getNcTypeToDefectCodeList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.createUpdateDeleteNcTypeToDefectCodeList(params)
+        return this.angularDataService.createUpdateDeleteNcTypeToDefectCodeList(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.createUpdateDeleteNcTypeToDefectCodeList(params)
+        return this.angularDataService.createUpdateDeleteNcTypeToDefectCodeList(params);
             .pipe(map(response => response.body));
     }
 
     getDefectCodesList(params) {
-        return this.angularDataService.getDefectCodesList(params)
+        return this.angularDataService.getDefectCodesList(params);
             .pipe(map(response => response.body));
     }
 

@@ -83,7 +83,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentNcTypeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         if (this.domain.ncTypeListGridData && this.domain.ncTypeListGridData.length > 0 &&
             this.domain.ncTypeListGridData[0].businessUnit != this.userData.businessUnit) {
@@ -100,7 +100,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     getNcTypeList ( refresh? ) {
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
         if (!this.domain.ncTypeListGridData || this.domain.ncTypeListGridData.length == 0 || !this.navigationService.getCurrentState().name.includes("app.nctypesetup") || refresh) {
-            this.ncTypeSetupNcTypeListService.getNcTypeList()
+            this.ncTypeSetupNcTypeListService.getNcTypeList();
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
@@ -153,13 +153,13 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
             }
             this.domain.ncTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.domain.ncTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.domain.ncTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.domain.ncTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         gridConfig.stateStoring = this.ncTypeGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.ncTypeGridHelper.getToolBarConfig(gridConfig.columns);
@@ -208,7 +208,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                 "ncType":       this.domain.ncType.typeCode,
                 "businessUnit": this.domain.ncType.businessUnit
             };
-            return firstValueFrom(this.ncTypeSetupNcTypeListService.getDispositionCodeListForNcType(params))
+            return firstValueFrom(this.ncTypeSetupNcTypeListService.getDispositionCodeListForNcType(params));
                 .then(data =>{
                     if (data.message) {
                         let warningMessage = data.message;

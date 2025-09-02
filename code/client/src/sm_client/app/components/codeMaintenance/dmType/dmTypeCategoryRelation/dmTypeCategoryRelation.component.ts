@@ -333,7 +333,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
             "businessUnit":   this.userData.businessUnit
         };
 
-        this.tipSharedService.angularDataService.getDmCategoryList(params)
+        this.tipSharedService.angularDataService.getDmCategoryList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;

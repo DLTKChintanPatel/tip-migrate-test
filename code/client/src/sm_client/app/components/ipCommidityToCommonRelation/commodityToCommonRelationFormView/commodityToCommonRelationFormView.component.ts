@@ -282,7 +282,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     }
 
     openDeleteConfirmationModal() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                   this.deleteRelation(this.selectedRelation);
@@ -435,7 +435,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

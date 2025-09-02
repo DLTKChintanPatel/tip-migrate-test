@@ -291,7 +291,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         gridConfig.toolbar = this.viewAllocationsListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
             this.getTcmImSetup(e);
-        }));
+        });
         return gridConfig;
     }
 
@@ -503,7 +503,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
     }
 
     allowMassUpdate () {
-        return (!this.domain.isViewOnly()  &&  lodash.get(this.domain, 'currentSelectedRecordList.length', 0)  
+        return (!this.domain.isViewOnly()  &&  lodash.get(this.domain, 'currentSelectedRecordList.length', 0);
             && lodash.get(this.domain, 'pwAdmin.allowAllocatedMaterialMassUpdate', 'F'));
     }
 
@@ -604,7 +604,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                 "moduleType":   'TCM',
                 "businessUnit": this.userData.businessUnit
             };
-            this.viewAllocationsListService.getMemo(params)
+            this.viewAllocationsListService.getMemo(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

@@ -23,7 +23,7 @@ export class AmSpecificCriteriaFormViewService {
       }
 
     getAmCriteriaDropDownInfo() {
-        return this.angularDataService.getAmCriteriaDropDownInfo()
+        return this.angularDataService.getAmCriteriaDropDownInfo();
             .pipe(map(response => response.body));
     }
 
@@ -33,12 +33,12 @@ export class AmSpecificCriteriaFormViewService {
     }
 
     getMemo(params : MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 
     getMemoText(params : MemoRequestDTO) {
-        return this.angularDataService.getMemoText(params)
+        return this.angularDataService.getMemoText(params);
             .pipe(map(response => response.body));
     }
 

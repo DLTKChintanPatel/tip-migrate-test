@@ -344,8 +344,8 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     }
 
     openAddDataSegment(fromEngr?: boolean): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element, fromEngr))
+        this.dataSegmentFindForm.loadComponent();
+            .then(element => super.addDataSegment(element, fromEngr));
     }
 
     saveData(userAcceptedAllWarnings): void {
@@ -377,13 +377,13 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
             } else {
                 this.updateDmWhereUsedList();
 				let cmData = data?.cmData?.cmRecord ? lodash.cloneDeep(data.cmData.cmRecord) : this.domain.getCmRecord();
-                this.saveCustomElementsData(cmData)
+                this.saveCustomElementsData(cmData);
                     .then( () => {
                         this.saveDataCompleted(data.cmData, data.cmListRow, cmRecordParams.isCreating);
                         this.domain.doNotCheckRecordLockStatus = true;
                         this.subscribeForRecordLockNotification();
                         this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
-                        this.initializeCmClosureFields() 
+                        this.initializeCmClosureFields();
                     });
             }
         });
@@ -433,7 +433,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
             this.infoDrillDownComponent
-                .loadComponent()
+                .loadComponent();
                 .then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,

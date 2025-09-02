@@ -13,7 +13,7 @@ import { PartGroupToCommonCrit } from "./amPartGroupToCommonRelation.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { PartGroupToCommonCrit } from "./amPartGroupToCommonRelation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ampartgrouptocommonrelation'])
+// this.router.navigate(['/ampartgrouptocommonrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('partGroupToCommonCrit')])
+// this.router.navigate([this.navigationService.getRouteForState('partGroupToCommonCrit')]);

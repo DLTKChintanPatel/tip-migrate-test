@@ -13,7 +13,7 @@ import { TcmWorkOrderRelationListComponent } from "./tcmWorkOrderRelationList.co
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { TcmWorkOrderRelationListComponent } from "./tcmWorkOrderRelationList.co
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/tcmworkorderrelationlist'])
+// this.router.navigate(['/tcmworkorderrelationlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tcmWorkOrderRelationList')])
+// this.router.navigate([this.navigationService.getRouteForState('tcmWorkOrderRelationList')]);

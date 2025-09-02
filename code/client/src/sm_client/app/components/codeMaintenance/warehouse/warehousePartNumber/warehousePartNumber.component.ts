@@ -193,7 +193,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                 self.domain.currentWarehouseRelationGridResults = self.mapSource.store()._[];
 
                 if (filter || sortOptions) {
-                    self.mapSource.load()
+                    self.mapSource.load();
                         .done(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.currentWarehouseRelationGridResults = items;

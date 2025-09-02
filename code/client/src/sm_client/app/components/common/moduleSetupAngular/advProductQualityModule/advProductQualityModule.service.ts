@@ -13,12 +13,12 @@ export class AdvProductQualityModuleService{
     }
 
     getModuleSetupData(params) {
-        return this.angularDataService.getModuleSetupDataForAPQ(params)
+        return this.angularDataService.getModuleSetupDataForAPQ(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateAdvProductQualityModule(params) {
-        return this.angularDataService.saveOrUpdateAdvProductQualityModule(params)
+        return this.angularDataService.saveOrUpdateAdvProductQualityModule(params);
             .pipe(map(response => response.body));
     }
 }

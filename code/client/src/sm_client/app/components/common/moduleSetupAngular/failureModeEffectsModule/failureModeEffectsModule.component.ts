@@ -137,9 +137,9 @@ export class FailureModeEffectsModuleComponent {
 
     performUpdate(): void {
         let params = {
-            "fmePwadmin": this.processRequestForSave(lodash.cloneDeep(this.failureModeEffects))
+            "fmePwadmin": this.processRequestForSave(lodash.cloneDeep(this.failureModeEffects));
         };
-        this.failureModeEffectsModuleService.saveOrUpdateFailureModeEffectsModule(params)
+        this.failureModeEffectsModuleService.saveOrUpdateFailureModeEffectsModule(params);
             .subscribe(data => {
                 if (data) {
                     hideModal("#failureModeEffectsModule");

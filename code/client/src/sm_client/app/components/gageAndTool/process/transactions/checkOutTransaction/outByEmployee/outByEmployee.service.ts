@@ -121,17 +121,17 @@ export class OutByEmployeeService {
     }
 
     getWorkOrder(params: WorkOrderRequestDTO): Observable<WorkOrderResponseDTO> {
-        return this.angularDataService.getWorkOrder(params)
+        return this.angularDataService.getWorkOrder(params);
             .pipe(map(result => result.body));
     }
 
     saveLabelData(request: SaveLabelDataRequestDTO): Observable<SaveLabelDataResponseDTO> {
-        return this.angularDataService.saveLabelData(request)
+        return this.angularDataService.saveLabelData(request);
             .pipe(map(result => result.body));
     }
 
     getToolForLabelPrinting(request: GetToolsForLabelRequestDTO): Observable<GetToolsForLabelResponseDTO> {
-        return this.angularDataService.getToolForLabelPrinting(request)
+        return this.angularDataService.getToolForLabelPrinting(request);
             .pipe(map(result => result.body));
     }
 

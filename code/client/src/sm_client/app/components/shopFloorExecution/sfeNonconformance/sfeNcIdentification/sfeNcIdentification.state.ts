@@ -29,7 +29,7 @@ import { NcIdentificationComponent } from "../../../nonconformance/ncIdentificat
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -40,7 +40,7 @@ import { NcIdentificationComponent } from "../../../nonconformance/ncIdentificat
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfencidentification'])
+// this.router.navigate(['/sfencidentification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeNcIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeNcIdentification')]);

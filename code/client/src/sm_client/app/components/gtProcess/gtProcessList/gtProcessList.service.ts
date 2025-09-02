@@ -21,17 +21,17 @@ export class GtProcessListService {
     }
 
     queryGtProcessList(params: QueryRequestDTO): Observable<GtProcessResponseListDTO> {
-        return this.angularDataService.queryGtProcessList(params)
+        return this.angularDataService.queryGtProcessList(params);
             .pipe(map(response => response.body));
     }
 
     getToolTypeToStockRoom(params: BaseRequestDTO): Observable<GtStockRoomListResponse> {
-        return this.angularDataService.getToolTypeToStockRoom(params)
+        return this.angularDataService.getToolTypeToStockRoom(params);
             .pipe(map(response => response));
     }
 
     getgtProcessData(params: GtProcessRequestDTO): Observable<GtProcessResponseDTO> {
-        return this.angularDataService.getgtProcessData(params)
+        return this.angularDataService.getgtProcessData(params);
             .pipe(map(response => response.body));
     }
 

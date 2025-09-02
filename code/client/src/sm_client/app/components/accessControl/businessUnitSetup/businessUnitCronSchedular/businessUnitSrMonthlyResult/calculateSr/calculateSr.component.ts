@@ -212,7 +212,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
             "updateOptions":  false
         };
 
-        this.calculateSrService.saveAgentsInfo(params)
+        this.calculateSrService.saveAgentsInfo(params);
             .subscribe(data => {
                 if (data.message) {
                    let warningMessage = data.message;

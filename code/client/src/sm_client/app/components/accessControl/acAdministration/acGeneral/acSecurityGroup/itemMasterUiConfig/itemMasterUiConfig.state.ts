@@ -15,7 +15,7 @@ import { ItemMasterUiConfigComponent } from "./itemMasterUiConfig.component";
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { ItemMasterUiConfigComponent } from "./itemMasterUiConfig.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/acsecuritygroup/itemmasteruiconfig'])
+// this.router.navigate(['/acsecuritygroup/itemmasteruiconfig']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('itemMasterUiConfig')])
+// this.router.navigate([this.navigationService.getRouteForState('itemMasterUiConfig')]);

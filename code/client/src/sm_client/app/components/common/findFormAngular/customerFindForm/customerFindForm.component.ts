@@ -49,7 +49,7 @@ export class CustomerFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     loadAuxillaryData() {
@@ -144,7 +144,7 @@ export class CustomerFindFormComponent implements OnInit {
     }
 
     clickCustomerOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

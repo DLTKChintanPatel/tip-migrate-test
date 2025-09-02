@@ -260,7 +260,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             if (this.userData.restrictSupplier && !this.isFromUIConfig) {
                 this.getDefaultContacts(this.apqRecord);
             }
-            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("apqSupplier")
+            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("apqSupplier");
                 ? this.lookUpUIElementById.get("apqSupplier").isReadOnly
                 : false);
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
@@ -519,7 +519,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "apqsn":        this.apqsn,
                 "businessUnit": this.userData.businessUnit,
             };
-            this.advProductQualityService.getApqData(params)
+            this.advProductQualityService.getApqData(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
@@ -549,7 +549,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     setDefaultValues() {
         if (this.domain.isApqCreating) {
-            firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime())
+            firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime());
                 .then(data => {
                     if (data.currentDate) {
                         this.apqRecord.apqDateCreat = frmtDateToDate(data.currentDate);
@@ -600,7 +600,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                         data.apqData.apqRecord.apqsn, data.apqData.apqRecord.apqPn);
                 }
                 let apqRecord = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
-                this.saveCustomElementsData(apqRecord)
+                this.saveCustomElementsData(apqRecord);
                 	.then(() => {
                         this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
                         this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
@@ -650,7 +650,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 }
             }
             supplierList.sort();
-            this.apqRecord.supplierList = supplierList.map(r => ({id: r, name: r}));
+            this.apqRecord.supplierList = supplierList.map(r => ({id: r, name: r});
             this.updateSiteCode(this.lookUpUIElementById.has('siteCode') ? this.lookUpUIElementById.get('siteCode').isReadOnly: false);
         }
     }
@@ -675,7 +675,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
                     this.apqRecord.siteCode = "";
                 }
-                this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
@@ -688,20 +688,20 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.apqRecord.apqSupplier
             };
-            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
-                .then(result => result.body)
+            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params));
+                .then(result => result.body);
                 .then(data => {
                     const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                     if (siteCodeList && this.apqRecord.siteCode && siteCodeList.indexOf(this.apqRecord.siteCode) < 0) {
                         this.apqRecord.siteCode = "";
                     }
-                    this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                    this.apqRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});
                 });
         }
     }
 
     openPoNumberFindForm() {
-        this.poNumberFindForm.loadComponent()
+        this.poNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(this, false);
             })
@@ -722,7 +722,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
     openSupPartFindForm() {
         this.focusId = 'apqSupPn';
-        this.alternateFindForm.loadComponent()
+        this.alternateFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false, this.apqRecord.apqPn);
             })
@@ -730,7 +730,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     openMfgPartFindForm() {
         this.focusId = 'mfgPartNumber';
-        this.alternateFindForm.loadComponent()
+        this.alternateFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false, this.apqRecord.apqPn);
             })
@@ -754,7 +754,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openPartNumberFindForm() {
-        this.partNumberFindForm.loadComponent()
+        this.partNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -787,7 +787,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openProductGroupFindForm() {
-        this.productGroupFindForm.loadComponent()
+        this.productGroupFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -803,7 +803,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openProductSubGroupFindForm() {
-        this.productSubGroupFindForm.loadComponent()
+        this.productSubGroupFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -818,7 +818,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         }
     }
     openContractFindForm() {
-        this.contractFindForm.loadComponent()
+        this.contractFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -837,7 +837,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     projectFindForm() {
-        this.projectFindFormComponent.loadComponent()
+        this.projectFindFormComponent.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -889,7 +889,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = "F";
         findFormParams.project = this.apqRecord.apqProject ? this.apqRecord.apqProject : '';
-        this.programFindForm.loadComponent()
+        this.programFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(findFormParams, false);
             })
@@ -906,7 +906,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     openCustomerFindForm(findFormFieldId: string) {
         this.focusId = findFormFieldId;
-        this.customerFindForm.loadComponent()
+        this.customerFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -922,7 +922,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openLoginIdFindForm() {
-        this.loginIdFindForm.loadComponent()
+        this.loginIdFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -956,7 +956,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     openSupplierFindForm() {
-        this.supplierFindForm.loadComponent()
+        this.supplierFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -979,13 +979,13 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
     
     addDataSegment() {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element))
+        this.dataSegmentFindForm.loadComponent();
+            .then(element => super.addDataSegment(element));
     }
 
     lookupPartNumber () {
         if (this.apqRecord && this.apqRecord.apqPn) {
-            this.loadPartNumberDetails(this.apqRecord.apqPn)
+            this.loadPartNumberDetails(this.apqRecord.apqPn);
                 .then(() => this.partNumberChanged());
         } else {
             this.partInfoFromItemMaster({});
@@ -1022,7 +1022,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.infoDrillDownComponent.loadComponent()
+            this.infoDrillDownComponent.loadComponent();
                 .then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,
@@ -1053,7 +1053,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             "planner":        this.makeApqTypeValidationFieldsObject("lockPlannerFld", null, null, null),
             "apqBuyer":       this.makeApqTypeValidationFieldsObject("lockBuyerFld", null, null, null),
             "customerNumber": this.makeApqTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null, null),
-            "customerName":   this.makeApqTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null, null)
+            "customerName":   this.makeApqTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null, null);
         };
     }
 

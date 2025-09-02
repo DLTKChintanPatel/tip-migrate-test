@@ -12,7 +12,7 @@ import { TraceableElementTransactionsList } from "../../../serializedTestInspect
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { TraceableElementTransactionsList } from "../../../serializedTestInspect
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfetraceableelementtransactionslist'])
+// this.router.navigate(['/sfetraceableelementtransactionslist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeTraceableElementTransactionsList')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeTraceableElementTransactionsList')]);

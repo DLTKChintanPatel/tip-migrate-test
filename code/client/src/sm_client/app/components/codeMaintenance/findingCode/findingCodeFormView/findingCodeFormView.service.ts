@@ -12,7 +12,7 @@ import { map } from 'rxjs/operators';
       this.angularDataService = angularDataService;
     }
     saveOrUpdateFindingCode(params: FindingCodeUpdateRequestDTO) {
-      return this.angularDataService.saveOrUpdateFindingCode(params)
+      return this.angularDataService.saveOrUpdateFindingCode(params);
       .pipe(map(response => response.body));
     }
 }

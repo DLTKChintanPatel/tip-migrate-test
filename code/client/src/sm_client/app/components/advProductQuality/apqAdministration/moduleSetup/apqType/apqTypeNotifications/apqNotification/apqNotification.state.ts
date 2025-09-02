@@ -12,7 +12,7 @@ import {ApqNotification} from './apqNotification.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ApqNotification} from './apqNotification.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqnotification'])
+// this.router.navigate(['/apqnotification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqNotification')])
+// this.router.navigate([this.navigationService.getRouteForState('apqNotification')]);

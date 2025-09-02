@@ -75,7 +75,7 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
 
         this.loadData();
@@ -111,10 +111,10 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
             superOnContentReady(e);
             this.correctiveActionCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.correctiveActionCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.correctiveActionCodeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

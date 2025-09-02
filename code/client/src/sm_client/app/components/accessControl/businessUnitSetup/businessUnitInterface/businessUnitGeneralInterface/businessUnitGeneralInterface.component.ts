@@ -596,11 +596,11 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     redirectTo(to, query) {
         let params = query;
         let buRecord = this.domain.currentBuRecord;
-        this.router.navigate([this.navigationService.getRouteForState('app.configurationinterface.agentlog')]), { queryParams: {
+        this.router.navigate([this.navigationService.getRouteForState('app.configurationinterface.agentlog')], { queryParams: {
             "listData":        params,
             "agentData":       null,
             "currentBuRecord": buRecord
-        });
+        }});
     }
 
     exportDclDml() {
@@ -665,7 +665,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             "businessUnit": this.domain.currentBuRecord.businessUnit
         };
         return firstValueFrom(this.businessUnitGeneralInterfaceService
-            .getAgentsInfo(params))
+            .getAgentsInfo(params));
             .then(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -725,7 +725,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             "serviceType":  "DELTEK"
         };
         return this.businessUnitGeneralInterfaceService
-            .updateHostOrganizationForAgents(params)
+            .updateHostOrganizationForAgents(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -808,7 +808,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
     fetchSoapMethodXml(): Promise<void> {
         return firstValueFrom(this.businessUnitGeneralInterfaceService
-            .fetchSoapMethodXml())
+            .fetchSoapMethodXml());
             .then(data => {
                 if (data.message && data.messageType == "ERROR") {
                     let warningMessage = this.getVariMessage(data.message);
@@ -867,7 +867,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             this.usernameLabel = this.vari[0].WEBSERVICE_SECURITY_TOKEN_USERNAME;
             this.passwordLable = this.vari[0].WEBSERVICE_SECURITY_TOKEN_PASSWORD;
             this.connectionLabel = this.vari[0].SAP_WEBSERVICE_URL;
-        } if (mrpType === 'D365') {
+        } else if (mrpType === 'D365') {
             this.connectionLabel = this.vari[0].FNO_URL;
         } else {
             this.usernameLabel = this.vari[0].SCHEMA_NAME;
@@ -1004,7 +1004,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     }
     cancelAgentAdministration() {
         this.agentAdministrationUpdated = false;
-        hideModal("#agentAdministrationModal")
+        hideModal("#agentAdministrationModal");
     
     }
 
@@ -1072,4 +1072,4 @@ type DeltekWebServiceMethodObject = {
     soapMethodRequest?:           string,
     soapMethodResponse?:          string
 
-}// Missing CommonModule export
+}

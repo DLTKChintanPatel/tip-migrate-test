@@ -64,8 +64,8 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
     }
 
     ngAfterViewInit(): void {
-        this.setEditorConfigForClose()
-        this.getEditorConfigForFooter()
+        this.setEditorConfigForClose();
+        this.getEditorConfigForFooter();
     }
 
     ngOnDestroy(): void {

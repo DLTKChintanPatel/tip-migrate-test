@@ -12,7 +12,7 @@ import {AmPassFailCodeFormView} from './amPassFailCodeFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AmPassFailCodeFormView} from './amPassFailCodeFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ampassfailcodeformview'])
+// this.router.navigate(['/ampassfailcodeformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amPassFailCodeFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('amPassFailCodeFormView')]);

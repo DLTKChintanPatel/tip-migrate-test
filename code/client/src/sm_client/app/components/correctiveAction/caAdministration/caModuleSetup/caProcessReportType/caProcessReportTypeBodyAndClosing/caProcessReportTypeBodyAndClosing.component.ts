@@ -64,8 +64,8 @@ export class CaProcessReportTypeBodyAndClosing extends CaProcessReportTypeCommon
     }
 
     ngAfterViewInit(): void {
-        this.setEditorConfigForClose()
-        this.getEditorConfigForFooter()
+        this.setEditorConfigForClose();
+        this.getEditorConfigForFooter();
     }
 
     ngOnDestroy(): void {

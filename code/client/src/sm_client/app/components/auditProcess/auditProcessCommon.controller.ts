@@ -202,7 +202,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
                 },
-                "onClickOkInPrompt": () => this.clearRecordChanged()
+                "onClickOkInPrompt": () => this.clearRecordChanged();
             });
         } else {
             this.domain.lockedByOther = false;
@@ -214,7 +214,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
+        this.dataSegmentFindForm.loadComponent();
             .then(element => {
                 let findFormParams = {
                     "appliesTo": "AM"
@@ -612,7 +612,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.domain.isRecordRefreshing = true;
                         this.domain.dispatchEvent("RECORD_REFRESHED");
                     }
-                    this.updateLockStatus(0, false)
+                    this.updateLockStatus(0, false);
                 }
 
                 return data;
@@ -658,7 +658,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
-        this.domain.infoDrillDown.loadComponent()
+        this.domain.infoDrillDown.loadComponent();
             .then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
@@ -671,7 +671,7 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     updateAmType(self: any) {
@@ -692,10 +692,10 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     isReocredReadOnly(): boolean {
         if ( this.domain.lockedByOther || this.domain.isAuditReadOnly
-            || ( this.domain?.getSelectedListRow()?.RStatus == "I")
-            || (this.domain?.getSelectedListRow()?.businessUnit != this.userData.businessUnit)
+            || ( this.domain?.getSelectedListRow()?.RStatus == "I");
+            || (this.domain?.getSelectedListRow()?.businessUnit != this.userData.businessUnit);
             || (this.domain?.getSelectedListRow()?.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T'
-            && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getSelectedListRow().assignedTo, "AM")))
+            && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getSelectedListRow().assignedTo, "AM")));
             || (this.domain?.getSelectedListRow()?.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
             return true;
         }

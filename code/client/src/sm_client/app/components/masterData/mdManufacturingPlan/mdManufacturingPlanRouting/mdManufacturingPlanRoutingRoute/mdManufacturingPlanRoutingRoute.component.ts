@@ -151,7 +151,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
             "operationSteps": this.domain.routingData.operationSteps,
         };
         this.domain.oldRouteCode = lodash.cloneDeep(this.domain.routingData.gRouteCode);
-        this.mdManufacturingPlanRoutingRouteService.saveUpdateRouting( params )
+        this.mdManufacturingPlanRoutingRouteService.saveUpdateRouting( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
@@ -198,7 +198,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
             "overwritePlanAlternate": false,
             "useHistory":             true
         };
-        this.mdManufacturingPlanRoutingRouteService.addRouteToPlanForMfg( params )
+        this.mdManufacturingPlanRoutingRouteService.addRouteToPlanForMfg( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
@@ -250,7 +250,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
         if (eventType != "stateChange") {
             return true;
         } else if (this.domain.routeRecordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (!transitionInfo.goingToState.includes("routing") && this.mdManufacturingPlanRoutingComponent.canAddToPlan()) {
             return this.showMessageBox('WARN_ON_NO_ADD_TO_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {

@@ -17,13 +17,13 @@ export class AmCommonCriteriaService {
 
     deleteAmCommonCriteria(params: AuditCommonCriteriaUpdateRequestDTO) {
         return this.angularDataService
-            .updateAmCommonCriteria(params)
+            .updateAmCommonCriteria(params);
             .pipe(map((response) => response.body));
     }
 
     getAmCommonCriteriaList(params: GetAuditCommonCriteriaListRequestDTO) {
         return this.angularDataService
-            .findCommonCritForAudit(params)
+            .findCommonCritForAudit(params);
             .pipe(map((response) => response.body));
     }
 }

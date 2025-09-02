@@ -81,7 +81,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
             "businessUnit":       this.userData.businessUnit,
         };
 
-        this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params )
+        this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -89,7 +89,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
                     let ncProcessReportRecord = data.processRecord;
                     this.updateNcProcessReportTypeGridData(ncProcessReportRecord);
                     this.domain.saveCancel();
-                    this.setRecord(ncProcessReportRecord)
+                    this.setRecord(ncProcessReportRecord);
                 }
             } );
     }
@@ -118,7 +118,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
@@ -142,7 +142,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
             "businessUnit":       this.userData.businessUnit,
         };
 
-        this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params )
+        this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {

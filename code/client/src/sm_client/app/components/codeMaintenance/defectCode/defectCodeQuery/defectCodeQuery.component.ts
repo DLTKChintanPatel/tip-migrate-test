@@ -81,7 +81,7 @@ export class DefectCodeQuery extends DefectCodeCommonController implements OnIni
             "queryLbu":                 this.domain.userData.usingChildren,
             "fromMDDefectCodeScreen":   true
         };
-        this.defectCodeQueryService.getDefectCodesList( params )
+        this.defectCodeQueryService.getDefectCodesList( params );
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'getDefectCodeList: ', data );
                 if ( data.message ) {

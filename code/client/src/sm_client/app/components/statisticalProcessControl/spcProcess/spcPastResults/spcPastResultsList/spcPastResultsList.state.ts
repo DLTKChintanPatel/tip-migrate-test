@@ -15,7 +15,7 @@ import { SpcPastResultsListComponent } from "./spcPastResultsList.component";
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { SpcPastResultsListComponent } from "./spcPastResultsList.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/spcpastresultslist'])
+// this.router.navigate(['/spcpastresultslist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('spcPastResultsList')])
+// this.router.navigate([this.navigationService.getRouteForState('spcPastResultsList')]);

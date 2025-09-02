@@ -54,7 +54,7 @@ export class CategoryCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -128,7 +128,7 @@ export class CategoryCodeFindFormComponent implements OnInit {
     }
 
     categoryCodeGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

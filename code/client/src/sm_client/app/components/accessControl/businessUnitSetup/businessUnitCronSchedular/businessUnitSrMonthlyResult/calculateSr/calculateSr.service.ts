@@ -24,6 +24,6 @@ export class CalculateSrService {
     }
 
     findSupplierList(params: FindSupplierRequestDTO) {
-        return this.angularDataService.findSupplierList(params)
+        return this.angularDataService.findSupplierList(params);
     }
 }

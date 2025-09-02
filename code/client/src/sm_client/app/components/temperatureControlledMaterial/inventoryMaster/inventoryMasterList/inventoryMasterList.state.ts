@@ -12,7 +12,7 @@ import { InventoryMasterListComponent } from "./inventoryMasterList.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { InventoryMasterListComponent } from "./inventoryMasterList.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/inventorymasterlist'])
+// this.router.navigate(['/inventorymasterlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('inventoryMasterList')])
+// this.router.navigate([this.navigationService.getRouteForState('inventoryMasterList')]);

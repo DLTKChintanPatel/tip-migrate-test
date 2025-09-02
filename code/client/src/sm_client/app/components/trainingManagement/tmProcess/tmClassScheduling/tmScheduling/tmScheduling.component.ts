@@ -364,7 +364,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
 
                     TipAttachmentBarComponent
-                    .saveAttachmentBars([this.tmSchedulingAttachment])
+                    .saveAttachmentBars([this.tmSchedulingAttachment]);
                     .then(() => {
                         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
                             if (data.message) {
@@ -464,7 +464,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
 
     cancelRelationData(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.tmSchedulingAttachment])
+        TipAttachmentBarComponent.cancelAttachmentBars([this.tmSchedulingAttachment]);
             .then(() => {
                 this.tmClassSchedulingListData = lodash.cloneDeep(this.originalClassSchedulingListData);
                 this.domain.recordEdited = false;
@@ -573,7 +573,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);

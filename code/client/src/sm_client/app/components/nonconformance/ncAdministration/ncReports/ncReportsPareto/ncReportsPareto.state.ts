@@ -12,7 +12,7 @@ import {NcReportsPareto} from './ncReportsPareto.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {NcReportsPareto} from './ncReportsPareto.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncreportspareto'])
+// this.router.navigate(['/ncreportspareto']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncReportsPareto')])
+// this.router.navigate([this.navigationService.getRouteForState('ncReportsPareto')]);

@@ -17,7 +17,7 @@ export class ChActivationService {
     }
 
     validateAssignToData(params: ChBaseDTO, hideLoadPanel?: boolean): Observable<ValidationAssignToDataResponseDTO> {
-        return this.angularDataService.validateAssignToData(params, hideLoadPanel)
+        return this.angularDataService.validateAssignToData(params, hideLoadPanel);
             .pipe(map(response => response));
     }
 }

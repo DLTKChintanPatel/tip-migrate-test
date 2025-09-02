@@ -15,7 +15,7 @@ export class StandardClosureService {
   }
 
   saveUpdateStandardClosure(params: StandardClosureUpdateRequestDTO) {
-    return this.angularDataService.saveUpdateStandardClosure(params)
+    return this.angularDataService.saveUpdateStandardClosure(params);
       .pipe(map(response => response.body));
   }
 }

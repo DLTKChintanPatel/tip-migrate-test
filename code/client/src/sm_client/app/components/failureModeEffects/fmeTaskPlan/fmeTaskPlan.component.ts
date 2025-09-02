@@ -183,7 +183,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.getDetectionControlList(),
             this.getPreventionControlList(),
             this.getFailureModeList(),
-            this.loadFmeTaskPlanGrid()
+            this.loadFmeTaskPlanGrid();
         ];
 
         Promise.all([promises]).then(() => {
@@ -331,7 +331,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     "loginId": e.newData.assignTo,
                     "businessUnit": this.userData.businessUnit
                 };
-                e.cancel = firstValueFrom(this.tipSharedService.angularDataService.validateAssignToData(params))
+                e.cancel = firstValueFrom(this.tipSharedService.angularDataService.validateAssignToData(params));
                     .then(data => {
                         if (data.message) {
                             if (data.message.includes("INVALID")) {
@@ -525,7 +525,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             `<b>${this.getVariMessage('FAILURE_MODE')}</b>`,
             row.failureMode && row.failureMode.trim() ? row.failureMode : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('EFFECTS')}</b>`,
-            row.effects && row.effects.trim() ? row.effects : this.getVariMessage('NO_DATA')
+            row.effects && row.effects.trim() ? row.effects : this.getVariMessage('NO_DATA');
     ];
         let text = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
         let params: FmeSaveMemoRequestDTO = {
@@ -1055,7 +1055,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             "loginId":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
             "recordBusinessUnit": this.fmeRecord.businessUnit,
-            "fmeTaskPlans":       lodash.cloneDeep(this.fmeTaskPlanGridData)
+            "fmeTaskPlans":       lodash.cloneDeep(this.fmeTaskPlanGridData);
         };
 
         request.fmeTaskPlans.forEach(taskPlan => this.formatTaskPlanDatesToString(taskPlan));
@@ -1234,7 +1234,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     navBackToFmeProcessing() {
-        this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmeprocessing')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmeprocessing')]);
     }
 
     loadFmeTaskPlanGrid() {
@@ -1285,7 +1285,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     openDetectionControlFindForm(rowIndex: number) {
         this.rowIndexForFindForm = rowIndex;
         this.detectionControlFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1303,7 +1303,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     openPreventionControlFindForm(rowIndex: number) {
         this.rowIndexForFindForm = rowIndex;
         this.preventionControlFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1410,7 +1410,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     isAssignToEditable(row: FmeTaskPlanDTO): boolean {
-        let existingCondition: boolean = !this.isScreenReadOnly() && Boolean(row.dateActionDue || (this.domain.getFmeType() && this.domain.getFmeType().reqTaskActionDueDate != 'T'))
+        let existingCondition: boolean = !this.isScreenReadOnly() && Boolean(row.dateActionDue || (this.domain.getFmeType() && this.domain.getFmeType().reqTaskActionDueDate != 'T'));
         return TaskPlanUtil.isTaskEditable(row, existingCondition, (row) => this.isTaskCompleted(row));
     }
     

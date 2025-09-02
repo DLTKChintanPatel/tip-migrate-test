@@ -12,7 +12,7 @@ import { ChActivationComponent } from "./chActivation.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChActivationComponent } from "./chActivation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chactivation'])
+// this.router.navigate(['/chactivation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chActivation')])
+// this.router.navigate([this.navigationService.getRouteForState('chActivation')]);

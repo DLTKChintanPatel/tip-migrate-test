@@ -144,7 +144,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 this.domain.approvalGroupSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._[] : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.approvalGroupSupplierAccessGridData = items;
@@ -180,7 +180,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
                 "businessUnit":  this.userData.businessUnit
             };
 
-            return firstValueFrom(this.approvalGroupSupplierAccessService.getApprovalGroupSupplierAccessList(params))
+            return firstValueFrom(this.approvalGroupSupplierAccessService.getApprovalGroupSupplierAccessList(params));
                 .then(data => {
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
@@ -364,7 +364,7 @@ export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonCon
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

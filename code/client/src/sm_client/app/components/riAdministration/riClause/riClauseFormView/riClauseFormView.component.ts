@@ -79,7 +79,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             this.saveData();
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.clauseAttachmentBar])
+            TipAttachmentBarComponent.cancelAttachmentBars([this.clauseAttachmentBar]);
                 .then(() => {
                     this.recordChanged(this.domain.currentSelectedRecord);
                 });
@@ -135,7 +135,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
         };
 
         if (clauseCommentsRequestDto.mtsn != null && clauseCommentsRequestDto.mtsn != 0) {
-            this.riClauseFormViewService.getMemoText( clauseCommentsRequestDto )
+            this.riClauseFormViewService.getMemoText( clauseCommentsRequestDto );
                 .subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -196,7 +196,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     }
 
     saveData() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.clauseAttachmentBar])
+        TipAttachmentBarComponent.saveAttachmentBars([this.clauseAttachmentBar]);
             .then(() => {
                 this.saveRecord();
             });
@@ -213,12 +213,12 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             "memoText":         this.clauseText,
             "businessUnit":     this.userData.businessUnit,
         };
-        this.riClauseFormViewService.saveOrUpdateClauseCode(params)
+        this.riClauseFormViewService.saveOrUpdateClauseCode(params);
             .subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CLAUSE);
-                    this.messageDialogBoxService.show(this.warningMessage,  new Enums().MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage,  new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else if (data.clauseCode) {
                     this.updateDmWhereUsedList();
                     let clauseCodeRecord = data.clauseCode;
@@ -243,7 +243,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -274,8 +274,8 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 
     updateDmWhereUsedList(): void {

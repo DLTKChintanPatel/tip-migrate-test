@@ -12,7 +12,7 @@ import {TmPersonnelTypeList} from './tmPersonnelTypeList.component';
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {TmPersonnelTypeList} from './tmPersonnelTypeList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/tmPersonnelTypelist'])
+// this.router.navigate(['/tmPersonnelTypelist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('TmPersonnelTypeList')])
+// this.router.navigate([this.navigationService.getRouteForState('TmPersonnelTypeList')]);

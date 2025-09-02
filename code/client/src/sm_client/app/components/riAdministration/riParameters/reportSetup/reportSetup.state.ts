@@ -12,7 +12,7 @@ import {ReportSetup} from './reportSetup.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ReportSetup} from './reportSetup.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/reportsetup'])
+// this.router.navigate(['/reportsetup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('reportSetup')])
+// this.router.navigate([this.navigationService.getRouteForState('reportSetup')]);

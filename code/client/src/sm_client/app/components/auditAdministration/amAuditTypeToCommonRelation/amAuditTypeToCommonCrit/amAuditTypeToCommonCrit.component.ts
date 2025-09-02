@@ -166,9 +166,9 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.auditTypeCritList = this.mapSource.store()_array;
+            this.domain.auditTypeCritList = this.mapSource.store()._array;
             if (filter || sortOptions) {
-                this.mapSource.load()
+                this.mapSource.load();
                     .done((items) => {
                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                         this.domain.auditTypeCritList = items;
@@ -226,7 +226,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         const changedCriterias: AmAuditToCrit[] = [];
         for (let dataIndex = 0; dataIndex < this.amAuditTypeToCommonCritListGridData.length; dataIndex++) {
             if ((this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) 
-                && (this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) 
+                && (this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence)));
             {
                 this.amAuditTypeToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
                 changedCriterias.push(this.amAuditTypeToCommonCritListGridData[dataIndex]);
@@ -359,7 +359,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deactivateAuditTypeToCommonCritData();
@@ -430,12 +430,12 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
     }
 
     disabledCreateRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
+        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly();
             || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() 
+        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly();
             || (this.selectedRelationRecord && this.userData.businessUnit != this.selectedRelationRecord.businessUnit);
     }
 
@@ -447,7 +447,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -241,7 +241,7 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
       animated: false,
     });
     this.modalRef.onHidden
-      .pipe(first())
+      .pipe(first());
       .subscribe(() => {
         this.cleanup();
         if (this.restoreTabIndex) {
@@ -313,7 +313,7 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
       this.settings,
       this.vari,
       this.attachments,
-      (attachment) => this.saveAttachment.emit(attachment)
+      (attachment) => this.saveAttachment.emit(attachment);
     );
   }
 

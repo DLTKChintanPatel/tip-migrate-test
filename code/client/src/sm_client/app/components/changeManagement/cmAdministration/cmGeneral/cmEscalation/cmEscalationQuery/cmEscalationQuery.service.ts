@@ -21,7 +21,7 @@ export class CmEscalationQueryService {
   }
 
   getCmListForEscCm( params: CmListEscalationRequestDTO ) {
-    return this.angularDataService.getCmListForEscCm(params)
+    return this.angularDataService.getCmListForEscCm(params);
       .pipe(map(response => response.body));
   }
 }

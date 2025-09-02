@@ -153,7 +153,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "bindValue":         "ncStatus",
                 "allOpenEvent":      this.allOpenNcStatus.bind(this),
                 "maxlength":         3,
-                "clearEvent":        this.clearNcStatus.bind(this)
+                "clearEvent":        this.clearNcStatus.bind(this);
             },
             {
                 "id":               "ncPn",
@@ -349,7 +349,7 @@ export class NcVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     openReceiverFindForm() {
-        this.receiverFindFormComponent.showFindForm()
+        this.receiverFindFormComponent.showFindForm();
     }
 
     receiverFindFormClickedOk(data) {

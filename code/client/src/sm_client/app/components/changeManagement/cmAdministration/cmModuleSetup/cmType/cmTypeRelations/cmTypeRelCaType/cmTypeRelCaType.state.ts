@@ -12,7 +12,7 @@ import { CmTypeRelCaTypeComponent } from './cmTypeRelCaType.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CmTypeRelCaTypeComponent } from './cmTypeRelCaType.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmtyperelcatype'])
+// this.router.navigate(['/cmtyperelcatype']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTypeRelCaType')])
+// this.router.navigate([this.navigationService.getRouteForState('cmTypeRelCaType')]);

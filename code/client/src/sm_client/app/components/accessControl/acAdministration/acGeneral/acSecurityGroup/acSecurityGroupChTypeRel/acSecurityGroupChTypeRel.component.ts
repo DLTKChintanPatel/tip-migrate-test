@@ -117,7 +117,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedRecord.securityGroup,
         };
-        this.angularDataService.getSecGrpToChTypeRelList(params).pipe(map(response => response.body ))
+        this.angularDataService.getSecGrpToChTypeRelList(params).pipe(map(response => response.body ));
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToChTypeRelationGridData: ', data);
                 if (data.message) {
@@ -162,7 +162,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
@@ -503,7 +503,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
             "typeIdentifier": "ChType",   //Must be same as class name in java domain
             "businessUnit":   this.userData.businessUnit
         };
-        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )))
+        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )));
             .then( result => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', result );
                 if ( result.message ) {
@@ -536,7 +536,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
         });
         list = list.concat(this.secGrpToChTypeRelationGridData.map(item => {
             return { "chType": item.chType, "typeDesc": item.chTypeDesc };
-        }));
+        });
         this.activeInactiveChTypeList = list.filter((item, index) => {
             return list.map(item => item.chType).indexOf(item.chType) == index;
         });
@@ -546,7 +546,7 @@ export class AcSecurityGroupChTypeRelComponent extends BaseComponentController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

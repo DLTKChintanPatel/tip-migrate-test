@@ -160,11 +160,11 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.inspectionLevelLotQtyRelGridData = self.mapSource.store()_array;
+                self.domain.inspectionLevelLotQtyRelGridData = self.mapSource.store()._array;
 
                 if (filter || sortOptions || self.isFilteredOrSorted) {
                     self.isFilteredOrSorted = filter || sortOptions;
-                    self.mapSource.load()
+                    self.mapSource.load();
                         .done(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.inspectionLevelLotQtyRelGridData = items;
@@ -338,7 +338,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.newRecord) {
@@ -401,7 +401,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

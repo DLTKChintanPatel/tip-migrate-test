@@ -12,7 +12,7 @@ import { JobTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
       this.angularDataService = angularDataService;
     }
     saveUpdateTmJobCode(params: JobTypeListRequestDTO) {
-      return this.angularDataService.saveUpdateTmJobCode(params)
+      return this.angularDataService.saveUpdateTmJobCode(params);
       .pipe(map(response => response.body));
   }
 }

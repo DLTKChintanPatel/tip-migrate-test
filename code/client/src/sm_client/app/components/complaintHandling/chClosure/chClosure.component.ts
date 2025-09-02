@@ -532,7 +532,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
-         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+         || this.isNullOrEmpty(this.customElementData[element.bindValue])) { 
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -699,11 +699,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 
@@ -717,7 +717,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "businessUnit":  this.userData.businessUnit,
                 "approvalGroup": this.chTypeObject.dfltApprGrpWcl
             };
-            this.chClosureService.getApprovalData( params )
+            this.chClosureService.getApprovalData( params );
                 .subscribe( data => {
                     if ( data.message ) {
                         if (self.vari[0][data.message]) {
@@ -803,7 +803,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             "loginId":                 this.userData.loginId,
             "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
         };
-        this.chClosureService.processToNextChStatus( params )
+        this.chClosureService.processToNextChStatus( params );
             .subscribe( data => {
                 if ( data.message && data.message == "LINKED_CA_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE") {
                     this.userAcceptedAllWarnings = false;
@@ -828,7 +828,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                             "supplierNumber": data.chRecord.chSupplier,
                             "securityGroups": this.userData.securityGroups
                         };
-                        this.chClosureService.getChRecord( reqParams )
+                        this.chClosureService.getChRecord( reqParams );
                             .subscribe( chData => {
                                 if ( chData.message ) {
                                     if (this.vari[0][chData.message]) {
@@ -856,9 +856,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         if ( this.chRecord.chStatus == 'CLS' ) {
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": false }, true);
             if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-                this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
             } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
             }
         }
     }
@@ -975,7 +975,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
                 return Promise.resolve([]);
             } else {
-                return firstValueFrom(this.chClosureService.getMemoText( descriptionMemoReqDto ))
+                return firstValueFrom(this.chClosureService.getMemoText( descriptionMemoReqDto ));
                     .then( data => {
                         this.chLineItem.clsCommentsText = data.text;
                         this.domain.setMemoText( descriptionMemoReqDto.mtsn, data.text );
@@ -1099,11 +1099,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         this.setScreenViewOnly();
                     }
                 } else {
-                    this.setScreenViewOnly()
+                    this.setScreenViewOnly();
                 }
 
                 if (!this.canEditThisRecord(this.chRecord)) {
-                    this.setScreenViewOnly()
+                    this.setScreenViewOnly();
                 }
 
                 if (this.chRecord && this.chRecord.chsn > 0) {
@@ -1132,7 +1132,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.enableDisableFields();
                     this.loadCustomElementsData(this.chLineItem.chLetter);
                 } else {
-                    this.uiConfigSetup()
+                    this.uiConfigSetup();
                 }
                 // TODO Chinmoy: Ensure if necessary and if yes, find Appropriate Syntax
                 // $('#clsCommentsText').attr('contenteditable', !this.lookUpUIElementById["clsCommentsText"].isReadOnly);

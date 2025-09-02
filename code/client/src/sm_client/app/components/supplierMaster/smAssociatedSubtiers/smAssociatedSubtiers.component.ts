@@ -86,7 +86,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -97,7 +97,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             }
 
@@ -110,7 +110,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -121,7 +121,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             }
 
@@ -172,7 +172,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         let associatedSubtiersRequestDTO: SupplierListRequestDTO = {
             "businessUnit":   this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.domain.getCurrentSiteCode()
+            "siteCode":       this.domain.getCurrentSiteCode();
         };
         this.smAssociatedSubtiersService.getSupplierSubtiersList(associatedSubtiersRequestDTO).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);

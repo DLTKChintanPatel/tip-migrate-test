@@ -99,7 +99,7 @@ export class StockRoomLocationFormView extends BaseComponentController implement
         let request : GtStockRoomRequestDTO = {
             businessUnit: this.userData.businessUnit
         };
-        return this.stockRoomLocationFormViewService.listStockRoom(request)
+        return this.stockRoomLocationFormViewService.listStockRoom(request);
             .subscribe(data => {
                 if (data?.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -116,7 +116,7 @@ export class StockRoomLocationFormView extends BaseComponentController implement
         let request : GtTypeRequestDTO = {
             businessUnit: this.userData.businessUnit
         };
-        return this.stockRoomLocationFormViewService.getGTTypeList(request)
+        return this.stockRoomLocationFormViewService.getGTTypeList(request);
             .subscribe(data => {
                 if (data?.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -214,7 +214,7 @@ export class StockRoomLocationFormView extends BaseComponentController implement
                 alternateGtLocationContact: this.record.alternateGtLocationContact ? this.record.alternateGtLocationContact : undefined,
             };
     
-            this.stockRoomLocationFormViewService.saveUpdateStockRoomLocation( params )
+            this.stockRoomLocationFormViewService.saveUpdateStockRoomLocation( params );
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'saveUpdateStockRoomLocation: ', data );
                     if ( data?.message ) {
@@ -244,7 +244,7 @@ export class StockRoomLocationFormView extends BaseComponentController implement
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

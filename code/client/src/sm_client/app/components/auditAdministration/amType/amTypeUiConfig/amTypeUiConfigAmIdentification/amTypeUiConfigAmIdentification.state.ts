@@ -12,7 +12,7 @@ import { AuditIdentificationComponent } from './../../../../auditProcess/auditId
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { AuditIdentificationComponent } from './../../../../auditProcess/auditId
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/identification'])
+// this.router.navigate(['/identification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amTypeUiConfigAmIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('amTypeUiConfigAmIdentification')]);

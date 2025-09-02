@@ -108,7 +108,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setViewTransactionsListGridDataResult.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs();
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig();
@@ -216,10 +216,10 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
             superContentReady(e);
             this.viewTransactionMapSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.viewTransactionMapSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.viewTransactionMapSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
@@ -236,7 +236,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         gridConfig.toolbar = this.viewTransactionsListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
             this.getTcmImSetup(e);
-        }));
+        });
         gridConfig.onRowPrepared = (e) => {
             this.formatRows(e);
         };

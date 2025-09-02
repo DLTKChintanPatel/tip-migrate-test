@@ -65,7 +65,7 @@ export class AssetFamilyQuery extends BaseComponentController implements OnInit,
             rstatus:         this.domain.userData.active == true ? "A" : "I",
             businessUnit:   this.userData.businessUnit,
         };
-        this.assetFamilyQueryService.getAssetFamilyList(params)
+        this.assetFamilyQueryService.getAssetFamilyList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('assetFamilyList: ', data);
                 if (data?.message) {

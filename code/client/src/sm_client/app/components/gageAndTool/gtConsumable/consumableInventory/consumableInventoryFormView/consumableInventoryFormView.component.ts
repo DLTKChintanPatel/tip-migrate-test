@@ -88,13 +88,13 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.recordChanged(this.domain.currentSelectedRecord);
-            this.setMemoAndAttachment()
+            this.setMemoAndAttachment();
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             TipAttachmentBarComponent.saveAttachmentBars([this.consumableAttachmentsComponent]);
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.consumableAttachmentsComponent])
+            TipAttachmentBarComponent.cancelAttachmentBars([this.consumableAttachmentsComponent]);
              .then(() => {
                 this.setMemoAndAttachment();
              });
@@ -333,7 +333,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

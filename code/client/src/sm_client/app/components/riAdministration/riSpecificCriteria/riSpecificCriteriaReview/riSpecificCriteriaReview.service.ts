@@ -19,22 +19,22 @@ export class RiSpecificCriteriaReviewService {
     }
 
     getMemoText(params : MemoRequestDTO) {
-        return this.angularDataService.getMemoText(params)
+        return this.angularDataService.getMemoText(params);
             .pipe(map(response => response.body));
     }
 
     getRiCriteriaReqToolList(params: RiCriteriaReqToolListRequestDTO) {
-        return this.angularDataService.getRiCriteriaReqToolList(params)
+        return this.angularDataService.getRiCriteriaReqToolList(params);
         .pipe(map(response => response.body));
     }
 
     saveRiCriteriaRecord(params: SaveDeleteRiSpecCritRequestDTO) {
-        return this.angularDataService.saveRiCriteriaRecord(params)
+        return this.angularDataService.saveRiCriteriaRecord(params);
         .pipe(map(response => response.body));
     }
 
     getAllCustomElements(params: CustomElementGetRequestDTO) {
-        return this.angularDataService.getAllCustomElements(params)
+        return this.angularDataService.getAllCustomElements(params);
         .pipe(map(response => response.body));
     }
 

@@ -95,7 +95,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
             this.domain.getSelectedRowIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setSelectedListRow.bind(this.domain),
-            this.domain.setSelectedRowIndex.bind(this.domain)
+            this.domain.setSelectedRowIndex.bind(this.domain);
         );
         
         this.specificCalibrationListGridConfig = this.listGetGridConfig();

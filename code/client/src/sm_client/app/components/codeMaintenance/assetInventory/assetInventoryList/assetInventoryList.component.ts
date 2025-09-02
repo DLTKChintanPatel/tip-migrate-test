@@ -95,7 +95,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.genericName, this.dataGrid.getGridInstance());
-        this.gridConfig = this.getListGridConfig(this)
+        this.gridConfig = this.getListGridConfig(this);
     }
 
     ngOnDestroy(): void {
@@ -184,7 +184,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_FALSE;
             warningMessage = warningMessage.replace("%1%", missingTools.length);
             warningMessage = warningMessage + "\n" + this.vari[0].PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.vari[0].PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         missingTools.forEach(function(rec) {
@@ -210,7 +210,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
             let warningMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_WERE_SET_TO_TRUE;
             warningMessage = warningMessage.replace("%1%", accountedTools.length);
             warningMessage = warningMessage + "\n" + this.vari[0].PRESS_YES_UPDATE_GT_MASTER_PROPERTY_RECORDS + "\n" + this.vari[0].PRESS_NO_UPDATE_GT_MASTER_PROPERTY_RECORDS;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         accountedTools.forEach(function(rec) {
@@ -240,7 +240,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                 "businessUnit":  this.userData.businessUnit,
                 "toolOptions":   this.domain.userData.toolOptions,
             };
-            this.assetInventoryListService.saveUpdateAssetinventory( params )
+            this.assetInventoryListService.saveUpdateAssetinventory( params );
                 .subscribe( data => {
                     console.log( 'saveUpdateAssetinventory: ', data );
                     if ( data && data.message ) {
@@ -266,7 +266,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     removeCurrentRow() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
@@ -412,7 +412,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()_array.slice();
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().then(items => {
@@ -501,7 +501,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                     if (this.domain.newRecord) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.domain.newRecord = false;

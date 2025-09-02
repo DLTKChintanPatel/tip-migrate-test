@@ -148,7 +148,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
     send() {
         if (this.validateRequestData()) {
             let params: SupplierLetterDistributionRequestDTO = this.prepParamsForReport();
-            this.letterDistributionFormViewService.sendReport(params)
+            this.letterDistributionFormViewService.sendReport(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
@@ -235,8 +235,8 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         let firstChar = String(value).charAt(0);
         let remaining = String(value).substring(1);
 
-        return this.isAllowedValue(value)
-            && (!firstChar || symbols.indexOf(firstChar) >= 0 || numbers.test(firstChar))
+        return this.isAllowedValue(value);
+            && (!firstChar || symbols.indexOf(firstChar) >= 0 || numbers.test(firstChar));
             && (!remaining || numbers.test(remaining));
     }
 
@@ -399,7 +399,7 @@ export class LetterDistributionFormViewComponent extends LetterDistributionCommo
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');

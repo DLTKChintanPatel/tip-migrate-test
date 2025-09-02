@@ -464,7 +464,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     loadCommentData() {
@@ -476,8 +476,8 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.tipSharedService.angularDataService.getMemo(memoRequestDto)
-                .pipe(map(result => result.body))
+                this.tipSharedService.angularDataService.getMemo(memoRequestDto);
+                .pipe(map(result => result.body));
                 .subscribe(data => {
                         this.domain.gtProcessIdent.commentText = data.text;
                         this.domain.gtProcessIdent.gtMasterMtsnLoaded = lodash.cloneDeep(memoRequestDto.mtsn);

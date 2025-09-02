@@ -42,7 +42,7 @@ export class ProcessToDefectRelationCommonController extends BaseComponentContro
             "processCode":  processData.processCode,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        return firstValueFrom(this.processToDefectRelationService.getProcessDefectData(params))
+        return firstValueFrom(this.processToDefectRelationService.getProcessDefectData(params));
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('ProcessDefectData: ', data);
                 if (data.message) {

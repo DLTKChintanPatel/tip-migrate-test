@@ -78,7 +78,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -260,7 +260,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
 
     confirmVoid() {
         let warningMessage = this.vari[0].WARNING_VOID_DOCUMENT;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.getVoidAttachmentSetting();
@@ -289,7 +289,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     voidCommentCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
+        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]);
             .then(() => {
                 hideModal('#voidCommentModal');
                 this.query.voidComment = "";
@@ -297,7 +297,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     voidCommentOK() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
+        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]);
             .then(() => {
                 hideModal('#voidCommentModal');
                 this.doVoid();
@@ -374,7 +374,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.cmvoid.' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { reload: pagePath } }).then(() => window.location.reload());
         } else {
             this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }

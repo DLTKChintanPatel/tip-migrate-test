@@ -16,7 +16,7 @@ import { ChIdentificationComponent } from "./chIdentification.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -27,7 +27,7 @@ import { ChIdentificationComponent } from "./chIdentification.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chidentification'])
+// this.router.navigate(['/chidentification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('chIdentification')]);

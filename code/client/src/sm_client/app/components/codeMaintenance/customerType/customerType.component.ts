@@ -121,7 +121,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
@@ -132,7 +132,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
     openReactiveConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CUSTOMER_TYPE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('A');
@@ -186,7 +186,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('CUSTOMER_TYPE_RECORD_CHANGED');
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypeformview')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypeformview')]);
     }
 
     cancelChanges() {

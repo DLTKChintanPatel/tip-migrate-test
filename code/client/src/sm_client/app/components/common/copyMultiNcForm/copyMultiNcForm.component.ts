@@ -293,7 +293,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 params.modLinkFrom = "";
                 params.typeSrClass = "";
                 let promise1 =  new Promise<void>(resolve =>{
-                    firstValueFrom(this.angularDataService.getNcTypeList(params)
+                    firstValueFrom(this.angularDataService.getNcTypeList(params);
                     .pipe(map(response => response.body))).then(data => {
                         // TODO: Fix hlog usage - $log.info("getNcTypeList", data);
                         if (data.message) {
@@ -314,7 +314,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.processCodeList = this.domain.processCodeList;
             if (!this.processCodeList) {
                 let promise2 = new Promise<void>(resolve => {
-                    firstValueFrom(this.angularDataService.getSrProcessCodes()
+                    firstValueFrom(this.angularDataService.getSrProcessCodes();
                     .pipe(map(response => response.body))).then(data => {
                         // TODO: Fix hlog usage - $log.info("getSrProcessCodes", data);
                         if (data.message) {
@@ -450,7 +450,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     ncTypeChanged() {
-        this.typeCode = this.typeCodeList.find(code => code.typeCode == this.typeCodeValue)
+        this.typeCode = this.typeCodeList.find(code => code.typeCode == this.typeCodeValue);
         this.newNc.ncType = this.typeCode.typeCode;
         this.newNc.ncTypeRev = this.typeCode.typeRev;
         this.setChanged();
@@ -485,7 +485,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             params.businessUnit = this.userData.businessUnit;
             params.useRelation = this.typeCode.useCcToTypeRel;
             params.typeCode = this.newNc.ncType;
-            this.angularDataService.getCauseCodesForNcType(params)
+            this.angularDataService.getCauseCodesForNcType(params);
                 .pipe(map(response => response.body)).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("getCauseCodesForNcType ", data);
                     if (data.message) {
@@ -1249,7 +1249,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             "ncList": createArr
         };
 
-        this.angularDataService.ncMultiCreate(params)
+        this.angularDataService.ncMultiCreate(params);
             .pipe(map(response => response.body)).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("ncMultiCreate results: ", data);
             if (data.message) {
@@ -1938,7 +1938,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "description": this.newNc.workCenterDesc,
                 "businessUnit": this.userData.businessUnit
             };
-            this.angularDataService.findWorkCenterList(params)
+            this.angularDataService.findWorkCenterList(params);
                 .pipe(map(response => response.body)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -1962,7 +1962,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "workCenter": this.newNc.workCenter,
                 "businessUnit": this.userData.businessUnit
             };
-            this.angularDataService.findWorkCenterList(params)
+            this.angularDataService.findWorkCenterList(params);
                 .pipe(map(response => response.body)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -1989,7 +1989,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "poNumber": ncRecord.ncPo,
                 "poLine": ncRecord.ncLn
             };
-            this.angularDataService.getPurchasingDetailForByReceiver(params)
+            this.angularDataService.getPurchasingDetailForByReceiver(params);
                 .pipe(map(response => response.body)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);

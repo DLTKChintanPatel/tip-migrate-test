@@ -47,7 +47,7 @@ export class WorkShiftFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -109,7 +109,7 @@ export class WorkShiftFindFormComponent implements OnInit {
     }
 
     workShiftGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

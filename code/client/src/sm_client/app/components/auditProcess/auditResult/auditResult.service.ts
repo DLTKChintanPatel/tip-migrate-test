@@ -159,7 +159,7 @@ export class AuditResultService {
     }
 
     getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
-        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body));
     }
 
     getAuditResultGridColumns(lang, thisScope, auditCriteriaAndDetails): TipGridColumn[] {

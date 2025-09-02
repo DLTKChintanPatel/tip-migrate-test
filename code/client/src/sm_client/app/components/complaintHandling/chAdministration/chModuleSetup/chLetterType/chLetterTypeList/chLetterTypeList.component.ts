@@ -103,7 +103,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     loadData() {
         let params : BaseRequestDTO = {
             businessUnit: this.userData.businessUnit,
-            queryLbu:     this.showChildBUCheckBox()
+            queryLbu:     this.showChildBUCheckBox();
         };
         this.chLetterTypeListService.getChLetterTypeList(params).subscribe(data => {
             if (data.message) {

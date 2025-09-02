@@ -41,7 +41,7 @@ import {SfeTcManageIndentureTiModule} from './sfeTcManageIndentureTi/sfeTcManage
     path: '',
     component: SfeTcManageIndentureConfigModule
   }
-])
+]);
     ]
 })
 export class SfeTcManageIndentureModule {}

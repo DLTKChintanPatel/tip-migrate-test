@@ -88,14 +88,14 @@ export class SpecificCriteriaReview extends SpecificCriteriaCommonController imp
     readyForApproval() {
         this.critRecord.completedBy = this.userData.loginId;
         this.critRecord.isCompletedByModified = "T";
-        this.codeMaintenanceFormViewComponent.valueChanged()
+        this.codeMaintenanceFormViewComponent.valueChanged();
         this.saveRecord();
     }
     markAsApproved() {
         if (!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInIPSetupApprGrp()) {
             this.critRecord.approvedBy = this.userData.loginId;
             this.critRecord.isApprovedByModified = "T";
-            this.codeMaintenanceFormViewComponent.valueChanged()
+            this.codeMaintenanceFormViewComponent.valueChanged();
             this.saveDataToDb();
         }
     }

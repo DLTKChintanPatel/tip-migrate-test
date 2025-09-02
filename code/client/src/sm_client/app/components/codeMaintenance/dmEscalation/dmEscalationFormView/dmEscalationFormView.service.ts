@@ -25,7 +25,7 @@ export class DmEscalationFormViewService {
     }
 
     validateAssignToData(params: NcBaseDTO): Observable<ValidationAssignToDataResponseDTO> {
-        return this.angularDataService.validateAssignToData(params)
+        return this.angularDataService.validateAssignToData(params);
             .pipe(map(response => response));
     }
 }

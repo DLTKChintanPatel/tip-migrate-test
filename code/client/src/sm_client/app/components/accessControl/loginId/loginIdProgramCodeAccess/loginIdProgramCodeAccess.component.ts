@@ -158,7 +158,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
                 this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.loginIdSupplierAccessGridData = items;
@@ -197,7 +197,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
-            return firstValueFrom(this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccess(params))
+            return firstValueFrom(this.loginIdProgramCodeAccessService.getLoginIdProgramCodeAccess(params));
                 .then(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -236,7 +236,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         this.loginIdProgramCodeAccessService.getCurrentDBTime().subscribe(result => {
             let isDuplicate = false;
             lodash.forEach(data, (element) => {
-                let record = this.loginIdProgramCodeAccessGridData && this.loginIdProgramCodeAccessGridData.find(row => row.programCode === element.programCode)
+                let record = this.loginIdProgramCodeAccessGridData && this.loginIdProgramCodeAccessGridData.find(row => row.programCode === element.programCode);
                 isDuplicate = isDuplicate || record?.programCode === element.programCode;
             });
             if (isDuplicate) {
@@ -271,7 +271,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
     deleteProgramCodeAccess() {
         let warningMessage = this.getVariMessage("DELETE_REC_YES_NO");
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let deletedProgramCodeAccess = {
@@ -359,7 +359,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
             };
             this.domain.addOrDeleteProgramCodeAccessList = [];
             this.loginIdProgramCodeAccessService
-                .saveOrUpdateLoginIdProgramCodeAccess(params)
+                .saveOrUpdateLoginIdProgramCodeAccess(params);
                 .subscribe(data => {
                     let message = data.message;
                     if (message) {

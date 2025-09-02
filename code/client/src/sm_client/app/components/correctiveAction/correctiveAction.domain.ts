@@ -166,7 +166,7 @@ export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

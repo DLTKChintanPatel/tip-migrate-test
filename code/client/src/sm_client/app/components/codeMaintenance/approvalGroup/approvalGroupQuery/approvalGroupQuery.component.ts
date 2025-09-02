@@ -94,7 +94,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedRecord = {};
-                this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgrouplist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgrouplist')]);
             }
         });
     }

@@ -14,7 +14,7 @@ export class NonConformanceModuleService{
     }
 
     getModuleSetupDataForNC(params) {
-        return this.angularDataService.getModuleSetupDataForNC(params)
+        return this.angularDataService.getModuleSetupDataForNC(params);
             .pipe(map(response => response.body));
     }
 

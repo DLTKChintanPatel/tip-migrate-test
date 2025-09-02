@@ -174,7 +174,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 "isReadOnly":      !showTraceCodes,
                 "dataSource":  this.otherFilter,
                 "bindValue":       "opStepSub",
-                "changeEvent": this.filterChange.bind(this)
+                "changeEvent": this.filterChange.bind(this);
             }, {
                 "id":             4,
                 "elementType":    "input",
@@ -504,10 +504,10 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             superOnContentReady( e );
             this.massEntrytGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.massEntrytGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             
         };
@@ -693,7 +693,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             "ulsn":         this.tcdomain.tcSelectedRow.ulsn,
         };
 
-        this.tcMassDataEntryService.getTcManageIndentureList( params )
+        this.tcMassDataEntryService.getTcManageIndentureList( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = data.message;

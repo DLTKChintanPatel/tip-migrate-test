@@ -79,7 +79,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
                 "businessUnit":   this.userData.businessUnit,
                 "selectedStatus": this.domain.queriedData.selectedStatus,
             };
-            this.apqEscalationFormViewService.saveApqEscalationData(params)
+            this.apqEscalationFormViewService.saveApqEscalationData(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveApqEscalationData: ', data);
                     if (data.message) {
@@ -89,7 +89,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
                          this.domain.setOriginalGridData(data.apqList);
                          this.domain.setCurrentGridResults(data.apqList);
                          this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
-                         this.domain.clearFlags()
+                         this.domain.clearFlags();
                     }
                 });
           }
@@ -148,7 +148,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

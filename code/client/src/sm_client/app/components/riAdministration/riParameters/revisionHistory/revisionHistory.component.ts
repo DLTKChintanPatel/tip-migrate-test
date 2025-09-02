@@ -120,10 +120,10 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentRevisionHistoryGridResults = (this.domain.mapSource.store() as any )_array;
+                this.domain.currentRevisionHistoryGridResults = (this.domain.mapSource.store() as any )._array;
 
                 if (filter || sortOptions) {
-                    this.domain.mapSource.load()
+                    this.domain.mapSource.load();
                         .then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentRevisionHistoryGridResults = items;
@@ -141,7 +141,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.riparameters.activation')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.riparameters.activation')]);
                 } else {
                     if (this.domain.currentSelectedRevision.risetupSn != e.data.risetupSn) {
                         this.domain.currentSelectedRevision = e.data;

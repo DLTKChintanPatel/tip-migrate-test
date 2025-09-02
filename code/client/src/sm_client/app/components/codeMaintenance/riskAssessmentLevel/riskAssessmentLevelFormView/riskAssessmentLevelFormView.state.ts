@@ -12,7 +12,7 @@ import { RiskAssessmentLevelFormView } from './riskAssessmentLevelFormView.compo
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RiskAssessmentLevelFormView } from './riskAssessmentLevelFormView.compo
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/mdriskassessmentlevelformview'])
+// this.router.navigate(['/mdriskassessmentlevelformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riskAssessmentLevelFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('riskAssessmentLevelFormView')]);

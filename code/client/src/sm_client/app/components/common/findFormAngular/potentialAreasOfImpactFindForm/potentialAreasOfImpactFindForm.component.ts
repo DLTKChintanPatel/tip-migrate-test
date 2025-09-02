@@ -42,7 +42,7 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -53,7 +53,7 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
                 gridContainer, 
                 this.getPotentialAreasOfImpactListGridColumns(), 
                 this.multiSelect, 
-                this.potentialAreasOfImpactGridClickOK.bind(this)
+                this.potentialAreasOfImpactGridClickOK.bind(this);
                 ),
             "gridData":         []
         }
@@ -86,7 +86,7 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
             "rStatus":             'A',
             "businessUnit":        this.userData.businessUnit
         };
-        this.angularDataService.getPotentialAreasOfImpactList(params)
+        this.angularDataService.getPotentialAreasOfImpactList(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -99,7 +99,7 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
     }
 
     potentialAreasOfImpactGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

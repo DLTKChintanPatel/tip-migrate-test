@@ -243,7 +243,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.popupCodeSetupService.getPopupCodeSetupData(params)
+        this.popupCodeSetupService.getPopupCodeSetupData(params);
             .subscribe(data => {
                 let response: PopupSetupResponseDTO = data;
                 // TODO: Fix hlog usage - $log.info('popupCodeSetupData: ', data);
@@ -390,7 +390,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
     }
 
     deletePopupCode(): void {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deletePopupCodeRecord();
@@ -473,7 +473,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.popupCodeSetupDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage: string = this.getVariMessage("SAVE_DATA_WARNING");
@@ -502,7 +502,7 @@ export class PopupCodeSetup extends BaseComponentController implements OnInit, O
 
     //Find Form Start
     openGridloginIdFindForm(index) {
-        this.loginIdFindFormComponent.loadComponent()
+        this.loginIdFindFormComponent.loadComponent();
             .then(component => {
                 component.showFindForm(null, false);
         });

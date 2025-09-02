@@ -12,7 +12,7 @@ import { AmTypeCATypeRelationComponent } from './amTypeCATypeRelation.component'
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { AmTypeCATypeRelationComponent } from './amTypeCATypeRelation.component'
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/amtypecatyperelation'])
+// this.router.navigate(['/amtypecatyperelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amTypeCATypeRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('amTypeCATypeRelation')]);

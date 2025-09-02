@@ -75,12 +75,12 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
             "isNew":            this.domain.newRecord,
             "businessUnit":     this.userData.businessUnit,
         };
-        this.manufacturerSiteFormViewService.saveManufacturerSite(params)
+        this.manufacturerSiteFormViewService.saveManufacturerSite(params);
             .subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.manufacturerSite) {
                     let manufacturerSiteRecord = data.manufacturerSite;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(manufacturerSiteRecord, this.filterBy.bind(this));
@@ -104,7 +104,7 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -134,7 +134,7 @@ export class ManufacturerSiteFormView extends BaseComponentController implements
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

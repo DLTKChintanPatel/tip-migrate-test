@@ -13,7 +13,7 @@ import { GPlanningTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dt
       this.angularDataService = angularDataService;
     }
     saveOrUpdatePlanningType(params: GPlanningTypeUpdateRequestDTO) {
-      return this.angularDataService.saveOrUpdatePlanningType(params)
+      return this.angularDataService.saveOrUpdatePlanningType(params);
       .pipe(map(response => response.body));
     }
     listPlanningTypes(params: GPlanningTypeRequestDTO) {

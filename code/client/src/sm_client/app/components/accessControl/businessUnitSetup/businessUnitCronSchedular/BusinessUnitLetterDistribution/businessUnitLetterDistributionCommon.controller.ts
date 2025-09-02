@@ -40,7 +40,7 @@ export class BusinessUnitLetterDistributionCommonController extends BaseComponen
             "agentType":    AGENT_TYPE,
         };
 
-        this.businessUnitLetterDistributionService.getAgentDetail(params)
+        this.businessUnitLetterDistributionService.getAgentDetail(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -87,7 +87,7 @@ export class BusinessUnitLetterDistributionCommonController extends BaseComponen
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
             params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
-        this.businessUnitLetterDistributionService.changeAgentStatus(params)
+        this.businessUnitLetterDistributionService.changeAgentStatus(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -101,7 +101,7 @@ export class BusinessUnitLetterDistributionCommonController extends BaseComponen
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

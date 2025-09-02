@@ -404,10 +404,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentRINonTraceableResultResults = self.mapSource.store()_array;
+                self.domain.currentRINonTraceableResultResults = self.mapSource.store()._array;
 
                 if (filter || sortOptions) {
-                    self.mapSource.load()
+                    self.mapSource.load();
                         .done(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.currentRINonTraceableResultResults = items;
@@ -979,7 +979,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "businessUnit": this.userData.businessUnit,
             "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
         };
-        this.angularDataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO).pipe(map(response => response.body))
+        this.angularDataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO).pipe(map(response => response.body));
             .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1518,7 +1518,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.opFindParams = {};
         this.opFindParams["appliesTo"] = [ "APPLIES_TO_ROUTING" ];
         this.operationFindForm.loadComponent().then(element => {
-            element.showFindForm()
+            element.showFindForm();
         })
     }
 

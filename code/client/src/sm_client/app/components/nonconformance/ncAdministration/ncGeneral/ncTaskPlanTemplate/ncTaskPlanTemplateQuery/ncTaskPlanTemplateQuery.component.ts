@@ -61,7 +61,7 @@ export class NcTaskPlanTemplateQuery extends BaseComponentController implements 
             "templateDesc": this.domain.userData.templateDesc,
             "queryLbu":     this.domain.userData.usingChildren,
         };
-        this.ncTaskPlanTemplateQueryService.getTemplateNameList(params)
+        this.ncTaskPlanTemplateQueryService.getTemplateNameList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;

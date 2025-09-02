@@ -273,7 +273,7 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     }
 
     onBusinessUnitUpdated(userData: any): void {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any): void {

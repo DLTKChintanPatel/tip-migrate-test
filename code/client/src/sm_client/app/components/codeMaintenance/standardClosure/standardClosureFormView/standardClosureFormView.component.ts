@@ -82,7 +82,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             if (!this.validationCheck()){
-                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar])
+                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar]);
                     .then(() => {
                         this.saveData();
                     });
@@ -90,7 +90,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar])
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar]);
                 .then(() => {
                     this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                     this.setMemoAndAttachment();
@@ -207,7 +207,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
             "businessUnit":  this.userData.businessUnit
         };
 
-        this.standardClosureFormViewService.saveUpdateStandardClosure(params)
+        this.standardClosureFormViewService.saveUpdateStandardClosure(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateStandardClosure: ', data);
                 if (data.message) {
@@ -232,7 +232,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
                 "moduleType":   "NC",
                 "businessUnit": this.record.businessUnit
             };
-            this.standardClosureFormViewService.getMemo( params )
+            this.standardClosureFormViewService.getMemo( params );
                 .subscribe( data => {
                     if ( data.message ) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -263,7 +263,7 @@ export class StandardClosureFormView extends BaseComponentController implements 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -119,7 +119,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },
-                "onClickOkInPrompt": () => this.resetEditFlags()
+                "onClickOkInPrompt": () => this.resetEditFlags();
             });
         }
     }
@@ -142,7 +142,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             "lockSN":       lockSn,
             "moduleCode":   "FME"
         };
-        return firstValueFrom(this.failureModeEffectsService.recordLockStatus(params))
+        return firstValueFrom(this.failureModeEffectsService.recordLockStatus(params));
             .then(data => {
                 this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
                 return data;
@@ -168,7 +168,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     subscribeForRecordLockNotification() {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-            this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
+            this.checkRecordLockStatus(this.getCurrentRecordSn(), true);
                 .then( () => {
                     if ( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
                         this.subscribeFmeRecord();
@@ -212,7 +212,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     handleRecordLockedByLoggedInUser(lockSn: number, lockedInOtherSession: string, recordLockStatus: RecordLockStatusDTO) {
         if (lockedInOtherSession === 'T') {
-            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         return this.updateRecordLockWithNewSession("FME", lockSn);
@@ -233,7 +233,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             "lockSN":       lockSn,
             "moduleCode":   moduleCode
         };
-        return firstValueFrom(this.failureModeEffectsService.updateRecordLockWithNewSession(params))
+        return firstValueFrom(this.failureModeEffectsService.updateRecordLockWithNewSession(params));
             .then(data => {
                 if (data) {
                     if (data.message) {
@@ -314,7 +314,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.setOriginalCurrentFmeRecord();
         this.domain.currentFmeRecordIndex = this.domain.currentGridResults.indexOf(record);
         this.domain.setFmeData({});
-        this.getFmeData( record )
+        this.getFmeData( record );
             .subscribe( data => {
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
@@ -372,7 +372,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 "moduleCode":   "FME",
             };
 
-            return firstValueFrom(this.failureModeEffectsService.lockRecord(params))
+            return firstValueFrom(this.failureModeEffectsService.lockRecord(params));
                 .then(data => {
                     this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
                 });
@@ -627,7 +627,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     showErrorMessageForInvalidFields(errorMessage: string) {
-        this.showWarningMessage(errorMessage)
+        this.showWarningMessage(errorMessage);
             .then(() => this.doFocus());
     }
 
@@ -743,7 +743,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     updateCustomElementsValidations() {
@@ -761,7 +761,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     addDataSegment() {
-        this.dataSegmentFindForm.loadComponent()
+        this.dataSegmentFindForm.loadComponent();
             .then(element => {
                 let findFormParams = {
                     "appliesTo": "FME"
@@ -1109,7 +1109,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
-        this.domain.infoDrillDown.loadComponent()
+        this.domain.infoDrillDown.loadComponent();
             .then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
@@ -1196,7 +1196,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             "businessUnit": self.userData.businessUnit,
             "fmesn":        this.domain.fmeData.fmeRecord.fmesn,
         };
-        this.failureModeEffectsService.getFmeData( params )
+        this.failureModeEffectsService.getFmeData( params );
             .subscribe(data => {
                 if ( data.message ) {
                     this.showWarningMessage(data.message);

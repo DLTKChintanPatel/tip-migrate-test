@@ -21,7 +21,7 @@ export class AmSpecificCriteriaService {
   }
 
   getSupplierName(params: SupplierNameRequestDTO) {
-    return this.angularDataService.getSupplierName(params)
+    return this.angularDataService.getSupplierName(params);
       .pipe(map(response => response.body));
   }
 }

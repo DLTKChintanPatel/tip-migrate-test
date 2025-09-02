@@ -67,7 +67,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     isScreenViewOnly: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
+        this.dataSegmentFindForm.componentSetter(element);
     }
     doProcessToNextStatus: boolean;
     assignToTemp: string;
@@ -585,7 +585,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.ncLineItem.subtierSupplierList.sort((a, b) => (a.name > b.name) ? 1 : -1);
         }
 
-        this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id'])
+        this.addDeletedItemToListIfSelected(this.ncLineItem, 'subtierSupplierList', 'subtierSupplier', ['name', 'id']);
     }
 
     saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
@@ -608,7 +608,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 			super.saveAndCleanup(params, cleanup);
 			return Promise.resolve();
 		} else {
-			return firstValueFrom(this.ncCaCoService.saveCaCoForNc(params))
+			return firstValueFrom(this.ncCaCoService.saveCaCoForNc(params));
 				.then(data => {
 					let message = data.message;
 					if (message) {
@@ -799,7 +799,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.ncLineItem.causeDescription = caMemoText;
 				return Promise.resolve();
             } else {
-                return firstValueFrom(this.ncCaCoService.getMemoText(causeMemoReqDto))
+                return firstValueFrom(this.ncCaCoService.getMemoText(causeMemoReqDto));
                     .then(data => {
                         if (causeMemoReqDto.mtsn == this.ncLineItem.causeMtsn) {
                             this.ncLineItem.causeDescription = data.text;
@@ -828,7 +828,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.ncLineItem.correctiveActionDescription = coMemoText;
 				return Promise.resolve();
             } else {
-                return firstValueFrom(this.ncCaCoService.getMemoText(correctMemoReqDto))
+                return firstValueFrom(this.ncCaCoService.getMemoText(correctMemoReqDto));
                     .then(data => {
                         if (correctMemoReqDto.mtsn == this.ncLineItem.correctMtsn) {
                             this.ncLineItem.correctiveActionDescription = data.text;
@@ -1025,7 +1025,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                             "businessUnit":  this.userData.businessUnit,
                             "approvalGroup": this.nextStatusAssignee
                         };
-                        this.ncCaCoService.getApprovalData(params)
+                        this.ncCaCoService.getApprovalData(params);
                             .subscribe(result => {
                                 if (result.message) {
                                     if (this.vari[0][result.message]) {
@@ -1063,7 +1063,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "businessUnit":  this.userData.businessUnit,
                 "approvalGroup": nextStatusAssignee
             };
-            this.ncCaCoService.getApprovalData(params)
+            this.ncCaCoService.getApprovalData(params);
                 .subscribe(appData => {
                     if (appData.message) {
                         if (this.vari[0][appData.message]) {
@@ -1117,7 +1117,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             "userAcceptedAllWarnings":    userAcceptedAllWarnings,
             "alreadyCheckedPopupData":    this.ncType.typeCaPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
-        this.ncCaCoService.processToNextNcStatus(params)
+        this.ncCaCoService.processToNextNcStatus(params);
             .subscribe(data => {
                 if ( data.message && data.message == "THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES" ) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES"), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1513,7 +1513,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
@@ -1599,7 +1599,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
     openZoomMemoFormCaCo: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     displayErrorMessage(message: string): void {

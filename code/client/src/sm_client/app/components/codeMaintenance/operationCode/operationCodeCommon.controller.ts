@@ -36,8 +36,8 @@ export class OperationCodeCommonController extends  BaseComponentController  {
 
     viewOnlyCheckForMfgPlan() {
         return this.isFromMfgPlan
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
-        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain);
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord);
         && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
         || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I');
     }

@@ -109,7 +109,7 @@ export class AmTypeCommonController extends BaseComponentController {
     }
 
     showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK)
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     dataChanged() {

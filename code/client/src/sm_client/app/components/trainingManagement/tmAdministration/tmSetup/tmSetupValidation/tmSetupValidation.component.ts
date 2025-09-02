@@ -55,7 +55,7 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && (!transitionInfo.goingToState.includes("tmsetup") || transitionInfo.goingToState.includes("tmsetuplist"))) {
                     this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");

@@ -439,7 +439,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
         let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.ncTypeSetupService.getPopupCodeSetupData(params)
+        this.ncTypeSetupService.getPopupCodeSetupData(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('popupCodeSetupData: ', data);
                 if (data.message) {

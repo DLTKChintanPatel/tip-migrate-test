@@ -128,7 +128,7 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return firstValueFrom(this.ipCommonCriteriaReviewService.getMemoText( memoTextReqDto ))
+            return firstValueFrom(this.ipCommonCriteriaReviewService.getMemoText( memoTextReqDto ));
                 .then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.reviewComment = data.memoHtml;

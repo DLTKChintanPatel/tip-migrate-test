@@ -184,7 +184,7 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
     }
 
     expiredSkillSearchFormGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

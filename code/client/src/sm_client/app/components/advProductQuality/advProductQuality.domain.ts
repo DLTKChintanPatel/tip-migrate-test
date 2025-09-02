@@ -120,7 +120,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

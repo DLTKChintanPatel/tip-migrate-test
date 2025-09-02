@@ -16,12 +16,12 @@ export class RiMasterRelationQueryService {
   }
 
   getRiMasterRelationQueryResult(params: RiMasterQueryRequestDTO) {
-    return this.angularDataService.getRiMasterRelationQueryResult(params)
+    return this.angularDataService.getRiMasterRelationQueryResult(params);
       .pipe(map(response => response.body));
   }
 
   getSupplierName(params: SupplierNameRequestDTO) {
-    return this.angularDataService.getSupplierName(params)
+    return this.angularDataService.getSupplierName(params);
       .pipe(map(response => response.body));
   }
 }

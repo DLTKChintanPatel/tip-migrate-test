@@ -12,7 +12,7 @@ import { ApprovalGroupFormViewComponent } from "./approvalGroupFormView.componen
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ApprovalGroupFormViewComponent } from "./approvalGroupFormView.componen
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/approvalgroupformview'])
+// this.router.navigate(['/approvalgroupformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('approvalGroupFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('approvalGroupFormView')]);

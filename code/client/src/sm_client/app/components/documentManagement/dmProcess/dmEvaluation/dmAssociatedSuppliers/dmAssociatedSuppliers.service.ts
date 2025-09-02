@@ -22,7 +22,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
     }
 
     updateSaveRelationRecord(params: GDmVendorRelRequestDTO) {
-        return this.angularDataService.updateSavedmAssociateRecord(params)
+        return this.angularDataService.updateSavedmAssociateRecord(params);
             .pipe(map(response => response.body));
     }
 

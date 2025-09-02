@@ -89,7 +89,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setSelectedListRow.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
 
         this.loadData();
@@ -159,13 +159,13 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
             }
             this.domain.securityGroupGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.domain.securityGroupGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.domain.securityGroupGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.domain.securityGroupGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.onRowClick = (e) => {
@@ -249,7 +249,7 @@ export class SecurityGroupList extends MenuItemAccessCommonController implements
             "moduleType": this.domain.currentSelectedModule,
             "acGtsn":     lodash.get(this.domain.gtTool, 'menuGtAccessRecord.acGtsn', -1),
             "gtype":      lodash.get(this.domain.gtTool, 'menuGtAccessRecord.gtype', null),
-            "stockRoom":  lodash.get(this.domain.gtTool, 'menuGtAccessRecord.stockRoom', null)
+            "stockRoom":  lodash.get(this.domain.gtTool, 'menuGtAccessRecord.stockRoom', null);
         };
         this.downloadModuleTypeSettingsComponent.showDownloadModuleSettingsModalForMenuItemAccess('MENU_ITEM_ACCESS', businessUnit, params);
     }

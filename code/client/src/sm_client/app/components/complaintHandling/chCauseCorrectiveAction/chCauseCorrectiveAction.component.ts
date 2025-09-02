@@ -374,7 +374,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
-         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+         || this.isNullOrEmpty(this.customElementData[element.bindValue])) { 
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -619,7 +619,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             super.saveAndCleanup( params, cleanup );
             return Promise.resolve();
         } else {
-            return firstValueFrom(this.chCauseCorrectiveActionService.saveCaCoForCh( params ))
+            return firstValueFrom(this.chCauseCorrectiveActionService.saveCaCoForCh( params ));
                 .then( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     let message = data.message;
@@ -648,11 +648,11 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 
@@ -782,7 +782,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             if ( caMemoText != null ) {
                 this.chLineItem.causeDescription = caMemoText;
             } else {
-                this.chCauseCorrectiveActionService.getMemoText( causeMemoReqDto )
+                this.chCauseCorrectiveActionService.getMemoText( causeMemoReqDto );
                     .subscribe( data => {
                         self.chLineItem.causeDescription = data.text;
                         self.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
@@ -805,7 +805,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             if ( coMemoText != null ) {
                 this.chLineItem.correctiveActionDescription = coMemoText;
             } else {
-                this.chCauseCorrectiveActionService.getMemoText( correctMemoReqDto )
+                this.chCauseCorrectiveActionService.getMemoText( correctMemoReqDto );
                     .subscribe( data => {
                         self.chLineItem.correctiveActionDescription = data.text;
                         self.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
@@ -828,7 +828,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             if ( coMemoText != null ) {
                 this.chLineItem.preventiveActionDescription = coMemoText;
             } else {
-                this.chCauseCorrectiveActionService.getMemoText( preventMemoReqDto )
+                this.chCauseCorrectiveActionService.getMemoText( preventMemoReqDto );
                     .subscribe( data => {
                         self.chLineItem.preventiveActionDescription = data.text;
                         self.domain.setMemoText( preventMemoReqDto.mtsn, data.text );
@@ -1011,7 +1011,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                             "businessUnit":  self.userData.businessUnit,
                             "approvalGroup": self.nextStatusAssignee
                         };
-                        self.chCauseCorrectiveActionService.getApprovalData( approvalDataParams )
+                        self.chCauseCorrectiveActionService.getApprovalData( approvalDataParams );
                             .subscribe( result => {
                                 if ( result.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
@@ -1037,7 +1037,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     clickOkWarnModal (): void {
         hideModal("#warningMessChCause");
         if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]);
             // super.navigateToPage( 'chidentification' );
         } else {
             this.doFocus();
@@ -1064,7 +1064,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             "loginId":                    this.userData.loginId,
             "chWhoResp":                  this.chRecord.chWhoResp
         };
-        this.chCauseCorrectiveActionService.processToNextChStatus( params )
+        this.chCauseCorrectiveActionService.processToNextChStatus( params );
             .subscribe( data => {
                 if ( data.message && data.message == "THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES" ) {
                     this.messageDialogBoxService.show(this.getVariMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES"), MESSAGE_DIALOG_BOX.OK);
@@ -1091,7 +1091,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                             "chsn":           data.chRecord.chsn,
                             "securityGroups": self.userData.securityGroups
                         };
-                        self.chCauseCorrectiveActionService.getChRecord( reqParams )
+                        self.chCauseCorrectiveActionService.getChRecord( reqParams );
                             .subscribe( chData => {
                                 if ( chData.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(chData.message), MESSAGE_DIALOG_BOX.OK);
@@ -1112,15 +1112,15 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     changeState (): void {
         if ( this.chRecord.chStatus == 'WPD' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chdiscrepancy')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chdiscrepancy')]);
             super.navigateToPage( 'chdiscrepancy' );
         } else if ( this.chRecord.chStatus == 'WD' ) {
             super.navigateToPage( 'chdisposition' );
         } else if ( this.chRecord.chStatus == 'WA' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]);
             super.navigateToPage( 'chapprovals' );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]);
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }

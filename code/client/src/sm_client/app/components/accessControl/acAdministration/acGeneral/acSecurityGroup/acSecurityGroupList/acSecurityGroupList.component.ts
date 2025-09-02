@@ -120,7 +120,7 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
 
                 let self_ = this;
                 if (filter || sortOptions) {
-                    self_.mapSource.load()
+                    self_.mapSource.load();
                         .then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self_.domain.originalGridData = items;

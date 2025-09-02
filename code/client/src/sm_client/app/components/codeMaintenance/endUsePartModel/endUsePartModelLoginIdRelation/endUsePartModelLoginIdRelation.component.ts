@@ -184,7 +184,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         };
         
         gridConfig.stateStoring = this.endUsePartModelLoginIdRelationGridHelper.initGridStateStoring(this.domain.getEndUsePartModelGridState());
-        gridConfig.toolbar = this.endUsePartModelLoginIdRelationGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.endUsePartModelLoginIdRelationGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -322,7 +322,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     }
 
     triggerDelete() {
-        this.showWarningMessage("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.showWarningMessage("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.triggerDeleteRelation();

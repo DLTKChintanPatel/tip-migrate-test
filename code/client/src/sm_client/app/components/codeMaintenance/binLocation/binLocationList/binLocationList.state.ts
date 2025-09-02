@@ -12,7 +12,7 @@ import {BinLocationList} from './binLocationList.component';
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {BinLocationList} from './binLocationList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/binlocationlist'])
+// this.router.navigate(['/binlocationlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('BinLocationList')])
+// this.router.navigate([this.navigationService.getRouteForState('BinLocationList')]);

@@ -747,7 +747,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 params.ncsn.push(element.ncsn);
             });
 
-            this.ncListService.updateNcPhysicalAccountability(params)
+            this.ncListService.updateNcPhysicalAccountability(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -945,7 +945,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 "responsibleForAppr": this.physAcctObj.loginId,
                 "userChanged":        true,
             };
-            this.ncListService.validateApprovedGrp(params)
+            this.ncListService.validateApprovedGrp(params);
                 .subscribe(data => {
                     if ( data.message ) {
                         hideModal('#changeApprovalModel');

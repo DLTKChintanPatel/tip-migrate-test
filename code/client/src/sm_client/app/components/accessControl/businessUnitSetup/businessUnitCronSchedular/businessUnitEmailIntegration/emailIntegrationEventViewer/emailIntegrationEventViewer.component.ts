@@ -119,7 +119,7 @@ implements OnInit, AfterViewInit, OnDestroy {
             "updateSchedule": true,
             "updateOptions":  false
         };
-        this.emailIntegrationEventViewerService.saveAgentsInfo(params)
+        this.emailIntegrationEventViewerService.saveAgentsInfo(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -223,7 +223,7 @@ implements OnInit, AfterViewInit, OnDestroy {
             "businessUnit": this.userData ? this.userData.businessUnit : this.userData.businessUnit,
             "msgId":        this.currentSelectedMsg.msgId
         };
-        this.emailIntegrationEventViewerService.resendErroredEmail(params)
+        this.emailIntegrationEventViewerService.resendErroredEmail(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -256,7 +256,7 @@ implements OnInit, AfterViewInit, OnDestroy {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

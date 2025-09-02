@@ -93,7 +93,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.allAttachment)
+            TipAttachmentBarComponent.cancelAttachmentBars(this.allAttachment);
              .then(() => {
                 this.setMemoAndAttachment();
              });
@@ -373,7 +373,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             "businessUnit": this.record.businessUnit
         };
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto )
+            this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto );
                .subscribe( data => {
                    // TODO: Fix hlog usage - $log.info("getMemoText results: ", data);
                    if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
@@ -396,7 +396,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
         this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto )
+            return this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto );
                 .subscribe( data => {
                     this.setAuditCommentsElement(data.memoHtml);
                 } );
@@ -507,7 +507,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -538,7 +538,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     }
     isScreenReadonly(record: ExtendedAmCommCrit): boolean {
         return this.domain.isNewRecord() ? false 
-                : (this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) 
+                : (this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
                 || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I');
     }
     updateDmWhereUsedList(): void {

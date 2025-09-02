@@ -105,13 +105,13 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
         let params: RskProcessReportUpdateSaveRequestDTO = {
             "rskProcessReportRecord": {
                 ...this.domain.record,
-                ...this.prepareAllCheckboxParams(this.booleanFields)
+                ...this.prepareAllCheckboxParams(this.booleanFields);
             },
             "businessUnit":           this.domain.record.businessUnit,
             "isNew":                  this.domain.newRecord
         };
 
-        this.rskProcessReportTypeService.updateSaveRskProcessReportRecord( params )
+        this.rskProcessReportTypeService.updateSaveRskProcessReportRecord( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -119,7 +119,7 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
                     let rskProcessReportRecord = data.rskProcessReportRecord;
                     this.updateRskProcessReportTypeGridData(rskProcessReportRecord);
                     this.domain.saveCancel();
-                    this.setRecord(rskProcessReportRecord)
+                    this.setRecord(rskProcessReportRecord);
                 }
             } );
     }
@@ -148,7 +148,7 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
@@ -162,7 +162,7 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.rskProcessReportTypeService.deleteRskProcessReportRecord( params )
+        this.rskProcessReportTypeService.deleteRskProcessReportRecord( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {

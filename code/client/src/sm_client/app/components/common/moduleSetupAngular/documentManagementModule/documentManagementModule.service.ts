@@ -13,12 +13,12 @@ export class DocumentManagementModuleService{
     }
 
     getModuleSetupDataForDM(params) {
-        return this.angularDataService.getModuleSetupDataForDM(params)
+        return this.angularDataService.getModuleSetupDataForDM(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateDocumentManagementModule(params) {
-        return this.angularDataService.saveOrUpdateDocumentManagementModule(params)
+        return this.angularDataService.saveOrUpdateDocumentManagementModule(params);
             .pipe(map(response => response.body));
     }
 }

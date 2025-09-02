@@ -12,7 +12,7 @@ import {StandardTextList} from './standardTextList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {StandardTextList} from './standardTextList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/standardtextlist'])
+// this.router.navigate(['/standardtextlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('standardTextList')])
+// this.router.navigate([this.navigationService.getRouteForState('standardTextList')]);

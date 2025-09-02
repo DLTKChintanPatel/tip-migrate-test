@@ -97,7 +97,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
             "selectedCMStatus":    this.domain.userData.selectedStatus,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
-        this.cmEscalationQueryService.getCmListForEscCm(params)
+        this.cmEscalationQueryService.getCmListForEscCm(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'cmEscalationList: ', data );
                 if (data.message) {

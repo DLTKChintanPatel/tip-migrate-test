@@ -114,7 +114,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -136,7 +136,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -268,7 +268,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         gridConfig.columns = this.smQAService.getListGridColumns(this.vari[0], this.isSmQualitativeViewOnly);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.isGridEditable.bind(this)
+            "allowUpdating": this.isGridEditable.bind(this);
         };
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SrQicRanks, SrQicRanks>) => {

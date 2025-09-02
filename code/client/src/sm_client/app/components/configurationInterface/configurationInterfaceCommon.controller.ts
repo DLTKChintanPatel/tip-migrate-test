@@ -162,7 +162,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         if (this.domain.currentSelectedAgent && this.domain.currentSelectedAgent.agentType == agent.agentType) {
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType)[0];
         }
-        this.configurationInterfaceService.changeAgentStatus(params)
+        this.configurationInterfaceService.changeAgentStatus(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

@@ -16,7 +16,7 @@ export class AssetCategoryService {
   }
 
   deleteAssetCategory(params: GtCategoryRequestDTO) {
-    return this.angularDataService.deleteAssetCategory(params)
+    return this.angularDataService.deleteAssetCategory(params);
       .pipe(map(response => response.body));
   }
 }

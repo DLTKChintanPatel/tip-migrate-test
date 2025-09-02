@@ -225,7 +225,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         params.containerOpened = this.domain.containerOpened;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
-        this.inventoryMasterService.getTcmInventoryList(params)
+        this.inventoryMasterService.getTcmInventoryList(params);
             .subscribe(data => {
                 this.domain.isDataLoading = false;
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
@@ -326,10 +326,10 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentInventoryMasterListGridResults = (this.mapSource.store() as any)_array.slice();
+                this.domain.currentInventoryMasterListGridResults = (this.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then((items) => {
                             this.domain.currentInventoryMasterListGridResults = items;
                             this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(this.domain.currentSelectedIM);
@@ -350,12 +350,12 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         gridConfig.toolbar = this.inventoryMasterListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
             this.getTcmImSetup(e);
-        }));
+        });
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.inventorymaster.inventory')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.inventorymaster.inventory')]);
                 } else {
                     this.domain.currentSelectedIM = e.data;
                     this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);
@@ -573,7 +573,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 let params: TCMInventoryMassUpdateRequestDTO = {
                     "newInvnStatus":                 this.newInvnStatus,
                     "massComments":                  this.massCommentsText ? this.removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
-                    "inverntoryPkList":              this.massUpdateType == "update" ? this.selectedRowsDataForMassUpdate.map(row=> row.tcmInventoryPk)
+                    "inverntoryPkList":              this.massUpdateType == "update" ? this.selectedRowsDataForMassUpdate.map(row=> row.tcmInventoryPk);
                                                      : this.enabledSelectedRowsForMassReqalification.map(row=> row.tcmInventoryPk),
                     "businessUnit":                  this.userData.businessUnit,
                     "attachmentGroup":               this.massAttachmentGrp,
@@ -625,7 +625,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             updatedInfo.forEach((element) => {
                 let index = this.domain.currentInventoryMasterListGridResults.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
                 if (index != -1) {
-                    this.assignUpdatedGridData(this.domain.currentInventoryMasterListGridResults[index], element)
+                    this.assignUpdatedGridData(this.domain.currentInventoryMasterListGridResults[index], element);
                 }
 
                 index = this.domain.inventoryMasterListGridData.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);

@@ -18,27 +18,27 @@ export class ExportLicenseFormViewService {
     }
 
     getExportLicenseData(params: ExportLicenseGetRequestDTO) {
-        return this.angularDataService.getExportLicenseData(params)
+        return this.angularDataService.getExportLicenseData(params);
           .pipe(map(response => response.body));
     }
 
     saveUpdateExportLicenseData(params: ExportLicenseUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateExportLicenseData(params)
+        return this.angularDataService.saveUpdateExportLicenseData(params);
             .pipe(map(response => response.body));
     }
 
     getMemo(params : MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 
     getStandardRemarkMemo(params : MemoRequestDTO) {
-        return this.angularDataService.getStandardRemarkMemo(params)
+        return this.angularDataService.getStandardRemarkMemo(params);
             .pipe(map(response => response));
     }
 
     getExportLicenseAuditTrailData(params : ExportLicenseGetRequestDTO) {
-        return this.angularDataService.getExportLicenseAuditTrailData(params)
+        return this.angularDataService.getExportLicenseAuditTrailData(params);
             .pipe(map(response => response.body));
     }
 

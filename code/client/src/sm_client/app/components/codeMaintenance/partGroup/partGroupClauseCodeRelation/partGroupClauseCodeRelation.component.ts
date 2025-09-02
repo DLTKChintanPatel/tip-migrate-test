@@ -283,7 +283,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                         "businessUnit": keyData.businessUnit
                     };
                     if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                        this.partGroupClauseCodeRelationService.getMemoText(memoRequestDto)
+                        this.partGroupClauseCodeRelationService.getMemoText(memoRequestDto);
                             .subscribe(data => {
                                 this.clauseCodeCommentsModel = data.memoHtml;
                             });
@@ -370,7 +370,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                 this.partGroupClauseCodeRelationService.listClauseCodes(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let found = false;
                         for (let clauseCodeEntry of data.clauseCodeList) {
@@ -393,7 +393,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                                         let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                         dataGrid.editCell(rowIndex, "clauseCode");
                                     };
-                                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                                 }
                                 found = true;
                                 break;
@@ -405,7 +405,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
                                 let rowIndex = dataGrid.getRowIndexByKey(this.selectedRelationKey);
                                 dataGrid.editCell(rowIndex, "clauseCode");
                             };
-                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         }
                     }
                 });
@@ -547,7 +547,7 @@ export class PartGroupClauseCodeRelation extends PartGroupCommonController imple
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -663,7 +663,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 			};
 	
 			if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-				return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto)
+				return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto);
 					.subscribe(data => {
 						if (data && data.memoHtml !== null && data.memoHtml !== "") {
 							this.instructionMemoText = data.memoHtml;
@@ -1096,7 +1096,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
         this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            this.riCommonCriteriaDetailService.getMemoHistText( memoTextReqDto )
+            this.riCommonCriteriaDetailService.getMemoHistText( memoTextReqDto );
                 .subscribe( data => {
                     this.auditMemoText = data.text;
                 } );
@@ -1251,7 +1251,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     getCustomDataCalcGridConfig(): TipGridConfig<any> {
-        let gridConfig =  GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer)
+        let gridConfig =  GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
         gridConfig.columns = this.riCommonCriteriaDetailService.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {}, this.retrievalMethods);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -1344,7 +1344,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
         if (rowKeys.length > 0) {
             let warningMessage = this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM);
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         rowKeys.forEach( (row) => {

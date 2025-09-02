@@ -115,7 +115,7 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedRecord.securityGroup,
         };
-        this.angularDataService.getSecGrpToDmTypeRelList(params).pipe(map(response => response.body ))
+        this.angularDataService.getSecGrpToDmTypeRelList(params).pipe(map(response => response.body ));
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToDmTypeRelationGridData: ', data);
                 if (data.message) {
@@ -157,7 +157,7 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
@@ -473,7 +473,7 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
             "businessUnit":   this.userData.businessUnit
         };
 
-        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )))
+        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )));
             .then( result => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', result );
                 if ( result.message ) {
@@ -501,7 +501,7 @@ export class AcSecurityGroupDmTypeRelComponent extends BaseComponentController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

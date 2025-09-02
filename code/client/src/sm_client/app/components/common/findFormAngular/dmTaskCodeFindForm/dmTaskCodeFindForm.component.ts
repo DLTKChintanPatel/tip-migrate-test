@@ -67,7 +67,7 @@ export class DmTaskCodeFindFormComponent implements OnInit {
                 this.getDmTaskCodeListGridColumns(), 
                 this.multiSelect, 
                 this.dmTaskCodeGridClickOK.bind(this),
-                this.getMemoTextAndAttachment.bind(this)
+                this.getMemoTextAndAttachment.bind(this);
                 ),
             "gridData":         []
         }
@@ -170,7 +170,7 @@ export class DmTaskCodeFindFormComponent implements OnInit {
             "appliesToAPQ": prepareCheckboxParams(this.findFormData, "appliesToAPQ"),
             "appliesToCM":  prepareCheckboxParams(this.findFormData, "appliesToCM"),
         };
-        this.angularDataService.getMDTaskCode(params)
+        this.angularDataService.getMDTaskCode(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -195,7 +195,7 @@ export class DmTaskCodeFindFormComponent implements OnInit {
     }
 
     dmTaskCodeGridClickOK(): void {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -78,7 +78,7 @@ import * as lodash from 'lodash';
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentProjectGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -121,7 +121,7 @@ import * as lodash from 'lodash';
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
             });
             this.originalGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
 		// execute other operations if needed
             e.component.endUpdate();
@@ -137,7 +137,7 @@ import * as lodash from 'lodash';
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.project.projectformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.project.projectformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

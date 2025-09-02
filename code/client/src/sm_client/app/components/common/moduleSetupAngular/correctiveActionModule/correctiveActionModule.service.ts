@@ -14,12 +14,12 @@ export class  CorrectiveActionModuleService{
 
     getModuleSetupDataForCA(params) {
         console.log(params);
-        return this.angularDataService.getModuleSetupDataForCA(params)
+        return this.angularDataService.getModuleSetupDataForCA(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateCorrectiveActionModule(params) {
-        return this.angularDataService.saveOrUpdateCorrectiveActionModule(params)
+        return this.angularDataService.saveOrUpdateCorrectiveActionModule(params);
             .pipe(map(response => response.body));
     }
 }

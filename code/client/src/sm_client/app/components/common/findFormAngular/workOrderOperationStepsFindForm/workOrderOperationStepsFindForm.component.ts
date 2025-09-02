@@ -41,7 +41,7 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -52,7 +52,7 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
                 gridContainer, 
                 this.getWorkOrderOperationStepsListGridColumns(), 
                 this.multiSelect, 
-                this.workOrderOperationStepsGridClickOK.bind(this)
+                this.workOrderOperationStepsGridClickOK.bind(this);
                 ),
             "gridData":         []
         }
@@ -99,7 +99,7 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
             "businessUnit":  this.userData.businessUnit,
             "appliesToSn":   'T'
         };
-        this.angularDataService.findWorkOrderOperationStepsList(params)
+        this.angularDataService.findWorkOrderOperationStepsList(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -112,7 +112,7 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
     }
 
     workOrderOperationStepsGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -195,7 +195,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.setAccessOptions();
         this.domain.accessTypeChanged = false;
         if (!this.domain.currentSelectedModule) {
-            this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.menuitemaccess.securitygrouplist')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.menuitemaccess.securitygrouplist')]);
         }
 
         if ((this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") && (this.userData.consolidatedSecurityGroup.viewOnlySecurityGroup == "F")) {
@@ -243,7 +243,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             this.getCurrentRecordIndex.bind(this),
             this.setCurrentGridResults.bind(this),
             this.setSelectedListRow.bind(this),
-            this.setCurrentRecordIndex.bind(this)
+            this.setCurrentRecordIndex.bind(this);
         );
 
         this.loadMenuItemAccessList();
@@ -298,7 +298,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
     confirmCancelChanges() {
         let confirmMessage = this.vari[0].CANCEL_CURRENT_CHANGES;
-        this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.cancelAccessTypeChanges();
@@ -400,7 +400,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                 "businessUnit":       this.userData.businessUnit,
                 "securityGroup":      this.domain.currentSelectedSecurityGroupRecord.securityGroup,
                 "moduleType":         this.domain.currentSelectedModule,
-                "acModuleAccessList": this.generateAcModuleAccessListForSave()
+                "acModuleAccessList": this.generateAcModuleAccessListForSave();
             };
             this.menuItemAccessDetailsService.saveMenuItemAccessList(params).subscribe(data => {
                 if (data.message) {
@@ -510,13 +510,13 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             }
             this.menuItemAccessGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.menuItemAccessGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.menuItemAccessGridDataSource.storeState(e.component, this.setGridSetting.bind(this))
+            this.menuItemAccessGridDataSource.storeState(e.component, this.setGridSetting.bind(this));
         };
 
         gridConfig.onRowClick = (e) => {

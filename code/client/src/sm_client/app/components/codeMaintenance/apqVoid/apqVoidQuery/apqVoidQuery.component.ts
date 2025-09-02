@@ -109,7 +109,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
                 "bindValue":         "apqStatus",
                 "allOpenEvent":  this.allOpenAPQStatus.bind(this),
                 "maxlength":         3,
-                "clearEvent":    this.clearAPQStatus.bind(this)
+                "clearEvent":    this.clearAPQStatus.bind(this);
             },
             {
                 "id":             "apqPo",

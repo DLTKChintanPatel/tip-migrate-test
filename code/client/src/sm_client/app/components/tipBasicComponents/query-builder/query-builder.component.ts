@@ -618,10 +618,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     checkDefaultOperation(item: QueryOperationDTO): boolean {
         let specialOpGroupNames = ["text", "date", "num", "mrp"];
-        return (item.qOpGroupName.startsWith("text") && item.displayKey == "TEXT_WHICH_CONTAINS") 
-            || (item.qOpGroupName.startsWith("date") && item.displayKey == "WHICH_IS_NOT_BLANK")
-            || (item.qOpGroupName.startsWith("num") && item.displayKey == "EQUALS")
-            || (item.qOpGroupName.startsWith("mrp") && item.displayKey == "EQUALS")
+        return (item.qOpGroupName.startsWith("text") && item.displayKey == "TEXT_WHICH_CONTAINS");
+            || (item.qOpGroupName.startsWith("date") && item.displayKey == "WHICH_IS_NOT_BLANK");
+            || (item.qOpGroupName.startsWith("num") && item.displayKey == "EQUALS");
+            || (item.qOpGroupName.startsWith("mrp") && item.displayKey == "EQUALS");
             || (item.displayKey == "TEXT_CONTAINED_IN_LIST" && !specialOpGroupNames.some(opGroup => item.qOpGroupName.startsWith(opGroup)));
     }
 
@@ -757,7 +757,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "drawRedBorder":    false,
             "dataSource":       this.valueSrc,
             "bindValue":        "criteria-1",
-            "ngEnterEvent":     this.criteriaOnEnter.bind(this)
+            "ngEnterEvent":     this.criteriaOnEnter.bind(this);
         };
 
         this.quickFindView.push(column, operation, criteria);
@@ -1223,7 +1223,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "elementType":          "QBdropdownOper",
             "dataSource":           this.columnSrc,
             "dropdownselection":    "columns",
-            "ngChangeEvent":        this.onColumnChangeEvent.bind(this)
+            "ngChangeEvent":        this.onColumnChangeEvent.bind(this);
         };
         this.operation = {
             ...blankElement,
@@ -1235,7 +1235,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             ...blankElement,
             "displayLabelID": "CRITERIA",
             "drawRedBorder":  false,
-            "ngEnterEvent":   this.applyQuery.bind(this)
+            "ngEnterEvent":   this.applyQuery.bind(this);
         };
 
         this.initQueryView(0);
@@ -1517,7 +1517,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "dataSource":        this.columnSrc,
             "dropdownselection": "columns",
             "bindValue":         "column" + this.rowCounter,
-            "ngChangeEvent": this.onColumnChangeEvent.bind(this)
+            "ngChangeEvent": this.onColumnChangeEvent.bind(this);
         };
     
         let operationField: TipQaUiElement  = {
@@ -1527,7 +1527,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "dataSource":        this.operationSrc,
             "dropdownselection": "",
             "bindValue":         "operation" + this.rowCounter,
-            "ngChangeEvent":     this.onOperationChangeEvent.bind(this)
+            "ngChangeEvent":     this.onOperationChangeEvent.bind(this);
         };
 
         let criteriaField: TipQaUiElement  = {
@@ -1538,7 +1538,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "dataSource":     this.valueSrc,
             "bindValue":      "criteria" + this.rowCounter,
             "displayLabelID": "BLANK",
-            "ngEnterEvent":   this.applyQuery.bind(this)  
+            "ngEnterEvent":   this.applyQuery.bind(this);
         };
         
         this.queryView.push(columnField, operationField, criteriaField);
@@ -1933,7 +1933,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.findElementMulti = element.multi;
         this.findFormLoad["defectCode"] = true;
         let modType = {
-            "moduleType": ["IP", "CH", "NC", "SN"].find(type => type === this.queryBuilderConfig.queryType)
+            "moduleType": ["IP", "CH", "NC", "SN"].find(type => type === this.queryBuilderConfig.queryType);
         };
         setTimeout( () => {
             this.defectCodeFindFormComponent.showFindForm(this.findElementMulti, modType);
@@ -2378,7 +2378,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     isRiCustomField(fieldId: number): boolean {
-        return this.queryBuilderConfig.queryType === "RI" && (fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM1") || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM2") 
+        return this.queryBuilderConfig.queryType === "RI" && (fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM1") || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM2");
             || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM3"));
     }
 

@@ -71,7 +71,7 @@ export class TitleOccupationQuery extends TitleOccupationCommonController implem
             "includeChildBU": this.titleOccupationQuery.includeChildBU
         };
 
-        this.titleOccupationQueryService.getTitleOccupationQueryResult(params)
+        this.titleOccupationQueryService.getTitleOccupationQueryResult(params);
         .subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;

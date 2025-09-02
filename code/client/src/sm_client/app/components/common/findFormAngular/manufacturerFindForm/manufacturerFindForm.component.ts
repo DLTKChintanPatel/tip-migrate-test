@@ -41,7 +41,7 @@ export class ManufacturerFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -52,7 +52,7 @@ export class ManufacturerFindFormComponent implements OnInit {
                 gridContainer, 
                 this.getManufacturerListGridColumns(), 
                 this.multiSelect, 
-                this.manufacturerGridClickOK.bind(this)
+                this.manufacturerGridClickOK.bind(this);
                 ),
             "gridData":         []
         }
@@ -185,7 +185,7 @@ export class ManufacturerFindFormComponent implements OnInit {
             "caoAdp":           this.findFormData.caoAdp
         };
 
-        this.angularDataService.findManufacturerList(params)
+        this.angularDataService.findManufacturerList(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -198,7 +198,7 @@ export class ManufacturerFindFormComponent implements OnInit {
     }
 
     manufacturerGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

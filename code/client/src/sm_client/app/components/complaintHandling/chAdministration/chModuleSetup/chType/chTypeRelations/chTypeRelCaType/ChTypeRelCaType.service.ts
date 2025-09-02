@@ -26,22 +26,22 @@ export class ChTypeRelCaTypeService implements RelationTabServiceInterface {
     }
 
     getCATypeList(params: CaTypeRequestDTO) {
-        return this.angularDataService.getCaTypeCurrentList(params)
+        return this.angularDataService.getCaTypeCurrentList(params);
             .pipe(map(response => response.body));
     }
 
     getChTypeToCaTypeList(params: ChTypeToCaTypeListRequestDTO) {
-        return this.angularDataService.getChTypeToCaTypeList(params)
+        return this.angularDataService.getChTypeToCaTypeList(params);
             .pipe(map(response => response.body));
     }
 
     saveUpdateChTypeToCaType(params: ChTypeToCaTypeSaveUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateChTypeToCaType(params)
+        return this.angularDataService.saveUpdateChTypeToCaType(params);
             .pipe(map(response => response.body));
     }
 
     deleteChTypeToCaType(params: ChTypeToCaTypeSaveUpdateRequestDTO) {
-        return this.angularDataService.deleteChTypeToCaType(params)
+        return this.angularDataService.deleteChTypeToCaType(params);
             .pipe(map(response => response.body));
     }
 

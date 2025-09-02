@@ -14,17 +14,17 @@ export class CaTypeRelApprovalGroupService implements RelationTabServiceInterfac
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getCaTypeApprGroupRelList(params)
+        return this.angularDataService.getCaTypeApprGroupRelList(params);
         .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveCaApprGroupRelRecord(params)
+        return this.angularDataService.updateSaveCaApprGroupRelRecord(params);
         .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteCaTypeApprGroupRelRecord(params)
+        return this.angularDataService.deleteCaTypeApprGroupRelRecord(params);
         .pipe(map(response => response.body));
     }
 

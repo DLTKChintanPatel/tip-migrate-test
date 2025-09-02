@@ -110,7 +110,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             this.getCurrentRecordIndex.bind(this),
             this.setCurrentGridResults.bind(this),
             this.setCurrentSelectedRecord.bind(this),
-            this.setCurrentRecordIndex.bind(this)
+            this.setCurrentRecordIndex.bind(this);
         );
     }
 
@@ -215,7 +215,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         gridConfig.height = 500;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.isGridEditable.bind(this)
+            "allowUpdating": this.isGridEditable.bind(this);
         };
         gridConfig.onContentReady = (e) => {
             let keys = e.component.getSelectedRowKeys();
@@ -231,7 +231,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
                 e.component.selectRows([this.selectedRelation], false);
             }
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.setRelationRecord.bind(this)
+                changeRecordSelection: this.setRelationRecord.bind(this);
             });
         };
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
@@ -279,7 +279,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
                         "displayExpr": 'value'
                     };
                 }
-            }));
+            });
         };
         gridConfig.onEditorPreparing = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
@@ -402,7 +402,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();

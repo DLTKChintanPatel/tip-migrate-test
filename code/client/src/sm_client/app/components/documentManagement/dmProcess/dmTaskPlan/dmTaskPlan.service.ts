@@ -19,22 +19,22 @@ export class DmTaskPlanService {
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 
     saveGTaskPlans(params: GTaskPlanUpdateDTO, hideLoadPanel: boolean = false) {
-        return this.angularDataService.saveGTaskPlans(params, hideLoadPanel)
+        return this.angularDataService.saveGTaskPlans(params, hideLoadPanel);
             .pipe(map(response => response.body));
     }
 
     completeOrReopenTasks(params: GTaskPlanUpdateDTO) {
-        return this.angularDataService.completeOrReopenTasks(params)
+        return this.angularDataService.completeOrReopenTasks(params);
             .pipe(map(response => response.body));
     }
 
     getGTaskPlanGridData(params: GTaskLoadRequestDTO) {
-        return this.angularDataService.loadGTask(params)
+        return this.angularDataService.loadGTask(params);
             .pipe(map(response => response.body));
     }
 
@@ -47,7 +47,7 @@ export class DmTaskPlanService {
     }
 
     getDmTaskCodeList(params: GTaskCodeRequestDTO) {
-        return this.angularDataService.getDmTaskCodeList(params)
+        return this.angularDataService.getDmTaskCodeList(params);
             .pipe(map(response => response.body));
     }
 

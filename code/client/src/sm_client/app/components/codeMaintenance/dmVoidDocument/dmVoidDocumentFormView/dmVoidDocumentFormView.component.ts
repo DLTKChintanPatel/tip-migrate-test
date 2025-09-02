@@ -93,7 +93,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     voidCommentCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.attachmentBarComponent])
+        TipAttachmentBarComponent.cancelAttachmentBars([this.attachmentBarComponent]);
             .then(() => {
                 hideModal('#voidCommentModal');
                 this.commentText = undefined;
@@ -102,7 +102,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     voidCommentOK() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.attachmentBarComponent])
+        TipAttachmentBarComponent.saveAttachmentBars([this.attachmentBarComponent]);
             .then(() => {
                 hideModal('#voidCommentModal');
                 if (this.commentText == "") {
@@ -146,7 +146,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
             commentText:   this.commentText,
             attachmentGrp: this.attachmentGrp
         };
-        this.angularDataService.voidDocument(params).pipe(map(response => response.body))
+        this.angularDataService.voidDocument(params).pipe(map(response => response.body));
             .subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -204,7 +204,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -86,7 +86,7 @@ export class RskEscalationQuery extends BaseComponentController {
                 selectedRSKStatus:   this.domain.userData.selectedStatus,
                 supplierSiteCodeMap: this.userData.supplierSiteCodeMap
             };
-            this.rskEscalationQueryService.getRskListForEscRsk(params)
+            this.rskEscalationQueryService.getRskListForEscRsk(params);
                 .subscribe(data => {
                     if (data?.message) {
                         let warningMessage = this.getVariMessage(data.message);

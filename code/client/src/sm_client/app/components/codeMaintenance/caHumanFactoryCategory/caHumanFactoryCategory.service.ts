@@ -15,7 +15,7 @@ export class CaHumanFactoryCategoryService {
     this.angularDataService = angularDataService;
   }
   saveCaHumanFactoryCategoryData(params: CAHumanFactoryCategorySaveUpdateRequestDTO) {
-    return this.angularDataService.saveCaHumanFactoryCategoryData(params)
+    return this.angularDataService.saveCaHumanFactoryCategoryData(params);
       .pipe(map(response => response.body));
   }
 

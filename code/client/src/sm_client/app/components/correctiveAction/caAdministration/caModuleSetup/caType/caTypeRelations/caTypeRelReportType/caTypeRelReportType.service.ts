@@ -14,22 +14,22 @@ export class CaTypeRelReportTypeService implements RelationTabServiceInterface {
     }
 
     getCaReportTypeList(params) {
-        return this.angularDataService.getCaReportTypeList(params)
+        return this.angularDataService.getCaReportTypeList(params);
             .pipe(map(response => response.body));
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getCaTypeReportTypeRelList(params)
+        return this.angularDataService.getCaTypeReportTypeRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveCaReportTypeRelRecord(params)
+        return this.angularDataService.updateSaveCaReportTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteCaTypeReportTypeRelRecord(params)
+        return this.angularDataService.deleteCaTypeReportTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 

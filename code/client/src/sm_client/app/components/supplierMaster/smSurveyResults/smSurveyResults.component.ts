@@ -237,7 +237,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
             "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
         };
-        this.smSurveyResultsService.getSurveyRecord(vendorSurveyRequestDTO)
+        this.smSurveyResultsService.getSurveyRecord(vendorSurveyRequestDTO);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("loadSurveyResults: " + data);
                 if (data.message) {
@@ -619,7 +619,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             smRecordParams.defaultBusinessUnitSiteCode = this.userData.businessUnitObj.defaultSiteCode;
             smRecordParams.srCategory = this.domain.srSetup.srCategory;
             smRecordParams.acceptWarning = acceptWarning;
-            this.smSurveyResultsService.saveSurveyRecord(smRecordParams)
+            this.smSurveyResultsService.saveSurveyRecord(smRecordParams);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('survey Received: ', data);
                     let message = data.message;
@@ -849,7 +849,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             "businessUnit": this.smRecord.businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-            this.supplierMasterService.getMemo(memoRequestDto)
+            this.supplierMasterService.getMemo(memoRequestDto);
                 .subscribe(data => {
                     this.smRecord.comments = data.text;
                     // TODO: Fix hlog usage - $log.info("memo:" + data.text);
@@ -903,7 +903,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     drilldownSurveyBy(): void {
@@ -1019,7 +1019,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
                 let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
-                this.lookUpUIElementById.delete(element)
+                this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 elmentToMove.isValidationIconDisabled = true;
                 this.criticalView = this.criticalView.filter((el) => {
@@ -1055,7 +1055,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {

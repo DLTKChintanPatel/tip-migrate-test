@@ -76,7 +76,7 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -123,10 +123,10 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
 
             this.workShiftGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.workShiftGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.workShiftGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

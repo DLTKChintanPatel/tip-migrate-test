@@ -80,7 +80,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
     ngAfterViewInit() {
         makeModalResizableAndDraggable(this.notificationTemplateFindForm.nativeElement);
         makeModalResizableAndDraggable(this.editTemplateModalFindForm.nativeElement);
-        this.setEditorConfig()
+        this.setEditorConfig();
     }
 
     notificationTemplateGridClickOK() {
@@ -195,7 +195,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
 
     saveEditTemplate() {
         if (this.validateAllFields()) {
-            this.saveTemplateInDb(this.currentSelectedTemplate)
+            this.saveTemplateInDb(this.currentSelectedTemplate);
                 .then((updatedTemplate: any) => {
                     if (this.newRecord) {
                         setTimeout(() => {

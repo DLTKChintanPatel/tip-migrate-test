@@ -539,7 +539,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                     if (rowData && rowData.childNcsn) {
                         let params: any = {
                             "ncsn": rowData.childNcsn,
-                            "stateToReturn": this.stateInfoService.getCurrentState()
+                            "stateToReturn": this.stateInfoService.getCurrentState();
                         };
                         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
                             this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencidentification')]), { queryParams: params });
@@ -774,7 +774,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
 
     showInfoDrillDown(value: string, caption: string, type: Enums["INFO_DRILLDOWN_TYPE"] | INFO_DRILLDOWN_TYPE) {
         this.infoDrilldown.loadComponent().then(element => {
-            element.viewInfoDrilldown(value, caption, type)
+            element.viewInfoDrilldown(value, caption, type);
         });
     }
 
@@ -859,7 +859,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "bindValue":               "inspBy",
                         "ngChangeEvent":           this.inspByChanged.bind(this),
                         "isDrilldown":             true,
-                        "drilldownClickEvent":     this.drilldownInspectedBy.bind(this)
+                        "drilldownClickEvent":     this.drilldownInspectedBy.bind(this);
                     },
                     {
                         "id":                "countryOrigin",
@@ -1036,7 +1036,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "bindValue":               "inspBy",
                         "ngChangeEvent":           this.inspByChanged.bind(this),
                         "isDrilldown":             true,
-                        "drilldownClickEvent":     this.drilldownInspectedBy.bind(this)
+                        "drilldownClickEvent":     this.drilldownInspectedBy.bind(this);
                     },
                     {
                         "id":                "countryOrigin",
@@ -1305,7 +1305,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             if (failedCritCodes.length > 0) {
                 isValid = false;
                 let warningMessage = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", failedCritCodes);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.completionsClick(true, true);
@@ -1391,7 +1391,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 } else if (this.domain.ipSetup.toolNumbersEntered == 'M') {
                     let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
                     warningMessage = warningMessage.replace("%1%", criteriaCodes);
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.completionsClick(true);
@@ -1708,7 +1708,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 }
             } else {
                 let warningMessage = this.getVariMessage("CANNOT_CLOSE_IP_AS_QTY_NC_IS_GREATER_THAN_ZERO");
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 this.resetTraceableIpQuantitiesAndActionCode();
             }
         });
@@ -1892,8 +1892,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                                                     }
                                                     if (name) {
                                                         rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER_AND_NAME
-                                                            .replace('%1%', rulesViolatedText)
-                                                            .replace('%2%', this.spcSetup.ipEmailRecipient)
+                                                            .replace('%1%', rulesViolatedText);
+                                                            .replace('%2%', this.spcSetup.ipEmailRecipient);
                                                             .replace('%3%', name);
                                                     } else {
                                                         rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.ipEmailRecipient);
@@ -2847,7 +2847,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let typeSrClass = this.domain.isShopFloorIP ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
         let modLinkFrom = "IP"; // rjw: this will need to be assigned in some places. ie. creating NC from RI should assign RI, NC from IP = IP, etc. Only use NC when we're doing a failchaing (creating child NC from existing NC)
 
-        this.ipInspectResultService.getNcTypeList( modLinkFrom, typeSrClass )
+        this.ipInspectResultService.getNcTypeList( modLinkFrom, typeSrClass );
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -3157,8 +3157,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             if (this.inspectionData.ipTypeObj.critRmrkToNc === 'T' && row.measurementType === 'V' && row.measurementRequired) {
                 //                serials = row.serials;
                 critHeader = "<p>Criteria Measurements: \n</p>";
-                critHeader = critHeader.concat("<p>Criteria Code: ").concat( row.critCode ).concat( " | Criteria Description: " )
-                    .concat( row.critDesc ).concat( " | Min: " ).concat( row.specMin ).concat( " | Target: " ).concat( row.target )
+                critHeader = critHeader.concat("<p>Criteria Code: ").concat( row.critCode ).concat( " | Criteria Description: " );
+                    .concat( row.critDesc ).concat( " | Min: " ).concat( row.specMin ).concat( " | Target: " ).concat( row.target );
                     .concat( " | Max: " ).concat( row.specMax ).concat( "</p>\n" );
                 let measurements = this.domain.inspectDetails.specificCriteriaDTOList.filter( c => {
                     return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
@@ -3168,7 +3168,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         critHeader = critHeader.concat( "<p>SN: " ).concat(m.serialNumber && m.serialNumber != "" ? m.serialNumber : "<blank>").concat( " | " );
                     }
                     if(m.piece && m.measure){
-                    critHeader = critHeader.concat( "Piece: " ).concat( m.piece )
+                    critHeader = critHeader.concat( "Piece: " ).concat( m.piece );
                         .concat( " |  Variable: " ).concat( m.measure.toString() ).concat( "</p>\n" );
                     }
                 } );
@@ -3942,7 +3942,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        return this.ipInspectResultService.getSnPwAdmin( params )
+        return this.ipInspectResultService.getSnPwAdmin( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -4207,7 +4207,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             let warningMessage = this.getVariMessage('ONE_OR_MORE_SERIAL_NUMBERS_NOT_ASSOCIATED_TO_FAILED_CRITERIA_CODE');
             warningMessage += "\n";
             failedSerials.forEach(serial => warningMessage += "\n" + serial);
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.createNC(uniqueCriteriaList, instructionsList, true);
@@ -4281,7 +4281,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     showIpAuditTrails(): void {
-        this.auditTrailComponent.loadComponent()
+        this.auditTrailComponent.loadComponent();
             .then(element => {
                 element.showAuditTrail('IP', this.domain.inspectDetails.ipRec.ipsn,  this.domain.inspectDetails.ipRec.businessUnit);
             });

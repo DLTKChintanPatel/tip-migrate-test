@@ -231,7 +231,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar])
+            TipAttachmentBarComponent.cancelAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar]);
                 .then(() => {
                     this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                     this.setMemoAndAttachment();
@@ -312,7 +312,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     setMemoAndAttachment() : void {
         const isAttachmentReadOnly = 
-            this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) 
+            this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord);
             || this.domain.record.businessUnit != this.userData.businessUnit;
             
         this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
@@ -1406,7 +1406,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             this.editCustomDataRow = true;
         };
         gridConfig.stateStoring = this.customDataCalcGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.customDataCalcGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.customDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -1454,7 +1454,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         let self = this;
         if (rowKeys.length > 0) {
             let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         rowKeys.forEach(row => {
@@ -1569,8 +1569,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     recordChanged(record: IpCriteria) {
         this.domain.record = record ?? {};
         this.readOnly = 
-            this.domain.isViewOnly() 
-            || (objectIsEmpty(record) && !this.domain.isNewRecord())
+            this.domain.isViewOnly();
+            || (objectIsEmpty(record) && !this.domain.isNewRecord());
             || (!this.domain.newRecord && !objectIsEmpty(record) && record.rStatus == 'I')
             || this.domain.record.businessUnit !== this.userData.businessUnit;
         if (this.domain.isNewRecord() && this.workInstructionDomain && this.workInstructionDomain.workInstructions) {
@@ -1588,7 +1588,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.isRecordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

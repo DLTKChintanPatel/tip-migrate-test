@@ -54,11 +54,11 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
         this.taskPlanCompletionRadioItems = [
             {
                 "id": "P",
-                "name": this.getVariMessage('PRE_APPROVAL')
+                "name": this.getVariMessage('PRE_APPROVAL');
             }, 
             {
                 "id": "T",
-                "name": this.getVariMessage('POST_APPROVAL')
+                "name": this.getVariMessage('POST_APPROVAL');
             }
     ];
     }

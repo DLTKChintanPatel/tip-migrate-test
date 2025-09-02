@@ -165,11 +165,11 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     ngAfterViewInit(): void {
         this.tmSkillRelationListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tmSkillRelationListGridContainer, 
-            this.tmSkillRelationListGenericName, this.tmSkillRelationListGridComponent.getGridInstance())
+            this.tmSkillRelationListGenericName, this.tmSkillRelationListGridComponent.getGridInstance());
         this.tmTestResultListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tmTestResultListGridContainer, 
-            this.tmTestResultListGenericName , this.tmTestResultListGridComponent.getGridInstance())
+            this.tmTestResultListGenericName , this.tmTestResultListGridComponent.getGridInstance());
         this.tmEmpToSkillHistListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tmEmpToSkillHistListGridContainer, 
-            this.tmEmpToSkillHistListGenericName, this.tmEmpToSkillHistListGridComponent.getGridInstance())
+            this.tmEmpToSkillHistListGenericName, this.tmEmpToSkillHistListGridComponent.getGridInstance());
         this.getEditorConfigForComments();
         this.getEditorConfigForCommentsAudit();
         if ( this.vari ) {
@@ -291,7 +291,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.tmSkillRelationListData = (this.mapSource.store() as any)_array;
+            this.domain.tmSkillRelationListData = (this.mapSource.store() as any)._array;
 
             if (filter || sortOptions) {
                 this.mapSource.load().then((items) => {
@@ -513,7 +513,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             if (this.gridDataKey && !this.gridDataKey.gskillsToEmpPk) {
                 setTimeout(() => {
                     this.skillLevelFindForm.loadComponent().then(component => {
-                        component.showFindForm()
+                        component.showFindForm();
                     });
                 }, 0);
             }
@@ -634,7 +634,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     "businessUnit": this.selectedSkillRowData.businessUnit
                 };
                 if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                    this.tmSkillRelationListService.getMemo( memoRequestDto )
+                    this.tmSkillRelationListService.getMemo( memoRequestDto );
                         .subscribe( data => {
                             this.commentsText = data.memoHtml;
                         } );
@@ -752,7 +752,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         if (!this.isTmSkillRelationByPersonnelViewOnly()) {
             this.isMultiSelectedSkillLevel = true;
             this.skillLevelFindForm.loadComponent().then(component => {
-                component.showFindForm(true)
+                component.showFindForm(true);
             });
         }
     }
@@ -938,7 +938,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
                     "businessUnit": selectedRows[0].businessUnit
                 };
                 if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                    this.tmSkillRelationListService.getMemo( memoRequestDto )
+                    this.tmSkillRelationListService.getMemo( memoRequestDto );
                         .subscribe( data => {
                             this.commentsTextAudit = data.memoHtml;
                         } );
@@ -1071,7 +1071,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         else {
             this.tipSharedService.messageDialogBoxService.show('PLEASE_RESOLVE_SKILL_LEVEL_FREQUENCY_SETUP', this.enums.MESSAGE_DIALOG_BOX.OK).then(() => { 
                 setTimeout(() => {
-                    this.tmSkillRelationListGridComponent.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, 'dateSkillObtained')
+                    this.tmSkillRelationListGridComponent.setFocusOnAParticularCellOfGrid(this.selectedRelationIndex, 'dateSkillObtained');
                  }, 100);
             });
             return false;

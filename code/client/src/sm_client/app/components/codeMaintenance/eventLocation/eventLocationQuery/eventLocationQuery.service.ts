@@ -16,7 +16,7 @@ export class EventLocationQueryService {
   }
 
   getEventLocationList(params: EventLocationListRequestDTO) {
-    return this.angularDataService.getEventLocationListForCodeMaintenance(params)
+    return this.angularDataService.getEventLocationListForCodeMaintenance(params);
         .pipe(map(response => response.body));
   }
 }

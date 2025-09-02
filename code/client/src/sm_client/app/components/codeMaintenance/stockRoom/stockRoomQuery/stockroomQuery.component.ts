@@ -55,7 +55,7 @@ export class StockroomQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.stockroomQueryService.listStockRoomCM(params)
+        this.stockroomQueryService.listStockRoomCM(params);
             .subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

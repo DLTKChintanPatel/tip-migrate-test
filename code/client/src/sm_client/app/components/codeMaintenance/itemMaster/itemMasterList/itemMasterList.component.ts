@@ -338,12 +338,12 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 	}
 
 	performItemMasterListQuery(params: GetItemMasterQueryRequestDTO, isPivotGridQuery: boolean = false) {
-		return firstValueFrom(this.itemMasterListService.getItemMasterList(params))
+		return firstValueFrom(this.itemMasterListService.getItemMasterList(params));
 				.then((data) => {
 					if (data.message && data.messageType != "INFO") {
 						this.warningMessage = this.getVariMessage(data.message);
 						this.showWarningMessage(this.warningMessage).then(() =>
-							this.closeWarning()
+							this.closeWarning();
 						);
 						return Promise.resolve({
 							"data":       [],
@@ -354,7 +354,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 							this.itemMasterdata = data;
 							this.warningMessage = this.getVariMessage(data.message);
 							this.showWarningMessage(this.warningMessage).then(() =>
-								this.closeWarning()
+								this.closeWarning();
 							);
 						} else {
 							this.domain.activeRecordsGrid = this.domain.userData.activeDeactive;
@@ -582,7 +582,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
         const currentPageItems = dataSource.items();
         const firstUpdatedRecordOnPage = currentPageItems.find(
-            item => updatedRecords.some(updated => updated.partNumber === item.partNumber)
+            item => updatedRecords.some(updated => updated.partNumber === item.partNumber);
         );
         if (firstUpdatedRecordOnPage) {
             grid.navigateToRow(firstUpdatedRecordOnPage.partNumber);

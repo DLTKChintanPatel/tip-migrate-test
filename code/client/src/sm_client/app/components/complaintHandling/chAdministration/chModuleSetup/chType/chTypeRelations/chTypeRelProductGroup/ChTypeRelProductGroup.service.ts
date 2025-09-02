@@ -20,17 +20,17 @@ export class ChTypeRelProductGroupService implements RelationTabServiceInterface
     }
 
     getRelationRecordList(params: ChTypeToProductGroupListRequestDTO): Observable<ChTypeToProductGroupListResponseDTO> {
-        return this.angularDataService.getChTypeToProductGroupList(params)
+        return this.angularDataService.getChTypeToProductGroupList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: ChTypeToProductGroupSaveUpdateRequestDTO): Observable<ChTypeToProductGroupListResponseDTO> {
-        return this.angularDataService.saveUpdateChTypeToProductGroup(params)
+        return this.angularDataService.saveUpdateChTypeToProductGroup(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: ChTypeToProductGroupDeleteRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.deleteChTypeToProductGroup(params)
+        return this.angularDataService.deleteChTypeToProductGroup(params);
             .pipe(map(response => response.body));
     }
 

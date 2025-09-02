@@ -12,7 +12,7 @@ import {RskVoidList} from './rskVoidList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RskVoidList} from './rskVoidList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rskvoidlist'])
+// this.router.navigate(['/rskvoidlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskVoidList')])
+// this.router.navigate([this.navigationService.getRouteForState('rskVoidList')]);

@@ -210,7 +210,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
 
         gridConfig.onCellClick = ( e ) => {
             if (this.editedGridRows.get(agent) != null) {
-                let index = this.editedGridRows.get(agent)
+                let index = this.editedGridRows.get(agent);
                 if (index !== e.rowIndex) {
                     e.component.selectRowsByIndexes([index]);
                     let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
@@ -456,7 +456,7 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
                     $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
                 }
                 $clonedRow
-                    .width($originalRow.width())
+                    .width($originalRow.width());
                     .addClass('drag-helper');
             }
         });

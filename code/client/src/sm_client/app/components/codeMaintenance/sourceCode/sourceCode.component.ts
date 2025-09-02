@@ -61,7 +61,7 @@ export class SourceCode extends BaseComponentController implements OnInit, OnDes
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SOURCE_CODE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
@@ -83,7 +83,7 @@ export class SourceCode extends BaseComponentController implements OnInit, OnDes
             "businessUnit":        this.userData.businessUnit,
             "isReactivating":      isReactivating
         };
-        this.sourceCodeService.deleteReactiveSourceCode( params )
+        this.sourceCodeService.deleteReactiveSourceCode( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);

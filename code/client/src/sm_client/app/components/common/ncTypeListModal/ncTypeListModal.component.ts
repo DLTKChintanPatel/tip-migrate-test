@@ -181,7 +181,7 @@ export class NcTypeListModal implements AfterViewInit {
     typeSelectOkEnabled(): boolean {
         return (
             (!listNullOrEmpty(this.ncTypeListGridData)) || 
-            (!listNullOrEmpty(this.ncTypeListGrid?.getGridInstance().getSelectedRowsData()))
+            (!listNullOrEmpty(this.ncTypeListGrid?.getGridInstance().getSelectedRowsData()));
         );
 
     }

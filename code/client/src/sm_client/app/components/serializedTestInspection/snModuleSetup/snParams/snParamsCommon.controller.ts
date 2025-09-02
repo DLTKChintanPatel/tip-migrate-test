@@ -69,7 +69,7 @@ export class SnParamsCommonController extends BaseComponentController {
         this.domain.selectedListRow = lodash.cloneDeep(record);
         this.domain.originalRecord = lodash.cloneDeep(record);
         this.resetFlags();
-        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED')
+        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
     resetFlags() {

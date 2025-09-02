@@ -376,7 +376,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                     
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK )
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK );
                         reject([]);
                     } else {
                         let customerNamePromise = Promise.resolve("");
@@ -458,7 +458,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit
         };
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            this.receivingInspectionService.getMemoText(memoTextReqDto)
+            this.receivingInspectionService.getMemoText(memoTextReqDto);
                 .subscribe(data => {
                     if (data && data.text !== null && data.text !== "") {
                         this.domain.modifiedRiIdentRec.riRecord.riComment = data.text;
@@ -939,7 +939,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     // find forms
 
     openPartNumberFindForm() {
-        this.domain.partNumberFindForm.loadComponent()
+        this.domain.partNumberFindForm.loadComponent();
         .then( component => {
             component.showFindForm(false);
         });
@@ -950,7 +950,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     openPartGroupFindForm() {
-        this.domain.partGroupFindForm.loadComponent()
+        this.domain.partGroupFindForm.loadComponent();
         .then( component => {
             component.showFindForm(false);
         });
@@ -961,7 +961,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     openCommodityFindForm() {
-        this.domain.commodityFindForm.loadComponent()
+        this.domain.commodityFindForm.loadComponent();
         .then( component => {
             component.showFindForm(false);
         });
@@ -972,7 +972,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     openSupplierFindForm() {
-        this.domain.supplierFindForm.loadComponent()
+        this.domain.supplierFindForm.loadComponent();
         .then( component => {
             component.showFindForm(false);
         });
@@ -989,7 +989,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     openManufacturerFindForm() {
         this.fromKeyData = false;
        
-        this.domain.manufacturerFindForm.loadComponent()
+        this.domain.manufacturerFindForm.loadComponent();
         .then( component => {
             component.showFindForm(false);
         });
@@ -1005,7 +1005,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     openCustomerFindForm() {
-        this.domain.customerFindForm.loadComponent()
+        this.domain.customerFindForm.loadComponent();
         .then( component => {
             component.showFindForm("IP", false);
         });
@@ -1016,7 +1016,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     openWarehouseFindForm() {
-        this.domain.warehouseFindForm.loadComponent()
+        this.domain.warehouseFindForm.loadComponent();
         .then( component => {
             component.showFindForm(false);
         });
@@ -1027,7 +1027,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     openPartFamilyFindForm() {
-        this.domain.partFamilyFindForm.loadComponent()
+        this.domain.partFamilyFindForm.loadComponent();
         .then( component => {
             component.showFindForm(false);
         });

@@ -43,7 +43,7 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
 
     ngOnChanges(): void {
         if (!lodash.isEqual(this.watchValue, this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID))) {
-            this.watchValue = this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID)
+            this.watchValue = this.deNull(this.alternateLabelId) + "#" + this.deNull(this.element.displayLabelID);
             this.setDisplayLabelId();
         }
     }

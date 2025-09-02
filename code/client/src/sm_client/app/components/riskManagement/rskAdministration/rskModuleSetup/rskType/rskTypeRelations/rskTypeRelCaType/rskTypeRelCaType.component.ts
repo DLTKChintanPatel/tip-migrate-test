@@ -70,7 +70,7 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
             this.getVariMessage('RISK_IMPACT_LOW'),
             this.getVariMessage('RISK_IMPACT_MEDIUM'),
             this.getVariMessage('RISK_IMPACT_HIGH'),
-            this.getVariMessage('RISK_IMPACT_EXTREME')
+            this.getVariMessage('RISK_IMPACT_EXTREME');
         ]
         this.setEditingAccess();
 

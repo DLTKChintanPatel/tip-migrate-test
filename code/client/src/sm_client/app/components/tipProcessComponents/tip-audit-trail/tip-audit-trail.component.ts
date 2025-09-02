@@ -97,7 +97,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   }
 
   ngAfterViewInit() {
-    console.log("audit view init: ngAfterViewInit")
+    console.log("audit view init: ngAfterViewInit");
     if (this.auditGridComponents) {
       this.auditGridComponents.forEach(grid => grid.getGridInstance().updateDimensions())
     }
@@ -297,7 +297,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
       this.loadAuditResultRemark(e.selectedRowsData[0]);
       this.loadAuditDataSegments(e, tableName);
       if(e?.selectedRowsData?.length > 0 && e.selectedRowsData[0].editReversalMtsn) {
-        this.loadEditReversalCommentMemo(e.selectedRowsData[0].editReversalMtsn, e.selectedRowsData[0].businessUnit)
+        this.loadEditReversalCommentMemo(e.selectedRowsData[0].editReversalMtsn, e.selectedRowsData[0].businessUnit);
       } else {
         this.editReversalCommentMemoText = '';
       }
@@ -443,7 +443,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         "businessUnit": businessUnit
     };
 
-    this.tipSharedService.angularDataService.getMemoText( params )
+    this.tipSharedService.angularDataService.getMemoText( params );
       .pipe(map(response => response.body)).subscribe( data => {
         this.editReversalCommentMemoText = data.text;
       } );
@@ -539,16 +539,16 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
             return (
 							elementData.elementId != elementId ||
 							elementData.docRevision > selectedAuditRecord.revision ||
-							!this.customDataParams.filterConditions(elementData, selectedAuditRecord)
+							!this.customDataParams.filterConditions(elementData, selectedAuditRecord);
             ) ? -1 : elementData.docRevision;
-          }));
+          });
 
           if (maxDataSegmentDocRevision && maxDataSegmentDocRevision != -1) {
             let segmentListByCurrentElementId: any[] = this.auditCustomElementDataListByAuditIndex.get(auditTrailIndex).filter(elementData => {
               return (
 								elementData.elementId == elementId &&
 								elementData.docRevision == maxDataSegmentDocRevision &&
-								this.customDataParams.filterConditions(elementData, selectedAuditRecord)
+								this.customDataParams.filterConditions(elementData, selectedAuditRecord);
               );
             });
 
@@ -617,7 +617,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         case 'attachmentbarWithTextarea':
           allPromises.push(this.getMemoTextByMtsn(customData.textMtsn).then(data => {
               this.auditCustomElementDataObj[customData.elementId] = data.text;
-          }));
+          });
           if (customData.attachmentGrp && element.attachmentSettings) {
               element.attachmentSettings.attachmentGrp = customData.attachmentGrp;
           }

@@ -12,7 +12,7 @@ import { AmTypeValidationComponent } from "./amTypeValidation.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { AmTypeValidationComponent } from "./amTypeValidation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/amtypevalidation'])
+// this.router.navigate(['/amtypevalidation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amTypeValidation')])
+// this.router.navigate([this.navigationService.getRouteForState('amTypeValidation')]);

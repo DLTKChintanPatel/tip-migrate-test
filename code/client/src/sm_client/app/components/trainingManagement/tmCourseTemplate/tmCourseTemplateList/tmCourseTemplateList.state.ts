@@ -12,7 +12,7 @@ import { TmCourseTemplateList } from "./tmCourseTemplateList.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -22,7 +22,7 @@ import { TmCourseTemplateList } from "./tmCourseTemplateList.component";
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage: // this.router.navigate(['/tmcoursetemplatelist'])
+// Navigation usage: // this.router.navigate(['/tmcoursetemplatelist']);
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmCourseTemplateList')])
+// this.router.navigate([this.navigationService.getRouteForState('tmCourseTemplateList')]);

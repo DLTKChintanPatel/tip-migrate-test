@@ -325,7 +325,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.sourceNcCriteriaSelectService.getIPInstructionsTextList(insturctionsListRequest).subscribe(data =>{
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     .then(() => {
                         this.clickHideWarning();
                     });
@@ -406,8 +406,8 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             var critHeader = "";
             if (row.measurementType === 'V') {
                 //                serials = row.serials;
-                critHeader = "Criteria Code: ".concat(row.critCode).concat(" | Criteria Description: ")
-                    .concat(row.critDesc).concat(" | Min: ").concat(row.specMin).concat(" | Target: ").concat(row.target)
+                critHeader = "Criteria Code: ".concat(row.critCode).concat(" | Criteria Description: ");
+                    .concat(row.critDesc).concat(" | Min: ").concat(row.specMin).concat(" | Target: ").concat(row.target);
                     .concat(" | Max: ").concat(row.specMax).concat("\n");
                 let measurements = this.measurementRows.filter( c => {
                     return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
@@ -416,7 +416,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                     if (m.serialNumber) {
                         critHeader = critHeader.concat("SN: ").concat(m.serialNumber).concat(" | ");
                     }
-                    critHeader = critHeader.concat("Piece: ").concat(m.piece)
+                    critHeader = critHeader.concat("Piece: ").concat(m.piece);
                         .concat(" |  Variable: ").concat(m.measure).concat("\n");
                 });
             }
@@ -498,7 +498,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     createNc(): void  {
         //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        this.sourceNcCriteriaSelectService.getNcTypeList()
+        this.sourceNcCriteriaSelectService.getNcTypeList();
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
@@ -624,7 +624,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.createNcDefects(i);
         }
       
-        this.sourceNcCriteriaSelectService.createNcFromSi(this.ncRecordParams)
+        this.sourceNcCriteriaSelectService.createNcFromSi(this.ncRecordParams);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let message = data.message;
@@ -648,7 +648,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                         "supplierNumber": this.ncRecord.ncSupplier,
                         "securityGroups": this.userData.securityGroups
                     };
-                    this.sourceNcCriteriaSelectService.getNcRecord(reqParams)
+                    this.sourceNcCriteriaSelectService.getNcRecord(reqParams);
                         .subscribe(ncData => {
                             if (ncData.message) {
                                 this.warningMessage = ncData.message;
@@ -656,7 +656,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                             } else {
                                 this.sourceNcCriteriaSelectService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncdiscrepancy')]));
+                                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncdiscrepancy')]);
                             }
                         });
                 }

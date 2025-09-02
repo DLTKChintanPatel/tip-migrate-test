@@ -70,14 +70,14 @@ export class ChangeDispositionFormView extends BaseComponentController implement
             "businessUnit":            this.userData.businessUnit
         };
 
-        this.changeDispositionFormViewService.saveUpdateChangeDisposition(params)
+        this.changeDispositionFormViewService.saveUpdateChangeDisposition(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateChangeDisposition: ', data );
                 if (data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.message == "DUPLICATE_RECORD_IN_OTHER_BU") {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_DISPOSITION);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         .then(() => {
                             this.doFocus("Change_Disposition");
                         });
@@ -99,7 +99,7 @@ export class ChangeDispositionFormView extends BaseComponentController implement
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

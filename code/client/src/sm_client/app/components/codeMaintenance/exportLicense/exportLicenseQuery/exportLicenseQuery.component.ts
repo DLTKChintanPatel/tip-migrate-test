@@ -79,7 +79,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
             "exportClassificationUk": queryDataCopy.exportClassificationUk
         };
 
-        this.exportLicenseQueryService.getExportLicenseQueryResult(params)
+        this.exportLicenseQueryService.getExportLicenseQueryResult(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'exportLicenseList: ', data );
                 if (data.message) {

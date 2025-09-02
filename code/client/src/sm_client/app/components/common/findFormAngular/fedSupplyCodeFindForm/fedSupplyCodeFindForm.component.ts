@@ -53,7 +53,7 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     isNullOrEmpty(field: any) {
@@ -98,8 +98,8 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
             "fedSupplyCodeDesc": this.findFormData.fedSupplyCodeDesc,
             "businessUnit":      this.userData.businessUnit,
         };
-        this.angularDataService.listFederalSupplyCode(params)
-            .pipe(map(response => response.body))
+        this.angularDataService.listFederalSupplyCode(params);
+            .pipe(map(response => response.body));
             .subscribe(data => {
                 if (data?.message) {
                     let warningMessage = data.message;
@@ -113,7 +113,7 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -129,7 +129,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
     }
     ngOnInit(): void {
         super.onInit();
-        this.onConstructor()
+        this.onConstructor();
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
             this.loadWorkOrder();
         })
@@ -818,7 +818,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
-            this.workOrderService.getWoOpStepRel(params)
+            this.workOrderService.getWoOpStepRel(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
@@ -839,7 +839,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             "businessUnit": this.domain.selectedListRow.businessUnit
         };
 
-        this.workOrderService.woCloseValidation(params)
+        this.workOrderService.woCloseValidation(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('operationList: ', data);
                 if (data.message) {
@@ -895,7 +895,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         return (
             (this.workOrderData.workOrder && !this.isManufacturingPlanRequired()) ||
             (this.isManufacturingPlanRequired() && this.mfgPlan && this.mfgPlan.planApprovalStatus === 'APPROVED') ||
-            (this.isManufacturingPlanRequired() && this.mfgPlan && this.mfgPlan.planApprovalStatus !== 'APPROVED' && this.mfgPlan.priorPlanOnHold !== 'T')
+            (this.isManufacturingPlanRequired() && this.mfgPlan && this.mfgPlan.planApprovalStatus !== 'APPROVED' && this.mfgPlan.priorPlanOnHold !== 'T');
         );
     }
 
@@ -905,7 +905,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
             this.domain.newRecord ||
             !this.workOrderData.workOrder ||
             (this.isManufacturingPlanRequired() && this.mfgPlan && this.mfgPlan.planApprovalStatus !== 'APPROVED' && this.mfgPlan.priorPlanOnHold === 'T') ||
-            !this.enableRoutingTemplateAndWoRoutingBtn()
+            !this.enableRoutingTemplateAndWoRoutingBtn();
         );
     }
 
@@ -936,7 +936,7 @@ export class WorkOrderComponent extends MdWorkOrderCommonController implements O
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

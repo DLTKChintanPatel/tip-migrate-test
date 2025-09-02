@@ -177,7 +177,7 @@ export class IpMainCommonController extends BaseComponentController {
         if (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk) {
             let params: IPInspectDetailRequestDTO = {
                 "ipRecordPk": this.domain.ipSelectRow.ipRecordPk,
-                "lockRecord": this.canEditIP()
+                "lockRecord": this.canEditIP();
             };
             this.ipMainService.getIpInspectionDetails(params).subscribe(data => {
                 if (data.message) {

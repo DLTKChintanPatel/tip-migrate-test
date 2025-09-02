@@ -101,7 +101,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         let params: ProgramCodeListRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.projectToProgramRelationProgramCodeService.getProgramCodeList(params)
+        this.projectToProgramRelationProgramCodeService.getProgramCodeList(params);
         .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -242,7 +242,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     }
 
     deleteProgramCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -480,7 +480,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

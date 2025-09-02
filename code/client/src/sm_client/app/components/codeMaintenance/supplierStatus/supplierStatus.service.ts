@@ -16,12 +16,12 @@ export class SupplierStatusService {
   }
 
   reactivateSupplierStatus(params: SupplierStatusCodeUpdateRequestDTO) {
-    return this.angularDataService.reactivateSupplierStatus(params)
+    return this.angularDataService.reactivateSupplierStatus(params);
         .pipe(map(response => response.body));
   }
 
   deleteSupplierStatus(params: SupplierStatusCodeUpdateRequestDTO) {
-    return this.angularDataService.deleteSupplierStatus(params)
+    return this.angularDataService.deleteSupplierStatus(params);
         .pipe(map(response => response.body));
   }
 }

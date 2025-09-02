@@ -124,7 +124,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     openDeleteConfirmModal() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.confirmDelete = this.deleteSelectedRecord;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord(false);
@@ -136,7 +136,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
         message = message.replace("%1%", this.vari[0].MANUFACTURER);
         this.warningMessage = message;
         this.confirmDelete = this.reactivateSelectedRecord;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reactivateSelectedRecord();
@@ -226,7 +226,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

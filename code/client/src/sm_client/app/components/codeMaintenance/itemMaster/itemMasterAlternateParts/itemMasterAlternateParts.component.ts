@@ -108,7 +108,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
     }
 
     listGetGridConfig(): TipGridConfig<GAltItem> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.alternatePartsListGridContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.alternatePartsListGridContainer);
         gridConfig.columns = this.itemMasterAlternatePartsService.getAlternatePartsListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -168,7 +168,7 @@ export class ItemMasterAlternateParts extends ItemMasterCommonController impleme
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

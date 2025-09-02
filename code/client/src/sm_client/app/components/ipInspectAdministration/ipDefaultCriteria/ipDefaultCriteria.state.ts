@@ -12,7 +12,7 @@ import IpDefaultCriteria from "./ipDefaultCriteria.component";
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import IpDefaultCriteria from "./ipDefaultCriteria.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ipdefaultcriteria'])
+// this.router.navigate(['/ipdefaultcriteria']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipDefaultCriteria')])
+// this.router.navigate([this.navigationService.getRouteForState('ipDefaultCriteria')]);

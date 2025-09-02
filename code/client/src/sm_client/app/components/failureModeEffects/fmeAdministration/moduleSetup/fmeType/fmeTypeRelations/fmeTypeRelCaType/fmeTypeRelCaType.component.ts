@@ -219,7 +219,7 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService
-                        .show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         .then(() => {
                             this.focusToCATypeColumnInGrid();
                         });
@@ -240,7 +240,7 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
             });
         } else {
             this.tipSharedService.messageDialogBoxService
-                .show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                .show(this.getVariMessage("PLEASE_ENTER_A_VALUE_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 .then(() => {
                     this.focusToCATypeColumnInGrid();
                 });

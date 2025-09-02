@@ -14,7 +14,7 @@ import { AcSecurityGroupFmeTypeRelComponent } from "./acSecurityGroupFmETypeRel.
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ import { AcSecurityGroupFmeTypeRelComponent } from "./acSecurityGroupFmETypeRel.
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/acsecuritygroupfmetyperel'])
+// this.router.navigate(['/acsecuritygroupfmetyperel']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('acSecurityGroupFmETypeRel')])
+// this.router.navigate([this.navigationService.getRouteForState('acSecurityGroupFmETypeRel')]);

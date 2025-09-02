@@ -242,7 +242,7 @@ export class QueryBuild extends PurchasingDetailCommonController implements OnIn
 
     openCommodityFindForm() {
         this.commodityFindForm.loadComponent().then(component => {
-            component.showFindForm(false)
+            component.showFindForm(false);
         })
     }
 

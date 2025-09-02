@@ -142,8 +142,8 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
                 "includeHistory": this.includeHistory,
                 "newLoginId":     this.updatedLoginId
             };
-            this.tipSharedService.angularDataService.updatePersonnelToSkillRealtionByPrompt(params)
-            .pipe(map(response => response.body))
+            this.tipSharedService.angularDataService.updatePersonnelToSkillRealtionByPrompt(params);
+            .pipe(map(response => response.body));
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = getVariMessage(this.vari, data.message);
@@ -172,8 +172,8 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
                     "loginId":      oldRecord.loginid,
                     "pisn":         oldRecord.pisn
                 };
-                this.tipSharedService.angularDataService.getSkillLevelListByPersonnelAndLoginId(params)
-                .pipe(map(response => response.body))
+                this.tipSharedService.angularDataService.getSkillLevelListByPersonnelAndLoginId(params);
+                .pipe(map(response => response.body));
                 .subscribe(data =>{
                     if (data.message) {
                         let warningMessage = getVariMessage(this.vari, data.message);

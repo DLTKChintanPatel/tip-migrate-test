@@ -96,7 +96,7 @@ export class SupplierStatusFormView extends BaseComponentController implements O
             return;
         }
         if (!this.domain.newRecord) {
-            this.updateRecord()
+            this.updateRecord();
         } else {
             this.createRecord();
         }
@@ -115,13 +115,13 @@ export class SupplierStatusFormView extends BaseComponentController implements O
             "businessUnit":       this.userData.businessUnit
         };
 
-        this.supplierStatusFormViewService.createSupplierStatus( params )
+        this.supplierStatusFormViewService.createSupplierStatus( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierStatus: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_STATUS);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let srValidStatusRecord = data.srValidStatus;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(srValidStatusRecord, this.filterBy.bind(this));
@@ -144,13 +144,13 @@ export class SupplierStatusFormView extends BaseComponentController implements O
             "businessUnit":       this.userData.businessUnit
         };
 
-        this.supplierStatusFormViewService.updateSupplierStatus( params )
+        this.supplierStatusFormViewService.updateSupplierStatus( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateSupplierStatus: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_STATUS);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let srValidStatusRecord = data.srValidStatus;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(srValidStatusRecord, this.filterBy.bind(this));
@@ -174,7 +174,7 @@ export class SupplierStatusFormView extends BaseComponentController implements O
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -200,8 +200,8 @@ export class SupplierStatusFormView extends BaseComponentController implements O
     }
 
     isFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 
     // getBUIntegratedInterfaceInfo(mrpType) {

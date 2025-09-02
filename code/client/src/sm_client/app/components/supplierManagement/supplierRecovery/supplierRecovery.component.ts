@@ -377,7 +377,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
             params.docTypeList = [ this.docTypes ];
         }
 
-        this.supplierRecoveryService.getSQMData(params)
+        this.supplierRecoveryService.getSQMData(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
@@ -426,7 +426,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
 
     loadData(params) {
-        this.supplierRecoveryService.getSQMData(params)
+        this.supplierRecoveryService.getSQMData(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (isNullOrEmpty(this.supplierMasterDomain.getCurrentSiteCode())) {
@@ -525,7 +525,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent()
+            .loadComponent();
             .then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,

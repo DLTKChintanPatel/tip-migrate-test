@@ -2308,7 +2308,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     openPartNumberFindForm() {
         this.partNumberFindForm.loadComponent().then(component => {
-            component.showFindForm(true)
+            component.showFindForm(true);
         });
     }
 
@@ -2321,7 +2321,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     openLoginIdFindForm() {
         this.loginIdFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -2334,7 +2334,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     openManufacturerFindForm() {
         this.manufacturerFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -2347,7 +2347,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     openPoNumberFindForm() {
         this.poNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -2361,7 +2361,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     openContractFindForm() {
         this.contractFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -2374,7 +2374,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     openCustomerFindForm() {
         this.customerFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -2387,7 +2387,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     openDepartmentFindForm() {
         this.departmentFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -2403,7 +2403,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             let lookupParams = {
                 "moduleType": "GT"
             };
-            component.showFindForm(lookupParams)
+            component.showFindForm(lookupParams);
         });
     }
 
@@ -2416,7 +2416,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     openSkillFindForm() {
         this.skillLevelFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -2429,7 +2429,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     openWarehouseFindForm() {
         this.warehouseFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -2663,7 +2663,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
 
     showWarningMessGTMasterIdentification(message: string) {
         this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.warningClickOk()
+            this.warningClickOk();
         });
     }
 }// Missing CommonModule export

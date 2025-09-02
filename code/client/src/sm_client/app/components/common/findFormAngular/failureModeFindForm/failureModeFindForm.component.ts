@@ -48,7 +48,7 @@ export class FailureModeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -100,7 +100,7 @@ export class FailureModeFindFormComponent implements OnInit {
     }
 
     clickFailureModeOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

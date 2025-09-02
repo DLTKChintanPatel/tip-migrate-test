@@ -18,17 +18,17 @@ export class SpecificCriteriaReviewService {
     }
 
     getMemoText(params : MemoRequestDTO) {
-        return this.angularDataService.getMemoText(params)
+        return this.angularDataService.getMemoText(params);
             .pipe(map(response => response.body));
     }
 
     getIpCriteriaReqToolList(params: IpCriteriaReqToolListRequestDTO) {
-        return this.angularDataService.getIpCriteriaReqToolList(params)
+        return this.angularDataService.getIpCriteriaReqToolList(params);
         .pipe(map(response => response.body));
     }
 
     saveIpCriteriaRecord(params: SaveIpCriteriaRequestDTO) {
-        return this.angularDataService.saveIpCriteriaRecord(params)
+        return this.angularDataService.saveIpCriteriaRecord(params);
         .pipe(map(response => response.body));
     }
 

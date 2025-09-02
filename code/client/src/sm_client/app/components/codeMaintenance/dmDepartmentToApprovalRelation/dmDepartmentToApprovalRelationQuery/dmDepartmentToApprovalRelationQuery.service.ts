@@ -15,7 +15,7 @@ export class DmDepartmentToApprovalRelationQueryService {
     this.angularDataService = angularDataService;
   }
   getGDepartmentsQueryList(params: GDepartmentsRequestDTO) {
-    return this.angularDataService.getGDepartmentsQueryList(params)
+    return this.angularDataService.getGDepartmentsQueryList(params);
     .pipe(map(response => response.body));;
   }
 }

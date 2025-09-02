@@ -12,7 +12,7 @@ import { CmTypeRelTaskPlanTemplateComponent } from './cmTypeRelTaskPlanTemplate.
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CmTypeRelTaskPlanTemplateComponent } from './cmTypeRelTaskPlanTemplate.
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmtypereltaskplantemplate'])
+// this.router.navigate(['/cmtypereltaskplantemplate']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTypeRelTaskPlanTemplate')])
+// this.router.navigate([this.navigationService.getRouteForState('cmTypeRelTaskPlanTemplate')]);

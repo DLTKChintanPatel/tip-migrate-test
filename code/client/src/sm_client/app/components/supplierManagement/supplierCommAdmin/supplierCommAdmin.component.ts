@@ -60,7 +60,7 @@ export class SupplierCommAdmin extends SupplierCommAdminCommonController impleme
     }
 
     openDeleteConfirm() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteLetterType();
@@ -74,7 +74,7 @@ export class SupplierCommAdmin extends SupplierCommAdminCommonController impleme
             "letterSetup": this.domain.currentSelectedRecord,
             "letterSetupQm": this.domain.letterSetupQmData
         };
-        this.supplierCommAdminService.deleteLetterSetup(params)
+        this.supplierCommAdminService.deleteLetterSetup(params);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -141,7 +141,7 @@ export class SupplierCommAdmin extends SupplierCommAdminCommonController impleme
             "databaseType": this.userData.setupObj.dbType,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.supplierCommAdminService.saveLetterSetup(params)
+        this.supplierCommAdminService.saveLetterSetup(params);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

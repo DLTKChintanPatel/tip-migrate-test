@@ -58,7 +58,7 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
             "RStatus":                   this.domain.active == true ? "A" : "I",
             "queryLbu":                  this.domain.userData.usingChildren
         };
-        this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params)
+        this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params);
             .subscribe(data =>{
                 // TODO: Fix hlog usage - $log.info("getRiskAssessmentLevelListByQuery: ", data);
                 if (data.message) {
@@ -72,7 +72,7 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
                     }
                     this.domain.currentSelectedRecord = {};
                     this.domain.activeQuery = this.domain.active;
-                    this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevellist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevellist')]);
                 }
             });
     }

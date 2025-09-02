@@ -323,7 +323,7 @@ export class HostMappingComponent extends ConfigurationInterfaceCommonController
             "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
             "serviceType":  this.domain.originalGridDataFromInterface.mrpType
         };
-        return this.hostMappingService.updateHostOrganizationForAgents(params)
+        return this.hostMappingService.updateHostOrganizationForAgents(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

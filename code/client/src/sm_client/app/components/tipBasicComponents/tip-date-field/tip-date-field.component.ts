@@ -160,7 +160,7 @@ export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
           e.component.focus();
         }
       } else {
-        this.onValueChanged.emit(this.value)
+        this.onValueChanged.emit(this.value);
       }
     }
   }

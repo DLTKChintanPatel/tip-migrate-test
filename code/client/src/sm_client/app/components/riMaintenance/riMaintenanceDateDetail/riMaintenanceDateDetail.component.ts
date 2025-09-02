@@ -156,7 +156,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             this.getCurrentDateDetailRecordIndex.bind(this),
             this.setCurrentDateDetailGridResults.bind(this),
             this.setCurrentDateDetailSelectedRecord.bind(this),
-            this.setCurrentDateDetailRecordIndex.bind(this)
+            this.setCurrentDateDetailRecordIndex.bind(this);
         );
         this.activate();
     }
@@ -365,14 +365,14 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             if (this.riMaintenanceDateDetailListData.length > 0) {
                 this.riMaintenanceDateDetailDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this)
+                    changeRecordSelection: this.changeSelectedRow.bind(this);
                 });
                 this.riMaintenanceDateDetailDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this)
+                    changeRecordSelection: this.changeSelectedRow.bind(this);
                 });
             }
             e.component.endUpdate();
-            this.riMaintenanceDateDetailDataSource.storeState(e.component, this.setGridSetting.bind(this))
+            this.riMaintenanceDateDetailDataSource.storeState(e.component, this.setGridSetting.bind(this));
         };
         gridConfig.onEditingStart = (e) => {
             // TODO: Fix hlog usage - $log.info('onEditingStart', e);

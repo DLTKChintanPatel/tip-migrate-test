@@ -373,13 +373,13 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
     }
 
     deletePartNumberRelation(isFromLower?: boolean) {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     if (isFromLower) {
                         this.deleteLowerRow();
                     } else {
-                        this.deleteRelation()
+                        this.deleteRelation();
                     }
                 }
             });

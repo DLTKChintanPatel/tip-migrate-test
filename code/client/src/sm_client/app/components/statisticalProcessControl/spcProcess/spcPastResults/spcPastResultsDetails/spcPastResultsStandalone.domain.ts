@@ -54,7 +54,7 @@ export class SpcPastResultsCodeDomain implements DomainInterface{
     }   
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

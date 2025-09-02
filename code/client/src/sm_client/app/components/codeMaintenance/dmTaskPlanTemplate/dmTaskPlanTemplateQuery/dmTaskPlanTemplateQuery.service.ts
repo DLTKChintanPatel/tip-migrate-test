@@ -15,7 +15,7 @@ export class DmTaskPlanTemplateQueryService {
   }
 
   getGTaskPlanTemplateUpperList(params: GTaskPlanTemplateUpperRequestDTO) {
-    return this.angularDataService.getGTaskPlanTemplateUpperList(params)
+    return this.angularDataService.getGTaskPlanTemplateUpperList(params);
       .pipe(map(response => response.body));
   }
 }

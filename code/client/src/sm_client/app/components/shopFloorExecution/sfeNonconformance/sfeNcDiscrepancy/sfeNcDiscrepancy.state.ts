@@ -17,7 +17,7 @@ import { NcDiscrepancyComponent } from "../../../nonconformance/ncDiscrepancy/nc
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -28,7 +28,7 @@ import { NcDiscrepancyComponent } from "../../../nonconformance/ncDiscrepancy/nc
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfencdiscrepancy'])
+// this.router.navigate(['/sfencdiscrepancy']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeNcDiscrepancy')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeNcDiscrepancy')]);

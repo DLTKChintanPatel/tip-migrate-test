@@ -84,7 +84,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             this.vari = this.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
         });
         this.parentDmDocRevList = [""];
         
@@ -104,7 +104,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             "dmsn":         this.domain.dmData.dmRecord.dmsn
         };
 
-        this.dmReleasedDocumentService.getDMFamilyViewerListAll(params)
+        this.dmReleasedDocumentService.getDMFamilyViewerListAll(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -154,7 +154,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             "dmsn":                 this.releasedRow.dmsn,
             "fromRelDocScreen":   true
         };
-        this.dmReleasedDocumentService.getDMFamilyViewerList(params)
+        this.dmReleasedDocumentService.getDMFamilyViewerList(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -248,7 +248,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {

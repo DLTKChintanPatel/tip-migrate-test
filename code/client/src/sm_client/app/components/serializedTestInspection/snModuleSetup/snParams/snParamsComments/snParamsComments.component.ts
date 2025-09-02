@@ -91,7 +91,7 @@ export class SnParamsComments extends SnParamsCommonController implements OnInit
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.snParamsCommentsService.getMemoText(memoTextReqDto)
+                return this.snParamsCommentsService.getMemoText(memoTextReqDto);
                     .subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;

@@ -48,7 +48,7 @@ export class PartCriticalityFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -97,7 +97,7 @@ export class PartCriticalityFindFormComponent implements OnInit {
         this.angularDataService.findPartCriticality(params).subscribe(data =>{
             if (data?.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.partCriticalityList;
                 this.findFormComponent.navigateToListTab();
@@ -106,7 +106,7 @@ export class PartCriticalityFindFormComponent implements OnInit {
     }
 
     partCriticalityGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

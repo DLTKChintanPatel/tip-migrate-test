@@ -133,7 +133,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0]['DELETE_RECORD_CONFIRM'];
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
@@ -172,7 +172,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         } else {
             this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
         }
-        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())], { queryParams: {} });
     }
 
     saveChanges() {

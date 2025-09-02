@@ -19,17 +19,17 @@ export class NcTypeSetupService {
     }
 
     saveOrUpdateNcType(params: NcTypeSaveRequestDTO) {
-        return this.angularDataService.saveOrUpdateNcType(params)
+        return this.angularDataService.saveOrUpdateNcType(params);
             .pipe(map(response => response.body));
     }
 
     getNcProcessReportTypeRecordsList(params: NcBaseDTO) {
-        return this.angularDataService.getNcProcessReportTypeRecordsList(params)
+        return this.angularDataService.getNcProcessReportTypeRecordsList(params);
             .pipe(map(response => response.body));
     }
 
     deleteNcType(params: NcTypeRequestDTO) {
-        return this.angularDataService.deleteNcType(params)
+        return this.angularDataService.deleteNcType(params);
             .pipe(map(response => response.body));
     }
 

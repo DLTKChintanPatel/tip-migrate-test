@@ -156,7 +156,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         };
         
         gridConfig.stateStoring = this.preventiveMaintenanceGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.preventiveMaintenanceGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.preventiveMaintenanceGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -172,7 +172,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
             "toolNum":      this.record.toolNum,
             "businessUnit": this.userData.businessUnit
         };
-        this.gtEscalationFormViewService.getGtMasterPreventiveMaintenance( params )
+        this.gtEscalationFormViewService.getGtMasterPreventiveMaintenance( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
@@ -192,7 +192,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
                     "loginId":      loginId,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.gtEscalationFormViewService.validateAssignToData( params )
+                this.gtEscalationFormViewService.validateAssignToData( params );
                     .subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
@@ -227,7 +227,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
             "gtPreventMaintenances": this.gtPreventiveMaintenanceGridData,
             "escalationModified":    this.domain.isRecordEdited(),
         };
-        this.gtEscalationFormViewService.saveGtEscalationData(params)
+        this.gtEscalationFormViewService.saveGtEscalationData(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateGtEscalation: ', data);
                 if (data.message) {
@@ -256,7 +256,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -308,7 +308,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
 
     onLoginIdValueChanged(e: ValueChangedEvent) {
 		this.currentSelectedRecord.escPmLoginid = e.value.toLowerCase();
-        this.validateEscalationId(this.currentSelectedRecord.escPmLoginid, true)
+        this.validateEscalationId(this.currentSelectedRecord.escPmLoginid, true);
             .then((isResolved: boolean) => {
                 if (isResolved) {
                     this.codeMaintenanceFormViewComponent.valueChanged();

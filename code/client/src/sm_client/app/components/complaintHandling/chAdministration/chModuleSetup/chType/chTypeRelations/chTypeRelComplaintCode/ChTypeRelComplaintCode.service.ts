@@ -20,17 +20,17 @@ export class ChTypeRelComplaintCodeService implements RelationTabServiceInterfac
     }
 
     getRelationRecordList(params: ChTypeToComplaintListRequestDTO): Observable<ChTypeToComplaintListResponseDTO> {
-        return this.angularDataService.getChTypeToComplaintCodeList(params)
+        return this.angularDataService.getChTypeToComplaintCodeList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: ChTypeToComplaintSaveUpdateRequestDTO): Observable<ChTypeToComplaintListResponseDTO> {
-        return this.angularDataService.saveUpdateChTypeToComplaintCode(params)
+        return this.angularDataService.saveUpdateChTypeToComplaintCode(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: ChTypeToComplaintDeleteRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.deleteChTypeToComplaintCode(params)
+        return this.angularDataService.deleteChTypeToComplaintCode(params);
             .pipe(map(response => response.body));
     }
 

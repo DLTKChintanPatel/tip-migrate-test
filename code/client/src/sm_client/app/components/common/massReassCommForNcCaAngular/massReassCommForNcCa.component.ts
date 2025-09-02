@@ -292,8 +292,8 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             "massReversing":      this.massReversing
         };
 
-        this.angularDataService.perfromNcMassReassCommUpdate(params)
-            .pipe(map(response => response.body))
+        this.angularDataService.perfromNcMassReassCommUpdate(params);
+            .pipe(map(response => response.body));
             .subscribe(data =>{
             if (data.message) {
                 this.warningMessage = data.message;

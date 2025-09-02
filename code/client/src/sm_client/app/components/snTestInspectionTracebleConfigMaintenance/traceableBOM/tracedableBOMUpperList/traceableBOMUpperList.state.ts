@@ -13,5 +13,5 @@ import { TraceableBOMUpperListComponent } from "./traceableBOMUpperList.componen
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

@@ -286,7 +286,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     allowAccess(): void {
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
-        let accessType: string = lodash.get(this, "userData.menuAccessMap.CHtsApprovals503.accessType", "")
+        let accessType: string = lodash.get(this, "userData.menuAccessMap.CHtsApprovals503.accessType", "");
         if (!this.userData.menuAccessMap.CHtsApprovals503) {
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED_CH_WA');
             this.router.navigate(['error'], { queryParams: { "data": this.warningMessage} });
@@ -584,15 +584,15 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     changeState (): void {
         if ( this.chRecord.chStatus == 'WA' ) {
             super.navigateToPage( 'chapprovals' );
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]);
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS') {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]);
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
             super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chcausecorrectiveaction')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chcausecorrectiveaction')]);
         }
     }
 
@@ -1051,7 +1051,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     clickOkWarnModal (): void {
         hideModal('#warningMessChAppr');
         if ( this.warningMessage == this.getVariMessage('SAVE_IDENTIFICATION_FIRST') ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]);
             super.navigateToPage( 'chidentification' );
         }
     }
@@ -1121,17 +1121,17 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent()
+            .loadComponent();
             .then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,

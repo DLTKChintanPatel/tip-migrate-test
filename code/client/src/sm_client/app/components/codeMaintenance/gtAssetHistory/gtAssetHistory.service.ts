@@ -21,12 +21,12 @@ export class GtAssetHistoryService {
   }
 
   getGTMasterRecord(params: GtMasterRequestDTO) {
-    return this.angularDataService.getGTMasterRecord(params)
+    return this.angularDataService.getGTMasterRecord(params);
       .pipe(map(response => response.body));
   }
 
   getSupplierName(params: SupplierNameRequestDTO) {
-    return this.angularDataService.getSupplierName(params)
+    return this.angularDataService.getSupplierName(params);
       .pipe(map(response => response.body));
   }
 }

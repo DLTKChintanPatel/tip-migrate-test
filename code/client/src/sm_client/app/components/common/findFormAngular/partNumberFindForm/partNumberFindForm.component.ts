@@ -358,7 +358,7 @@ export class PartNumberFindFormComponent implements AfterViewInit {
 	}
 
     clickPartNumberOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

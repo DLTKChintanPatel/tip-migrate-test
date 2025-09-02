@@ -398,7 +398,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     clickOkWarnModal (): void {
         hideModal("#warningMessChDiscrep");
         if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]);
             // super.navigateToPage( 'chidentification' );
         } else {
             this.doFocus();
@@ -1178,7 +1178,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     "chsn":         this.chRecord.chsn,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.chEvaluationService.validateSerialAllotment( params )
+                this.chEvaluationService.validateSerialAllotment( params );
                     .subscribe( data =>{
                         if ( data.message ) {
                             this.warningMessage = data.avaliableSerialNums + " " + this.vari[0].UNASSIGNED_SERIAL_NUMS + " " + data.unassignedSerialNums + " " + this.vari[0].NOT_ALLOCATED;
@@ -1216,7 +1216,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 return Promise.resolve( [] );
             } else {
                 this.updateMemosTextForLetter();
-                return firstValueFrom(this.chEvaluationService.saveChEvaluation( params ))
+                return firstValueFrom(this.chEvaluationService.saveChEvaluation( params ));
                     .then( data => {
                         console.log( 'Received: ', data );
                         let message = data.message;
@@ -1278,11 +1278,11 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 
@@ -1290,7 +1290,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
-         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+         || this.isNullOrEmpty(this.customElementData[element.bindValue])) { 
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -1353,7 +1353,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             "businessUnit":  self.userData.businessUnit,
                             "approvalGroup": self.nextStatusAssignee
                         };
-                        self.chEvaluationService.getApprovalData( params2 )
+                        self.chEvaluationService.getApprovalData( params2 );
                             .subscribe( result => {
                                 if ( result.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
@@ -1397,7 +1397,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             "chWhoResp":                  this.chRecord.chWhoResp,
             "userAcceptedAllWarnings":    this.userAcceptedAllWarnings
         };
-        this.chEvaluationService.processToNextChStatus( params )
+        this.chEvaluationService.processToNextChStatus( params );
             .subscribe( data =>{
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     this.handleValidationErrors(data.message);
@@ -1422,7 +1422,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             "chsn":           data.chRecord.chsn,
                             "securityGroups": self.userData.securityGroups
                         };
-                        self.chEvaluationService.getChRecord( reqParams )
+                        self.chEvaluationService.getChRecord( reqParams );
                             .subscribe( chData => {
                                 if ( chData.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(chData.message), MESSAGE_DIALOG_BOX.OK);
@@ -1524,18 +1524,18 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     changeState (): void {
         // TODO: Fix hlog usage - $log.info ( 'changeState from ' + this.chRecord.chStatus );
         if ( this.chRecord.chStatus == 'WE' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chcausecorrectiveaction')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chcausecorrectiveaction')]);
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyEvalPop == 'T' && this.chTypeObject.typeEvalPopup == 83) : false;
             super.navigateToPage('chevaluation', { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WCA' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chcausecorrectiveaction')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chcausecorrectiveaction')]);
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
             super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WA' ) {
             // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chevaluation')], { queryParams: {} });
             super.navigateToPage( 'chapprovals', {}, true );
         }  else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]);
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }
@@ -1739,7 +1739,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     this.chData.chEvaluation[lineIndex].commentsText = memoText;
                     return Promise.resolve([]);
                 } else {
-                    return firstValueFrom(this.chEvaluationService.getMemoText( memoTextReqDto ))
+                    return firstValueFrom(this.chEvaluationService.getMemoText( memoTextReqDto ));
                         .then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
                                 this.chData.chEvaluation[lineIndex].commentsText = data.text;
@@ -1854,7 +1854,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     this.setIsStatusViewOnly( true );
                     this.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.userCanEditEvaluation()
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.userCanEditEvaluation();
                                             && this.chRecord && this.chRecord.chStatus
                                             && !this.chData.recordAlreadyLocked && this.domain.relatedChTypeAllowsEdit );
                     this.canEditWithoutReverse = false;
@@ -2022,7 +2022,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 "businessUnit": this.userData.businessUnit,
                 "chLetter":     this.chEvaluation.chLetter
             };
-            this.chEvaluationService.getAllocatedBasedOnLetterForEvaluation( params )
+            this.chEvaluationService.getAllocatedBasedOnLetterForEvaluation( params );
                 .subscribe( data => {
                     if ( data.message ) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -2342,7 +2342,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     insertCaDocument(casn: number): void {
         let params: CaLinkedDocumentUpdateRequestDTO = this.getCaLinkageDocumentParams(casn);
-        this.chEvaluationService.updateSaveCaLinkedDocument(params)
+        this.chEvaluationService.updateSaveCaLinkedDocument(params);
             .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -2352,7 +2352,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     deleteCaDocument(casn: number): void {
         let params = this.getCaLinkageDocumentParams(casn);
-        this.chEvaluationService.deleteCaLinkedDocument(params.linkedDocument)
+        this.chEvaluationService.deleteCaLinkedDocument(params.linkedDocument);
             .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

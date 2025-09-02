@@ -63,19 +63,19 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                         e.stopPropagation();
                         input.value = val.substring(0, start) + e.key + val.substring(end);
                         input.setSelectionRange(start + 1, start + 1);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
+                        input.dispatchEvent(new Event('input', { bubbles: true });
                     } else if (e.key === 'Backspace' && start > 0) {
                         e.preventDefault();
                         e.stopPropagation();
                         input.value = val.substring(0, start - 1) + val.substring(end);
                         input.setSelectionRange(start - 1, start - 1);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
+                        input.dispatchEvent(new Event('input', { bubbles: true });
                     } else if (e.key === 'Delete') {
                         e.preventDefault();
                         e.stopPropagation();
                         input.value = val.substring(0, start) + val.substring(end + 1);
                         input.setSelectionRange(start, start);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
+                        input.dispatchEvent(new Event('input', { bubbles: true });
                     }
                 }
             }, true);
@@ -93,7 +93,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
             (window as any).tipKeyboardHandlerInstalled = true;
         }
 
-        this.setEditorConfig()
+        this.setEditorConfig();
     }
 
     setElement ( element, header ) {

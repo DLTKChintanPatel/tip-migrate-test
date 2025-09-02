@@ -121,7 +121,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
                         "businessUnit": this.domain.currentSelectedRecord.businessUnit
                     };
                     if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                        this.tmSkillLevelService.getMemo( memoRequestDto )
+                        this.tmSkillLevelService.getMemo( memoRequestDto );
                             .subscribe( data => {
                                 let response: MemoResponseDTO = data;
                                 this.commentsText = response.memoHtml;
@@ -231,7 +231,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if(!this.domain.saveDataDisable &&!transitionInfo.goingToState.includes("tmskillleveldetail") && !transitionInfo.goingToState.includes("tmskillleveltraining")) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");

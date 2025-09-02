@@ -387,7 +387,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
             };
 
             if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.riDefaultCriteriaService.getMemoText(memoTextReqDto)
+                return this.riDefaultCriteriaService.getMemoText(memoTextReqDto);
                     .subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.instructionMemoText = data.memoHtml;

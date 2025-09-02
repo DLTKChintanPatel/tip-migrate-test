@@ -52,7 +52,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
         }
 
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
@@ -140,7 +140,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
 
     deleteSecondary(): void {
         let warningMessage = this.vari[0].DELETE_SECONDARY_DOC;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: DmDocumentSecondaryDocRequestDTO = {
@@ -211,7 +211,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {

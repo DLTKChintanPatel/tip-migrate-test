@@ -13,7 +13,7 @@ import { SmCurrentRatingComponent } from "../../../supplierMaster/smCurrentRatin
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { SmCurrentRatingComponent } from "../../../supplierMaster/smCurrentRatin
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/currentrating'])
+// this.router.navigate(['/currentrating']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('supplierCategoryUiConfigCurrentRating')])
+// this.router.navigate([this.navigationService.getRouteForState('supplierCategoryUiConfigCurrentRating')]);

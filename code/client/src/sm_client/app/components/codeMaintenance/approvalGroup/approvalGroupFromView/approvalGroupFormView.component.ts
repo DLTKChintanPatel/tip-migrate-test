@@ -168,7 +168,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
                 "businessUnit":  this.userData.businessUnit
             };
 
-            return this.approvalGroupFormViewService.getApprovalGroupSupplierAccessList(params)
+            return this.approvalGroupFormViewService.getApprovalGroupSupplierAccessList(params);
                 .subscribe(data => {
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
@@ -189,7 +189,7 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((!this.domain.saveDataDisable || this.domain.relationDataEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

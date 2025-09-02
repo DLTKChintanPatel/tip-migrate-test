@@ -15,7 +15,7 @@ export class FederalSupplyCodeService {
   }
 
   deleteFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
-    return this.angularDataService.deleteFederalSupplyCode(params)
+    return this.angularDataService.deleteFederalSupplyCode(params);
       .pipe(map(response => response.body));
   }
 }

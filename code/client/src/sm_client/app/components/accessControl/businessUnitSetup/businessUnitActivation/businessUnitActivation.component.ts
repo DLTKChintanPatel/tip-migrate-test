@@ -147,7 +147,7 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
 
     showClockWarningMessage(): void {
         if (this.domain.currentBuRecord.allowClockMultipleOp == 'T') {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].ACTIVATE_MULTI_CLOCK_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].ACTIVATE_MULTI_CLOCK_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.domain.currentBuRecord.allowClockMultipleOp = 'F';
@@ -215,7 +215,7 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

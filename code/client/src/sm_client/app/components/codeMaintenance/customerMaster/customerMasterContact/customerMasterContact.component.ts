@@ -214,7 +214,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
                 let params : CustomerMasterSaveContactRequestDTO = {
                     "gCustomerSiteContacts": this.selectedContact
                 };
-                this.customerMasterContactService.saveUpdateCustomerContact(params)
+                this.customerMasterContactService.saveUpdateCustomerContact(params);
                     .subscribe(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -246,7 +246,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
                 "RStatus":        "A",
                 "businessUnit":   this.userData.businessUnit
             };
-            this.customerMasterContactService.getCustomerSiteContactData(params)
+            this.customerMasterContactService.getCustomerSiteContactData(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
@@ -327,7 +327,7 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.contactDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

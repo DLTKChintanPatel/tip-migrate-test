@@ -66,7 +66,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
         };
 
         return this.menuItemAccessService
-            .getMenuGtAccessList(params)
+            .getMenuGtAccessList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;

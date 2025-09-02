@@ -379,7 +379,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.relationNewRecord) {
@@ -473,7 +473,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     checkCritCode(critCode: string) {
         let index = lodash.findIndex(this.partGroupToCommonCriteriaGridData, (data => {
             return data.criteriaCode === critCode;
-        }));
+        });
 
         return index != -1;
     }

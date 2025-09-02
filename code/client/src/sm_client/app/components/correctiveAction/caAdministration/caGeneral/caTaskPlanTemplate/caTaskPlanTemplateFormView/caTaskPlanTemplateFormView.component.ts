@@ -123,7 +123,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         super.onInit();
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.recordChanged(this.domain.getCurrentSelectedRecord());
-            this.fetchCaTaskPlanTemplateLowerDataFromDb()
+            this.fetchCaTaskPlanTemplateLowerDataFromDb();
                 .then(() => {
                     this.setGridDataSource();
                     this.refreshCaTaskPlanTemplateGrid();
@@ -221,7 +221,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             this.getCurrentRecordIndex.bind(this),
             this.setCurrentGridResults.bind(this),
             this.setCurrentSelectedRecord.bind(this),
-            this.setCurrentRecordIndex.bind(this)
+            this.setCurrentRecordIndex.bind(this);
         );
     }
 
@@ -275,7 +275,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 e.component.selectRows([this.selectedRelation], false);
             }
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.setRelationRecord.bind(this)
+                changeRecordSelection: this.setRelationRecord.bind(this);
             });
         };
         gridConfig.onRowClick = (e) => {
@@ -372,7 +372,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -488,7 +488,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         let invalid = requestParams.invalid;
         if (!invalid) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
-            TipAttachmentBarComponent.saveAttachmentBars([this.caCodeAttachment])
+            TipAttachmentBarComponent.saveAttachmentBars([this.caCodeAttachment]);
                 .then(() => {
                     this.caTaskPlanTemplateFormViewService.saveCaTaskPlanCaCodeTemplate(params).subscribe(data => {
                         if (data.message) {
@@ -523,7 +523,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 "businessUnit": this.record.businessUnit,
                 "templateUlsn": this.record.templateUlsn,
             };
-            return firstValueFrom(this.caTaskPlanTemplateFormViewService.getCaTaskPlanTemplateNameData(params))
+            return firstValueFrom(this.caTaskPlanTemplateFormViewService.getCaTaskPlanTemplateNameData(params));
                 .then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -551,7 +551,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     rowCancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.caCodeAttachment])
+        TipAttachmentBarComponent.cancelAttachmentBars([this.caCodeAttachment]);
             .then(() => {
                 this.selectedRelationIndex = this.caTaskPlanTemplateRelationGridData.findIndex(item => item.templateLlsn == this.selectedRelation.templateLlsn);
                 if (this.relationNewRecord) {
@@ -651,7 +651,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 }
                 this.multiSelectFormViewFindForm = false;
             }
-            this.caCodeFindForm.loadComponent()
+            this.caCodeFindForm.loadComponent();
                 .then( component => {
                     component.showFindForm(this.multiSelectFormViewFindForm, "CA");
                 });
@@ -685,7 +685,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             if (!this.relationDataEdited) {
                 this.setRelationRecord(formViewGridkey);
             }
-            this.reassigneeFindForm.loadComponent()
+            this.reassigneeFindForm.loadComponent();
                 .then( component => {
                     component.openReassignModal(false);
                 });
@@ -725,7 +725,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 "LastQueriedTemplateName": this.domain.userData.templateName,
                 "LastQueriedTemplateDesc": this.domain.userData.templateDesc,
             };
-            this.caTaskPlanTemplateFormViewService.saveCaTaskPlanUpperData(params)
+            this.caTaskPlanTemplateFormViewService.saveCaTaskPlanUpperData(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateCaTaskPlanTemplate: ', data);
                     if (data.message) {
@@ -750,7 +750,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

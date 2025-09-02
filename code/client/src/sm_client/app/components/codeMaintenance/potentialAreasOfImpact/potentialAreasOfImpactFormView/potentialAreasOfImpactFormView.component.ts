@@ -71,13 +71,13 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
             "reactivate":           false,
             "businessUnit":         this.userData.businessUnit,
         };
-        this.potentialAreasOfImpactFormViewService.saveRskPotentialAreasOfImpactRecord(params)
+        this.potentialAreasOfImpactFormViewService.saveRskPotentialAreasOfImpactRecord(params);
             .subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].POTENTIAL_AREAS_OF_IMPACT);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                        this.doFocus("potAreaOfImpact")
+                        this.doFocus("potAreaOfImpact");
                     })
                 } else if (data.rskPotAreaOfImpact) {
                     let rskPotAreaOfImpactRecord = data.rskPotAreaOfImpact;
@@ -102,7 +102,7 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -124,7 +124,7 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
     }
 
     isPotImpactFieldDisabled() {
-        return this.domain.isViewOnly() || (!objectIsEmpty(this.domain?.currentSelectedRecord) && !this.domain.isNewRecord() 
+        return this.domain.isViewOnly() || (!objectIsEmpty(this.domain?.currentSelectedRecord) && !this.domain.isNewRecord();
                     && (this.domain?.currentSelectedRecord?.rstatus == 'I' || this.domain?.currentSelectedRecord?.businessUnit != this.userData.businessUnit ));
     }
 }

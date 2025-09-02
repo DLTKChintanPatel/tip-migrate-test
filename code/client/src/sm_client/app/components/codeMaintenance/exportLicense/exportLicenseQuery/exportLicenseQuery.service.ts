@@ -15,7 +15,7 @@ export class ExportLicenseQueryService {
   }
 
   getExportLicenseQueryResult(params: ExportLicenseQueryRequestDTO) {
-    return this.angularDataService.getExportLicenseQueryResult(params)
+    return this.angularDataService.getExportLicenseQueryResult(params);
       .pipe(map(response => response.body));
   }
 }

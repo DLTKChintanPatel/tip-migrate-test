@@ -106,7 +106,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
             this.domain.getCurrentCriteriaStatusAuditTrailRecordIndex.bind(this.domain),
             this.domain.setCurrentCriteriaStatusAuditTrailGridResults.bind(this.domain),
             this.domain.setCurrentCriteriaStatusAuditTrailSelectedRecord.bind(this.domain),
-            this.domain.setCurrentCriteriaStatusAuditTrailRecordIndex.bind(this.domain)
+            this.domain.setCurrentCriteriaStatusAuditTrailRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -265,13 +265,13 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
             superOnContentReady(e);
             this.criteriaStatusAuditTrailGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.criteriaStatusAuditTrailGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.criteriaStatusAuditTrailGridDataSource.storeState(e.component, this.domain.setCriteriaStatusAuditTrailGridSetting.bind(this.domain))
+            this.criteriaStatusAuditTrailGridDataSource.storeState(e.component, this.domain.setCriteriaStatusAuditTrailGridSetting.bind(this.domain));
         };
 
         gridConfig.stateStoring = this.criteriaStatusAuditTrailGridHelper.initGridStateStoring(this.domain.getCriteriaStatusAuditTrailGridSetting());
@@ -305,7 +305,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

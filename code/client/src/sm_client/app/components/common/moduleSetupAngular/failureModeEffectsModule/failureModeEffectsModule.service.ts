@@ -13,12 +13,12 @@ export class FailureModeEffectsModuleService{
     }
 
     getModuleSetupDataForFME(params) {
-        return this.angularDataService.getModuleSetupDataForFME(params)
+        return this.angularDataService.getModuleSetupDataForFME(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateFailureModeEffectsModule(params) {
-        return this.angularDataService.saveOrUpdateFailureModeEffectsModule(params)
+        return this.angularDataService.saveOrUpdateFailureModeEffectsModule(params);
             .pipe(map(response => response.body));
     }
 }

@@ -54,7 +54,7 @@ export class NcVoid extends BaseComponentController implements OnInit, OnDestroy
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].NC_VOID);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
@@ -102,7 +102,7 @@ export class NcVoid extends BaseComponentController implements OnInit, OnDestroy
     }
 
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() 
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults();
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 

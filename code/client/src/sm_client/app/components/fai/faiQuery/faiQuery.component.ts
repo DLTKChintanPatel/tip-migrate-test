@@ -603,7 +603,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
     }
 
     openPartNumberFindForm() {
-        this.partNumberFindForm.loadComponent()
+        this.partNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -632,7 +632,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
 
     openFactoryFind () {
         this.factoryFindForm.loadComponent().then(component => {
-            component.showFindForm("IP")
+            component.showFindForm("IP");
         });
     }
     factoryFindFormGridClickOK (selectedRows: FactoryFindFormEvent) {
@@ -641,14 +641,14 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
 
     openLoginIdFindForm() {
         this.loginField = "reviewedBy";
-        this.loginIdFindForm.loadComponent()
+        this.loginIdFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
     }
     openLoginIdFindForm2() {
         this.loginField = "completedBy";
-        this.loginIdFindForm.loadComponent()
+        this.loginIdFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })

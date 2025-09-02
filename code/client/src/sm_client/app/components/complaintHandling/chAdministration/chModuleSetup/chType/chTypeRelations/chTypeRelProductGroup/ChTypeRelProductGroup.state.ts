@@ -12,7 +12,7 @@ import { ChTypeRelProductGroupComponent } from './ChTypeRelProductGroup.componen
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChTypeRelProductGroupComponent } from './ChTypeRelProductGroup.componen
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chtyperelproductgroup'])
+// this.router.navigate(['/chtyperelproductgroup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeRelProductGroup')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypeRelProductGroup')]);

@@ -418,7 +418,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
 
     openProjectFindFormModal() {
         this.projectFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -505,7 +505,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
 
     openAssetNumberFindForm() {
         this.assetNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 

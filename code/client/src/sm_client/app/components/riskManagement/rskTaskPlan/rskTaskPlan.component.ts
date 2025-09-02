@@ -364,7 +364,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             this.lockRskRecord(this.rskRecord.rsksn);
         }
 
-        gridConfig.stateStoring = this.rskTaskPlanGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.rskTaskPlanGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.rskTaskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
@@ -435,7 +435,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             this.enableRskTaskPlanRecordsForCaOk = e.selectedRowsData.length > 0;
         };
         
-        gridConfig.stateStoring = this.rskTaskPlanForCaGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.rskTaskPlanForCaGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.rskTaskPlanForCaGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
@@ -613,7 +613,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                 setTimeout(() => {
                     if (this.domain.lockedSnInCurrentSession == this.rskRecord.rsksn && !this.domain.currentRecordLockedByOther) {
                         this.linkedCaCreationPrompt.loadComponent().then(element => {
-                            element.openLinkedCaCreationPrompt(params)
+                            element.openLinkedCaCreationPrompt(params);
                         });
                     } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                         this.showMessageBox("UNABLE_TO_GET_LOCK", MESSAGE_DIALOG_BOX.OK);
@@ -632,7 +632,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             `<b>${this.getVariMessage('SEVERITY')}</b>`,
             row.severity && row.severity.trim() ? row.severity : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('LIKELIHOOD')}</b>`,
-            row.likelihood && row.likelihood.trim() ? row.likelihood : this.getVariMessage('NO_DATA')
+            row.likelihood && row.likelihood.trim() ? row.likelihood : this.getVariMessage('NO_DATA');
     ];
         let text: string = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
         let params: FmeSaveMemoRequestDTO = {
@@ -1123,7 +1123,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     navBackToRskProcessing(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rskprocessing')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rskprocessing')]);
     }
 
     loadRskTaskPlanGrid(): Promise<any> {

@@ -146,11 +146,11 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.inspectionLevelGridResults = self.domain.mapSource.store()_array;
+                self.domain.inspectionLevelGridResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions || self.isFilteredOrSorted) {
                     self.isFilteredOrSorted = filter || sortOptions;
-                    self.domain.mapSource.load()
+                    self.domain.mapSource.load();
                         .done(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.inspectionLevelGridResults = items;

@@ -15,7 +15,7 @@ export class RiMasterRelationListService {
     }
 
     riMasterMassUpdate(params: RiMasterMassUpdateRequestDTO) {
-        return this.angularDataService.riMasterMassUpdate(params)
+        return this.angularDataService.riMasterMassUpdate(params);
             .pipe(map(response => response.body));
     }
 

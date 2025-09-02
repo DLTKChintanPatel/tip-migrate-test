@@ -175,7 +175,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
             "businessUnit":    this.userData.businessUnit
         };
 
-        this.ipSkipLotService.saveOrUpdateIpSkipLot(params)
+        this.ipSkipLotService.saveOrUpdateIpSkipLot(params);
             .subscribe(data => {
             if (data.message) {
                 let message = data.message;
@@ -273,7 +273,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     }
 
     focusInputFieldAfterShowingWarning(message, focusId) {
-        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK)
+        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
             .then(resp => {
             if (focusId) {
                 $('#' + focusId).focus();
@@ -290,7 +290,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.ipSkipLotFormViewService.getIpSkipLotAuditTrail(params)
+        this.ipSkipLotFormViewService.getIpSkipLotAuditTrail(params);
             .subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -341,9 +341,9 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         if (this.domain.ipGlobalSetup.ignorePartRev !== "T" && !isNullOrEmpty(this.record.partNumber)) {
             let params: ItemMasterRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "partNumber":   this.record.partNumber.toUpperCase()
+                "partNumber":   this.record.partNumber.toUpperCase();
             };
-            this.ipSkipLotFormViewService.getItemMaster(params)
+            this.ipSkipLotFormViewService.getItemMaster(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('partValidateAndData: ', data);
                 if (data.message) {
@@ -378,7 +378,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");

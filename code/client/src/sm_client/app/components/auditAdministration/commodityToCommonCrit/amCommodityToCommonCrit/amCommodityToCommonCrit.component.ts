@@ -92,7 +92,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
             this.tipSharedService.angularDataService,
             this.amCommodityToCommonCritListGridContainer,
             this.amCommodityToCommonCritListGridGenericName,
-            this.dataGrid.getGridInstance()
+            this.dataGrid.getGridInstance();
         );
         this.amCommodityToCommonCritGridConfig = this.getCommodityToCommonCritGridConfig();
         this.loadCommonCritList();
@@ -121,7 +121,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
         // TODO: Fix hlog usage - $log.info("cleanup eventType = " + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate = ", transitionInfo.goingToState);
                 if (this.relationDataEdited && (transitionInfo.goingToState != transitionInfo.leavingState)) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -214,7 +214,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.commodityCritList = (this.mapSource.store() as any)_array;
+            this.domain.commodityCritList = (this.mapSource.store() as any)._array;
 
             let self_ = this;
             if (filter || sortOptions) {
@@ -284,7 +284,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
         const changedCriterias: AmCommToCrit[] = [];
         for (let dataIndex = 0; dataIndex < this.amCommodityToCommonCritListGridData.length; dataIndex++) {
             if ((this.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) 
-                && (this.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))
+                && (this.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence));
             ) {
                 this.amCommodityToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
                 changedCriterias.push(this.amCommodityToCommonCritListGridData[dataIndex]);
@@ -446,7 +446,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deactivateCommodityToCommonCritData();

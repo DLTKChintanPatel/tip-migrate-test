@@ -230,7 +230,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.domain.instructionAttachmentBarCommon, this.domain.dmTemplateAttachmentBarCommon])
+            TipAttachmentBarComponent.cancelAttachmentBars([this.domain.instructionAttachmentBarCommon, this.domain.dmTemplateAttachmentBarCommon]);
                 .then(() => {
                     this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                     this.setMemoAndAttachment();
@@ -1384,7 +1384,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
             this.editCustomDataRow = true;
         };
         gridConfig.stateStoring = this.customDataCalcGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.customDataCalcGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.customDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -1432,7 +1432,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         let self = this;
         if (rowKeys.length > 0) {
             let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         rowKeys.forEach(row => {
@@ -1547,8 +1547,8 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     recordChanged(record: RiCriteria) {
         this.domain.record = record ?? {};
         this.readOnly = 
-            this.domain.isViewOnly() 
-            || (objectIsEmpty(record) && !this.domain.isNewRecord()) 
+            this.domain.isViewOnly();
+            || (objectIsEmpty(record) && !this.domain.isNewRecord());
             || (!this.domain.newRecord && !objectIsEmpty(record) && record.rstatus != 'A')
             || this.domain.record.businessUnit != this.userData.businessUnit;
         this.refreshDataOnFormView();
@@ -1558,7 +1558,7 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.isRecordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

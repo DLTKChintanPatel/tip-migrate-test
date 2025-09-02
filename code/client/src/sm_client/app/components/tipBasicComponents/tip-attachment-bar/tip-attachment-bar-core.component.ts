@@ -144,12 +144,12 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
   }
 
   shouldChangeSettings(changes: SimpleChanges) {
-    return changes["refreshCount"] || Boolean(Object.keys(this.settings).find(field => Boolean(changes[field])))
+    return changes["refreshCount"] || Boolean(Object.keys(this.settings).find(field => Boolean(changes[field])));
   }
 
   shouldLoadSettings(changes: SimpleChanges): boolean {
     const fieldsToCheck: (keyof TipAttachmentSettings)[] = ["attachmentGrp", "attachmentGrpList", "businessUnit", "moduleType"];
-    return (changes["refreshCount"] || Boolean(fieldsToCheck.find(field => Boolean(changes[field]))))
+    return (changes["refreshCount"] || Boolean(fieldsToCheck.find(field => Boolean(changes[field]))));
       && (this.moduleType != this.loadedAttachmentCoreSettings.moduleType
         || this.businessUnit != this.loadedAttachmentCoreSettings.businessUnit
         || this.attachmentGrpList != this.loadedAttachmentCoreSettings.attachmentGrpList
@@ -194,7 +194,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
         const promises: Promise<ExtendedTipAttachment[]>[] = [];
         for (let attachment of response.body) {
           if (attachment.dmsn && attachment.dmsnBusinessUnit) {
-            promises.push(this.tipAttachmentBarService.loadDmAttachment(attachment, Boolean(this.userData), this.settings.useDmTemplate))
+            promises.push(this.tipAttachmentBarService.loadDmAttachment(attachment, Boolean(this.userData), this.settings.useDmTemplate));
           } else {
             const extendedAttachment: ExtendedTipAttachment = {
               filenameShort: "",
@@ -208,8 +208,8 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
           return attachments;
         }
         this.setLoadedAttachmentCoreSettings(request);
-        const resultantAttachments = await Promise.all(promises)
-        attachments = attachments.concat(...resultantAttachments)
+        const resultantAttachments = await Promise.all(promises);
+        attachments = attachments.concat(...resultantAttachments);
       } catch (ex) {
         console.log(ex);
       }
@@ -233,7 +233,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
     attachments.push(attachment);
     attachments.forEach(r => r.attachmentGrp = attachment.attachmentGrp);
     this.attachments = attachments;
-    this.emitAttachmentGrp(attachment.attachmentGrp)
+    this.emitAttachmentGrp(attachment.attachmentGrp);
   }
 
   emitAttachmentGrp(grp) {
@@ -271,7 +271,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
     let att = lodash.cloneDeep(attachment);
     this.maintenanceComponent.closeMaintenanceMenu();
     if (attachment.storeDoc != 'T' && attachment.storeFile != 'T' && !attachment.dmsn) {
-      this.tipAttachmentBarService.redirectToUrl(attachment, this.vari)
+      this.tipAttachmentBarService.redirectToUrl(attachment, this.vari);
     } else if (await this.tipAttachmentBarService.checkDmRecordBeforeDownload(attachment, this.vari)) {
       if (attachment.storeDoc == 'T' && attachment.storeFile == 'T') {
         att.dmsn = 0; // setting dmsn to 0 so that attachment is downloaded from the CRIT_ATTACH table instead of the DM_REPOSITORY
@@ -317,7 +317,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
   async saveFilesInSecuredFileSystem() {
     const attachmentGrps = [];
     const promises = this.downloadFileComponent
-      .getEditedFiles()
+      .getEditedFiles();
       .map(file => this.tipAttachmentBarService.uploadSecuredFileSystemFile(file, this.attachments, this.settings, (grp) => attachmentGrps.push(grp)));
     const updated = await Promise.all(promises);
     if (updated.find(r => r)) {

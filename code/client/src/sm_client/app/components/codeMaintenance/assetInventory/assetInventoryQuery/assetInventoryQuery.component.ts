@@ -117,7 +117,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
             "stockRoom":         this.userData.gtData.stockRoom,
             "gtype":             this.userData.gtData.gtype,
         };
-        this.assetinventoryQueryService.getAssetInventoryList( params )
+        this.assetinventoryQueryService.getAssetInventoryList( params );
             .subscribe( data => {
                 console.log( 'getAssetInventoryList: ', data );
                 let message = data.message;
@@ -135,7 +135,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
                     }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
-                    this.router.navigate([this.navigationService.getRouteForState('app.assetinventory.assetinventorylist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.assetinventory.assetinventorylist')]);
                 }
             } );
     }

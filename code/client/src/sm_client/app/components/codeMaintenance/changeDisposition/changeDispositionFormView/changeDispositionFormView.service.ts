@@ -15,7 +15,7 @@ export class ChangeDispositionFormViewService {
     }
 
     saveUpdateChangeDisposition(params: ChangeDispositionUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateChangeDisposition(params)
+        return this.angularDataService.saveUpdateChangeDisposition(params);
             .pipe(map(response => response.body));
     }
 }

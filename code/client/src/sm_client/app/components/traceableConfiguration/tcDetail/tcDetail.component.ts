@@ -650,7 +650,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "businessUnit": this.userData.businessUnit
             };
             if ( upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0 ) {
-                this.tcDetailService.getMemoText( upperLevelTextReqDto )
+                this.tcDetailService.getMemoText( upperLevelTextReqDto );
                     .subscribe( data => {
                         this.upperLevelAuditComments = data.text;
                     } );
@@ -670,7 +670,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "businessUnit": this.userData.businessUnit
             };
             if ( upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0 ) {
-                this.tcDetailService.getMemoText( upperLevelTextReqDto )
+                this.tcDetailService.getMemoText( upperLevelTextReqDto );
                     .subscribe( data => {
                         this.lowerLevelAuditComments = data.text;
                     } );
@@ -753,7 +753,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
                 "dataSource":  this.otherFilter,
                 "bindValue":       "opStepSub",
-                "ngBlurEvent": this.upperLevelFilterChanged.bind(this)
+                "ngBlurEvent": this.upperLevelFilterChanged.bind(this);
             },
             {
             
@@ -834,7 +834,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "displayLabelID":   "DEFAULT_ALL_SELECTED",
                 "isVisible":        true,
                 "isDisabled":       (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "ngClickEvent": this.defaultAllSelected.bind(this)
+                "ngClickEvent": this.defaultAllSelected.bind(this);
             }, {
                 "id":          12,
                 "elementType": "filler",
@@ -1794,8 +1794,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "businessUnit": this.userData.businessUnit
             };
             let self = this;
-            firstValueFrom(this.tcDetailService.getDrillUpTraceableConfig( params ))
-                .then( data => self.tcShowData( data ) )
+            firstValueFrom(this.tcDetailService.getDrillUpTraceableConfig( params ));
+                .then( data => self.tcShowData( data ) );
                 .then( message => {
                     if ( message ) {
                         self.warningMessage = self.vari[0].UL_CONFIGURATION_NOT_FOUND;
@@ -1951,7 +1951,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "businessUnit": this.userData.businessUnit
             };
             if ( upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0 ) {
-                this.tcDetailService.getMemoText( upperLevelTextReqDto )
+                this.tcDetailService.getMemoText( upperLevelTextReqDto );
                     .subscribe( data => {
                         this.domain.upperLevelComments = data.text;
                     } );
@@ -1976,7 +1976,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     "businessUnit": this.userData.businessUnit
                 };
                 if ( upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0 ) {
-                    this.tcDetailService.getMemoText( upperLevelTextReqDto )
+                    this.tcDetailService.getMemoText( upperLevelTextReqDto );
                         .subscribe( data => {
                             this.domain.lowerLevelComments = data.text;
                         } );
@@ -2014,7 +2014,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                         let message = data.message;
                                         if (message) {
                                             if (message.includes("YES_NO")) {
-                                                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                                this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO);
                                                     .then(response => {
                                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                                             this.errorMessageKeyValue = message;
@@ -2212,7 +2212,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "ulsn":         this.domain.tcSelectedRow.ulsn,
         };
 
-        this.tcDetailService.getTcManageIndentureList( params )
+        this.tcDetailService.getTcManageIndentureList( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -2349,7 +2349,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     triggerDeviceApprovalAfterTcComplete() {
         if (this.snPwadmin && this.snPwadmin.allowDeviceApprConfig == "T") {
-            this.messageDialogBoxService.show(this.getVariMessage("THE_CONFIGURATION_IS_COMPLETE_DO_YOU_WISH_TO_PERFORM_DEVICE_APPROVAL"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(this.getVariMessage("THE_CONFIGURATION_IS_COMPLETE_DO_YOU_WISH_TO_PERFORM_DEVICE_APPROVAL"), this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(clickedButton => {
                     if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         if (this.isAllowedToExecuteDeviceApproval()) {
@@ -2359,10 +2359,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             } else {
                                 selectedUpperLevel = this.domain.upperLevelsToApprove[0];
                             }
-                            this.checkDeviceApprovalForUpperLevel(selectedUpperLevel)
+                            this.checkDeviceApprovalForUpperLevel(selectedUpperLevel);
                                 .then(canApprove => {
                                     if (canApprove) {
-                                        this.executeDeviceApprovalForUpperLevel(selectedUpperLevel)
+                                        this.executeDeviceApprovalForUpperLevel(selectedUpperLevel);
                                             .then(response => {
                                                 if (!response.message) {
                                                     selectedUpperLevel.deviceApproved = "T";
@@ -2373,7 +2373,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                                 }
                                             });
                                     } else {
-                                        this.showWarningMessage("DEVICE_APPROVAL_EXCEPTIONS_ARE_FOUND_AND_DEVICE_APPROVAL_CANNOT_BE_COMPLETED")
+                                        this.showWarningMessage("DEVICE_APPROVAL_EXCEPTIONS_ARE_FOUND_AND_DEVICE_APPROVAL_CANNOT_BE_COMPLETED");
                                             .then(clickedKeyExceptionFound => {
                                                 if (clickedKeyExceptionFound == this.enums.MESSAGE_DIALOG_BOX.OK) {
                                                     this.deviceApproveClick();
@@ -2406,8 +2406,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "approved":            selectedUpperLevel.deviceApproved  != "T",
             "ulsn":                selectedUpperLevel.ulsn ? selectedUpperLevel.ulsn : 0
         };
-        return firstValueFrom(this.tcDetailService.getapproveDeviceApproval(param))
-            .then(result => result)
+        return firstValueFrom(this.tcDetailService.getapproveDeviceApproval(param));
+            .then(result => result);
             .then(response => {
                 if (response.message) {
                     this.showWarningMessage(response.message);
@@ -2437,8 +2437,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "isSerialised":        this.isSerialized, // the spelling is incorrect in the endpoint request dto too
             "ulsn":                selectedUpperLevel.ulsn ? selectedUpperLevel.ulsn : 0
         };
-        return firstValueFrom(this.tcDetailService.getCheckDeviceApproval(param))
-            .then(result => result)
+        return firstValueFrom(this.tcDetailService.getCheckDeviceApproval(param));
+            .then(result => result);
             .then(response => {
                 if (response.message) {
                     this.showWarningMessage(response.message);
@@ -2539,7 +2539,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        return this.tcDetailService.getSnPwAdmin( params )
+        return this.tcDetailService.getSnPwAdmin( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -3169,7 +3169,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
         let warningMessage = lang['FOLLOWING_FIELDS_ARE_EMPTY'].replace( "%1%", emptyFieldList.join(', ') );
         if (emptyFieldList.length > 0) {
-            return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         return Promise.resolve(true);
@@ -3195,7 +3195,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     // Navigation
@@ -3300,7 +3300,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     container.addClass("internal-grid-container");
 
                     ($("<div>") as any)
-                        .addClass("internal-grid")
+                        .addClass("internal-grid");
                         .dxDataGrid({
                             "allowColumnReordering": true,
                             "headerFilter":          {
@@ -3456,7 +3456,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.warningMessageYesNo2 = this.vari[0].WOULD_YOU_LIKE_TO_TO_USE_OPERATION_CODE;
                 this.warningMessageYesNo2 = this.warningMessageYesNo2.replace("%1%", localStorage.getItem('dfltOpCodeForTc'));
                 
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         
@@ -3567,7 +3567,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
         this.findFormLoaded.operation = true;
         setTimeout(() => {
-            this.operationFindForm.loadComponent()
+            this.operationFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -3859,7 +3859,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if (!this.isTraceBomConfirmed && this.domain.snPwadmin.promptUserForBom == 'T' ) {
             this.warningMessageYesNo2 = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.useTcBom();
@@ -4284,7 +4284,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.errorMessageKeyValue = "DELETE_TC_RECORD";
             this.warningMessageYesNo3 = this.vari[0].DELETE_RECORD_CONFIRM;
        
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo3, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo3, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.softWarningClickYes3(true);
@@ -4671,7 +4671,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.setScreenViewOnly();
                     this.updateLockStatus(0, true);
                 },
-                "onClickOkInPrompt": () => this.clearRecordChanged()
+                "onClickOkInPrompt": () => this.clearRecordChanged();
             });
         }
     }
@@ -4924,7 +4924,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             && this.modifyTcRecord.deviceApproved && this.modifyTcRecord.deviceApproved === 'T'
             && this.snUpperLevel.isConfigComplete && this.snUpperLevel.isConfigComplete === 'T'
             && this.snUpperLevel.deviceApproved && this.snUpperLevel.deviceApproved === 'T') {
-            this.messageDialogBoxService.show(this.getVariMessage('UNCHECKING_CONFIGURATION_COMPLETE_FLAG_WARNING'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(this.getVariMessage('UNCHECKING_CONFIGURATION_COMPLETE_FLAG_WARNING'), this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.modifyTcRecord.deviceApproved = 'F';
@@ -5427,7 +5427,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "appliesTo": "SN",
         };
 
-        this.dataSegmentFindForm.loadComponent()
+        this.dataSegmentFindForm.loadComponent();
         .then(element => {
             element.showFindForm(findFormParams);
         });
@@ -5920,7 +5920,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     reactivateTc() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_CONFIGURATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.newTcRecord = lodash.cloneDeep(this.snUpperLevel);

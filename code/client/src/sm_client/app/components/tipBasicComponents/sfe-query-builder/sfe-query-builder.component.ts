@@ -1366,7 +1366,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     removeLoginIds() {
         let warningMessage = this.getVariMessage("DELETE_REC_YES_NO");
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then((response: string) => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.loginIdOptions = this.loginIdOptions.filter(option =>

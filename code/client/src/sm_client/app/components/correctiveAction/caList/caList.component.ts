@@ -321,11 +321,11 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 if (self.mapSource) {
                     self.mapSource.filter(self.filter ? self.filter : null);
                     self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)_array.slice() : []);
+                    self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : []);
 
                     let self_ = this;
                     if (self.filter || self.sortOptions) {
-                        self_.mapSource.load()
+                        self_.mapSource.load();
                             .then(function (items) {
                                 // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                 self_.domain.setCurrentGridResults(items);
@@ -351,10 +351,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                         self.mapSource.filter(self.filter ? self.filter : null);
                         self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
-                        self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)_array.slice() : []);
+                        self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : []);
                         let self_ = this;
                         if (newFilter || newSortOptions) {
-                            self_.mapSource.load()
+                            self_.mapSource.load();
                                 .then(function (items) {
                                     // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     self.domain.setCurrentGridResults(items);
@@ -457,7 +457,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.domain.query = params;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         // TODO: Fix hlog usage - $log.info(`queryCAList start: ${new Date().getTime() - this.domain.startMs}`);
-        this.tipSharedService.angularDataService.queryCAList(params)
+        this.tipSharedService.angularDataService.queryCAList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info(`queryCAList received: ${new Date().getTime() - this.domain.startMs}`);
                 // TODO: Fix hlog usage - $log.info('loadCAList Received: ', data);

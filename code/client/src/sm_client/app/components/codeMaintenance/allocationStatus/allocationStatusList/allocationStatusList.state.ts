@@ -12,7 +12,7 @@ import {AllocationStatusList} from './allocationStatusList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AllocationStatusList} from './allocationStatusList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/allocationstatuslist'])
+// this.router.navigate(['/allocationstatuslist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('allocationStatusList')])
+// this.router.navigate([this.navigationService.getRouteForState('allocationStatusList')]);

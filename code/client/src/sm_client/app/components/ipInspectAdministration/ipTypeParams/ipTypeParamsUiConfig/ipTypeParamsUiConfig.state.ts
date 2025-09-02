@@ -13,7 +13,7 @@ import { IpTypeParamsUiConfig } from './ipTypeParamsUiConfig.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { IpTypeParamsUiConfig } from './ipTypeParamsUiConfig.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/iptypeparamsuiconfig'])
+// this.router.navigate(['/iptypeparamsuiconfig']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipTypeParamsUiConfig')])
+// this.router.navigate([this.navigationService.getRouteForState('ipTypeParamsUiConfig')]);

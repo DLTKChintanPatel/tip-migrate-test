@@ -13,7 +13,7 @@ import {ThreeMonth} from "./threeMonth.component";
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {ThreeMonth} from "./threeMonth.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/threemonth'])
+// this.router.navigate(['/threemonth']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ThreeMonth')])
+// this.router.navigate([this.navigationService.getRouteForState('ThreeMonth')]);

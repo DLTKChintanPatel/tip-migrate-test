@@ -96,7 +96,7 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
                 "businessUnit": gtType.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.gtTypeCalibrationService.getMemo( memoRequestDto )
+                this.gtTypeCalibrationService.getMemo( memoRequestDto );
                     .subscribe( data => {
                         this.domain.gtType.certReportText = data.memoHtml;
                         this.domain.gtType.certReportTextEdited = false;

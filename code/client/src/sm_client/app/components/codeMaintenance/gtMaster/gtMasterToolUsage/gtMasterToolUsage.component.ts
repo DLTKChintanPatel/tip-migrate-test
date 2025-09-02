@@ -77,7 +77,7 @@ export class GtMasterToolUsageComponent extends GtMasterCommonController impleme
             "toolNum":      this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.userData.businessUnit
         };
-        this.gtMasterToolUsageService.getGtMasterToolUsage(params)
+        this.gtMasterToolUsageService.getGtMasterToolUsage(params);
             .subscribe(data=>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

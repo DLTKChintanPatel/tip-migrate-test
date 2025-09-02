@@ -31,57 +31,57 @@ export class RiSpecificCriteriaService {
     }
 
     getSupplierName(params: SupplierNameRequestDTO) {
-        return this.angularDataService.getSupplierName(params)
+        return this.angularDataService.getSupplierName(params);
         .pipe(map(response => response.body));
     }
 
     getRiSetup(params: BusinessUnitOnlyRequestDTO): Observable<RiSetupResponseDTO> {
-        return this.angularDataService.getRiSetup(params)
+        return this.angularDataService.getRiSetup(params);
         .pipe(map(response => response.body));
     }
 
     getRiPwAdmin(params: pwAdminRequestDTO): Observable<RiPwadminResponseDTO> {
-        return this.angularDataService.getRiPwAdmin(params)
+        return this.angularDataService.getRiPwAdmin(params);
         .pipe(map(response => response.body));
     }
 
     validatePermissionToDelete(params: ValidatePermissionToDeleteRequestDTO) {
-        return this.angularDataService.validatePermissionToDelete(params)
+        return this.angularDataService.validatePermissionToDelete(params);
         .pipe(map(response => response.body));
     }
 
     getRiCriteriaReqToolList(params: RiCriteriaReqToolListRequestDTO) {
-    return this.angularDataService.getRiCriteriaReqToolList(params)
+    return this.angularDataService.getRiCriteriaReqToolList(params);
         .pipe(map(response => response.body));
     }
 
     getRiSpecCriteriaList(params: RiSpecCriteriaRequestDTO) {
-        return this.angularDataService.getRiSpecCriteriaList(params)
+        return this.angularDataService.getRiSpecCriteriaList(params);
         .pipe(map(response => response.body));
     }
 
     validateRiSpecCritList(params: ValidateRiSpecCritRequestDTO) {
-        return this.angularDataService.validateRiSpecCritList(params)
+        return this.angularDataService.validateRiSpecCritList(params);
         .pipe(map(response => response.body));
     }
 
     createMultipleRiCriteriaFromCopyWiz(params: SaveMultipleRiSpecCritRequestDTO) {
-        return this.angularDataService.createMultipleRiCriteriaFromCopyWiz(params)
+        return this.angularDataService.createMultipleRiCriteriaFromCopyWiz(params);
         .pipe(map(response => response.body));
     }
     
     uploadRiCriteria(params: QIFUploadDTO) {
-        return this.angularDataService.uploadRiCriteria(params)
+        return this.angularDataService.uploadRiCriteria(params);
         .pipe(map(response => response.body));
     }
 
     getAllCustomElements(params: CustomElementGetRequestDTO) {
-        return this.angularDataService.getAllCustomElements(params)
+        return this.angularDataService.getAllCustomElements(params);
         .pipe(map(response => response.body));
     }
 
     saveRiCriteriaRecord(params: SaveDeleteRiSpecCritRequestDTO) {
-        return this.angularDataService.saveRiCriteriaRecord(params)
+        return this.angularDataService.saveRiCriteriaRecord(params);
         .pipe(map(response => response.body));
     }
 

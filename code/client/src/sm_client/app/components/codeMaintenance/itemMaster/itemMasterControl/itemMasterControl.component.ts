@@ -293,7 +293,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
                 "businessUnit": currentSelectedRowKeys[0].businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.itemMasterControlService.getMemoText(memoRequestDto)
+                this.itemMasterControlService.getMemoText(memoRequestDto);
                     .subscribe(data => {
                         this.reasonForHold = data.memoHtml;
                     });
@@ -358,7 +358,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
                 "businessUnit": currentSelectedRowKeys[0].businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.itemMasterControlService.getMemoText(memoRequestDto)
+                this.itemMasterControlService.getMemoText(memoRequestDto);
                     .subscribe(data => {
                         this.reasonForHoldAudit = data.memoHtml;
                     });
@@ -497,7 +497,7 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
 
                 break;

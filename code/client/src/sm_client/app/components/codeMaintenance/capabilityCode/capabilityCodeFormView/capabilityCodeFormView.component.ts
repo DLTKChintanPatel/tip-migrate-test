@@ -65,7 +65,7 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
             return;
         }
         if (!this.domain.newRecord) {
-            this.updateRecord()
+            this.updateRecord();
         } else {
             this.createRecord();
         }
@@ -78,13 +78,13 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
             "businessUnit":         this.record.businessUnit
         };
 
-        this.capabilityCodeFormViewService.createCapability( params )
+        this.capabilityCodeFormViewService.createCapability( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let srpCodeStatusRecord = data.srpCodeStatus;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(srpCodeStatusRecord, this.filterBy.bind(this));
@@ -102,13 +102,13 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
             "businessUnit":         this.record.businessUnit
         };
 
-        this.capabilityCodeFormViewService.updateCapability( params )
+        this.capabilityCodeFormViewService.updateCapability( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let srpCodeStatusRecord = data.srpCodeStatus;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(srpCodeStatusRecord, this.filterBy.bind(this));
@@ -132,7 +132,7 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -158,7 +158,7 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

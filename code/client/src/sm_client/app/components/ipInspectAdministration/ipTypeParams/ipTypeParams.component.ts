@@ -236,7 +236,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     saveRecord() {
         if (this.domain.selectedListRow.typeCode == null || this.domain.selectedListRow.typeCode.trim() == "") {
-            this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_IP_TYPE'), this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_IP_TYPE'), this.enums.MESSAGE_DIALOG_BOX.OK);
                 .then(() => {
                     // $("#typeCodeFld").focus();
                     this.doFocus("typeCodeFld");
@@ -270,12 +270,12 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.domain.savingRecord = false;
                 if ( data.message) {
                     if (data.message != "INACTIVE_IP_TYPE_EXISTS") {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                             .then(() => {
                                 $("#typeCodeFld").focus();
                             });
                     } else {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then((response) => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.domain.useHistory = true;

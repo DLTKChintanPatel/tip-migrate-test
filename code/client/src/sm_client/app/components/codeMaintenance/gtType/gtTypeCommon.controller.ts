@@ -53,7 +53,7 @@ export class GtTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.gtType = null;
                     }
-                    this.router.navigate(['app.gttype.gttypelist'], { queryParams: {}, "reload": 'app.gttype.gttypelist' });
+                    this.router.navigate(['app.gttype.gttypelist'], { queryParams: {}, reload: 'app.gttype.gttypelist' });
                 }
             }
         });

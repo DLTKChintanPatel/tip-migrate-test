@@ -93,7 +93,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
             "workOrder":    this.workOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
         };
-        this.woPriorityService.getSfePriority(params)
+        this.woPriorityService.getSfePriority(params);
             .subscribe(data=> {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -156,7 +156,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
             "businessUnit": this.userData.businessUnit,
             "priority":     this.sfePriority.priority
         };
-        this.woPriorityService.updateSaveSfePriority(params)
+        this.woPriorityService.updateSaveSfePriority(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -173,7 +173,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
 
     openDeleteConfirmModal(): void {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSfePriority();
@@ -186,7 +186,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
             "workOrder":    this.workOrderData.workOrder,
             "businessUnit": this.userData.businessUnit,
         };
-        this.woPriorityService.deleteSfePriority(params)
+        this.woPriorityService.deleteSfePriority(params);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -210,7 +210,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
     isViewOnlyWorkOrder(): boolean {
         return this.domain.screenIsViewOnly
             || (this.workOrderData && this.workOrderData.businessUnit && this.workOrderData.businessUnit != this.userData.businessUnit)
-            || this.checkWorkOrderCancelled(this.domain.selectedListRow)
+            || this.checkWorkOrderCancelled(this.domain.selectedListRow);
             || this.checkIfWorkOrderIsNotApproved();
 
     }

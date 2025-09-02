@@ -133,7 +133,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             }
         }
 
-        this.angularDataService.getSFEInstructionData(params).pipe(map(response => response.body))
+        this.angularDataService.getSFEInstructionData(params).pipe(map(response => response.body));
             .subscribe(data => {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -286,7 +286,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "operationCode": this.specificInstruction.operationCode,
             };
         }
-        return this.angularDataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).pipe(map(response => response.body))
+        return this.angularDataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).pipe(map(response => response.body));
             .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -333,7 +333,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "businessUnit":             this.userData.businessUnit,
                 "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
             };
-            this.angularDataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).pipe(map(response => response.body))
+            this.angularDataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).pipe(map(response => response.body));
                 .subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -404,7 +404,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                     "mtsn":         mtsn,
                     "businessUnit": businessUnit
                 };
-                this.angularDataService.getMemo(params).pipe(map(response => response.body))
+                this.angularDataService.getMemo(params).pipe(map(response => response.body));
                     .subscribe(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -709,7 +709,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 "businessUnit":        this.userData.businessUnit
             };
         }
-        this.angularDataService.massUpdateWorkInstructionForWorkOrder(params).pipe(map(response => response.body))
+        this.angularDataService.massUpdateWorkInstructionForWorkOrder(params).pipe(map(response => response.body));
             .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

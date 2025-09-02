@@ -16,7 +16,7 @@ export class IntervalTypeService {
   }
 
   deleteIntervalType(params: GtIntervalRequestDTO) {
-    return this.angularDataService.deleteIntervalType(params)
+    return this.angularDataService.deleteIntervalType(params);
       .pipe(map(response => response.body));
   }
 }

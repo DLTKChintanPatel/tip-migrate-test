@@ -28,10 +28,10 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
         this.domain.setUserData(this.userData);
     }
 	ngOnInit(): void {
-		super.onInit()
+		super.onInit();
 	}
 	ngOnDestroy(): void {
-		super.onDestroy()
+		super.onDestroy();
 	}
 
     firstRecord() {
@@ -76,7 +76,7 @@ export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonCon
             warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
             warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_APPROVAL_TYPE);
         }
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     const params = {

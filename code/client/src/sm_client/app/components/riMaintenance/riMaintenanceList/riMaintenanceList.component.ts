@@ -105,7 +105,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
 
         this.riMaintenanceGridConfig = this.getListGridConfig();
@@ -210,10 +210,10 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             }
             this.domain.riMaintenanceListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.domain.riMaintenanceListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRowAfterSortOrFilterChanged.bind(this)
+                changeRecordSelection: this.changeSelectedRowAfterSortOrFilterChanged.bind(this);
             });
             e.component.endUpdate();
             this.domain.riMaintenanceListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

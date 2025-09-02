@@ -24,7 +24,7 @@ export class ApprovalGroupComponent extends ApprovalGroupCommonController implem
     }
     ngOnInit(): void {
         super.onInit();
-        this.onConstructor()
+        this.onConstructor();
     }
     ngOnDestroy(): void {
         super.onDestroy();

@@ -65,7 +65,7 @@ export class TmRoomSetup extends BaseComponentController implements OnInit, OnDe
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRAINING_ROOM_SETUP);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
@@ -87,7 +87,7 @@ export class TmRoomSetup extends BaseComponentController implements OnInit, OnDe
         };
         params.roomSetupRecord.RStatus = isReactivating == true ? "A" : "I";
 
-        this.tmRoomSetupService.deleteOrReactivateSelectedRecord( params )
+        this.tmRoomSetupService.deleteOrReactivateSelectedRecord( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);

@@ -47,7 +47,7 @@ export class DefectLocationToDefectRelationCommonController extends BaseComponen
                 "defectLocation": defectLocationData.defectLocation,
                 "queryLbu":     this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.defectLocationToDefectRelationService.getDefectLocationDefectData(params))
+            return firstValueFrom(this.defectLocationToDefectRelationService.getDefectLocationDefectData(params));
                 .then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {

@@ -99,7 +99,7 @@ export class SmPartStatusService {
                     "valueExpr":   'supplierStatus',
                     "displayExpr": 'supplierStatus'
                 },
-                "calculateCellValue": (data: PartStatusResponseDTO) => this.getSupplierStatusCellValue(data)
+                "calculateCellValue": (data: PartStatusResponseDTO) => this.getSupplierStatusCellValue(data);
             },
             {
                 "alignment":    'center',
@@ -267,7 +267,7 @@ export class SmPartStatusService {
     }
 
     saveSupplierDMRelRecord(params: GDmVendorRelRequestFromSmDTO) {
-        return this.angularDataService.saveDmAssociateRecordFromSm(params)
+        return this.angularDataService.saveDmAssociateRecordFromSm(params);
             .pipe(map(response => response.body));
     }
 

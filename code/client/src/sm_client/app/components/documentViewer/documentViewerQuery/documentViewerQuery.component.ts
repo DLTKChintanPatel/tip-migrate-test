@@ -419,7 +419,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.documentViewerQueryService.getDmPwAdmin(params)
+            this.documentViewerQueryService.getDmPwAdmin(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
@@ -513,7 +513,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
     getBusinessUnitList(): void {
         let params: DMDocumentQueryRequestDTO = this.setBaseParams();
-        this.documentViewerQueryService.getDmViewerBusinessUnitObjList(params)
+        this.documentViewerQueryService.getDmViewerBusinessUnitObjList(params);
             .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

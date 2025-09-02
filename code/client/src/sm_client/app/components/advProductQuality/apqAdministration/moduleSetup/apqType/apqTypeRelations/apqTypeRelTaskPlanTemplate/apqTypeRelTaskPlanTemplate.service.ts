@@ -14,17 +14,17 @@ export class ApqTypeRelTaskPlanTemplateService implements RelationTabServiceInte
 
     getRelationRecordList(params) {
         // Use appropriate api call
-        return this.angularDataService.getApqTypeTaskPlanTempRelList(params)
+        return this.angularDataService.getApqTypeTaskPlanTempRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveApqTypeTaskPlanTempRelRecord(params)
+        return this.angularDataService.updateSaveApqTypeTaskPlanTempRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteApqTypeTaskPlanTempRelRecord(params)
+        return this.angularDataService.deleteApqTypeTaskPlanTempRelRecord(params);
             .pipe(map(response => response.body));
     }
 

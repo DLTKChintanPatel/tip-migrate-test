@@ -52,7 +52,7 @@ export class TipTreeListComponent implements OnInit {
     })
       .then(() => {
         workbook.xlsx
-          .writeBuffer()
+          .writeBuffer();
           .then((buffer) => {
             saveAs(new Blob([buffer], { type: 'application/octet-stream' }), filename + '.xlsx');
           })
@@ -179,7 +179,7 @@ function dragHandler(e) {
     )[0];
 
     let headerContentWidth = parseFloat(
-      getComputedStyle(headerContent, null).width.replace("px", "")
+      getComputedStyle(headerContent, null).width.replace("px", "");
     );
 
     let boundingClientRect = getBoundingRect(headerContent);
@@ -205,7 +205,7 @@ function scrollTo(component, diff) {
       scrollLeft = scrollable.scrollLeft(),
       scrollWidth = scrollable.scrollWidth(),
       separator = component
-        .element()
+        .element();
         .querySelectorAll(".dx-treelist-columns-separator")[0],
       step = diff === 0 ? -10 : 10;
     if (separator !== undefined)

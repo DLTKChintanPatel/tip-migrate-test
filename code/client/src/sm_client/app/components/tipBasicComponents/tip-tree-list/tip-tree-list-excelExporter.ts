@@ -52,7 +52,7 @@ class TreeListHelpers {
     this.depthMap = new Map<number, number>();
     this.rootValue = this.component.option('rootValue');
     this.parentIdExpr = this.component.option('parentIdExpr') as string;
-    this.keyExpr = (this.component.option('keyExpr')
+    this.keyExpr = (this.component.option('keyExpr');
       ?? this.component.getDataSource().key()) as string;
     this.dataStructure = this.component.option(
       'dataStructure',
@@ -68,9 +68,9 @@ class TreeListHelpers {
 
   public getData(): Promise<any[]> {
     return this.component
-      .getDataSource()
-      .store()
-      .load()
+      .getDataSource();
+      .store();
+      .load();
       .then((result: any[]) => this.processData(result));
   }
 

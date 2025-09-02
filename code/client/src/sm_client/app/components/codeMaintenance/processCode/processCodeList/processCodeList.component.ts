@@ -153,10 +153,10 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
                 if (this.domain.originalGridData.length > 0) {
                     this.processCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                         forceSelection: true,
-                        changeRecordSelection: this.updateGridRow.bind(this)
+                        changeRecordSelection: this.updateGridRow.bind(this);
                     });
                     this.processCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                        changeRecordSelection: this.updateGridRow.bind(this)
+                        changeRecordSelection: this.updateGridRow.bind(this);
                     });
                 }
             }

@@ -21,11 +21,11 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
     }
 
     onInit(): void {
-        super.onInit()
+        super.onInit();
     }
 
     onDestroy(): void {
-        super.onDestroy()
+        super.onDestroy();
     }
 
     isSerialNumAssignmentsViewOnly(): boolean {

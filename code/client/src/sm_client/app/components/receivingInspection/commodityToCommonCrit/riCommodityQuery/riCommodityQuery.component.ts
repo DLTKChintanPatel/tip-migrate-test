@@ -77,7 +77,7 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.riCommodityQueryService.listCommodityCodes(params)
+        this.riCommodityQueryService.listCommodityCodes(params);
         .subscribe(data => {
             // TODO: Fix hlog usage - $log.info('tmJobToSkillList: ', data);
             if (data.message) {
@@ -94,7 +94,7 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
     }
 
     openCommodityFindForm () {
-        this.commodityFindFormComponent.loadComponent()
+        this.commodityFindFormComponent.loadComponent();
         .then(component => {
             component.showFindForm();
         });

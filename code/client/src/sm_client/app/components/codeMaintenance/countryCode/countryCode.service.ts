@@ -16,7 +16,7 @@ export class CountryCodeService {
   }
 
   deleteOrReactivateCountryCodeRecord(params: SaveCountryCodeRequestDTO) {
-    return this.angularDataService.saveOrUpdateCountryCode(params)
+    return this.angularDataService.saveOrUpdateCountryCode(params);
       .pipe(map(response => response.body));
   }
 }

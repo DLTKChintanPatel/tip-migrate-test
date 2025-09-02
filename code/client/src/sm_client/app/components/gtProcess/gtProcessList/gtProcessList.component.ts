@@ -371,7 +371,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             this.domain.currentGtGridResults = this.domain.gtMapSource.store()._array.slice();
 
             if ( filter || sortOptions ) {
-                this.domain.gtMapSource.load()
+                this.domain.gtMapSource.load();
                     .done( function ( items ) {
                         // TODO: Fix hlog usage - $log.info( 'My filtered datasource', items );
                         self.domain.currentGtGridResults = items;
@@ -483,7 +483,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                 "businessUnit": this.userData.businessUnit,
                 "gtsn":         rowData.gtsn,
             };
-            this.gtProcessListService.getgtProcessData(request)
+            this.gtProcessListService.getgtProcessData(request);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("getgtProcessData: ", data);
                     if ( data.message ) {

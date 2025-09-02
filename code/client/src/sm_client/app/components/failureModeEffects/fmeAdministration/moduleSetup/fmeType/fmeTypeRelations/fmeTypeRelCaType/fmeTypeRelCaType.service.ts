@@ -16,22 +16,22 @@ export class FmeTypeRelCaTypeService implements RelationTabServiceInterface {
     }
 
     getCaTypeCurrentList(params: CaTypeRequestDTO) {
-        return this.angularDataService.getCaTypeCurrentList(params)
+        return this.angularDataService.getCaTypeCurrentList(params);
             .pipe(map(response => response.body));
     }
 
     getRelationRecordList(params: FmeCaTypeRelListRequestDTO) {
-        return this.angularDataService.getFmeTypeCaTypeRelList(params)
+        return this.angularDataService.getFmeTypeCaTypeRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: FmeCaTypeRelSaveUpdateRequestDTO) {
-        return this.angularDataService.updateSaveFmeCaTypeRelRecord(params)
+        return this.angularDataService.updateSaveFmeCaTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: FmeCaTypeRelSaveUpdateRequestDTO) {
-        return this.angularDataService.deleteFmeTypeCaTypeRelRecord(params)
+        return this.angularDataService.deleteFmeTypeCaTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 

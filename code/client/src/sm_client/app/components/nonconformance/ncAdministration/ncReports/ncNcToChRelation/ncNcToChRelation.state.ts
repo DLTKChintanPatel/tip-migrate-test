@@ -12,7 +12,7 @@ import {NcNcToChRelation} from './ncNcToChRelation.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {NcNcToChRelation} from './ncNcToChRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncnctochrelation'])
+// this.router.navigate(['/ncnctochrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncNcToChRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('ncNcToChRelation')]);

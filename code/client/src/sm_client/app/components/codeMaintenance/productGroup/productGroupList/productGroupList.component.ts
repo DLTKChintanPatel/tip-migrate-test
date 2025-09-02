@@ -77,7 +77,7 @@ export class ProductGroupList extends ProductGroupCommonController implements On
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -130,7 +130,7 @@ export class ProductGroupList extends ProductGroupCommonController implements On
                 forceSelection: true
             });
             this.productGroupGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.productGroupGridDataSource.storeState(e.component, this.domain.setproductGroupGridState.bind(this.domain));
@@ -139,7 +139,7 @@ export class ProductGroupList extends ProductGroupCommonController implements On
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.productgroup.productgroupformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.productgroup.productgroupformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();
@@ -149,8 +149,8 @@ export class ProductGroupList extends ProductGroupCommonController implements On
             }
         };
 
-        gridConfig.stateStoring = this.productGroupGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.productGroupGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.stateStoring = this.productGroupGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.productGroupGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }

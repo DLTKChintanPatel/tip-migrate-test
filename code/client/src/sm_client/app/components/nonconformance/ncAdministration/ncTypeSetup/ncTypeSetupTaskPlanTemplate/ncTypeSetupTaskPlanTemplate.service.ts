@@ -14,34 +14,34 @@ export class NcTypeSetupTaskPlanTemplateService implements RelationTabServiceInt
 
     getRelationRecordList(params) {
         // Use appropriate api call
-        return this.angularDataService.getTaskPlanTemplateListForNcType(params)
+        return this.angularDataService.getTaskPlanTemplateListForNcType(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
         // Use appropriate api call
-        return this.angularDataService.updateTaskPlanTemplateListForNcType(params)
+        return this.angularDataService.updateTaskPlanTemplateListForNcType(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
         // Use appropriate api call
-        return this.angularDataService.updateTaskPlanTemplateListForNcType(params)
+        return this.angularDataService.updateTaskPlanTemplateListForNcType(params);
             .pipe(map(response => response.body));
     }
 
     getDispositionCodeListForNcType(request) {
-        return this.angularDataService.getDispositionCodeListForNcType(request)
+        return this.angularDataService.getDispositionCodeListForNcType(request);
             .pipe(map(response => response.body));
     }
 
     getTaskPlanTemplate(request) {
-        return this.angularDataService.getNcTaskPlanTemplateList(request)
+        return this.angularDataService.getNcTaskPlanTemplateList(request);
             .pipe(map(response => response.body));
     }
 
     getMemoText(request) {
-        return this.angularDataService.getMemo(request)
+        return this.angularDataService.getMemo(request);
             .pipe(map(response => response.body));
     }
 

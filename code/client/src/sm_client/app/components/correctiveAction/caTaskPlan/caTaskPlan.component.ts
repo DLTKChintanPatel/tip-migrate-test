@@ -205,7 +205,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			"isReadOnly": this.shouldTaskPlanCommentsBeViewOnly(),
 			"dataSource": this,
 			"bindValue": "taskPlanText",
-			"ngChangeEvent": this.updateTaskPlanText.bind(this)
+			"ngChangeEvent": this.updateTaskPlanText.bind(this);
 		};
 
 		this.followElement = {
@@ -213,7 +213,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			"isReadOnly": this.shouldFollowUpCommentsBeViewOnly(),
 			"dataSource": this,
 			"bindValue": "followupText",
-			"ngChangeEvent": this.updateFollowupText.bind(this)
+			"ngChangeEvent": this.updateFollowupText.bind(this);
 		};
 		this.subscribeToEventQueueService( this.domain, "CA_RECORD_CHANGED", () => {
             if (this.isModified) {
@@ -415,10 +415,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
+				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.currentGridResults = items;
@@ -472,7 +472,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 GridHelper.disableCheckboxes(
                     e,
                     selectedRowsData,
-                    (row) => this.isTaskCompleted(row)
+                    (row) => this.isTaskCompleted(row);
                 );
             }
 		};
@@ -603,7 +603,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			"casn": this.caRecord.casn,
 			"letter": this.caData?.caTypes?.consolidateTaskPlan === 'T' ? null : (this.currentLetter ? [this.currentLetter] : null) //Don't send anything if tasks are consolidated into one letter
 		};
-		this.caTaskPlanService.caTaskPlanGridData(params)
+		this.caTaskPlanService.caTaskPlanGridData(params);
 			.subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('Received: ', data);
 				let message = data?.message;
@@ -650,7 +650,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				"businessUnit": this.userData.businessUnit
 			};
 			if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
-				this.caTaskPlanService.getMemoText(taskPlanTextReqDto)
+				this.caTaskPlanService.getMemoText(taskPlanTextReqDto);
 					.then(data => {
 						this.taskPlanText = data?.text;
 					});
@@ -665,7 +665,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				"businessUnit": this.userData.businessUnit
 			};
 			if (followupTextReqDto.mtsn != null && followupTextReqDto.mtsn != 0) {
-				this.caTaskPlanService.getMemoText(followupTextReqDto)
+				this.caTaskPlanService.getMemoText(followupTextReqDto);
 					.then(data => {
 						this.followupText = data?.text;
 					});
@@ -786,7 +786,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				if (cleanup) {
 					super.saveAndCleanup(request, cleanup);
 				} else {
-					return firstValueFrom(this.caTaskPlanService.saveTaskPlans(request, hideLoadPanel))
+					return firstValueFrom(this.caTaskPlanService.saveTaskPlans(request, hideLoadPanel));
 						.then(data => {
 							// TODO: Fix hlog usage - $log.info('Received: ', data);
 							let message = data?.message;
@@ -917,7 +917,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		if (this.fromState == "app.correctiveaction.cacausecorrectiveaction") {
 			this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')]), { queryParams: { "caTaskPlanSaved": this.caTaskPlanSaved } });
 		} else if (this.fromState == "app.correctiveaction.cafollowup") {
-			this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cafollowup')]));
+			this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cafollowup')]);
 		}
 	}
 
@@ -928,7 +928,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				if (this.caData?.caTypes?.reqFollowupCommentTask === 'M') {
 					this.warningMessage = this.vari[0].YES_NO_VARIABLE;
 					this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FOLLOW_UP_COMMENTS);
-					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
 						.then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.isDataValid = true;
@@ -1077,7 +1077,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = self.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = self.angularDataService.copyAttachments( copyAttachmentsDTO )
+                let promise = self.angularDataService.copyAttachments( copyAttachmentsDTO );
                     .subscribe( result => {
                         rowData.attachGrpTaskPlan = result;
                     } );
@@ -1093,7 +1093,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     "businessUnit": rowData.businessUnit
                 };
                 if ( caTaskCodeTextReqDto.mtsn != null && caTaskCodeTextReqDto.mtsn != 0 ) {
-                    let promise = self.caTaskPlanService.getMemoText( caTaskCodeTextReqDto )
+                    let promise = self.caTaskPlanService.getMemoText( caTaskCodeTextReqDto );
                         .then( data => {
                             rowData.caTaskCodeText = data.text;
                         } );
@@ -1144,7 +1144,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             "caType":       this.caRecord.caType,
             "businessUnit": this.userData.businessUnit
         };
-        this.caTaskPlanService.getTaskPlanTemplate( request )
+        this.caTaskPlanService.getTaskPlanTemplate( request );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data?.message ) {
@@ -1253,7 +1253,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	openPersonApprovalGroupModal(rowIndex: number) {
 		this.loginIdFindFormClickIndex = rowIndex;
-        this.reassignFindForm.loadComponent()
+        this.reassignFindForm.loadComponent();
             .then(element => {
                 element.showPersonApprovalFindForm(false);
             })
@@ -1282,7 +1282,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.infoDrillDown.loadComponent()
+                this.infoDrillDown.loadComponent();
                     .then(element => {
                         element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
 							drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
@@ -1299,7 +1299,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
 			datagrid.byKey(key).then(data => {
-                this.infoDrillDown.loadComponent()
+                this.infoDrillDown.loadComponent();
                     .then(element => {
                         element.showInfoDrilldown(this.vari[0].COMPLETED_BY, {
 							drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,

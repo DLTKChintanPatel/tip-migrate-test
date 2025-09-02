@@ -90,7 +90,7 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     message = message.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.record = lodash.cloneDeep(data.skillClassificationRecord);
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
@@ -109,7 +109,7 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -46,7 +46,7 @@ export class CapabilityCodeQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.capabilityCodeQueryService.getCapabilityCodeList(params)
+        this.capabilityCodeQueryService.getCapabilityCodeList(params);
             .subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

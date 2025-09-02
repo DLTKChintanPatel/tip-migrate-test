@@ -30,7 +30,7 @@ export class TestInspectDomain extends EventQueueService<TestInspectEvents,any> 
     }
 
     onBusinessUnitUpdated(userData: any): void {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any): void {

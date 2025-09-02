@@ -34,7 +34,7 @@ export class FmeTypeCommonController extends BaseComponentController {
     }
 
     showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK)
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     createLocalizationService() {
@@ -170,7 +170,7 @@ export class FmeTypeCommonController extends BaseComponentController {
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     doLogout = false; 

@@ -13,22 +13,22 @@ export class ApqTypeRelProcessReportService implements RelationTabServiceInterfa
     }
 
     getApqProcessReportList(params) {
-        return this.angularDataService.getApqProcessReportList(params)
+        return this.angularDataService.getApqProcessReportList(params);
             .pipe(map(response => response.body));
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getApqTypeReportTypeRelList(params)
+        return this.angularDataService.getApqTypeReportTypeRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveApqReportTypeRelRecord(params)
+        return this.angularDataService.updateSaveApqReportTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteApqTypeReportTypeRelRecord(params)
+        return this.angularDataService.deleteApqTypeReportTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 

@@ -12,7 +12,7 @@ import { RskClosureComponent } from './rskClosure.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RskClosureComponent } from './rskClosure.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rskclosure'])
+// this.router.navigate(['/rskclosure']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskClosure')])
+// this.router.navigate([this.navigationService.getRouteForState('rskClosure')]);

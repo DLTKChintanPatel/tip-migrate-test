@@ -13,7 +13,7 @@
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/query'])
+// this.router.navigate(['/query']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('itemMasterUiConfigQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('itemMasterUiConfigQuery')]);

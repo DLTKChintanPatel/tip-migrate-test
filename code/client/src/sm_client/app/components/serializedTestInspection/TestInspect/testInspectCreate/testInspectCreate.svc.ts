@@ -82,7 +82,7 @@ export class TestInspectCreateService {
     }
 
     getWorkOrderOperationStepsListFindForm(params: GetGWorkOrderOperationStepsListRequestDTO) {
-        return this.angularDataService.getWorkOrderOperationStepsListFindForm(params).pipe(map(response => response.body))
+        return this.angularDataService.getWorkOrderOperationStepsListFindForm(params).pipe(map(response => response.body));
     }
 
     getShopDataCollectionGridColumns(lang: Map<string, string>): TipGridColumn[]  {
@@ -246,7 +246,7 @@ export class TestInspectCreateService {
         copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = resultAttachSettings.businessUnit;
         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = resultAttachSettings.attachmentGrp;
 
-        this.angularDataService.copyAttachments(copyAttachmentsDTO)
+        this.angularDataService.copyAttachments(copyAttachmentsDTO);
             .subscribe(result => {
                 resultAttachSettings.attachmentGrp = result;
             });

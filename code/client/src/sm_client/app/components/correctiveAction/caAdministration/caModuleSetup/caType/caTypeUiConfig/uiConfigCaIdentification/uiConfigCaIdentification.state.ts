@@ -12,7 +12,7 @@ import { CaIdentificationComponent } from "src/sm_client/app/components/correcti
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CaIdentificationComponent } from "src/sm_client/app/components/correcti
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/caidentification'])
+// this.router.navigate(['/caidentification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeUiConfigCaIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('caTypeUiConfigCaIdentification')]);

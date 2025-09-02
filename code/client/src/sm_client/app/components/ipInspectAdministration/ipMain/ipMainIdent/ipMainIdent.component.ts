@@ -2107,14 +2107,14 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
 
     doFocusOnField(): void {
         if (this.domain.focusId) {
-            this.doFocus('#' + this.domain.focusId)
+            this.doFocus('#' + this.domain.focusId);
         }
     }
 
     showAuditTrail(): void {
-        this.auditTrailComponent.loadComponent()
+        this.auditTrailComponent.loadComponent();
             .then(element => {
-                element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit)
+                element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit);
             })
 
     }
@@ -2146,7 +2146,7 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

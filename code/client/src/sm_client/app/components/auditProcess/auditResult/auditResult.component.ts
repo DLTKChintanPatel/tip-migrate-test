@@ -968,7 +968,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     saveCriteriaRowData(rowDataToSave: UpdateCriteriaRequestDTO, hideLoadPanel: boolean, key: CriteriaDetailsResponseDTOModified) {
-        return firstValueFrom(this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel))
+        return firstValueFrom(this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel));
             .then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -1216,10 +1216,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         if ((this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "V") || !this.auditCriteriaAndDetails
-            || ( this.auditCriteriaAndDetails && (this.auditCriteriaAndDetails.auditRecord.auditStatus == "W" || (this.auditCriteriaAndDetails.auditRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) )
+            || ( this.auditCriteriaAndDetails && (this.auditCriteriaAndDetails.auditRecord.auditStatus == "W" || (this.auditCriteriaAndDetails.auditRecord.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) );
             || ( this.auditCriteriaAndDetails && this.auditCriteriaAndDetails.auditRecord.rstatus == "I")
             || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)
-            || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.amsn && this.auditCriteriaAndDetails.auditRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' )
+            || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.amsn && this.auditCriteriaAndDetails.auditRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' );
             && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.auditCriteriaAndDetails.auditRecord.assignedTo, "AM"))) {
             this.setScreenViewOnly();
         } else {
@@ -1307,7 +1307,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         };
         if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
             this.domain.isAuditReadOnly = false;
-            this.auditResultService.getCriteria(request)
+            this.auditResultService.getCriteria(request);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received getCriteria: ', data);
 
@@ -1379,7 +1379,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "businessUnit": auditRecord.businessUnit
         };
         if (auditorRemarksMemoReqDto.mtsn != null && auditorRemarksMemoReqDto.mtsn != 0) {
-            this.auditResultService.getMemoText(auditorRemarksMemoReqDto)
+            this.auditResultService.getMemoText(auditorRemarksMemoReqDto);
                 .subscribe(data => {
                     this.uiDataSource.auditorsRemarks = data.text;
                     this.auditorsRemarksText = data.text;
@@ -1422,7 +1422,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             instMemoReqDto.mtsn = rowData.amResult.blankInstMtsn;
         }
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && (rowData.rStatus == 'A' || rowData.amResult.critType == 'X')) {
-            this.auditResultService.getMemoText(instMemoReqDto)
+            this.auditResultService.getMemoText(instMemoReqDto);
                 .subscribe(data => {
                     this.uiDataSource.instructionText = data.text;
                     rowData.instructionText = data.text;
@@ -1430,7 +1430,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         } else if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && rowData.rStatus == 'I') {
             instMemoReqDto.moduleType = "AM";
             instMemoReqDto.rStatus = "A";
-            this.auditResultService.getMemoHistText(instMemoReqDto)
+            this.auditResultService.getMemoHistText(instMemoReqDto);
                 .subscribe(data => {
                     this.uiDataSource.instructionText = data.text;
                     rowData.instructionText = data.text;
@@ -1444,7 +1444,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "businessUnit": rowData.amResult.businessUnit
         };
         if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
-            this.auditResultService.getMemoText(resultMemoReqDto)
+            this.auditResultService.getMemoText(resultMemoReqDto);
                 .subscribe(data => {
                     this.uiDataSource.resultText = data.text;
                     rowData.resultText = data.text;
@@ -1906,7 +1906,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "lockRecord":    !this.isRecordViewOnly
         };
         if (request.amSn && request.loginId && request.businessUnit && request.auditTypeCode) {
-            this.auditResultService.getCriteria(request)
+            this.auditResultService.getCriteria(request);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Criteria Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
@@ -1933,7 +1933,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "mtsn":         inspMtsn,
             "businessUnit": businessUnit
         };
-        this.auditResultService.getMemoText(auditorRemarksMemoReqDto)
+        this.auditResultService.getMemoText(auditorRemarksMemoReqDto);
             .subscribe(data => {
                 this.storeAuditRemarksIndexedb(this.params, data.text);
             });
@@ -1954,7 +1954,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "businessUnit": criteriaCode.amResult.origBusinessUnit
         };
         if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
-            this.auditResultService.getMemoText(resultMemoReqDto)
+            this.auditResultService.getMemoText(resultMemoReqDto);
                 .subscribe(data => {
                     CriteriaMemo.resultText = data.text;
                     resultText = data.text;
@@ -1974,7 +1974,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "businessUnit": criteriaCode.amResult.origBusinessUnit
         };
         if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0) {
-            this.auditResultService.getMemoText(instMemoReqDto)
+            this.auditResultService.getMemoText(instMemoReqDto);
                 .subscribe(data => {
                     CriteriaMemo.instructionText = data.text;
                     instructionText = data.text;
@@ -2297,7 +2297,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.auditResultService.getCaTypesToGenerateCa(request)
+            this.auditResultService.getCaTypesToGenerateCa(request);
                 .subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -2467,7 +2467,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     "attachmentGrp": customDataToAttachSettings.attachmentGrp
                 }
             };
-            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO ))
+            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO ));
                 .then( data => {
                     this.attachmentGrp = data;
                 });
@@ -2758,7 +2758,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     showCCLoginFld: false
                 }
                 this.reassigneeFindForm.loadComponent().then(component => {
-                    component.openReassignModal(false, supplierRestObj)
+                    component.openReassignModal(false, supplierRestObj);
                 });
             } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2950,7 +2950,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     openStandardTextFindForm(copyToAttachmentDTO: any) {
         this.standardTextFindForm.loadComponent().then(component => {
-            component.showFindForm(false, copyToAttachmentDTO, this.standartTextAppliesTo)
+            component.showFindForm(false, copyToAttachmentDTO, this.standartTextAppliesTo);
         });
     }
 
@@ -3029,7 +3029,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "businessUnit": this.selRowData.amResult.origBusinessUnit
             };
             if (instMemoReqDto.mtsn != null && instMemoReqDto.mtsn != 0 && this.selRowData.amResult.critType == 'X') {
-                this.auditResultService.getMemoText(instMemoReqDto)
+                this.auditResultService.getMemoText(instMemoReqDto);
                     .subscribe(data => {
                         this.insertCriteriaObj.blankInstructions = data.text;
                     });
@@ -3177,7 +3177,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
 
     findFormCommonCrit() {
         this.commonCriteriaFindForm.loadComponent().then(component => {
-            component.showFindForm('AM', false)
+            component.showFindForm('AM', false);
         });
     }
 

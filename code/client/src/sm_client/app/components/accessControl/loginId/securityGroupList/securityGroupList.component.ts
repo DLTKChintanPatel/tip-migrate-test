@@ -263,10 +263,10 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.currentSecurityGroupListResults = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
+                this.currentSecurityGroupListResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.currentSecurityGroupListResults = items;

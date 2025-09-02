@@ -17,7 +17,7 @@ export class TransferDomain extends EventQueueService<TransferDomainEvents, any>
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

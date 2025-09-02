@@ -89,7 +89,7 @@ export class ItemMasterRelatedSegmentsService {
                 "dataType": 'string',
                 "allowEditing": false,
                 "caption": lang['SEGMENT_TYPE'],
-                "customizeText": (e) => this.lookUpElementType(lang, e.value)
+                "customizeText": (e) => this.lookUpElementType(lang, e.value);
             },
             {
                 "alignment": 'center',
@@ -117,7 +117,7 @@ export class ItemMasterRelatedSegmentsService {
                 "dataType": 'string',
                 "allowEditing": false,
                 "caption": lang['FORM_DATA'],
-                "customizeText": (e) => this.lookUpFormData(lang, e.value)
+                "customizeText": (e) => this.lookUpFormData(lang, e.value);
             },
             {
                 "alignment": 'center',

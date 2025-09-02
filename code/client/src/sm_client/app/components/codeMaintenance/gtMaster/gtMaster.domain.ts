@@ -150,7 +150,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     }
     
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

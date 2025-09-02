@@ -29,7 +29,7 @@ export class ChReportsService {
     }
     
     addMRUEntry(params: string, value: string) {
-        return this.angularDataService.addMRUEntry(params,value)
+        return this.angularDataService.addMRUEntry(params,value);
     }
 }
 

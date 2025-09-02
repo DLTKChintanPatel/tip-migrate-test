@@ -16,22 +16,22 @@ export class TcManageIndentureService {
     constructor(public angularDataService: AngularDataService) {}
 
     getTraceableIndenturedLists(params: TraceableIndenturedListsRequestDTO) {
-        return this.angularDataService.getTraceableIndenturedLists(params)
+        return this.angularDataService.getTraceableIndenturedLists(params);
             .pipe(map(response => response.body));
     }
 
     getSnSetup() {
-        return this.angularDataService.getSnSetup()
+        return this.angularDataService.getSnSetup();
             .pipe(map(response => response.body));
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 
     getTcManageIndentureList(params: TraceableIndenturedViewRequestDTO): Observable<TraceableIndenturedViewResponseDTO> {
-        return this.angularDataService.getTcManageIndentureList(params)
+        return this.angularDataService.getTcManageIndentureList(params);
             .pipe(map(response => response.body));
     }
 

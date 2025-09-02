@@ -52,27 +52,27 @@ export class CmTypeActivationComponent extends CmTypeCommonController implements
         this.cmStyleList = [
             {
                 "value": "documentManagementChangeRequest",
-                "label": this.getVariMessage("DOCUMENT_MANAGEMENT_CHANGE_REQUEST")
+                "label": this.getVariMessage("DOCUMENT_MANAGEMENT_CHANGE_REQUEST");
             },
             {
                 "value": "engineeringChangeRequest",
-                "label": this.getVariMessage("ENGINEERING_CHANGE_REQUEST")
+                "label": this.getVariMessage("ENGINEERING_CHANGE_REQUEST");
             },
             {
                 "value": "manufacturingOrQualityChangeRequest",
-                "label": this.getVariMessage("MANUFACTUING_OR_QUALITY_CHANGE_REQUEST")
+                "label": this.getVariMessage("MANUFACTUING_OR_QUALITY_CHANGE_REQUEST");
             },
             {
                 "value": "manufacturingPlanChangeRequest",
-                "label": this.getVariMessage("MANUFACTURING_PLAN_CHANGE_REQUEST")
+                "label": this.getVariMessage("MANUFACTURING_PLAN_CHANGE_REQUEST");
             },
             {
                 "value": "standardChangeRequest",
-                "label": this.getVariMessage("STANDARD_CHANGE_REQUEST")
+                "label": this.getVariMessage("STANDARD_CHANGE_REQUEST");
             },
             {
                 "value": "supplierChangeRequest",
-                "label": this.getVariMessage("SUPPLIER_CHANGE_REQUEST")
+                "label": this.getVariMessage("SUPPLIER_CHANGE_REQUEST");
             }
         ];
     }

@@ -136,7 +136,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
                     forceSelection: true, changeRecordSelection: this.updateGridRow.bind(this)
                 });
                 this.gridListDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.updateGridRow.bind(this)
+                    changeRecordSelection: this.updateGridRow.bind(this);
                 });
             }
             this.domain.gridSettings = e.component.state();
@@ -246,7 +246,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
        );
         this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(this.tmPersonnelMasterListGridData,
             this.buildAdditionalGridColumns());

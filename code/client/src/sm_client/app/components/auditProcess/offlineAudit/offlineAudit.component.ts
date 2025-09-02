@@ -130,7 +130,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                             showModal('#warningMess');
                         }
                         //clear db
-                        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]))
+                        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
                         let DBDeleteRequest = this.indexedDB.deleteDatabase(amsn);
                         let openType = this.indexedDB.open("offlineAudit", 1);
 
@@ -173,7 +173,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                         "resultAttachmentGrp": getCriteria.result.criteriaDetailsResponseListDTO[i].attachmentGrp,
                         "businessUnit":        getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.businessUnit
                     };
-                    _this.offlineAuditService.saveCriteriaRow(params)
+                    _this.offlineAuditService.saveCriteriaRow(params);
                         .subscribe(data => {
                             if (data.message) {
                                 this.warningMessage = data.message;
@@ -258,7 +258,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                         "businessUnit": getCriteria.result.auditRecord.businessUnit
                     };
                     if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
-                        _this.offlineAuditService.getMemoText(resultMemoReqDto)
+                        _this.offlineAuditService.getMemoText(resultMemoReqDto);
                             .subscribe(data => {
                                 let appendedMemo = data.text;
                                 let timestamp = "<" + _this.userData.loginId + "> on " + Date();

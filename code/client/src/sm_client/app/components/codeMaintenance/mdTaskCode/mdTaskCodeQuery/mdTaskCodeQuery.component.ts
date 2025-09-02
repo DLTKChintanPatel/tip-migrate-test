@@ -80,7 +80,7 @@ export class MdTaskCodeQuery extends BaseComponentController implements OnInit, 
             queryLbu:                 this.domain.userData.usingChildren,
             taskApprovalRequired:     this.domain.userData.taskApprovalRequired ? this.domain.userData.taskApprovalRequired === true ? "T" : "F" : this.domain.userData.taskApprovalRequired === false ? "F" : undefined,
         };
-        this.mdTaskCodeQueryService.getMDTaskCode( params )
+        this.mdTaskCodeQueryService.getMDTaskCode( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTaskCodeList: ', data );
                 if ( data.message ) {

@@ -82,7 +82,7 @@ export class GenericCodeMaintenanceUtils {
             domain.getCurrentRecordIndex.bind(domain),
             domain.setCurrentGridResults.bind(domain),
             domain.setCurrentSelectedRecord.bind(domain),
-            domain.setCurrentRecordIndex.bind(domain)
+            domain.setCurrentRecordIndex.bind(domain);
         )
         gridInfo.gridConfig = this.getDefaultCodeMaintenanceGridConfig<T, R>(gridInfo, columns, changeSelectedRow, domain, navToTab);
         return gridInfo;
@@ -129,7 +129,7 @@ export class GenericCodeMaintenanceUtils {
                 changeRecordSelection: changeSelectedRow
             });
             e.component.endUpdate();
-            gridInfo.gridDataSource.storeState(e.component, domain.setGridSetting.bind(domain))
+            gridInfo.gridDataSource.storeState(e.component, domain.setGridSetting.bind(domain));
         };
 
         gridConfig.stateStoring = gridInfo.gridHelper.initGridStateStoring(domain.getGridSetting());

@@ -13,7 +13,7 @@ import {RiMasterRelation} from './riMasterRelation.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {RiMasterRelation} from './riMasterRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rimasterrelation'])
+// this.router.navigate(['/rimasterrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riMasterRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('riMasterRelation')]);

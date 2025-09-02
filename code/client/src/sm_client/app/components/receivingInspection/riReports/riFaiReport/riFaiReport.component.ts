@@ -86,7 +86,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     }
     validateFaiDateRange() {
         if (this.firstDateFrom && this.firstDateTo && this.validateDateRange(this.firstDateFrom,this.firstDateTo) < 0) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 .then(() => {
                     $('#firstDateFrom').trigger('focus');
                 });

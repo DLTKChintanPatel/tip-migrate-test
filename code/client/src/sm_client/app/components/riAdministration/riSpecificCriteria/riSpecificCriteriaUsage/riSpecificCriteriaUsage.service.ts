@@ -17,7 +17,7 @@ export class RiSpecificCriteriaUsageService {
     }
 
     getRiCriteriaUsageList(params: RiCriteriaUsageListRequestDTO) {
-        return this.angularDataService.getRiCriteriaUsageList(params)
+        return this.angularDataService.getRiCriteriaUsageList(params);
             .pipe(map(response => response.body));
     }
 

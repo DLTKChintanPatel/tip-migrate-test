@@ -18,12 +18,12 @@ export class ExportLicenseCountryCodeRelService {
     }
 
     getExportLicenseData(params: ExportLicenseGetRequestDTO) {
-        return this.angularDataService.getExportLicenseData(params)
+        return this.angularDataService.getExportLicenseData(params);
           .pipe(map(response => response.body));
     }
 
     saveUpdateExportLicenseData(params: ExportLicenseUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateExportLicenseData(params)
+        return this.angularDataService.saveUpdateExportLicenseData(params);
             .pipe(map(response => response.body));
     }
 

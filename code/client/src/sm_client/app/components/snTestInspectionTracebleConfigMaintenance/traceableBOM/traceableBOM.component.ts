@@ -206,7 +206,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             }
         };
 
-        gridConfig.stateStoring = this.traceableBOMUppderHistoryGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.traceableBOMUppderHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.traceableBOMUppderHistoryGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
@@ -227,7 +227,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
             }
         };
 
-        gridConfig.stateStoring = this.traceableBOMLowerHistoryGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.traceableBOMLowerHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.traceableBOMLowerHistoryGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
@@ -270,7 +270,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return firstValueFrom(this.traceableBOMService.getMemoText( memoTextReqDto ))
+            return firstValueFrom(this.traceableBOMService.getMemoText( memoTextReqDto ));
                 .then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.ulHistoryMemoText = data.memoHtml;                      
@@ -296,7 +296,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return firstValueFrom(this.traceableBOMService.getMemoText( memoTextReqDto ))
+            return firstValueFrom(this.traceableBOMService.getMemoText( memoTextReqDto ));
                 .then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.llHistoryMemoText = data.memoHtml;
@@ -601,7 +601,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                     if (data.message) {
                         if (data.message === 'UPDATE_ITEM_MASTER_CONFIG_REQUIRED') {
                             const message = this.vari[0][data.message].replace('%1%', this.domain.currentSelectedRecord.ulPartNumber);
-                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.domain.itemConfigRequired = 'T';
@@ -665,7 +665,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
     reactivate() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_BOM);
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.toggleUpperLevelRecordStatus('A');
@@ -708,7 +708,7 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.toggleUpperLevelRecordStatus('I');

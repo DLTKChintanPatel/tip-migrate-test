@@ -230,7 +230,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                     // params.oldRecordKey = this.oldRecord.gfactoryOperationRelPk ? this.oldRecord.gfactoryOperationRelPk : 0;
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_OPERATION_REL_EXIST;
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                     this.multiSelectOperationFindForm = false;
                     break;
                 }
@@ -251,7 +251,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gfactoryOperationRelPk != 0) {
                             this.loadFactoryToOperationData();
-                            this.clearFlags()
+                            this.clearFlags();
                         }
                     } else {
                         this.warningMessage = result.message;
@@ -333,12 +333,12 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
             factoryCode:  this.domain.currentSelectedRecord.factoryCode,
             queryLbu:     this.domain.userData.usingChildren,
         };
-        this.factoryToOperationRelationOperationCodeService.getFactoryOperationData(params)
+        this.factoryToOperationRelationOperationCodeService.getFactoryOperationData(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('factoryOperationData: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.factoryOperationData.length > 0) {
                         this.domain.factoryOperationData = data.factoryOperationData;
@@ -493,7 +493,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

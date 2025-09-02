@@ -15,7 +15,7 @@ export class StandardClosureQueryService {
   }
 
   getStandardClosureList( params: StandardClosureListRequestDTO ) {
-    return this.angularDataService.getStandardClosureList(params)
+    return this.angularDataService.getStandardClosureList(params);
       .pipe(map(response => response.body));
   }
 }

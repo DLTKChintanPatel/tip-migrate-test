@@ -167,8 +167,8 @@ export class RiskManagementCommonController extends BaseComponentController {
                 "moduleCode":   "RSK",
             };
 
-            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params))
-                .then(result => result.body)
+            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params));
+                .then(result => result.body);
                 .then(data => {
                     this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
                 });
@@ -237,7 +237,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         this.setOriginalCurrentRskRecord();
         this.domain.currentRskRecordIndex = this.domain.currentGridResults.indexOf(record);
         this.domain.setRskData({});
-        return firstValueFrom(this.getRskData( record ))
+        return firstValueFrom(this.getRskData( record ));
             .then( data => {
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
@@ -277,9 +277,9 @@ export class RiskManagementCommonController extends BaseComponentController {
         let params: PotentialAreasOfImpactRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "rStatus":      "A",
-            "rskType":      lodash.get(this.domain,"rskData.rskType.type", "")
+            "rskType":      lodash.get(this.domain,"rskData.rskType.type", "");
         };
-        this.angularDataService.getPotentialAreasOfImpactList( params )
+        this.angularDataService.getPotentialAreasOfImpactList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getPotentialAreasOfImpactList: ', data );
                 if ( data.message ) {
@@ -335,8 +335,8 @@ export class RiskManagementCommonController extends BaseComponentController {
             "lockSN":       lockSn,
             "moduleCode":   "RSK"
         };
-        return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params))
-            .then(result => result.body)
+        return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params));
+            .then(result => result.body);
             .then(data => {
                 this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
                 return data;
@@ -361,7 +361,7 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     handleRecordLockedByLoggedInUser(lockSn: number, lockedInOtherSession: string, recordLockStatus: RecordLockStatusDTO): Promise<any> {
         if (lockedInOtherSession === 'T') {
-            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO)
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         return this.updateRskRecordLockWithNewSession("RSK", lockSn);
@@ -386,7 +386,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },
-                "onClickOkInPrompt": () => this.resetEditFlags()
+                "onClickOkInPrompt": () => this.resetEditFlags();
             });
         }
     }
@@ -398,7 +398,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             "lockSN":       lockSn,
             "moduleCode":   moduleCode
         };
-        return firstValueFrom(this.riskManagementService.updateRecordLockWithNewSession(params))
+        return firstValueFrom(this.riskManagementService.updateRecordLockWithNewSession(params));
             .then(data => {
                 if (data) {
                     if (data.message) {
@@ -541,7 +541,7 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
     
     textAttachmentSegmentModified(attachmentGrp: number, element: TipQaUiElement) {
@@ -824,7 +824,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     subscribeForRecordLockNotification(): void {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-            this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
+            this.checkRecordLockStatus(this.getCurrentRecordSn(), true);
                 .then( () => {
                     if ( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
                         this.subscribeRskRecord();
@@ -870,7 +870,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             "rsksn":        this.domain.headerInfo.rsksn
         };
         let self = this;
-        this.riskManagementService.getRskTaskPlanList( params )
+        this.riskManagementService.getRskTaskPlanList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
@@ -1261,7 +1261,7 @@ export class RiskManagementCommonController extends BaseComponentController {
             "rsksn":        this.domain.rskData.rskRecord.rsksn,
         };
 
-        this.riskManagementService.getRskData(request)
+        this.riskManagementService.getRskData(request);
             .subscribe(data => {
                 if ( data.message ) {
                     this.showWarningMessage(data.message);

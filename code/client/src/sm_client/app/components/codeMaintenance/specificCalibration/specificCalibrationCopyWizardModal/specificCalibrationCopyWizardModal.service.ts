@@ -18,7 +18,7 @@ export class SpecificCalibrationCopyWizardModalService {
     }
 
     existingCriteriaList(params: ExistingCriteriaRequestDTO): Observable<ExistingCriteriaResponseDTO> {
-        return this.angularDataService.existingCriteriaList(params)
+        return this.angularDataService.existingCriteriaList(params);
             .pipe(map(response => response.body));
     }
 
@@ -28,12 +28,12 @@ export class SpecificCalibrationCopyWizardModalService {
     }
 
     validateGtCritsFromCopyWiz(params: CopyGtCalCritsRequestDTO): Observable<CopyGtCalCritsRequestDTO> {
-        return this.angularDataService.validateGtCritsFromCopyWiz(params)
+        return this.angularDataService.validateGtCritsFromCopyWiz(params);
             .pipe(map(response => response.body));
     }
 
     createMultipleGtCriteriaFromCopyWiz(params: CopyGtCalCritsRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.createMultipleGtCriteriaFromCopyWiz(params)
+        return this.angularDataService.createMultipleGtCriteriaFromCopyWiz(params);
             .pipe(map(response => response.body));
     }
 }

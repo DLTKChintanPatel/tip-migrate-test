@@ -12,7 +12,7 @@ import { IpGlobalParamsCriteria } from "./ipGlobalParamsCriteria.component";
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { IpGlobalParamsCriteria } from "./ipGlobalParamsCriteria.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ipglobalparamscriteria'])
+// this.router.navigate(['/ipglobalparamscriteria']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsCriteria')])
+// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsCriteria')]);

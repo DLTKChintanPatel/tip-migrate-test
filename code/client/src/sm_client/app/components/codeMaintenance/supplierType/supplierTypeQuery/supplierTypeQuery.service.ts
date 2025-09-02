@@ -16,7 +16,7 @@ export class SupplierTypeQueryService {
   }
 
   getSupplierTypeList(params: CodeRequestDTO) {
-    return this.angularDataService.getSupplierTypeList(params)
+    return this.angularDataService.getSupplierTypeList(params);
         .pipe(map(response => response.body));
   }
 }

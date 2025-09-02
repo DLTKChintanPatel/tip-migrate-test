@@ -14,7 +14,7 @@ import { LoginIdComponent } from "./loginId.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ import { LoginIdComponent } from "./loginId.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/loginid'])
+// this.router.navigate(['/loginid']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('loginId')])
+// this.router.navigate([this.navigationService.getRouteForState('loginId')]);

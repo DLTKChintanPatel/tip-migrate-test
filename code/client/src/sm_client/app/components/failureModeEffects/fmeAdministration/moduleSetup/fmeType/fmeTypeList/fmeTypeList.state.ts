@@ -12,7 +12,7 @@ import { FmeTypeListComponent } from "./fmeTypeList.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeTypeListComponent } from "./fmeTypeList.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmetypelist'])
+// this.router.navigate(['/fmetypelist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeTypeList')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeTypeList')]);

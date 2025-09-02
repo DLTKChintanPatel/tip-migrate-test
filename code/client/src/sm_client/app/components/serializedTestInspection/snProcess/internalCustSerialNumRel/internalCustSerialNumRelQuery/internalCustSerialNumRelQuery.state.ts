@@ -14,7 +14,7 @@ export const internalCustSerialNumRelQueryState: Ng2StateDeclaration = { // decl
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ export const internalCustSerialNumRelQueryState: Ng2StateDeclaration = { // decl
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/internalcustserialnumrelquery'])
+// this.router.navigate(['/internalcustserialnumrelquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('internalCustSerialNumRelQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('internalCustSerialNumRelQuery')]);

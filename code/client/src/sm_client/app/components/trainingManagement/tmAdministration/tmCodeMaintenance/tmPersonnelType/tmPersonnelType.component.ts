@@ -110,7 +110,7 @@ import * as lodash from 'lodash';
         };
         params.personnelType.RStatus = rStatus;
 
-        this.tmPersonnelTypeService.deleteOrReactivateTmPersonnelType( params )
+        this.tmPersonnelTypeService.deleteOrReactivateTmPersonnelType( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelType: ', data );
                 if ( data.message ) {

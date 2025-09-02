@@ -123,10 +123,10 @@ export class ManufacturerList extends ManufacturerCommonController implements On
             if (this.domain.originalGridData.length > 0) {
                 this.manufacturerGridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this)
+                    changeRecordSelection: this.changeSelectedRow.bind(this);
                 });
                 this.manufacturerGridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this)
+                    changeRecordSelection: this.changeSelectedRow.bind(this);
                 });
             }
             // if (this.domain.originalGridData.length > 0) {
@@ -146,7 +146,7 @@ export class ManufacturerList extends ManufacturerCommonController implements On
             //         this.changeSelectedRow();
             //     }
 
-            //     this.domain.currentManufacturerGridResults = this.mapSource.store()_array;
+            //     this.domain.currentManufacturerGridResults = this.mapSource.store()._array;
 
             //     if (filter || sortOptions) {
             //         this.mapSource.load()

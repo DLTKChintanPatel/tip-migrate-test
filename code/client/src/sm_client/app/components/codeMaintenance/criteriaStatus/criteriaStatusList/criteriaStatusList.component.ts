@@ -78,7 +78,7 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentCriteriaStatusGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -129,13 +129,13 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
             superOnContentReady(e);
             this.criteriaStatusGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.criteriaStatusGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.criteriaStatusGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.criteriaStatusGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.stateStoring = this.criteriaStatusGridHelper.initGridStateStoring(this.domain.getGridSetting());

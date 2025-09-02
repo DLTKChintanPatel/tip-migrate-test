@@ -197,7 +197,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             };
 
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return firstValueFrom(this.internalCustSerialNumRelFormViewService.getMemoText(memoTextReqDto))
+                return firstValueFrom(this.internalCustSerialNumRelFormViewService.getMemoText(memoTextReqDto));
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
@@ -225,7 +225,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
             };
 
             if (this.currentAuditTrailSelectedRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return firstValueFrom(this.internalCustSerialNumRelFormViewService.getMemoText(memoTextReqDto))
+                return firstValueFrom(this.internalCustSerialNumRelFormViewService.getMemoText(memoTextReqDto));
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snAuditTrailComments = data.memoHtml;
@@ -279,7 +279,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     openLocationFindFormModal() {
-        this.LocationFindForm.loadComponent()
+        this.LocationFindForm.loadComponent();
             .then(element => {
                 element.showFindForm({ "moduleType": "SN" },false);
             });
@@ -293,7 +293,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     openProjectFindFormModal() {
-        this.ProjectFindForm.loadComponent()
+        this.ProjectFindForm.loadComponent();
             .then(element => {
                 element.showFindForm({},false);
             });
@@ -309,7 +309,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     openContractFindFormModal() {
-        this.ContractFindForm.loadComponent()
+        this.ContractFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -323,7 +323,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
     }
 
     openCustomerFindFormModal() {
-        this.CustomerFindForm.loadComponent()
+        this.CustomerFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             });
@@ -345,7 +345,7 @@ export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCo
         this.internalCustSerialNumRelFormViewService.getGSerialAssignHistList(params).subscribe(data =>{
             if (data.message) {
                 this.warningMessage = data.message;
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
 
                 ($(this.auditTrailElement.nativeElement) as any).modal('show');

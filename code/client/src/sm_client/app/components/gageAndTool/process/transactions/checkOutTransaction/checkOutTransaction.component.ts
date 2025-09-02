@@ -289,7 +289,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -417,7 +417,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         let toolsFailedList: string[] = failToolObjList.map(row => row.toolNum);
         if (this.domain.screenName == "OutByEmployee") {
             let checkedOutTools: string[] = this.domain.originalTreeListData
-                .filter(row => !toolsFailedList.includes(row.toolNum))
+                .filter(row => !toolsFailedList.includes(row.toolNum));
                 .map(function(row) {
                     return row.toolNum;
                 });
@@ -700,7 +700,7 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
 
     cancelCheckOutTransaction(): void {
         this.domain.checkOutCanceled = true;
-        this.domain.dispatchEvent('GT_CANCEL_TRANSACTION_CHECK_OUT')
+        this.domain.dispatchEvent('GT_CANCEL_TRANSACTION_CHECK_OUT');
         this.resetScreenData();
     }
 

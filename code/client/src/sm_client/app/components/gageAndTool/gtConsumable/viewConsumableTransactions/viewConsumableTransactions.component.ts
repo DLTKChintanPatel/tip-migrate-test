@@ -80,7 +80,7 @@ export class ViewConsumableTransactions extends BaseComponentController implemen
     }
 
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() 
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults();
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 

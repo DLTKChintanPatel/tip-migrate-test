@@ -71,7 +71,7 @@ export class MemoTextFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
         this.prepareAttachmentSettings();
         this.prepareEditorConfig();
 

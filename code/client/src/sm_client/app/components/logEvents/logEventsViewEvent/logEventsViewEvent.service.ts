@@ -28,42 +28,42 @@ export class LogEventsViewEventService {
     }
 
     updateRecordsToElementsRelation(params: EnableCustomDataCaptureRequestDTO) {
-        return this.angularDataService.updateRecordsToElementsRelation(params)
+        return this.angularDataService.updateRecordsToElementsRelation(params);
             .pipe(map(response => response.body));
     }
     getAllCustomElements(params: CustomElementGetRequestDTO) {
-        return this.angularDataService.getAllCustomElements(params)
+        return this.angularDataService.getAllCustomElements(params);
             .pipe(map(response => response.body));
     }
     getRelatedSegmentList(params: GetRelatedSegmentListRequestDTO) {
-        return this.angularDataService.getRelatedSegmentList(params)
+        return this.angularDataService.getRelatedSegmentList(params);
             .pipe(map(response => response.body));
     }
     getEventSegmentRelList(params: GetEventSegmentRelListRequestDTO) {
-        return this.angularDataService.getEventSegmentRelList(params)
+        return this.angularDataService.getEventSegmentRelList(params);
             .pipe(map(response => response.body));
     }
     getSavedCustomElementDataForSn(params: CustomElementGetSaveDataRequestDTO) {
-        return this.angularDataService.getSavedCustomElementDataForSn(params)
+        return this.angularDataService.getSavedCustomElementDataForSn(params);
             .pipe(map(response => response.body));
     }
     getMemoText(params: MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
     getItemMaster(params: ItemMasterRequestDTO) {
-        return this.angularDataService.getItemMaster(params)
+        return this.angularDataService.getItemMaster(params);
             .pipe(map(response => response.body));
     }
     getWorkOrder(params: WorkOrderRequestDTO) {
-        return this.angularDataService.getWorkOrder(params)
+        return this.angularDataService.getWorkOrder(params);
             .pipe(map(response => response.body));
     }
     getCurrentDBTime() {
         return this.angularDataService.getCurrentDBTime();
     }
     createLogEvent(params: CreateLogEventRequestDTO) {
-        return this.angularDataService.createLogEvent(params)
+        return this.angularDataService.createLogEvent(params);
             .pipe(map(response => response.body));
     }
 }

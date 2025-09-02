@@ -16,7 +16,7 @@ export class NcEscalationFormViewService {
     }
 
     saveEscalationData(params: SaveEscalationDataRequestDTO) {
-        return this.angularDataService.saveEscalationData(params)
+        return this.angularDataService.saveEscalationData(params);
             .pipe(map(response => response.body));
     }
 

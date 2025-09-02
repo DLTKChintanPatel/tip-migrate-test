@@ -13,7 +13,7 @@ import { RskTypeUiConfigComponent } from "./uiConfig.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { RskTypeUiConfigComponent } from "./uiConfig.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rsktypeuiconfig'])
+// this.router.navigate(['/rsktypeuiconfig']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeUiConfig')])
+// this.router.navigate([this.navigationService.getRouteForState('rskTypeUiConfig')]);

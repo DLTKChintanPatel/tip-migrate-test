@@ -75,7 +75,7 @@ export class ContractFindFormComponent implements AfterViewInit {
                 this.prepareGetGridConfigParams(gridContainer),
                 this.getGridColumns(),
                 this.multiSelect,
-                this.clickOK.bind(this)
+                this.clickOK.bind(this);
           );
 
       return gridConfig;
@@ -189,7 +189,7 @@ export class ContractFindFormComponent implements AfterViewInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
         this.clearFields();
     }

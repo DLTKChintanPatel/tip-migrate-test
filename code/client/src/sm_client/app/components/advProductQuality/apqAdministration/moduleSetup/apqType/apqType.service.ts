@@ -17,17 +17,17 @@ export class ApqTypeService {
     }
 
     saveOrUpdateApqType(params: ApqTypeSaveOrUpdateRequestDTO) {
-        return this.angularDataService.saveOrUpdateApqType(params)
+        return this.angularDataService.saveOrUpdateApqType(params);
             .pipe(map(response => response.body));
     }
 
     getApqTypeHistList(params: ApqTypeRequestDTO) {
-        return this.angularDataService.getApqTypeHistList(params)
+        return this.angularDataService.getApqTypeHistList(params);
             .pipe(map(response => response.body));
     }
 
     deleteApqType(params: ApqTypeRequestDTO) {
-        return this.angularDataService.deleteApqType(params)
+        return this.angularDataService.deleteApqType(params);
             .pipe(map(response => response.body));
     }
 }

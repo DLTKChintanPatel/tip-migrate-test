@@ -22,32 +22,32 @@ export class SpecificCriteriaFormViewService {
     }
 
     getDescriptionListsData(params: DefaultListsForCriteriaRequestDTO) {
-        return this.angularDataService.getDescriptionListsData(params)
+        return this.angularDataService.getDescriptionListsData(params);
           .pipe(map(response => response.body));
     }
 
     getMemoText(params : MemoRequestDTO) {
-        return this.angularDataService.getMemoText(params)
+        return this.angularDataService.getMemoText(params);
             .pipe(map(response => response.body));
     }
 
     getMemoHistText(params : MemoRequestDTO) {
-        return this.angularDataService.getMemoHistText(params)
+        return this.angularDataService.getMemoHistText(params);
             .pipe(map(response => response.body));
     }
 
     getAqlSampleList(params : GetAQLListRequestDTO) {
-        return this.angularDataService.getAqlSampleList(params)
+        return this.angularDataService.getAqlSampleList(params);
             .pipe(map(response => response.body));
     }
 
     getIpCriteriaHistory(params : IpCriteriaBaseRequestDTO) {
-        return this.angularDataService.getIpCriteriaHistory(params)
+        return this.angularDataService.getIpCriteriaHistory(params);
             .pipe(map(response => response.body));
     }
 
     getAllCustomElements(params : CustomElementGetRequestDTO) {
-        return this.angularDataService.getAllCustomElements(params)
+        return this.angularDataService.getAllCustomElements(params);
             .pipe(map(response => response.body));
     }
 
@@ -56,12 +56,12 @@ export class SpecificCriteriaFormViewService {
     }
 
     getIpCriteriaReqToolList(params: IpCriteriaReqToolListRequestDTO) {
-        return this.angularDataService.getIpCriteriaReqToolList(params)
+        return this.angularDataService.getIpCriteriaReqToolList(params);
         .pipe(map(response => response.body));
     }
 
     saveIpCriteriaRecord(params: SaveIpCriteriaRequestDTO) {
-        return this.angularDataService.saveIpCriteriaRecord(params)
+        return this.angularDataService.saveIpCriteriaRecord(params);
         .pipe(map(response => response.body));
     }
 

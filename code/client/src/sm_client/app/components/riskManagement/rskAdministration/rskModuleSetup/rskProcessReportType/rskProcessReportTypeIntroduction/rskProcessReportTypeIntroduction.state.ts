@@ -12,7 +12,7 @@ import {RskProcessReportTypeIntroduction} from './rskProcessReportTypeIntroducti
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RskProcessReportTypeIntroduction} from './rskProcessReportTypeIntroducti
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rskprocessreporttypeintroduction'])
+// this.router.navigate(['/rskprocessreporttypeintroduction']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskProcessReportTypeIntroduction')])
+// this.router.navigate([this.navigationService.getRouteForState('rskProcessReportTypeIntroduction')]);

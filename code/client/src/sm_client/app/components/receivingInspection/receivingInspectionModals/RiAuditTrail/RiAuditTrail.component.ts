@@ -223,7 +223,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
             "businessUnit": this.receivingInspectionDomain.riIdentRec.riRecord.businessUnit
         };
 
-        this.riAuditTrailService.getMemoText( params )
+        this.riAuditTrailService.getMemoText( params );
         .subscribe( data => {
             this.editReversalCommentMemoText = data.text;
         } );

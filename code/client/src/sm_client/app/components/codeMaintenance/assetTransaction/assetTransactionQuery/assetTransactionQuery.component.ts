@@ -178,7 +178,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
             //businessUnit: this.userData.businessUnit,
             "businessUnit": this.userData.businessUnit,
         };
-        this.listAssetTransaction( params )
+        this.listAssetTransaction( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'listAssetTransaction: ', data );
                 if ( data.message ) {

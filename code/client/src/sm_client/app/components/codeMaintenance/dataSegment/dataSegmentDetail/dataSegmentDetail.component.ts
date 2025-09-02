@@ -2200,7 +2200,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 "allowEditing": !this.domain.viewOnly && !this.screenIsViewOnly,
                 "caption":      lang['ASSET_NUMBER_TO_CAPTURE'],
                 "cellTemplate": this.getViewCellTemplateForAssetGrid(),
-                "editCellTemplate": this.getEditCellTemplateForAssetGrid()
+                "editCellTemplate": this.getEditCellTemplateForAssetGrid();
             },
             {
                 "alignment":          'center',

@@ -171,7 +171,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body ))
+        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body ));
             .subscribe(data => {
                 this.domain.sfeSetup = data.sfePwAdmin;
             });
@@ -316,7 +316,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                     this.messageDialogBoxService.show(data.message);
                 } else if (data.isValid === true) {
                     let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-                    this.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    this.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO);
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 self.deleteOrReactivateManufacturingPlanButtonClicked('I');
@@ -334,7 +334,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
 
     deleteOrReactivateManufacturingPlanButtonClicked(rStatus) {
         if (rStatus === 'A') {
-            this.messageDialogBoxService.show(this.getVariMessage("REACTIVATE_CONFIRM_MANUFACTURING_PLAN"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(this.getVariMessage("REACTIVATE_CONFIRM_MANUFACTURING_PLAN"), this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => { 
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateManufacturingPlan(rStatus);
@@ -385,7 +385,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
         || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || !this.domain.ifMfgPlanLatest()
-        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 )
+        || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 );
         || this.planAccessType != 'E';
     }
 
@@ -399,7 +399,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     disabledPriorReleasedPlanCheckbox() {
-        return this.objectIsEmpty(this.domain.currentSelectedRecord)
+        return this.objectIsEmpty(this.domain.currentSelectedRecord);
             || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
             || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwRmvHold == 'F' || !this.domain.ifMfgPlanLatest()
             || !this.isMfgPlanFormView();
@@ -414,9 +414,9 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     canUpdatePlan() {
-        return (!this.objectIsEmpty(this.domain.sfeSetup)
+        return (!this.objectIsEmpty(this.domain.sfeSetup);
             && this.domain.sfeSetup.alwEditMfgPlan == 'T'
-            && (!this.objectIsEmpty(this.domain.currentSelectedRecord))
+            && (!this.objectIsEmpty(this.domain.currentSelectedRecord));
             && this.domain.ifMfgPlanLatest()
             && this.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"
             && this.planAccessType == 'E'
@@ -449,7 +449,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.userData.businessUnit
         };
-        return new Promise( resolve => { this.mdManufacturingPlanService.updateManufacturingPlanForMfg(params)
+        return new Promise( resolve => { this.mdManufacturingPlanService.updateManufacturingPlanForMfg(params);
             .subscribe(data => {
                 this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                 if (data.message) {
@@ -806,7 +806,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "mrpRouteRev":       routeData.mrpRouteRev,
             "rStatus":           "A"
         };
-        return new Promise( resolve => { this.mdManufacturingPlanService.getRoutingData(params)
+        return new Promise( resolve => { this.mdManufacturingPlanService.getRoutingData(params);
             .subscribe(data => {
                 if (data.message) {
                     resolve(false);
@@ -846,7 +846,7 @@ cancelTravelerReport() {
         // Disable MRP Revision
         // Disable Alternate   
         return this.domain.isScreenReadOnly 
-        || !this.isMfgPlanFormView()
+        || !this.isMfgPlanFormView();
         || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'F' && !this.domain.newRecord) 
         || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T' 
         && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');

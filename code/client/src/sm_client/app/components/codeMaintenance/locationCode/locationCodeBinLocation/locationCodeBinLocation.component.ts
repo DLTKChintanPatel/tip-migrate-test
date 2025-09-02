@@ -265,7 +265,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                         this.originalBinRelationData = lodash.cloneDeep(this.locationCodeBinLocationListData);
                         this.selectedRelation = {};
                         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-                        this.setRelationDataEdit(false)
+                        this.setRelationDataEdit(false);
                     }
                 });
             } else {
@@ -351,7 +351,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

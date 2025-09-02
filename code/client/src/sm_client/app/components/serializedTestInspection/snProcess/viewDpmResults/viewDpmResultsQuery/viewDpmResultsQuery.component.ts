@@ -141,7 +141,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
             } else {
                 this.domain.clear();
                 this.domain.originalGridData = data.viewDpmResultsList || [];
-                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST)
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
         });
     }

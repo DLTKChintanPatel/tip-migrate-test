@@ -16,7 +16,7 @@ export class FmeVoidFormViewService {
     }
 
     voidFme(params: FmeVoidRequestDTO) {
-        return this.angularDataService.voidFme(params)
+        return this.angularDataService.voidFme(params);
         .pipe(map(response => response.body));
     }
 }

@@ -12,7 +12,7 @@ import {MassDocReassignmentList} from './massDocReassignmentList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {MassDocReassignmentList} from './massDocReassignmentList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/massdocreassignmentlist'])
+// this.router.navigate(['/massdocreassignmentlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('massDocReassignmentList')])
+// this.router.navigate([this.navigationService.getRouteForState('massDocReassignmentList')]);

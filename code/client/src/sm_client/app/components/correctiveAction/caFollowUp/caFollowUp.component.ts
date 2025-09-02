@@ -95,7 +95,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-		this.dataSegmentFindForm.componentSetter(element)
+		this.dataSegmentFindForm.componentSetter(element);
 	}
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -1061,7 +1061,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     isElementValid(element) {
         // TODO: Fix hlog usage - $log.info("isElementValid");
-        if (element.isRequired && (element.isCustomElement && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(this.customElementData[element.bindValue])))) {
+        if (element.isRequired && (element.isCustomElement && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(this.customElementData[element.bindValue]))) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {
@@ -1198,7 +1198,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                             super.saveAndCleanup( coRecordParams, cleanup );
                             return Promise.resolve();
                         } else {
-                            return firstValueFrom(this.caFollowUpService.saveCaRecord( coRecordParams ))
+                            return firstValueFrom(this.caFollowUpService.saveCaRecord( coRecordParams ));
                                 .then(data => {
                                     let message = data.message;
                                     if ( message ) {
@@ -1340,7 +1340,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             if ( followMemoText != null ) {
                 this.caRecord.followupText = followMemoText;
             } else {
-                this.caFollowUpService.getMemoText( followupMemoReqDto )
+                this.caFollowUpService.getMemoText( followupMemoReqDto );
                     .subscribe( data => {
                         this.caRecord.followupText = data.text;
                         this.domain.setMemoText( followupMemoReqDto.mtsn, data.text );
@@ -1362,7 +1362,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
         let memoTextPromise = Promise.resolve();
         if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
-            memoTextPromise = firstValueFrom(this.caFollowUpService.getMemoText( standardTextMemoReqDto ))
+            memoTextPromise = firstValueFrom(this.caFollowUpService.getMemoText( standardTextMemoReqDto ));
                 .then( data => {
                     this.standardTextModalValue = data.text;
                 } );
@@ -1406,7 +1406,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.followupAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.followupAttachSettings.attachmentGrp;
 
-            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
+            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO));
                 .then( result => {
                     this.caRecord.attachGrpFlw = this.followupAttachSettings.attachmentGrp = result;
                     this.caRecord.isFollowupAttachmentRevised = 'T';
@@ -1620,11 +1620,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 	openZoomMemoFormCaFollowUp: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
 	viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
-        this.domain.infoDrillDown.loadComponent()
+        this.domain.infoDrillDown.loadComponent();
             .then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
@@ -1734,9 +1734,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     allowEditPopup(): boolean {
-        return !this.getIsStatusViewOnly()
+        return !this.getIsStatusViewOnly();
             && (this.caRecord.caStatus == 'WFL'
-                || (!['CLS', 'VD'].includes(this.caRecord.caStatus) && this.caData.caTypes.editPopupWoReverseFlw == 'T' && this.caPwadmin.alwEditWoRev == 'T')
+                || (!['CLS', 'VD'].includes(this.caRecord.caStatus) && this.caData.caTypes.editPopupWoReverseFlw == 'T' && this.caPwadmin.alwEditWoRev == 'T');
                 || (this.caRecord.caStatus == 'CLS' && this.caData.caTypes.editPopupWoReverseFlw == 'T' && this.caPwadmin.alwEditWoRevCls == 'T'));
     }
 
@@ -1750,7 +1750,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
 						.then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.contWithoutSave();
@@ -1802,7 +1802,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
 	shouldDisableStandardTextButton(): boolean {
-        return this.isStatusViewOnly || !this.caRecord || this.isCaStatusInWflPrevStatus(this.caRecord.caStatus)
+        return this.isStatusViewOnly || !this.caRecord || this.isCaStatusInWflPrevStatus(this.caRecord.caStatus);
             || !(this.caRecord.caStatus == "WFL" || (this.caType?.editFlwCommOnFlwTab == "T" && this.canEditWithoutReverse));
     }
 

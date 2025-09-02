@@ -73,7 +73,7 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -118,7 +118,7 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
                 forceSelection: true
             });
             this.criteriaClassificationGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.criteriaClassificationGridDataSource.storeState(e.component, this.domain.setCriterialClassificationGridState.bind(this.domain));

@@ -319,7 +319,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
             "store":    this.transactionGridData.slice(),
             "paginate": false
         });
-        this.visibleItems = this.domain.mapSource.store()_array.slice();
+        this.visibleItems = this.domain.mapSource.store()._array.slice();
         this.sortOptions = null;
         this.filter = null;
         this.gridListConfig = this.getListGridConfig();
@@ -407,7 +407,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                     this.domain.mapSource.filter(this.filter ? this.filter : null);
                     this.domain.mapSource.sort(this.sortOptions ? this.sortOptions : null);
 
-                    this.visibleItems = this.domain.mapSource.store()_array.slice();
+                    this.visibleItems = this.domain.mapSource.store()._array.slice();
 
                     if (this.filter || this.sortOptions) {
                         this.domain.mapSource.load().done((items) => {
@@ -512,7 +512,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                                         "loginId":                   this.userData.loginId,
                                         "validateAssetNumber":       validateAssetNumber,
                                         "stockRoomLocation":         this.currentRecord.stockRoomLocation,
-                                        "transactionOutDTO":         this.prepareTransactionOutDTO()
+                                        "transactionOutDTO":         this.prepareTransactionOutDTO();
                                     };
                                     this.tcmTransactionInService.saveTcmTransactionInRecord(params).subscribe(data => {
                                         if (data.message) {
@@ -583,7 +583,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("(%1%)", this.currentRecord.toolNum);
                     return  this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                        this.doFocus('#stockRoomLocation')
+                        this.doFocus('#stockRoomLocation');
                         return false;
                     });
                 } else if (data.message === "STOCK_ROOM_LOCATION_LOOKUP_WARN") {
@@ -715,7 +715,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
             this.validInventoryListAppend = lodash.cloneDeep(data.validInventoryList);
             if (lodash.size(data.invalidInventoryList)) {
                 this.transactionInAndOutWarningComponent.loadComponent().then(component => {
-                    component.openTransactionInAndOutWarningModal(data.invalidInventoryList)
+                    component.openTransactionInAndOutWarningModal(data.invalidInventoryList);
                 });
             } else {
                 this.appendGridData(this.validInventoryListAppend);
@@ -762,7 +762,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
 
     inventoryOutStatusDisabled () {
-        let disabledInventoryOutStatus = (lodash.get(this.currentRecord, "transactionType", "") != "Inventory")
+        let disabledInventoryOutStatus = (lodash.get(this.currentRecord, "transactionType", "") != "Inventory");
                     || !this.allowOutStatus();
         if (disabledInventoryOutStatus) {
             this.currentRecord.inventoryOutStatus = "";
@@ -807,7 +807,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
 
     openWorkOrderFindForm() {
-        this.workOrderFindForm.loadComponent()
+        this.workOrderFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false, false, 'parent');
             })
@@ -901,7 +901,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
     }
 
     canSplit(): boolean {
-        return this.screenReadOnly == false && this.currentRecord.transactionType == 'Inventory' && !this.objectIsEmpty(this.currentSelectedRecord) 
+        return this.screenReadOnly == false && this.currentRecord.transactionType == 'Inventory' && !this.objectIsEmpty(this.currentSelectedRecord);
             && this.transactionGridData.length > 0;
     }
 
@@ -1097,7 +1097,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                 "businessUnit": this.userData.businessUnit,
                 "rstatus":       "A",
             };
-            this.tipSharedService.angularDataService.listStockRoomLocation(params)
+            this.tipSharedService.angularDataService.listStockRoomLocation(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.tipSharedService
@@ -1118,7 +1118,7 @@ export class TcmTransactionInComponent extends BaseComponentController implement
                 "businessUnit": gtMaster.businessUnit,
                 "toolNum":      gtMaster.toolNum
             };
-            this.tcmTransactionInService.getAssetToStockRoomLocationRelList(params)
+            this.tcmTransactionInService.getAssetToStockRoomLocationRelList(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message, null);

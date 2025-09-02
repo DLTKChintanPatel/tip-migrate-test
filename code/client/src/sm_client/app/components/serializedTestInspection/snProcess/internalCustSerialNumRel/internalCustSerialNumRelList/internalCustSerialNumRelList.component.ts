@@ -71,7 +71,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
             this.domain.getCurrentSelectedIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setSelectedListRow.bind(this.domain),
-            this.domain.setCurrentSelectedIndex.bind(this.domain)
+            this.domain.setCurrentSelectedIndex.bind(this.domain);
         );
         this.internalCustSerialNumRelListGridConfig = this.listGetGridConfig();
     }
@@ -101,7 +101,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
             });
 
             this.internalCustSerialNumRelGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
         };
@@ -144,7 +144,7 @@ export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommo
     }
 
     navigateToDetailPage() {
-        this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrelformview')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrelformview')]);
     }
 
 }

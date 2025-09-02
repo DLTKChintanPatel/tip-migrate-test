@@ -332,7 +332,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (rows.length > 0) {
                             } else {
                             }
-            this.saveMultiRow( rows, true)
+            this.saveMultiRow( rows, true);
             .then(() => {
                 this.loadInspectionData();
             }, reason => {
@@ -406,7 +406,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.domain.getselectedCriteriaIndex.bind(this.domain),
             this.domain.setCurrentRiCriteriaGridDataList.bind(this.domain),
             this.domain.setSelectedCriteriaRecord.bind(this.domain),
-            this.domain.setSelectedCriteriaIndex.bind(this.domain)
+            this.domain.setSelectedCriteriaIndex.bind(this.domain);
         );
         this.receivingInspectionCriteriaGridConfig = this.getGridConfig();
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
@@ -845,7 +845,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             });
 
             this.riCriteriaGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.selectRowsByIndexes([this.domain.selectedCriteriaIndex]);
             e.component.endUpdate();
@@ -957,7 +957,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                             "filter": e.row.data.findingCode ? (selectedFinding[0].isReplacementFinding === "T" ?
                                 [ [ "isReplacementAction", "=", "T" ] ] : null) : (e.row.data.findingCode === "" ?
                                 [ [ "isReplacementAction", "<>", "F" ], "and", [ "isReplacementAction", "<>", "T" ] ] :
-                                [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ])
+                                [ [ "isReplacementAction", "=", "F" ], "and", [ "isReplacementAction", "=", "T" ] ]);
                         };
                     }
                     e.editorOptions.onValueChanged = (args) => {
@@ -1115,8 +1115,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
 	canEditQtyFields(data: any): boolean {
 		return (data.sampleSize >= 0
-			&& (!this.isNonBlankAttributeCriteria(data) || (data.measurementType == 'A' && data.sampleSize > 1) 
-				|| this.isMeasureRequiredForVariableCriteria(data))
+			&& (!this.isNonBlankAttributeCriteria(data) || (data.measurementType == 'A' && data.sampleSize > 1);
+				|| this.isMeasureRequiredForVariableCriteria(data));
 			&& this.countRIResultRows(data.riResultPk) == 1);
 	}
 
@@ -2272,7 +2272,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
                     let warningMessage = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     warningMessage = warningMessage.replace("%1%", rows[0].critCode);
-                    return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
                             return Promise.resolve(false);
                         })
@@ -2693,7 +2693,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             console.log('🔧 [ERROR] saveMultiRow cannot proceed - no riRecord data available', {
                 hasInspectionData: !!this.inspectionData?.riRecord,
                 hasDomainData: !!this.domain.riIdentRec?.riRecord,
-                timestamp: new Date().toISOString()
+                timestamp: new Date().toISOString();
             });
             return false;
         }

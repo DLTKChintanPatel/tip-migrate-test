@@ -22,7 +22,7 @@ export class SourceResultsService {
     constructor(private angularDataService: AngularDataService) {};
 
     saveInspection(saveRequest: SaveSourceInspectionRowRequestDTO, hideLoadPanel, sync) {
-        return this.angularDataService.saveInspection(saveRequest, hideLoadPanel, sync)
+        return this.angularDataService.saveInspection(saveRequest, hideLoadPanel, sync);
     }
 
     getSupplierDefaultContacts(params: SupplierDefaultContactRequestDTO) {

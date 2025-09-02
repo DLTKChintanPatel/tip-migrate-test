@@ -41,7 +41,7 @@ export class PersonnelTypeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -52,7 +52,7 @@ export class PersonnelTypeFindFormComponent implements OnInit {
                 gridContainer, 
                 this.getPersonnelTypeListGridColumns(), 
                 this.multiSelect, 
-                this.personnelTypeGridClickOK.bind(this)
+                this.personnelTypeGridClickOK.bind(this);
                 ),
             "gridData":         []
         }
@@ -87,7 +87,7 @@ export class PersonnelTypeFindFormComponent implements OnInit {
             "personnelType":     this.findFormData.personnelType,
             "personnelTypeDesc": this.findFormData.personnelTypeDesc
         };
-        this.angularDataService.getTmPersonnelTypeList(params)
+        this.angularDataService.getTmPersonnelTypeList(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -100,7 +100,7 @@ export class PersonnelTypeFindFormComponent implements OnInit {
     }
 
     personnelTypeGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

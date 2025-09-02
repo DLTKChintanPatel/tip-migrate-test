@@ -210,8 +210,8 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
 
   getItemIndex(item) {
     return item
-      .parent()
-      .find(this.itemSelector)
+      .parent();
+      .find(this.itemSelector);
       .index(item);
   }
 }

@@ -233,7 +233,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
                 "getAllRecords":          true,
                 "queryLbu":               this.domain.userData.usingChildren,
             };
-            this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params)
+            this.amProcessToCommonCritService.getAmProcessToCommonCriteriaList(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -287,7 +287,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
             "loginId":                          this.userData.loginId,
             "activateCriterias":                true
         };
-        this.amProcessToCommonCritService.saveProcessToCommonCritData(params)
+        this.amProcessToCommonCritService.saveProcessToCommonCritData(params);
             .subscribe(data =>{
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -301,7 +301,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     }
 
     openDeleteConfirmationModal() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -320,7 +320,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
             "loginId":                          this.userData.loginId,
             "activateCriterias":                false
         };
-        this.amProcessToCommonCritService.saveProcessToCommonCritData(params)
+        this.amProcessToCommonCritService.saveProcessToCommonCritData(params);
             .subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -380,7 +380,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     }
 
     disabledCreateRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
+        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly();
             || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
@@ -424,7 +424,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

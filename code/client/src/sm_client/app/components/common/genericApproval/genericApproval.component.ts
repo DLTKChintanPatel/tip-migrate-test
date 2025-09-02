@@ -146,7 +146,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-         this.gaApprovalsService.getSFEPwAdmin(params)
+         this.gaApprovalsService.getSFEPwAdmin(params);
             .subscribe(data => {
                 this.sfeSetup = data.sfePwAdmin;
             });
@@ -280,7 +280,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "specInstSn":   this.specInstSn,
             "businessUnit": this.businessUnit
         };
-       this.gaApprovalsService.getGAApprovalsData( param )
+       this.gaApprovalsService.getGAApprovalsData( param );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
@@ -605,7 +605,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "responsibleForAppr": this.selectedRowData.approvedBy,
             "moduleName":         this.moduleName
         };
-        this.gaApprovalsService.validateApprovedGrp(params)
+        this.gaApprovalsService.validateApprovedGrp(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessageAndUnlock(data.message);
@@ -631,7 +631,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 "project":      this.parentObject.project,
                 "businessUnit": this.userData.businessUnit
             };
-            this.gaApprovalsService.getWoApprovalValidationResult(params)
+            this.gaApprovalsService.getWoApprovalValidationResult(params);
                 .subscribe(data => {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
@@ -640,7 +640,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                         } else {
                             this.nextStatus = status;
                             let message = this.getVariMessage(data.message);
-                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 .then(res => {
                                     if (res === this.enums.MESSAGE_DIALOG_BOX.OK) {
                                         // show change approval modal
@@ -666,7 +666,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         }
         this.lockGenericRecord();
         message = message.replace("%1%", this.selectedRowData.approvedBy);
-        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.continueMarkApprovalAs(status);
@@ -688,7 +688,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "workOrder":          this.planItem === "WORK ORDER" ? this.parentObject.workOrder : null,
             "screenName":         this.screenName
         };
-        this.gaApprovalsService.createUpdatePlanApprovals(params)
+        this.gaApprovalsService.createUpdatePlanApprovals(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -723,7 +723,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 "loginId":      this.ApprUserName,
                 "businessUnit": this.userData.businessUnit
             };
-            this.gaApprovalsService.getWoApprovalValidationResult(params)
+            this.gaApprovalsService.getWoApprovalValidationResult(params);
                 .subscribe(data => {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
@@ -731,7 +731,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                             this.changeAppr();
                         } else {
                             let message = this.getVariMessage(data.message);
-                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 .then(res => {
                                     if (res === this.enums.MESSAGE_DIALOG_BOX.OK) {
                                         // show change approval modal
@@ -754,7 +754,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 "userChanged":        true,
             };
             hideModal('#changeApprovalModel');
-            this.gaApprovalsService.validateApprovedGrp( params )
+            this.gaApprovalsService.validateApprovedGrp( params );
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if (data.message) {
@@ -786,7 +786,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "mtsn":         this.parentObject.approvalMtsn ? this.parentObject.approvalMtsn : 0,
             "businessUnit": this.userData.businessUnit
         };
-        this.gaApprovalsService.getMemoText( params )
+        this.gaApprovalsService.getMemoText( params );
             .subscribe( res => {
                 if (res.message) {
                     this.showWarningMessage(res.message);
@@ -817,7 +817,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 "businessUnit":        this.userData.businessUnit
             };
 
-            this.gaApprovalsService.updateApprovalComment( params )
+            this.gaApprovalsService.updateApprovalComment( params );
                 .subscribe( data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
@@ -857,9 +857,9 @@ export class GenericApprovalComponent extends BaseComponentController implements
     sortApprovals (): void {
         let sortApprovalsReqDto = {
             "businessUnit": this.userData.businessUnit,
-            "approvalList": this.gaApprovalsGridData.filter(row => row.planItem == this.planItem)
+            "approvalList": this.gaApprovalsGridData.filter(row => row.planItem == this.planItem);
         };
-        this.gaApprovalsService.sortApprovals( sortApprovalsReqDto )
+        this.gaApprovalsService.sortApprovals( sortApprovalsReqDto );
             .subscribe( (data) => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

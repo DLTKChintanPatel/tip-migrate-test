@@ -125,7 +125,7 @@ class ApqTypeCommonController extends BaseComponentController {
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     return false; 

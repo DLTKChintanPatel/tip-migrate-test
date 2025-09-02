@@ -146,9 +146,9 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     showRskAuditTrails(): void {
-        this.auditTrailComponent.loadComponent()
+        this.auditTrailComponent.loadComponent();
             .then(element => {
-                element.showAuditTrail("RSK", this.domain.headerInfo.rsksn, this.domain.headerInfo.businessUnit)
+                element.showAuditTrail("RSK", this.domain.headerInfo.rsksn, this.domain.headerInfo.businessUnit);
             })
     }
 
@@ -174,12 +174,12 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             (
                 (this.domain.currentTab == "rskProcessing" && this.canProcessRskRecordOnProcessingTab()) ||
                 (this.domain.currentTab == "rskApprovals" && this.getRskRecordToRead().rskStatus == "WA") ||
-                (this.domain.currentTab == "rskClosure" && this.canProcessRskRecordOnClosureTab())
+                (this.domain.currentTab == "rskClosure" && this.canProcessRskRecordOnClosureTab());
             );
     }
 
     canProcessRskRecordOnProcessingTab(): boolean {
-        return (this.getRskRecordToRead().rskStatus == "NEW" && lodash.get(this, "domain.rskPwadmin.allowProcNew", "F") == "T")
+        return (this.getRskRecordToRead().rskStatus == "NEW" && lodash.get(this, "domain.rskPwadmin.allowProcNew", "F") == "T");
             || (this.getRskRecordToRead().rskStatus == "WP" && lodash.get(this, "domain.rskPwadmin.allowProcWp", "F") == "T");
     }
 
@@ -355,7 +355,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentRskRecordIndex]);
                 } else {
                     this.domain.currentRskRecordIndex = 0;
-                    this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsklist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsklist')]);
                 }
             }
         });
@@ -374,7 +374,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setRskDataInScreen(this.getEmptyRskData());
-                this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsklist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsklist')]);
             }
         });
     }
@@ -445,7 +445,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
         }
 
         let reportTypeRelList = this.rskTypeToRskProcessReportList
-            .filter(item => selectedRskType.includes(item.rskType))
+            .filter(item => selectedRskType.includes(item.rskType));
             .map(item => item.reportSetupType);
 
         this.reportTypeList = this.rskProcessReportTypeList.map(item => item.rskRptType);
@@ -525,7 +525,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     }
 
     openSubscriptionPromp() {
-        this.rskSubscriptionComponent.loadComponent()
+        this.rskSubscriptionComponent.loadComponent();
             .then(element => {
                 element.openRskSubscriptionPrompt(
                     this.domain.getRskRecord(),
@@ -642,7 +642,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
             "businessUnit":    this.domain.selectedRskListRow.businessUnit ? this.domain.selectedRskListRow.businessUnit : this.userData.businessUnit,
             "reverseToStatus": this.documentReversalRskStatus,
             "comments":        this.documentReversalComment,
-            "conditions":      this.getListQueryConditions()
+            "conditions":      this.getListQueryConditions();
         };
         this.riskManagementService.reverseRskRecord(params).subscribe( data => {
             if ( data.message ) {
@@ -712,7 +712,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                         "newRskWhoResp":       newWhoResp,
                         "ccLoginId":           ccLoginId ? ccLoginId : "",
                         "reassignCommentText": reassignComntText ? reassignComntText : null,
-                        "conditions":          this.getListQueryConditions()
+                        "conditions":          this.getListQueryConditions();
                     };
                     this.riskManagementService.reassignRskRecord(params).subscribe(data => {
                         if (data.message) {

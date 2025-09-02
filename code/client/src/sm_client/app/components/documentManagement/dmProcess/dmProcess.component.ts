@@ -204,7 +204,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dmProcessService.getDmPwAdmin(params)
+        this.dmProcessService.getDmPwAdmin(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
@@ -743,7 +743,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 'businessUnit': this.userData.businessUnit,
                 "dmDocument":   attachedDocuments[index]
             };
-            this.dmProcessService.linkDmAttachmentToRi(params)
+            this.dmProcessService.linkDmAttachmentToRi(params);
                 .subscribe(() => {
                     index++;
                     this.linkDmAttachmentsToRI(attachedDocuments, index);
@@ -1282,7 +1282,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     shouldDisableUpdateBtnForCurrentTab() {
-        return !(this.stateCurrentNameIncludes("dmevaluation") || this.stateCurrentNameIncludes("dmapprovals") || this.stateCurrentNameIncludes("dmrelease"))
+        return !(this.stateCurrentNameIncludes("dmevaluation") || this.stateCurrentNameIncludes("dmapprovals") || this.stateCurrentNameIncludes("dmrelease"));
     }
 
     updateDisable(): boolean {
@@ -1393,7 +1393,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     showModal("#reverseCommentsModal");
                 } else {
                     let warningMessage = this.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.reverseDm(false, false, false);
@@ -1561,7 +1561,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             supplierRestObj: supplierRestObj,
             context: this.thisContext
         }
-        this.domain.reassignFindForm.loadComponent()
+        this.domain.reassignFindForm.loadComponent();
             .then(element => {
                 element.showPersonApprovalFindForm(false, supplierRestObj);
             })
@@ -1762,11 +1762,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     showDmSubscription() {
-        this.dmSubscriptionComponent.loadComponent()
+        this.dmSubscriptionComponent.loadComponent();
             .then(element => {
                 element.openDmSubscriptionPrompt(
                     this.domain.dmData.dmRecord,
-                    this.domain.getPwadmin()
+                    this.domain.getPwadmin();
                 );
             });
     }
@@ -1776,7 +1776,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 	}
 
     navigateNcRecord(data): void {
-        this.selectNcGridRow(data)
+        this.selectNcGridRow(data);
     }
 
     selectNcGridRow(data): void {

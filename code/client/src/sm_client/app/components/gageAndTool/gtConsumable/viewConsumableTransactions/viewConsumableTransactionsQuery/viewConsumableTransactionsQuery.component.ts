@@ -72,7 +72,7 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
     }
 
     openWorkOrderFindForm() {
-        this.workOrderFindForm.showFindForm()
+        this.workOrderFindForm.showFindForm();
     }
 
     workOrderFindFormClickOk(data: WorkOrderFindFormEvent) {

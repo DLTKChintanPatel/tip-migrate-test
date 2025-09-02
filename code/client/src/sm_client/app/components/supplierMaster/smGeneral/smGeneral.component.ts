@@ -1590,7 +1590,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     supplierDrillDownOpen(): void {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(this.smRecord.parentSupplierID, this.getVariMessage('SM_PARENT_SUPPLIER_ID'), INFO_DRILLDOWN_TYPE.SUPPLIER)
+            element.viewInfoDrilldown(this.smRecord.parentSupplierID, this.getVariMessage('SM_PARENT_SUPPLIER_ID'), INFO_DRILLDOWN_TYPE.SUPPLIER);
         });
     }
 

@@ -241,8 +241,8 @@ export class SpecificInstructionCommonController extends BaseComponentController
             }
             let selectedOperationStepInPlanRouting = lodash.get(this, 'mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose', null);
             if (this.domain.operationStepsLoaded && selectedOperationStepInPlanRouting) {
-                let indexOfSelectedStep = e.component.getVisibleRows()
-                    .filter(row => row.rowType == 'data')
+                let indexOfSelectedStep = e.component.getVisibleRows();
+                    .filter(row => row.rowType == 'data');
                     .findIndex(row => row.data.stepOrder == selectedOperationStepInPlanRouting.stepOrder
                         && row.data.stepOrderSub == selectedOperationStepInPlanRouting.stepOrderSub
                         && row.data.operationCode == selectedOperationStepInPlanRouting.operationCode);

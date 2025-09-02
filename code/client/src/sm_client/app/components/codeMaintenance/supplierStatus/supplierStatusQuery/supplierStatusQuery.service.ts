@@ -16,7 +16,7 @@ export class SupplierStatusQueryService {
   }
 
   getSupplierStatusList(params: CodeRequestDTO) {
-    return this.angularDataService.getSupplierStatusList(params)
+    return this.angularDataService.getSupplierStatusList(params);
         .pipe(map(response => response.body));
   }
 }

@@ -13,17 +13,17 @@ export class DmReleasedDocumentService {
     }
 
     getDmType(params: DmTypeRequestDTO) {
-        return this.angularDataService.getDmType(params)
+        return this.angularDataService.getDmType(params);
             .pipe(map(response => response.body));
     }
     
     getDMFamilyViewerList(params: DocumentFamilyViewRequestDTO) {
-        return this.angularDataService.getDMFamilyViewerList(params)
+        return this.angularDataService.getDMFamilyViewerList(params);
             .pipe(map(response => response.body));
     }
 
     getDMFamilyViewerListAll(params: DocumentFamilyViewRequestDTO) {
-        return this.angularDataService.getDMFamilyViewerListAll(params)
+        return this.angularDataService.getDMFamilyViewerListAll(params);
             .pipe(map(response => response.body));
     }
 

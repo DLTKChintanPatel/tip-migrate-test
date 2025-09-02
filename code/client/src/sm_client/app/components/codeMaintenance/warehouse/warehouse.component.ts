@@ -63,7 +63,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     }
 
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults()
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults();
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 
@@ -153,7 +153,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].WAREHOUSE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     let params = {
@@ -171,7 +171,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
                         if (data.message) {
                             let message = data.message;
                             this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                            this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.removeFromGrid();
                         }
@@ -188,7 +188,7 @@ export class Warehouse extends WarehouseCommonController implements OnInit, OnDe
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

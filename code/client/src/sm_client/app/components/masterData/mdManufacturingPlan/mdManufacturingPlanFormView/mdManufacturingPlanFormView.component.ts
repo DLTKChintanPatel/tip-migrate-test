@@ -274,7 +274,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             "validateAttachmentDimension":     true,
             "maxWidthSizeOfAttachment":        50,
             "maxHeightSizeOfAttachment":       300,
-            "invalidWidthAndHeightMessage":    this.getMessageForInvalidWidthAndHeight(50, 300)
+            "invalidWidthAndHeightMessage":    this.getMessageForInvalidWidthAndHeight(50, 300);
         };
         this.setupAttachBars(this.sfHeaderAttachmentSettings);
     }
@@ -453,7 +453,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         messageToDiv.set('DUPLICATE_MANUFACTURING_PLAN', 'mfgRouteNumber');
         messageToDiv.set('PLEASE_ENTER_A_NUMERIC_VALUE_IN_THE_ROUTING_NUMBER_FIELD_BEFORE_CONTINUING', 'mfgRouteNumber');
         if (messageToDiv.has(message)) {
-            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 .then(() => {
                     $('#' + messageToDiv.get(message)).trigger('focus');
                 });
@@ -541,7 +541,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     cleanup(eventType, transitionInfo?) {
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 if (this.domain.recordEdited &&  transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -567,7 +567,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent()
+            .loadComponent();
             .then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
@@ -609,11 +609,11 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.mdManufacturingPlanFormViewService.getManufacturingPlanAudits(params)
+        this.mdManufacturingPlanFormViewService.getManufacturingPlanAudits(params);
             .subscribe(response => {
                 if (response.message) {
                     this.warningMessage = response.message;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         .then(response => {});
                 } else {
                     this.mdManufacturingPlanAuditTrailListGridData = response.manufacturingPlanAudits ? response.manufacturingPlanAudits : [];

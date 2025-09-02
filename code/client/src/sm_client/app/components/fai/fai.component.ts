@@ -294,7 +294,7 @@ export class FaiComponent extends FaiCommonController implements OnInit, OnDestr
     }
 
     showAuditTrail(): void {
-        this.auditTrailComponent.loadComponent()
+        this.auditTrailComponent.loadComponent();
             .then(element => {
                 element.showAuditTrail('FAI', this.domain.selectedRow.ipFirstRecptId, this.domain.selectedRow.businessUnit);
             })

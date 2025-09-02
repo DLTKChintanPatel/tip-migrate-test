@@ -15,7 +15,7 @@ export class GtEscalationQueryService {
   }
 
   getGtEscalationResultList( params: GtListEscalationRequestDTO ) {
-    return this.angularDataService.getGtEscalationResultList(params)
+    return this.angularDataService.getGtEscalationResultList(params);
       .pipe(map(response => response.body));
   }
 }

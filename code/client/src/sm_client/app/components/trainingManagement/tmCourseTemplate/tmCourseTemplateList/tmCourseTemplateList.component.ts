@@ -167,10 +167,10 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentTmCourseTemplateGridResults = (this.mapSource.store() as any)_array.slice();
+                this.domain.currentTmCourseTemplateGridResults = (this.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentTmCourseTemplateGridResults = items;

@@ -124,7 +124,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             "securityGroup":     this.domain.currentSelectedRecord.securityGroup,
             "securityGroupList": [ this.domain.currentSelectedRecord.securityGroup ]
         };
-        this.angularDataService.getSecGrpToGtTypeRelList(params).pipe(map(response => response.body ))
+        this.angularDataService.getSecGrpToGtTypeRelList(params).pipe(map(response => response.body ));
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToGtTypeRelationGridData: ', data);
                 if (data.message) {
@@ -161,7 +161,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
@@ -437,7 +437,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
             }
         }
         if (!exists) {
-            this.angularDataService.updateSecGrpToGtTypeRel(params).pipe(map(response => response.body ))
+            this.angularDataService.updateSecGrpToGtTypeRel(params).pipe(map(response => response.body ));
             .subscribe(result => {
                 if (result.message) {
                     if (result.message == "WARN_ENTER_VALID_GT_TYPE" || result.message == "WARN_ENTER_VALID_STOCK_ROOM") {
@@ -469,7 +469,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         let params: GtTypeRequestDTO= {
             "businessUnit": this.userData.businessUnit
         };
-         return firstValueFrom(this.angularDataService.getGTTypeList(params))
+         return firstValueFrom(this.angularDataService.getGTTypeList(params));
         .then( result => {
             // TODO: Fix hlog usage - $log.info( 'Received: ', result );
             if ( result.message ) {
@@ -485,7 +485,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         let params:GtStockRoomRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.angularDataService.listStockRoom(params))
+        return firstValueFrom(this.angularDataService.listStockRoom(params));
         .then( result => {
             // TODO: Fix hlog usage - $log.info( 'Received: ', result );
             if ( result.message ) {
@@ -512,7 +512,7 @@ export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

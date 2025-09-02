@@ -60,7 +60,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
+        this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
@@ -362,8 +362,8 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element))
+        this.dataSegmentFindForm.loadComponent();
+            .then(element => super.addDataSegment(element));
     }
 
     drilldownRevisedBy() {
@@ -373,7 +373,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
             this.infoDrillDownComponent
-                .loadComponent()
+                .loadComponent();
                 .then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,
@@ -428,11 +428,11 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             } else {
                 this.updateDmWhereUsedList();
 				let apqData = data?.apqData?.apqRecord ? lodash.cloneDeep(data.apqData.apqRecord) : this.domain.getApqRecord();
-				this.saveCustomElementsData(apqData)
+				this.saveCustomElementsData(apqData);
                     .then( () => {
                         this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
                         this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
-                        this.initializeApqClosureFields() 
+                        this.initializeApqClosureFields();
                     });
             }
         });
@@ -452,7 +452,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     isClosureViewOnly() {
-        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isApqStatusWCL() 
+        return this.isFromUIConfig || this.isScreenReadOnly() || !this.isApqStatusWCL();
             || this.isClsAssignedToUser(this.domain.getApqRecord(), this.domain.getApqType());
     }
 

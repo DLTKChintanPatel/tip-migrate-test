@@ -137,10 +137,10 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.gridDataResults = self.domain.mapSource.store()_array;
+                self.domain.gridDataResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
-                    self.domain.mapSource.load()
+                    self.domain.mapSource.load();
                         .done(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.gridDataResults = items;
@@ -157,7 +157,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.statisticalprocesscontrol.spcpastresults.spcpastresultsdetails')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);

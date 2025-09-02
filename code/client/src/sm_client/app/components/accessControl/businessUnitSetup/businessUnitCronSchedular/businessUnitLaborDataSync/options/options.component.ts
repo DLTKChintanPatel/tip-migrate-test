@@ -58,7 +58,7 @@ export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController 
     }
 
     initLaborData() {
-        this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
+        this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {});
         this.userData = lodash.cloneDeep(this.domain.agentData);
         if (this.interfaceAgentOptionsData.autoCleanupThreshold == null) {
             this.interfaceAgentOptionsData.autoCleanupThreshold = 24;
@@ -77,7 +77,7 @@ export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController 
             "updateSchedule": true,
             "updateOptions":  false
         };
-        this.optionsService.saveAgentsInfo(params)
+        this.optionsService.saveAgentsInfo(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

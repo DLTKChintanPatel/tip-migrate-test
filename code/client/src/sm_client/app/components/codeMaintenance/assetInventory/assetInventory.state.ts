@@ -17,7 +17,7 @@ export const assetInventoryState: Ng2StateDeclaration = { // declares that 'cont
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -28,7 +28,7 @@ export const assetInventoryState: Ng2StateDeclaration = { // declares that 'cont
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/assetinventory'])
+// this.router.navigate(['/assetinventory']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetInventory')])
+// this.router.navigate([this.navigationService.getRouteForState('assetInventory')]);

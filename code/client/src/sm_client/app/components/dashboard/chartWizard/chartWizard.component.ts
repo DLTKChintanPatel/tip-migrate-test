@@ -64,7 +64,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
 
         super.activate();
 
-        this.setLanguage()
+        this.setLanguage();
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
@@ -214,7 +214,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     loadQueries(): void {
         this
             .chartWizardService
-            .getQueries()
+            .getQueries();
             .subscribe(data => {
                 this.queries = data;
                 this.dataSetQueries = lodash.cloneDeep(this.queries).sort((a, b) => {
@@ -320,7 +320,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     }
 
     goBackToDashboard(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
     }
 
 }

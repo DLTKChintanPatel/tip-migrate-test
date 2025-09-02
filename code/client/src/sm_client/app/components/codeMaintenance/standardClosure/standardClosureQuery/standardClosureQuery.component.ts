@@ -52,7 +52,7 @@ export class StandardClosureQuery extends BaseComponentController implements OnI
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.userData.usingChildren,
         };
-        this.standardClosureQueryService.getStandardClosureList(params)
+        this.standardClosureQueryService.getStandardClosureList(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'standardClosureList: ', data );
                 if (data.message) {

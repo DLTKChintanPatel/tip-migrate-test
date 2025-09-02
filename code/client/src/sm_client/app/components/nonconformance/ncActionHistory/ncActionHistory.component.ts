@@ -154,7 +154,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             if (!keys.length) {
                 e.component.selectRowsByIndexes([0]);
                 let selKey = e.component.getSelectedRowKeys()[0];
-                this.setSelectedRow(selKey)
+                this.setSelectedRow(selKey);
             }
         };
         gridConfig.onRowClick = (e) => {

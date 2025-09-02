@@ -12,7 +12,7 @@ import { NcTypeSetupTaskPlanTemplate } from './ncTypeSetupTaskPlanTemplate.compo
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { NcTypeSetupTaskPlanTemplate } from './ncTypeSetupTaskPlanTemplate.compo
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/taskplantemplate'])
+// this.router.navigate(['/taskplantemplate']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupTaskPlanTemplate')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupTaskPlanTemplate')]);

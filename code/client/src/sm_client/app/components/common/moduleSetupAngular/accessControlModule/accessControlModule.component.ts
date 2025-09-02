@@ -65,7 +65,7 @@ export class AccessControlModuleComponent {
         let params = {
             "acPwadmin": this.accessControl
         };
-        this.accessControlModuleService.saveOrUpdateAccessControlModule(params)
+        this.accessControlModuleService.saveOrUpdateAccessControlModule(params);
         .subscribe(data=>{
             if(data){
                 hideModal("#accessControlModule");

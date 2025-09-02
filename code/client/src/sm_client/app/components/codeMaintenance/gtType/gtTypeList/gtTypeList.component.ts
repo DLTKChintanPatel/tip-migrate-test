@@ -80,7 +80,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 			let params: GtTypeRequestDTO = {
 				businessUnit: this.userData.businessUnit
 			};
-			this.gtTypeListService.getGTTypeList(params)
+			this.gtTypeListService.getGTTypeList(params);
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
@@ -143,7 +143,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.gttype.gttypeactivation')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.gttype.gttypeactivation')]);
                 }
             }
         };

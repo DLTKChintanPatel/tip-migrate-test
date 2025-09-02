@@ -317,7 +317,7 @@ export class DashboardComponent
             this.angularDataService,
             this.actionCountGridContainter,
             this.actionCountGridGenericName,
-            this.actionCountGrid.getGridInstance()
+            this.actionCountGrid.getGridInstance();
         );
 
         if (this.shouldLoadSfeGrid()) {
@@ -325,7 +325,7 @@ export class DashboardComponent
                 this.angularDataService,
                 this.sfeDashboardGridContainer,
                 this.sfeDashboardGridGenericName,
-                this.sfeDashboardGrid.getGridInstance()
+                this.sfeDashboardGrid.getGridInstance();
             );
         }
 
@@ -333,28 +333,28 @@ export class DashboardComponent
             this.angularDataService,
             this.approvalGroupAssginedGridContainter,
             this.approvalGroupAssginedGridGenericName,
-            this.approvalGroupAssginedGrid.getGridInstance()
+            this.approvalGroupAssginedGrid.getGridInstance();
         );
 
         this.workOrderCallBoardGridHelper = new GridHelper(
             this.angularDataService,
             this.workOrderCallBoardGridContainer,
             this.workOrderCallBoardGridGenericName,
-            this.workOrderCallBoardGrid.getGridInstance()
+            this.workOrderCallBoardGrid.getGridInstance();
         );
 
         this.trendGridHelper = new GridHelper(
             this.angularDataService,
             this.trendGridContainter,
             this.trendGridGenericName,
-            this.trendGrid.getGridInstance()
+            this.trendGrid.getGridInstance();
         );
 
         this.getAllCharts();
         this.fetchDashboardPreferences(this.currentUserType).then(() => {
             if (
                 this.previousStateName.includes("app.dashboarddataManager") ||
-                this.previousStateName.includes("app.dashboardchartWizard")
+                this.previousStateName.includes("app.dashboardchartWizard");
             ) {
                 let element: HTMLElement = document.getElementById(
                     "dashboardChartingTab"
@@ -495,7 +495,7 @@ export class DashboardComponent
             businessUnit: this.userData.businessUnit,
         };
         return this.dashboardService
-            .getDashboardModuleSetupData(params)
+            .getDashboardModuleSetupData(params);
             .subscribe((data: MdPwadminResponseDTO) => {
                 this.mdSetup = data.mdPwadmin;
             });
@@ -814,7 +814,7 @@ export class DashboardComponent
             .subscribe((data) => {
                 this.allChartsAvailable = data;
                 this.allChartsAvailable.sort((chartObject1, chartObject2) =>
-                    chartObject1.chartName.localeCompare(chartObject2.chartName)
+                    chartObject1.chartName.localeCompare(chartObject2.chartName);
                 );
             });
     }
@@ -916,7 +916,7 @@ export class DashboardComponent
         // TODO: save dashboard pref
         this
             .dashboardService
-            .updateDashboardPrefs(params)
+            .updateDashboardPrefs(params);
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('Dashboard pref saved successfully');
             });
@@ -1028,7 +1028,7 @@ export class DashboardComponent
         // But for the demo during the conference, we are going to work with hard coded data.
         // return;
         this.dashboardService
-            .getDataForDashboardChart(params, hideLoadPanel)
+            .getDataForDashboardChart(params, hideLoadPanel);
             .subscribe((data) => {
                 this.refreshChart(chartDetails, data);
             });
@@ -1763,7 +1763,7 @@ export class DashboardComponent
 
     hideSubModalEvent(div) {
         $("#" + div).on('hide.bs.modal', () => {
-            let element = document.getElementById('dashboardSummaryLink')
+            let element = document.getElementById('dashboardSummaryLink');
             element.click();
             $("#" + div).on('hide.bs.modal', () =>{});
         });
@@ -2045,7 +2045,7 @@ export class DashboardComponent
             };
 
             this.dashboardService
-                .insertDashboardTrendRow(params)
+                .insertDashboardTrendRow(params);
                 .subscribe((data) => {
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -2164,7 +2164,7 @@ export class DashboardComponent
             };
             let self = this;
             this.dashboardService
-                .refreshParticularTrendData(params)
+                .refreshParticularTrendData(params);
                 .subscribe((result) => {
                     if (result.message) {
                         let warningMessage = self.getVariMessage(
@@ -2199,8 +2199,8 @@ export class DashboardComponent
         return (container, options) => {
             container.append(options.data[uniqueColumnNavigateInfo.displayKey]);
             $("<i/>")
-                .addClass("glyphicon glyphicon-info-sign pull-right")
-                .attr("style", "cursor: pointer")
+                .addClass("glyphicon glyphicon-info-sign pull-right");
+                .attr("style", "cursor: pointer");
                 .click(function () {
                     //Do something with options.data;
                     let params = {
@@ -2284,7 +2284,7 @@ export class DashboardComponent
                 };
 
                 this.dashboardService
-                    .saveChartOrdersForDashboard(params)
+                    .saveChartOrdersForDashboard(params);
                     .subscribe((data) => {
                         if (data.message) {
                             this.messageDialogBoxService.show(

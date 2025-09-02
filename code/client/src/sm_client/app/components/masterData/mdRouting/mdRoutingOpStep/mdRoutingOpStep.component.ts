@@ -415,7 +415,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             };
             this.oldRouteCode = lodash.cloneDeep(this.domain.routingData.routeCode);
             let routingPrevSn = this.domain.routingData.routeCode.grouteCodePk;
-            this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
+            this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ));
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
@@ -848,7 +848,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             "businessUnit": this.userData.businessUnit,
         };
 
-        this.angularDataService.getRoutingOpCodes(params).pipe(map(response => response.body ))
+        this.angularDataService.getRoutingOpCodes(params).pipe(map(response => response.body ));
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {

@@ -12,7 +12,7 @@ import {ChProcessReportTypeIntroduction} from './chProcessReportTypeIntroduction
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ChProcessReportTypeIntroduction} from './chProcessReportTypeIntroduction
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chprocessreporttypeintroduction'])
+// this.router.navigate(['/chprocessreporttypeintroduction']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chProcessReportTypeIntroduction')])
+// this.router.navigate([this.navigationService.getRouteForState('chProcessReportTypeIntroduction')]);

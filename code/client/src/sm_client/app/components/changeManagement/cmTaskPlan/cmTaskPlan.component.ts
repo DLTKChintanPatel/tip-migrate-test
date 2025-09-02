@@ -366,7 +366,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                 GridHelper.disableCheckboxes(
                     e,
                     currentSelectedRows,
-                    (row) => this.isTaskCompleted(row)
+                    (row) => this.isTaskCompleted(row);
                 );
             }
         }
@@ -1033,7 +1033,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     navBackToCmProcessing(): void {
         this.navigatingBackToProcessing = true;
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]).then(() => {//TODO
-            this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmprocessing')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmprocessing')]);
         });
     }
 
@@ -1278,7 +1278,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     partAssetNum:   this.cmRecord.cmPn,
                     critTaskSerial: savedRow.taskCode,
                     attachBarName:  "Task Instructions",
-                    seqSuppNum:     this.cmRecord.cmsn?.toString()
+                    seqSuppNum:     this.cmRecord.cmsn?.toString();
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
@@ -1290,7 +1290,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
                     partAssetNum:   this.cmRecord.cmPn,
                     critTaskSerial: savedRow.taskCode,
                     attachBarName:  "Results/Action Taken",
-                    seqSuppNum:     this.cmRecord.cmsn?.toString()
+                    seqSuppNum:     this.cmRecord.cmsn?.toString();
                 });
             }
         };

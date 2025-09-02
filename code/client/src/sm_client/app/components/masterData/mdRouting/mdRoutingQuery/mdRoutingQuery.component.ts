@@ -164,7 +164,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
             "partNumber":       this.routingQueryData.partNumber,
             "partRevision":     this.routingQueryData.partRevision
         };
-        this.angularDataService.getRoutingList(params).pipe(map(response => response.body ))
+        this.angularDataService.getRoutingList(params).pipe(map(response => response.body ));
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {

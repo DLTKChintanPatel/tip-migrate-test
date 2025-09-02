@@ -2341,7 +2341,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
       
             if (!this.domain.isFieldsReadOnly) {
     
-               this.supplierFindForm.loadComponent()
+               this.supplierFindForm.loadComponent();
                 .then(element => {
                     element.showFindForm(this);
                 })
@@ -2656,7 +2656,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     openCommodityFindForm() {
         this.findFormLoaded.commodity = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            this.commodityFindForm.loadComponent()
+            this.commodityFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })

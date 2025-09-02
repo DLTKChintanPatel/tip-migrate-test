@@ -16,7 +16,7 @@ export class SerialAssignDomain extends EventQueueService<SerialAssignDomainType
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

@@ -16,7 +16,7 @@ export class InventoryStatusService {
   }
 
   activateOrDeactivateInventoryStatus(params: TCMInventoryStatusDTO) {
-    return this.angularDataService.activateOrDeactivateInventoryStatus(params)
+    return this.angularDataService.activateOrDeactivateInventoryStatus(params);
       .pipe(map(response => response.body));
   }
 }

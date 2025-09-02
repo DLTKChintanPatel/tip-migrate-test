@@ -15,7 +15,7 @@ import { NcActionHistoryComponent } from "./ncActionHistory.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { NcActionHistoryComponent } from "./ncActionHistory.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncactionhistory'])
+// this.router.navigate(['/ncactionhistory']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('NcActionHistory')])
+// this.router.navigate([this.navigationService.getRouteForState('NcActionHistory')]);

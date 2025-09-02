@@ -13,7 +13,7 @@ import { MaterialAllocation } from "./materialAllocation.component";
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { MaterialAllocation } from "./materialAllocation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/materialallocation'])
+// this.router.navigate(['/materialallocation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('materialAllocation')])
+// this.router.navigate([this.navigationService.getRouteForState('materialAllocation')]);

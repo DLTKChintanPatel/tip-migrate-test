@@ -161,7 +161,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         gridConfig['height'] = 500;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": !this.domain.isViewOnly()
+            "allowUpdating": !this.domain.isViewOnly();
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
@@ -180,11 +180,11 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.clauseCritList = (this.mapSource.store() as any)_array.slice();
+            this.domain.clauseCritList = (this.mapSource.store() as any)._array.slice();
             // dataGrid.filter(filter);
             let self_ = this;
             if (filter || sortOptions) {
-                this.mapSource.load()
+                this.mapSource.load();
                     .then(function (items) {
                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
 
@@ -288,7 +288,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         this.oldRecord = this.locationGridKey;
 
         this.multiSelectCommonCritFindForm = false;
-        this.commonCriteriaFindFormComponent.loadComponent()
+        this.commonCriteriaFindFormComponent.loadComponent();
         .then(component => {
             component.showFindForm('RI',false);
         });
@@ -332,7 +332,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.riClauseToCommonCritListGridData);
 
         this.multiSelectCommonCritFindForm = true;
-        this.commonCriteriaFindFormComponent.loadComponent()
+        this.commonCriteriaFindFormComponent.loadComponent();
         .then(component => {
             component.showFindForm('RI',true);
         });
@@ -372,7 +372,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deactivateClauseToCommonCritData();
@@ -448,7 +448,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
             return;
         }
-        this.warehouseFindFormComponent.loadComponent()
+        this.warehouseFindFormComponent.loadComponent();
         .then(component => {
             component.showFindForm();
         });
@@ -470,7 +470,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

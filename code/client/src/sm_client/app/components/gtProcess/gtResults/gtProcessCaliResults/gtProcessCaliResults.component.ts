@@ -157,7 +157,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, 'GT_PROCESS_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())], { "reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())], { reload: this.tipSharedService.stateInfoService.getCurrentState()});
         });
         this.stdToolNumGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_CONTAINER;
         this.stdToolNumGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_GENERIC_NAME;
@@ -809,7 +809,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             } else if (this.domain.gtType.toolNumbersEntered == 'M') {
                 let warningMessage: string = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
                 warningMessage = warningMessage.replace("%1%", criteriaCodes);
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
                     .then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.validateBeforeCompletion(true);
@@ -1019,7 +1019,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             case this.getVariMessage('CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB'):
                 this.skipPassFailValidation = false;
                 setTimeout( () => {
-                    $("#passOrFail").trigger('focus')
+                    $("#passOrFail").trigger('focus');
                 }, 200);
                 break;
             case this.getVariMessage('GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO').replace("%1%", this.critCodeString):
@@ -1444,7 +1444,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                 "gtsn":         this.domain.gtSelectRow.gtsn,
                 "businessUnit": this.domain.gtSelectRow.businessUnit,
             };
-            this.gtProcessCaliResultsService.getCalRecord(params)
+            this.gtProcessCaliResultsService.getCalRecord(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
@@ -1708,7 +1708,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let params: DownloadAttachmentHttpParams = {
             name: 'gt/gtCertificationLetter',
             method: 'POST',
-            fields: this.prepParamsForCertReport()
+            fields: this.prepParamsForCertReport();
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
     }
@@ -1726,7 +1726,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let params: DownloadAttachmentHttpParams = {
             name: 'gt/getLabel',
             method: 'POST',
-            fields: this.prepParamsForReport()
+            fields: this.prepParamsForReport();
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
     }

@@ -16,7 +16,7 @@ export class RiClauseQueryService {
   }
 
   listClauseCodes(params: ClauseCodeListRequestDTO) {
-    return this.angularDataService.listClauseCodes(params)
+    return this.angularDataService.listClauseCodes(params);
         .pipe(map(response => response.body));
   }
 }

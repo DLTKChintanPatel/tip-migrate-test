@@ -63,7 +63,7 @@ export class GtCertificationLetter extends BaseComponentController implements On
         this.gtCertificationLetterService.getCalRecord(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.gtCalRecord && data.gtCalRecord.calComplete && data.gtCalRecord.calComplete === "T") {
                     showModal('#downloadCommentsModel');

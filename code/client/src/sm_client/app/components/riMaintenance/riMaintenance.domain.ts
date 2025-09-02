@@ -135,7 +135,7 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     }
 
     onBusinessUnitUpdated(userData: any): void {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any): void {

@@ -1529,7 +1529,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.isValidRouting().then(validRouting => {
                     if (validRouting == false) {
                         if ('M' == this.ncType.validateRouting) {
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     resolve(true);
@@ -2095,7 +2095,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.traceBySerialOk(false, true)
+                    this.traceBySerialOk(false, true);
                 }
             });
         } else {
@@ -2210,7 +2210,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.warningMessage = this.vari[0].NO_SERIAL_NUMBER_WARN;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.twoPaneDone(false, true)
+                    this.twoPaneDone(false, true);
                 }
             });
             return;
@@ -2743,7 +2743,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
                 let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
-                this.lookUpUIElementById.delete(element)
+                this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 elmentToMove.isValidationIconDisabled = true;
                 this.criticalView = this.criticalView.filter((el) => {
@@ -4817,7 +4817,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     prepareBasicDropdownList(propertyList: string[], dropdownListName: string, propertyName: string): void {
-        propertyList?.forEach(x => this.ncRecord[dropdownListName].push({name: x, id: x}));
+        propertyList?.forEach(x => this.ncRecord[dropdownListName].push({name: x, id: x});
         this.ncRecord[dropdownListName].sort((a, b) => (a.name > b.name) ? 1 : -1);
         this.addDeletedItemToListIfSelected(this.ncRecord, dropdownListName, propertyName, ['name', 'id']);
     }
@@ -4890,7 +4890,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
                             if (this.ncType.poNumberValidate === 'L') {
                                 this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
-                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             this.poValidationSuccess(data);
@@ -4968,7 +4968,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openZoomMemoFormIdent: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     /** Save UI layout configuration into the database */
@@ -5773,7 +5773,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     openNcReceiverFindForm(): void {
         this.receiverFindForm.loadComponent().then(element => {
-            element.showFindForm(this, null, false, this.ncRecord.ncSupplier, this.ncRecord.siteCode)
+            element.showFindForm(this, null, false, this.ncRecord.ncSupplier, this.ncRecord.siteCode);
         });
     }
 
@@ -6287,7 +6287,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         hideModal("#associatedReceiverModal");
         this.addNewReceiversFlag = true;
         this.receiverFindForm.loadComponent().then(element => {
-            element.showFindForm(this, null, false, this.ncRecord.ncSupplier, this.ncRecord.siteCode)
+            element.showFindForm(this, null, false, this.ncRecord.ncSupplier, this.ncRecord.siteCode);
         });
     }
 
@@ -7172,7 +7172,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.loadUILayoutIdentification();
         } else {
             this.warningMessage = this.vari[0].NC_TYPE_CHANGE_WARNING;
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.changeDocumentType(selectedRows, true);
@@ -7209,7 +7209,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     showHoldWarning(release: boolean = false): void {
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (release) {
@@ -7607,7 +7607,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         } else if (data.dispositionRecordList?.length) {
             await Promise.all([
                 this.getStandardDispMemoText(ncLineItem, data.dispositionRecordList[0]),
-                this.copyStandardDispAttachments(ncLineItem, data.dispositionRecordList[0])
+                this.copyStandardDispAttachments(ncLineItem, data.dispositionRecordList[0]);
             ]);
         }
     }
@@ -7751,7 +7751,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "riCriteriaRecords":    [],
             "userAcceptedWarnings": [],
             "disableValidation":    true,
-            "inspOrigin":           lodash.get(this, "stateParams.ncDataInfo.inspOrigin", null)
+            "inspOrigin":           lodash.get(this, "stateParams.ncDataInfo.inspOrigin", null);
         };
         let saveChecks = {
             "isNewCriteriaRow":             false,
@@ -8103,7 +8103,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return Promise.reject();
                     } 
-                    return Promise.resolve()
+                    return Promise.resolve();
                 }
             }); 
         } else {

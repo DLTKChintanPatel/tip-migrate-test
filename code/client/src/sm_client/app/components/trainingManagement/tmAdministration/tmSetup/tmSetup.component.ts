@@ -158,7 +158,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
@@ -204,7 +204,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
@@ -249,7 +249,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
@@ -293,7 +293,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
@@ -340,7 +340,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.tmSetupService.getTmParametersList( params )
+            this.tmSetupService.getTmParametersList( params );
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'getTmParametersList: ', data );
                     if ( data.message ) {

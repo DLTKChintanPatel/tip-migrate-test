@@ -1,4 +1,6 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
+'use strict';
 import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Component, OnDestroy, OnInit } from "@angular/core";
@@ -121,7 +123,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
             };
 
             return this.amTypeService
-                .updateSaveAmTypeRecord(params)
+                .updateSaveAmTypeRecord(params);
                 .subscribe(data => {
                     if (data.message) {
                         if (data.message === 'USE_AM_TYPE_HISTORY') {
@@ -205,7 +207,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         };
 
         return this.amTypeService
-            .updateSaveAmTypeRecord(params)
+            .updateSaveAmTypeRecord(params);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -225,7 +227,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents)
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents);
         .then(() => {
             this.domain.currentRecordIndex = this.domain.newRecord ? this.domain.previouslySelectedRecordIndex : this.domain.currentRecordIndex;
             this.domain.clearFlags();
@@ -313,7 +315,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
-        this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]))
+        this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]);
         this.domain.isScreenReadOnly = false;
     }
 
@@ -339,7 +341,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                 if ( shouldPreventStateChange ) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     doLogout = false;

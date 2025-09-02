@@ -45,7 +45,7 @@ export class FailureModeQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.failureModeQueryService.getFailureModeList(params)
+        this.failureModeQueryService.getFailureModeList(params);
             .subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

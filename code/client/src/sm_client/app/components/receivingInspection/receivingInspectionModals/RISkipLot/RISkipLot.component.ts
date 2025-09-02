@@ -223,7 +223,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
-                "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this)
+                "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this);
             },
             {
                 "id":                      "siteCode",

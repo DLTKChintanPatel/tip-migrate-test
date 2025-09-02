@@ -13,12 +13,12 @@ export class SupplierRatingModuleService {
     }
 
     getModuleSetupData(params: ModuleSetupRequestDTO) {
-        return this.angularDataService.getModuleSetupDataForSR(params)
+        return this.angularDataService.getModuleSetupDataForSR(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateSupplierRatingModule(params: SaveSupplierRatingModuleDTO) {
-        return this.angularDataService.saveOrUpdateSupplierRatingModule(params)
+        return this.angularDataService.saveOrUpdateSupplierRatingModule(params);
             .pipe(map(response => response.body));
     }
 }

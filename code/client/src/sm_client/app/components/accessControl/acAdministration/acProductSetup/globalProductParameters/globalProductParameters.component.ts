@@ -69,7 +69,7 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.globalProductParametersService.updateGSetup( params )
+            this.globalProductParametersService.updateGSetup( params );
                 .subscribe( result => {
                     if ( result.message ) {
                         this.showWarningMessage(result.message);

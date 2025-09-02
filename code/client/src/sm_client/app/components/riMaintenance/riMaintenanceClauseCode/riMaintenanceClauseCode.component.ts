@@ -252,7 +252,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
             "businessUnit": keyData.origBusinessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-            this.riMaintenanceClauseCodeService.getMemo(memoRequestDto)
+            this.riMaintenanceClauseCodeService.getMemo(memoRequestDto);
                 .subscribe(data => {
                     this.clauseCodeCommentsModel = data.memoHtml;
                 });
@@ -274,7 +274,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     // angular.element( "#riMaintenanceClauseCodeWarningModal" ).modal( "show" );
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentClauseCodeIndex = 0;
                     if ( data.relationList ) {

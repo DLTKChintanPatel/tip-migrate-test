@@ -28,7 +28,7 @@ export function copyProperties(fromItem: any, toItem: any, propertiesToIgnore?: 
   if (!listNullOrEmpty(propertiesToIgnore)) {
     propertiesToIgnore.forEach(property => delete fromItem[property]);
   }
-  toItem = Object.assign(toItem, fromItem)
+  toItem = Object.assign(toItem, fromItem);
   return toItem;
 }
 

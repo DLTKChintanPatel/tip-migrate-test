@@ -126,7 +126,7 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {
@@ -138,7 +138,7 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     }
 
     clear(){
-        this.clearDomain()
+        this.clearDomain();
     }
 
     setScreenReadOnly(): void {

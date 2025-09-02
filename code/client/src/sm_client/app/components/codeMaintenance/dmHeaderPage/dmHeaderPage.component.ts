@@ -121,7 +121,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.dataModified();
         this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
         this.setIsReadOnlyValue();
-        this.router.navigate([this.navigationService.getRouteForState('app.dmheaderpage.dmheaderpagegeneral')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.dmheaderpage.dmheaderpagegeneral')]);
     }
 
     getNewDmHeaderPage() {
@@ -159,7 +159,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
@@ -259,7 +259,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         console.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 console.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.goingToState);
                 if (shouldPreventStateChange) {

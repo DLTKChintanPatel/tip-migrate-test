@@ -97,7 +97,7 @@ export class DmEscalationQuery extends BaseComponentController {
                 "dmStatusList":        this.domain.userData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
-            this.dmEscalationQueryService.getDmEscalationList(params)
+            this.dmEscalationQueryService.getDmEscalationList(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);

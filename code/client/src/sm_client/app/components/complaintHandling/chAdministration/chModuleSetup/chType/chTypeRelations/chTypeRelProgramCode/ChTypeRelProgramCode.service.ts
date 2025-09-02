@@ -20,17 +20,17 @@ export class ChTypeRelProgramCodeService implements RelationTabServiceInterface 
     }
 
     getRelationRecordList(params: ChTypeToProgramListRequestDTO): Observable<ChTypeToProgramListResponseDTO> {
-        return this.angularDataService.getChTypeToProgramList(params)
+        return this.angularDataService.getChTypeToProgramList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: ChTypeToProgramSaveUpdateRequestDTO): Observable<ChTypeToProgramListResponseDTO> {
-        return this.angularDataService.saveUpdateChTypeToProgram(params)
+        return this.angularDataService.saveUpdateChTypeToProgram(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: ChTypeToProgramDeleteRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.deleteChTypeToProgram(params)
+        return this.angularDataService.deleteChTypeToProgram(params);
             .pipe(map(response => response.body));
     }
 

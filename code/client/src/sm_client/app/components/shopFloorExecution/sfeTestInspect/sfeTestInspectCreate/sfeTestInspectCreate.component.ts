@@ -574,8 +574,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
             e.editorOptions.itemTemplate = (itemData, itemIndex, itemElement) => {
                 $('<div>')
-                    .appendTo(itemElement)
-                    .text(itemData.defectCode)
+                    .appendTo(itemElement);
+                    .text(itemData.defectCode);
                     .attr('title', itemData.defLongDesc);
             };
         }
@@ -696,7 +696,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     getStandardRemarkMemo(selectedRowData: any): void {
-        this.sfeTestInspectCreateService.getStandardRemarkMemo(selectedRowData)
+        this.sfeTestInspectCreateService.getStandardRemarkMemo(selectedRowData);
             .subscribe(data => {
                 this.standardRemarkModalValue = (data.text || '');
             });
@@ -1171,7 +1171,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage(failedField));
         if (validRtn.validationTypeOfFailure == "L") {
             this.messageDialogBoxService
-                .show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+                .show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO);
                 .then(clickedButton => {
                     if (clickedButton == MESSAGE_DIALOG_BOX.YES) {
                         if (failedField == "PART_NUMBER") {
@@ -1186,7 +1186,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 });
         } else {
             this.messageDialogBoxService
-                .show(this.warningMessage, MESSAGE_DIALOG_BOX.OK)
+                .show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 .then(() => this.focusFailedField(failedField));
         }
     }
@@ -1337,7 +1337,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     navBack(): void {
         this.domain.clearData(); //Going back to the test inspect list, clear any saved domain data.
-        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectlist')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectlist')]);
     }
     
     selectDefectCode(): void {
@@ -2035,7 +2035,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.setComponentPartFromBOM();
     }
     partRevGrid() {
-        return this.tiBOMPartRevGrid.getGridInstance()
+        return this.tiBOMPartRevGrid.getGridInstance();
     }
 
     componentPartRevModalSubmit(): void {
@@ -2065,7 +2065,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "partNumber":    this.dataObject.partNumber,
                 "partRev":       '',
                 "businessUnit":  this.angularDataService.getUser().getUserData().businessUnit,
-                "refDesignator": this.componentDetails.refDesignator.toUpperCase()
+                "refDesignator": this.componentDetails.refDesignator.toUpperCase();
             };
             this.sfeTestInspectCreateService.getComponentPartFromBOM(qryParams).subscribe(data => {
                 if (data && data.componentParts && data.componentParts.length !== 0) {
@@ -2233,7 +2233,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     deleteToolList(): void {
         const deleteAssets: SFEToolUsageDTO[] = this.shopToolsDeleted.filter((deleteAsset) =>
-            !this.shopToolsGridData.some((asset) => asset.toolNum === deleteAsset.toolNum)    
+            !this.shopToolsGridData.some((asset) => asset.toolNum === deleteAsset.toolNum);
         );
         const params: SnToolUsageListDTO = {
             "snToolUsageList": deleteAssets
@@ -2306,7 +2306,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 "workOrder":     this.domain.selectedWorkOrderData.workOrder,
                 "businessUnit":  this.userData.businessUnit
             };
-            this.shopFloorExecutionService.getShopRecordToolsData(params)
+            this.shopFloorExecutionService.getShopRecordToolsData(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;

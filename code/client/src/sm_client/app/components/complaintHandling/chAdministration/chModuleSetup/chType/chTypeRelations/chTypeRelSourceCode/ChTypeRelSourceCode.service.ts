@@ -19,17 +19,17 @@ export class ChTypeRelSourceCodeService implements RelationTabServiceInterface {
     }
 
     getRelationRecordList(params: ChTypeToSourceListRequestDTO): Observable<ChTypeToSourceListResponseDTO> {
-        return this.angularDataService.getChTypeToSourceList(params)
+        return this.angularDataService.getChTypeToSourceList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: ChTypeToSourceSaveUpdateRequestDTO): Observable<ChTypeToSourceListResponseDTO> {
-        return this.angularDataService.saveUpdateChTypeToSource(params)
+        return this.angularDataService.saveUpdateChTypeToSource(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: ChTypeToSourceDeleteRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.deleteChTypeToSource(params)
+        return this.angularDataService.deleteChTypeToSource(params);
             .pipe(map(response => response.body));
     }
 

@@ -20,7 +20,7 @@ import { NcDiscrepancyComponent } from "./ncDiscrepancy.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -31,7 +31,7 @@ import { NcDiscrepancyComponent } from "./ncDiscrepancy.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncdiscrepancy'])
+// this.router.navigate(['/ncdiscrepancy']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('NcDiscrepancy')])
+// this.router.navigate([this.navigationService.getRouteForState('NcDiscrepancy')]);

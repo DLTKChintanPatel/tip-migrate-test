@@ -167,7 +167,7 @@ export class InProcessInspectionModuleComponent {
         let params = {
             "ipPwadmin": requestinProcessInspection
         };
-        this.inProcessInspectionModuleService.saveOrUpdateInProcessInspectionModule(params)
+        this.inProcessInspectionModuleService.saveOrUpdateInProcessInspectionModule(params);
             .subscribe(data => {
                 if (data) {
                     hideModal("#inProcessInspectionModule");

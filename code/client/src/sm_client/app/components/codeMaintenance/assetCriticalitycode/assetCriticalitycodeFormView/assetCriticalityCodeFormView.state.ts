@@ -12,7 +12,7 @@ import {AssetCriticalityCodeFormView} from './assetCriticalityCodeFormView.compo
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AssetCriticalityCodeFormView} from './assetCriticalityCodeFormView.compo
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/assetcriticalitycodeformview'])
+// this.router.navigate(['/assetcriticalitycodeformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetCriticalityCodeFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('assetCriticalityCodeFormView')]);

@@ -246,7 +246,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             if (this.userData.restrictSupplier && !this.isFromUIConfig) {
                 this.getDefaultContacts(this.fmeRecord);
             }
-            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("fmeSupplier")
+            this.populateSupplierSiteCodes(this.lookUpUIElementById.has("fmeSupplier");
                 ? this.lookUpUIElementById.get("fmeSupplier").isReadOnly : false);
             this.setSupplierAndSiteCodeReadOnlyBasedOnPO();
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
@@ -514,7 +514,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     setDefaultValues() {
         if (this.domain.isFmeCreating) {
             this.tipSharedService.angularDataService
-                .getCurrentDBTime()
+                .getCurrentDBTime();
                 .subscribe(data => {
                     if (data.currentDate) {
                         this.fmeRecord.fmeDateCreat = frmtDateToDate(data.currentDate);
@@ -563,7 +563,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "FME", this.fmeRecord.fmesn, 
                     this.fmeRecord.fmesn, this.fmeRecord.fmePn);
                 }
-                this.saveCustomElementsData(this.domain.getFmeRecord())
+                this.saveCustomElementsData(this.domain.getFmeRecord());
                     .then(() => {
                         if (fmeRecordParams.isCreating) {
                             this.domain.editAfterNavigation = true;
@@ -668,7 +668,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     openPoNumberFindForm() {
         this.poNumberFindForm.loadComponent().then(component => {
-            component.showFindForm(this, true)
+            component.showFindForm(this, true);
         });
     }
 
@@ -692,14 +692,14 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     openSupPartFindForm() {
         this.focusId = 'fmeSupPn';
         this.alternatePartFindForm.loadComponent().then(component => {
-            component.showFindForm(false, this.fmeRecord.fmePn)
+            component.showFindForm(false, this.fmeRecord.fmePn);
         });
     }
 
     openMfgPartFindForm() {
         this.focusId = 'mfgPartNumber';
         this.alternatePartFindForm.loadComponent().then(component => {
-            component.showFindForm(false, this.fmeRecord.fmePn)
+            component.showFindForm(false, this.fmeRecord.fmePn);
         });
     }
 
@@ -721,7 +721,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     openPartNumberFindForm() {
         this.partNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -760,7 +760,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     openProductGroupFindForm() {
         this.productGroupFindForm.loadComponent().then(component => {
-            component.showFindForm(false)
+            component.showFindForm(false);
         });
     }
 
@@ -775,7 +775,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     openProductSubGroupFindForm() {
         this.productSubGroupFindForm.loadComponent().then(component => {
-            component.showFindForm(false)
+            component.showFindForm(false);
         });
     }
 
@@ -790,7 +790,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     openContractFindForm() {
         this.contractFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -809,7 +809,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     openProjectFindForm() {
         this.projectFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -836,7 +836,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             "project": this.fmeRecord.fmeProject ? this.fmeRecord.fmeProject : ''
         };
         this.programFindForm.loadComponent().then(component => {
-            component.showFindForm(findFormParams, false)
+            component.showFindForm(findFormParams, false);
         });
     }
 
@@ -852,7 +852,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     openCustomerFindForm(focusId: string) {
         this.focusId = focusId;
         this.customerFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -868,7 +868,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
     openLoginIdFindForm() {
         this.findFormLoaded.workSupervisor = true;
         this.loginIdFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -902,7 +902,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
 
     openSupplierFindForm() {
         this.supplierFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1008,7 +1008,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
             "planner":        this.makeFmeTypeValidationFieldsObject("lockPlannerFld", null, null),
             "fmeBuyer":       this.makeFmeTypeValidationFieldsObject("lockBuyerFld", null, null),
             "customerNumber": this.makeFmeTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null),
-            "customerName":   this.makeFmeTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null)
+            "customerName":   this.makeFmeTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null);
         };
     }
 
@@ -1832,7 +1832,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                             let warningMessage = "";
                             if (this.domain.getFmeType()?.poNumberValidate === 'L') {
                                 warningMessage = this.getVariMessage(message) + " " + this.getVariMessage('WOULD_YOU_LIKE_TO_CONTINUE');
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             this.poValidationSuccess(data);

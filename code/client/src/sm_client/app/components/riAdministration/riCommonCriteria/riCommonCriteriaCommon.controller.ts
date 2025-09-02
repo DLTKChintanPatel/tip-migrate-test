@@ -160,7 +160,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
                 if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                     this.riCommonCriteriaService.getAllCustomElements(params).subscribe(data => {
                         if (data.message) {
-                            this.showOkWarningMessage(data.message)
+                            this.showOkWarningMessage(data.message);
                         } else {
                             if (!data.elements || data.elements.length == 0) {
                                 this.customToleranceWarning(saveToDb, false, record);
@@ -190,10 +190,10 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
             this.displayToleranceWarning = true;
             if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
                 let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
-                this.showOkWarningMessage(warningMessage)
+                this.showOkWarningMessage(warningMessage);
             } else if (saveToDb) {
                 let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
-                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO)
+                this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO);
 					.then(response => {
 						if (response == MESSAGE_DIALOG_BOX.YES) {
 							this.saveDataToDb();

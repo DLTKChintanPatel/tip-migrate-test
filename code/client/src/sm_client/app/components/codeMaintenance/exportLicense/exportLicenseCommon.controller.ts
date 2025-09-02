@@ -76,7 +76,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
                 "elsn":         this.domain.currentSelectedRecord.elsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
-            return firstValueFrom(this.exportLicenseService.getExportLicenseData(params))
+            return firstValueFrom(this.exportLicenseService.getExportLicenseData(params));
                     .then(resp => {
                         let data = resp as ExportLicenseGetResponseDTO;
                         // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
@@ -106,7 +106,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
                 "isCommentUpdating":      this.domain.memoTextEdited,
                 "commentText":            this.domain.memoText,
             };
-            this.exportLicenseService.saveUpdateExportLicenseData(params)
+            this.exportLicenseService.saveUpdateExportLicenseData(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateExportLicense: ', data);
                     let messages = ['RECORD_NOT_FOUND', 'EL_LOGIN_IDS_IS_INVALID', 'EL_PART_NUMBERS_IS_INVALID', 'EL_COUNTRY_CODES_IS_INVALID', 
@@ -196,7 +196,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !(transitionInfo.leavingState.includes("exportlicensequery") || transitionInfo.leavingState.includes("exportlicenselist"))
                         && transitionInfo.goingToState != transitionInfo.leavingState) {

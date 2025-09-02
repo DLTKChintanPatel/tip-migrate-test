@@ -268,7 +268,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     createNewDMType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]), { queryParams: { "focus": "dmTypeCode" }, { "reload": 'app.dmtype.dmtypeactivation' } });
+        this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]), { queryParams: { "focus": "dmTypeCode" }, { reload: 'app.dmtype.dmtypeactivation' } });
     }
 
     isDeleteDisabled(){

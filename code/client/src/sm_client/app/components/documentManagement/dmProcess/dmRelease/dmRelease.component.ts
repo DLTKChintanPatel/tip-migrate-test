@@ -101,7 +101,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         this.notificationEdited = false;
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.domain,'DM_PROCESS_SAVE', () => {
@@ -122,7 +122,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
         });
 	}
 	
@@ -166,7 +166,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                 if (!this.objectIsEmpty(data)) {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
-						this.messageDialogBoxService.show( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+						this.messageDialogBoxService.show( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 							.then(() => {
 								this.doFocus();
 							})
@@ -174,7 +174,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                         this.setScreenViewOnly();
                         if (data.lockedBy != this.userData.loginId) {
                             this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
-                            this.messageDialogBoxService.show( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                            this.messageDialogBoxService.show( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 								.then(() => {
 									this.doFocus();
 								})
@@ -229,7 +229,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                     "businessUnit": dmType.businessUnit
                 };
                 if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                    this.dmReleaseService.getMemoText(memoRequestDto)
+                    this.dmReleaseService.getMemoText(memoRequestDto);
                         .subscribe(data => {
                             this.domain.dmData.dmRecord.relStringMtsn = lodash.cloneDeep(data.text);
                         });
@@ -287,7 +287,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             'businessUnit': this.domain.dmData.dmRecord.businessUnit,
             'dmStatus':     this.domain.dmData.dmRecord.dmStatus
         };
-        this.dmReleaseService.documentProcessToNextStatus(params)
+        this.dmReleaseService.documentProcessToNextStatus(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
@@ -419,7 +419,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 				fromModule: "DM_RELEASE",
                 context: this
 			}
-			this.domain.reassignFindForm.loadComponent()
+			this.domain.reassignFindForm.loadComponent();
 				.then(element => {
 					element.showPersonApprovalFindForm(false);
 				})
@@ -463,7 +463,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         this.dmReleaseService.saveOrUpdateDmDocument(params).subscribe(data => {
             if (data.message && data.message != "AUTO_PROCESS") {
                 this.warningMessage = this.getVariMessage(data.message);
-				this.messageDialogBoxService.show( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+				this.messageDialogBoxService.show( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 					.then(() => {
 						this.doFocus();
 					})
@@ -623,9 +623,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     }
 
 	showAuditTrail(): void {
-        this.auditTrailComponent.loadComponent()
+        this.auditTrailComponent.loadComponent();
             .then(element => {
-                element.showAuditTrail("DM", this.domain.dmData.dmRecord.dmsn, this.domain.dmData.dmRecord.businessUnit)
+                element.showAuditTrail("DM", this.domain.dmData.dmRecord.dmsn, this.domain.dmData.dmRecord.businessUnit);
             })
     }
 
@@ -706,7 +706,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         let warningMessage: string = this.getVariMessage(this.vari[0].WARN_ON_NAVIGATION);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then((response: string) => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {

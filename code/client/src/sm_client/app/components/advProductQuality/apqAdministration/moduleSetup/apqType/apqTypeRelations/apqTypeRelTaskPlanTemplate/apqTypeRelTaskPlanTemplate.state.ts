@@ -12,7 +12,7 @@ import { ApqTypeRelTaskPlanTemplate } from './apqTypeRelTaskPlanTemplate.compone
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ApqTypeRelTaskPlanTemplate } from './apqTypeRelTaskPlanTemplate.compone
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqtypereltaskplantemplate'])
+// this.router.navigate(['/apqtypereltaskplantemplate']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeRelTaskPlanTemplate')])
+// this.router.navigate([this.navigationService.getRouteForState('apqTypeRelTaskPlanTemplate')]);

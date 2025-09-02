@@ -118,7 +118,7 @@ export class RiMaintainLocByInspectionQuery extends BaseComponentController impl
             "dateRecTo":    dateToFrmtDate(this.domain.userData.dateRecTo)
         };
 
-        this.riMaintainLocByInspectionQueryService.getRiMaintainLocByInspList( params )
+        this.riMaintainLocByInspectionQueryService.getRiMaintainLocByInspList( params );
             .subscribe( data => {
                 if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

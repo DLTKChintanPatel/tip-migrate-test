@@ -16,12 +16,12 @@ export class IpSkipLotService {
     }
 
     saveOrUpdateIpSkipLot(params: IpSkipLotSaveUpdateRequestResponseDTO) {
-        return this.angularDataService.saveOrUpdateIpSkipLot(params)
+        return this.angularDataService.saveOrUpdateIpSkipLot(params);
             .pipe(map(response => response.body));
     }
 
     getIpGlobalSetupParam(params: BaseRequestDTO) {
-        return this.angularDataService.getIpGlobalSetupParam(params)
+        return this.angularDataService.getIpGlobalSetupParam(params);
             .pipe(map(response => response.body));
     }
 }

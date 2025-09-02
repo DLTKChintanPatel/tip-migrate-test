@@ -227,7 +227,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             "isReadOnly":    this.isSelectedTaskViewOnly(),
             "dataSource":    this.zoomDataSource,
             "bindValue":     "taskDescText",
-            "ngChangeEvent": this.updateTaskDescriptionText.bind(this)
+            "ngChangeEvent": this.updateTaskDescriptionText.bind(this);
         };
 
         this.taskResultsComment = {
@@ -235,7 +235,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             "isReadOnly":    this.isSelectedTaskViewOnly(),
             "dataSource":    this.zoomResultDataSource,
             "bindValue":     "taskResultsText",
-            "ngChangeEvent": this.updateTaskResultsText.bind(this)
+            "ngChangeEvent": this.updateTaskResultsText.bind(this);
         };
 
         this.selectedApqTaskPlanRowIndex = -1;
@@ -404,7 +404,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 GridHelper.disableCheckboxes(
                     e,
                     currentSelectedRows,
-                    (row) => this.isTaskCompleted(row)
+                    (row) => this.isTaskCompleted(row);
                 );
             }
         }
@@ -449,7 +449,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 && !isNullOrEmptyZeroAsNotNull(e.oldData.completedBy)
                 && isNullOrEmptyZeroAsNotNull(e.newData.completedBy) ) {
                 e.component.cancelEditData();
-                this.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.showMessageBox('PLEASE_ENTER_COMPLETE_BY', this.enums.MESSAGE_DIALOG_BOX.OK);
                     .then((res) => {
                         this.focusOnACell("completedBy");
                     });
@@ -1245,7 +1245,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO ))
+                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO ));
                     .then( result => {
                         rowData.attachGrpTaskPlan = result;
                     } );
@@ -1260,16 +1260,16 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     navBackToApqProcessing() {
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
-            this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqprocessing')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqprocessing')]);
         });
     }
 
-    loadApqTaskPlanGrid (sortGridData: boolean = false) {
+    loadApqTaskPlanGrid(sortGridData: boolean = false) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "apqsn":        this.apqRecord.apqsn
         };
-        this.apqTaskPlanService.getApqTaskPlanList( params )
+        this.apqTaskPlanService.getApqTaskPlanList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
@@ -1285,10 +1285,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     openPersonApprovalGroupModal(index) {
         this.loginIdFindFormClickIndex = index;
         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, true, true, true);
-        this.reassignFindForm.loadComponent()
+        this.reassignFindForm.loadComponent();
             .then(element => {
                 element.showPersonApprovalFindForm(false, supplierRestObj);
-            })
+            });
     }
 
     approvalGroupFindFormGridClickOK(rows: AssigneeRecordDataDTO[]) {
@@ -1381,7 +1381,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 "businessUnit": this.userData.businessUnit
             };
             if (taskDescReqDto.mtsn != null && taskDescReqDto.mtsn != 0) {
-                this.apqTaskPlanService.getMemoText(taskDescReqDto)
+                this.apqTaskPlanService.getMemoText(taskDescReqDto);
                     .subscribe(data => {
                         this.zoomDataSource.taskDescText = data.text;
                     });
@@ -1394,7 +1394,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 "businessUnit": this.userData.businessUnit
             };
             if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
-                this.apqTaskPlanService.getMemoText(resultTextReqDto)
+                this.apqTaskPlanService.getMemoText(resultTextReqDto);
                     .subscribe(data => {
                         this.zoomResultDataSource.taskResultsText = data.text;
 
@@ -1613,7 +1613,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.infoDrillDownComponent.loadComponent()
+            this.infoDrillDownComponent.loadComponent();
                 .then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,
@@ -1642,7 +1642,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     partAssetNum:   this.apqRecord.apqPn,
                     critTaskSerial: savedRow.taskCode,
                     attachBarName:  "Task Description",
-                    seqSuppNum:     this.apqRecord.apqsn?.toString()
+                    seqSuppNum:     this.apqRecord.apqsn?.toString();
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
@@ -1654,7 +1654,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     partAssetNum:   this.apqRecord.apqPn,
                     critTaskSerial: savedRow.taskCode,
                     attachBarName:  "Results/Action Taken",
-                    seqSuppNum:     this.apqRecord.apqsn?.toString()
+                    seqSuppNum:     this.apqRecord.apqsn?.toString();
                 });
             }
         };
@@ -1666,7 +1666,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (eventType != "stateChange") {
             super.cleanup(eventType, transitionInfo);
         } else if (this.isModified && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

@@ -42,7 +42,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
        this.onConstructor();
 
        this.subscribeToEventQueueService(this.domain,"WO_RECORD_CHANGED", () => {
-           this.loadPickList()
+           this.loadPickList();
         })
 
         this.subscribeToEventQueueService(this.domain,"WORK_ORDER_CHANGED", () => {
@@ -91,7 +91,7 @@ export class WOPickListComponent extends MdWorkOrderCommonController implements 
                 "businessUnit": this.userData.businessUnit
             }
 
-            this.woPickListService.getWoPickList(request)
+            this.woPickListService.getWoPickList(request);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {

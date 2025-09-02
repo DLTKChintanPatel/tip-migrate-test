@@ -136,7 +136,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.autoSampKeyRel);
             this.domain.record.partRevision = this.domain.riSetup?.substPartRev;
         }
-        this.router.navigate([this.navigationService.getRouteForState(this.domain.newRecordNavigationState)], { queryParams: {},  { "reload": this.domain.newRecordNavigationState } }).then(() => window.location.reload());
+        this.router.navigate([this.navigationService.getRouteForState(this.domain.newRecordNavigationState)], { queryParams: {},  { reload: this.domain.newRecordNavigationState } }).then(() => window.location.reload());
     }
 
     enabledDiabledHeaderFldsBasedOnRiSetup(parameter: string): void {
@@ -152,7 +152,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].RI_MASTER_RELATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
@@ -179,7 +179,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             "supplierSiteCodeDisabled": this.domain.supplierSiteCodeDisabled,
             "partNumberDisabled":       this.domain.partNumberDisabled
         };
-        this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params)
+        this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -234,7 +234,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
 
     getPartRevision(partRevision: string): string {
         return this.domain.riSetup.ignorePartRev == "T" 
-            || !partRevision?.trim()
+            || !partRevision?.trim();
             || this.domain.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
             ? this.domain.riSetup.substPartRev
             : partRevision;

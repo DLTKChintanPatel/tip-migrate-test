@@ -16,7 +16,7 @@ export class SourceCodeQueryService {
   }
 
   getSourceCodeList(params: SourceCodeListRequestDTO) {
-    return this.angularDataService.getSourceCodeList(params)
+    return this.angularDataService.getSourceCodeList(params);
         .pipe(map(response => response.body));
   }
 }

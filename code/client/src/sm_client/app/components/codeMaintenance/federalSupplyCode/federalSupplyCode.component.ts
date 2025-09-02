@@ -51,7 +51,7 @@ export class FederalSupplyCode extends BaseComponentController implements OnInit
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
@@ -71,7 +71,7 @@ export class FederalSupplyCode extends BaseComponentController implements OnInit
             "businessUnit":      this.userData.businessUnit,
             "status":            isReactivating ? "A" : "I",
         };
-        this.federalSupplyCodeService.deleteFederalSupplyCode(params)
+        this.federalSupplyCodeService.deleteFederalSupplyCode(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;

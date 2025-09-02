@@ -320,7 +320,7 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         gridConfig.columns = this.smPartCertificationService.getListGridColumns(this.vari[0], this.hostOrganizationList);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.isGridEditable.bind(this)
+            "allowUpdating": this.isGridEditable.bind(this);
         };
 
         let superOnContentReady: any = gridConfig.onContentReady;

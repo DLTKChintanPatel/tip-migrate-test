@@ -149,7 +149,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     }
 
     querySIList($event: QueryParamsType) {
-        this.loadSIListGrid($event.params, $event.querySource)
+        this.loadSIListGrid($event.params, $event.querySource);
     }
 
     setPivotGridConfig() {
@@ -176,7 +176,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         gridConfig.wordWrapEnabled = true;
         gridConfig.onSelectionChanged = (e) => {
             // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
-            GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow)
+            GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow);
         };
         // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.onRowClick = (e) => {
@@ -192,7 +192,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                         this.siResultData = data;
                         this.changeSelectedRow();
                         this.domain.setResultData(this.siResultData);
-                        this.setHeaderInfo(this.siResultData.riRecord)
+                        this.setHeaderInfo(this.siResultData.riRecord);
                         this.navigateBasedOnStatus(e.data,);
                     }
                 });
@@ -238,18 +238,18 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                 this.setHeaderInfo(lastSelectedRow);
                 if(this.firstLoad) {
                     this.firstLoad = false;
-                    GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow)
+                    GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow);
                 }
             }
 
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
 
-            this.domain.setCurrentGridResults((this.mapSource.store() as any)_array);
+            this.domain.setCurrentGridResults((this.mapSource.store() as any)._array);
 
             let this_ = this;
             if (filter || sortOptions) {
-                this_.mapSource.load()
+                this_.mapSource.load();
                     .then((items) => {
                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                         this_.domain.setCurrentGridResults(items);
@@ -341,12 +341,12 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         this.domain.currentSiRecordIndex = 0;
         this.domain.lastQuery = params;
 
-        this.sourceListService.querySIList(params)
+        this.sourceListService.querySIList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
      
                 } else {
                     this.siListGridData = data.siRecords;

@@ -100,7 +100,7 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
             }
 
             if ( this.openWorkOrderListGridData.length > 0 || this.routeCodeTemplateListGridData.length > 0 ) {
-                this.showUpdateOperationCodeModal()
+                this.showUpdateOperationCodeModal();
                 // let self = this
                 // setTimeout(function(){
                 this.openWorkOrderListGridConfig = this.getOpenWorkOrderGridConfig();

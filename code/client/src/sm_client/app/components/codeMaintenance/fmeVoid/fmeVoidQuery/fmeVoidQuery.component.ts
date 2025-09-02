@@ -114,7 +114,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
                 "bindValue":         "fmeStatus",
                 "allOpenEvent":  this.allOpenFMEStatus.bind(this),
                 "maxlength":         3,
-                "clearEvent":    this.clearFMEStatus.bind(this)
+                "clearEvent":    this.clearFMEStatus.bind(this);
             },
             {
                 "id":             "fmePn",
@@ -203,7 +203,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.fmevoid.' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { reload: pagePath } }).then(() => window.location.reload());
         } else {
             this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }

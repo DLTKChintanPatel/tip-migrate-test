@@ -540,7 +540,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     setDefaultValues(): void {
         if (this.domain.isCmCreating) {
-            this.angularDataService.getCurrentDBTime()
+            this.angularDataService.getCurrentDBTime();
                 .subscribe(data => {
                     if (data.currentDate) {
                         this.cmRecord.cmDateCreat = frmtDateToDate(data.currentDate);
@@ -590,7 +590,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 this.domain.doNotCheckRecordLockStatus = true;
                 this.subscribeForRecordLockNotification();
                 this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
-                this.saveCustomElementsData(this.domain.getCmRecord())
+                this.saveCustomElementsData(this.domain.getCmRecord());
                     .then(() => {
                         if (cmRecordParams.isCreating) {
                             this.navigateToProcessing();
@@ -673,20 +673,20 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.cmRecord.cmSupplier
             };
-            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
-                .then(result => result.body)
+            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params));
+                .then(result => result.body);
                 .then(data => {
                     const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                     if (siteCodeList && this.cmRecord.siteCode && siteCodeList.indexOf(this.cmRecord.siteCode) < 0) {
                         this.cmRecord.siteCode = "";
                     }
-                    this.cmRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                    this.cmRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});
                 });
         }
     }
 
     openPoNumberFindForm(): void {
-        this.poNumberFindForm.loadComponent()
+        this.poNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(this, false);
             })
@@ -710,7 +710,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     openSupPartFindForm(): void {
         this.focusId = 'cmSupPn';
-        this.alternateFindForm.loadComponent()
+        this.alternateFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false, this.cmRecord.cmPn);
             })
@@ -718,7 +718,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     
     openMfgPartFindForm(): void {
         this.focusId = 'mfgPartNumber';
-        this.alternateFindForm.loadComponent()
+        this.alternateFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false, this.cmRecord.cmPn);
             })
@@ -742,7 +742,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openPartNumberFindForm(): void {
-        this.partNumberFindForm.loadComponent()
+        this.partNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -776,7 +776,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openProductGroupFindForm(): void {
-        this.productGroupFindForm.loadComponent()
+        this.productGroupFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -792,7 +792,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openProductSubGroupFindForm(): void {
-        this.productSubGroupFindForm.loadComponent()
+        this.productSubGroupFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -808,7 +808,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openContractFindForm(): void {
-        this.contractFindForm.loadComponent()
+        this.contractFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -828,7 +828,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     projectFindForm(): void {
-        this.projectFindFormComponent.loadComponent()
+        this.projectFindFormComponent.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -880,7 +880,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = "F";
         findFormParams.project = this.cmRecord.cmProject ? this.cmRecord.cmProject : '';
-        this.programFindForm.loadComponent()
+        this.programFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(findFormParams, false);
             })
@@ -897,7 +897,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     openCustomerFindForm(focusId: string): void {
         this.focusId = focusId;
-        this.customerFindForm.loadComponent()
+        this.customerFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -913,7 +913,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openLoginIdFindForm(): void {
-        this.loginIdFindForm.loadComponent()
+        this.loginIdFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -941,7 +941,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openSupplierFindForm(): void {
-        this.supplierFindForm.loadComponent()
+        this.supplierFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -961,7 +961,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     lookupPartNumber (): void {
         if (this.cmRecord && this.cmRecord.cmPn) {
-            this.loadPartNumberDetails(this.cmRecord.cmPn)
+            this.loadPartNumberDetails(this.cmRecord.cmPn);
                 .then(() => this.partNumberChanged());
         } else {
             this.partInfoFromItemMaster({});
@@ -969,8 +969,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openAddDataSegment(fromEngr?: boolean): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element, fromEngr))
+        this.dataSegmentFindForm.loadComponent();
+            .then(element => super.addDataSegment(element, fromEngr));
     }
 
     drilldownBuyer(): void {
@@ -1004,7 +1004,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.infoDrillDownComponent.loadComponent()
+            this.infoDrillDownComponent.loadComponent();
                 .then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,

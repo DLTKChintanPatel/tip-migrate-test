@@ -14,17 +14,17 @@ export class CaTypeRelStandardTextService implements RelationTabServiceInterface
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getCaTypeStdLnRelList(params)
+        return this.angularDataService.getCaTypeStdLnRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveCaTypeStdLnRelRecord(params)
+        return this.angularDataService.updateSaveCaTypeStdLnRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteCaTypeStdLnRelRecord(params)
+        return this.angularDataService.deleteCaTypeStdLnRelRecord(params);
             .pipe(map(response => response.body));
     }
 

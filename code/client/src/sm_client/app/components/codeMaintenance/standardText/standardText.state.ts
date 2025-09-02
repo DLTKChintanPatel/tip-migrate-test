@@ -13,7 +13,7 @@ import {StandardText} from './standardText.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {StandardText} from './standardText.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/standardtext'])
+// this.router.navigate(['/standardtext']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('standardText')])
+// this.router.navigate([this.navigationService.getRouteForState('standardText')]);

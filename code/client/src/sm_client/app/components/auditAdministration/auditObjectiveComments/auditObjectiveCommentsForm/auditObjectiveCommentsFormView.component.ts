@@ -85,7 +85,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
             this.commentChanged = false;
             this.getCommentsMemoText();
         }
-        this.setEditorConfig()
+        this.setEditorConfig();
     }
 
     validationCheck() {
@@ -111,7 +111,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
             "moduleType":   "AM",
             "rStatus":      "A",
             "mtsn":         lodash.get(this.record, 'objCommentMtsn', 0),
-            "businessUnit": lodash.get(this.record, 'businessUnit', '')
+            "businessUnit": lodash.get(this.record, 'businessUnit', '');
         };
 
         if (memoTextRequestDTO.mtsn != null && memoTextRequestDTO.mtsn != 0) {
@@ -225,7 +225,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

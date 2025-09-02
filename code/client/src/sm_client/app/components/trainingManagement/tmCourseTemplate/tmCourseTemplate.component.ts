@@ -155,7 +155,7 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
 
     handleTmSetupValidationFailures(failureMessage: string) {
         let failMap = JSON.parse(failureMessage);
-        let failsThatRequiresPrevention = Object.keys(failMap)
+        let failsThatRequiresPrevention = Object.keys(failMap);
             .map(field => ({ field, "validation": failMap[field] }))
             .filter(fail => fail.validation == 'V');
         if (failsThatRequiresPrevention.length) {
@@ -172,12 +172,12 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
         let message = this.getVariMessage("ENTER_VALID_VARIABLE");
         message = message.replace("%1%", this.getVariMessage(label));
         this.tipSharedService
-            .messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             .then(() => $("#" + field).trigger('focus'));
     }
     
     deleteData() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     const params: TmCourseTemplateSaveUpdateRequestDTO = {

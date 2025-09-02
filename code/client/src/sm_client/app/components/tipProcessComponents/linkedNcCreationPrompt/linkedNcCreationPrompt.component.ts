@@ -530,7 +530,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = customDataToAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = customDataToAttachSettings.attachmentGrp;
 
-            return firstValueFrom(this.angularDataService.copyAttachments( copyAttachmentsDTO ))
+            return firstValueFrom(this.angularDataService.copyAttachments( copyAttachmentsDTO ));
                 .then( result => {
                     this.attachmentGrp = result;
                 } );
@@ -755,7 +755,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId
             };
-            this.angularDataService.saveNcDiscrepancy(param_B).pipe(map(response => response.body))
+            this.angularDataService.saveNcDiscrepancy(param_B).pipe(map(response => response.body));
                 .subscribe(data1 => {
                     let message = data1.message;
                     if (message) {
@@ -898,7 +898,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     }
 
     showWarningMessage(msg) {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), new Enums().MESSAGE_DIALOG_BOX.OK)
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), new Enums().MESSAGE_DIALOG_BOX.OK);
     }
 
     getVariMessage( keyFori18nTranslation) : string {

@@ -308,7 +308,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "moduleType":   'TCM',
                 "businessUnit": this.userData.businessUnit
             };
-            this.inventoryMasterService.getMemo(params)
+            this.inventoryMasterService.getMemo(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -325,7 +325,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
-        this.infoDrillDown.loadComponent()
+        this.infoDrillDown.loadComponent();
             .then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
@@ -342,7 +342,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             "businessUnit": this.userData.businessUnit,
             "supplier":     this.record.supplier
         };
-        return firstValueFrom(this.inventoryService.getAdditionalPartData(params))
+        return firstValueFrom(this.inventoryService.getAdditionalPartData(params));
             .then(data => {
                 this.record.partBuyer = data.partBuyer;
                 this.record.partPlanner = data.partPlanner;
@@ -856,7 +856,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             "businessUnit":      this.userData.businessUnit,
             'stockRoomLocation': this.record.stockRoomLocation
         };
-        return firstValueFrom(this.inventoryService.validateStockRoomLocation(params))
+        return firstValueFrom(this.inventoryService.validateStockRoomLocation(params));
             .then(data => {
                 if (data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.message === "LOCATION_RELATION_INVALID") {
                     let warningMessage = this.getVariMessage(data.message);
@@ -939,13 +939,13 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "poNumber":   inventory.poNumber
             };
 
-            firstValueFrom (this.inventoryService.validatePoData(poValidationParam))
+            firstValueFrom (this.inventoryService.validatePoData(poValidationParam));
                 .then(data => {
                     if (data.validData === true) {
                         return firstValueFrom(this.inventoryService.toolNumLookUp({
                             "toolNum":      inventory.toolNum,
                             "businessUnit": this.userData.businessUnit
-                        }));
+                        });
                     } else {
                         let warningMessage = this.vari[0].PO_VALIDATION_MESSAGE;
                         resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#poNumberInput' });
@@ -960,7 +960,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                             resolve({ "data": true });
                         } else {
                             let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
-                            return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         resolve({ "data": true });
@@ -992,7 +992,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                         resolve({ "data": true });
                     } else {
                         let warningMessage = this.vari[0].TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
-                        return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     resolve({ "data": true });
@@ -1085,7 +1085,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "businessUnit": gtMaster.businessUnit,
                 "toolNum":      gtMaster.toolNum
             };
-            this.inventoryService.getAssetToStockRoomLocationRelList(params)
+            this.inventoryService.getAssetToStockRoomLocationRelList(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
@@ -1157,7 +1157,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             "businessUnit":  this.userData.businessUnit,
         };
         this.tipSharedService.angularDataService
-            .getPoNumberList(params)
+            .getPoNumberList(params);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1229,7 +1229,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-            attachmentPromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO ))
+            attachmentPromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments( copyAttachmentsDTO ));
                 .then( result => {
                     record.attachmentGrp = result;
                     this.inventoryMasterAttachSettings.attachmentGrp = record.attachmentGrp;

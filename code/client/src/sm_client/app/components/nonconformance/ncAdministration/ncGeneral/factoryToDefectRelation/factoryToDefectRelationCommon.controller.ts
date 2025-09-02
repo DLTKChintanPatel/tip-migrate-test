@@ -45,7 +45,7 @@ export class FactoryToDefectRelationCommonController extends BaseComponentContro
                 "factoryCode":  factoryData.factoryCode,
                 "queryLbu":     this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.factoryToDefectRelationService.getFactoryDefectData(params))
+            return firstValueFrom(this.factoryToDefectRelationService.getFactoryDefectData(params));
                 .then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {

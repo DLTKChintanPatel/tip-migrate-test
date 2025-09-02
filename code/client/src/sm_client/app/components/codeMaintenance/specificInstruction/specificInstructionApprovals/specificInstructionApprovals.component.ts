@@ -54,7 +54,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
             if (self.domain.showCurrentOperationSelected == false) {
-                this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
             }
         });
         
@@ -129,7 +129,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
                     this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);

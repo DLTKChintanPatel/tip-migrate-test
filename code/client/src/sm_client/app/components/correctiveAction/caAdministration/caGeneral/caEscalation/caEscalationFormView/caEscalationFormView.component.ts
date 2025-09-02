@@ -151,7 +151,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
             }
         };
         gridConfig.stateStoring = this.taskPlanGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.taskPlanGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.taskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -170,7 +170,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
             "casn":         this.record.casn,
             "letter":       null //Don't send anything if tasks are consolidated into one letter
         };
-        this.caEscalationFormViewService.getCaTaskPlans( params )
+        this.caEscalationFormViewService.getCaTaskPlans( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message && data.messageType === 'ERROR' ) {
@@ -194,7 +194,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                     "loginId":      loginId,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.caEscalationFormViewService.validateAssignToData( params )
+                this.caEscalationFormViewService.validateAssignToData( params );
                     .subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
@@ -216,7 +216,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
     }
 
     saveData() {
-        this.validateEscalationId(this.record.lastEscLoginid)
+        this.validateEscalationId(this.record.lastEscLoginid);
             .then((isResolved: boolean) => {
                 if (isResolved) {
                     let recordServ = lodash.cloneDeep(this.record);
@@ -230,7 +230,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                         "selectedNcStatus": this.domain.userData.selectedStatus,
                         "caTaskPlans":      this.caTaskPlanGridData
                     };
-                    this.caEscalationFormViewService.saveCaEscalationData(params)
+                    this.caEscalationFormViewService.saveCaEscalationData(params);
                         .subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveUpdateCaEscalation: ', data);
                             if (data.message) {
@@ -264,7 +264,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -318,7 +318,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
 
     onLoginIdValueChanged(e: ValueChangedEvent) {
 		this.currentSelectedRecord.lastEscLoginid = e.value.toLowerCase();
-        this.validateEscalationId(this.currentSelectedRecord.lastEscLoginid, true)
+        this.validateEscalationId(this.currentSelectedRecord.lastEscLoginid, true);
             .then((isResolved: boolean) => {
                 this.dataGrid.getGridInstance().selectRows( [this.currentSelectedRecord], false );
                 if (isResolved) {

@@ -98,7 +98,7 @@ export class TipQaUiComponent implements AfterViewInit {
         let quillInstane = instance.getQuillInstance();
         quillInstane.on('text-change', (delta, oldDelta, source) => {
             if (source == 'user') {
-                this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element)
+                this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element);
             }
         });
     }

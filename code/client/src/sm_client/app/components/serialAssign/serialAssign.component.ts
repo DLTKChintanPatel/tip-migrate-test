@@ -332,7 +332,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
     }
 
     getSnSetup () {
-        return firstValueFrom(this.angularDataService.getSnSetup().pipe(map(response => response.body)))
+        return firstValueFrom(this.angularDataService.getSnSetup().pipe(map(response => response.body)));
             .then( data => {
                 // TODO: Fix hlog usage - $log.info( 'get snSetup: ', data );
                 if ( data.message ) {
@@ -352,7 +352,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.angularDataService.getSnPwAdmin( params ).pipe(map(response => response.body)))
+        return firstValueFrom(this.angularDataService.getSnPwAdmin( params ).pipe(map(response => response.body)));
             .then( data => {
                 // TODO: Fix hlog usage - $log.info( 'getSnPwAdmin: ', data );
                 if ( data.message ) {
@@ -1047,7 +1047,7 @@ export class SerialAssignComponent extends BaseComponentController implements On
             this.attemptedToAssign = false;
             this.findFormLoaded.itemMasterControlForm = true;
             setTimeout(() => {
-                this.itemMasterControlFindFormComponent.getItemMasterHold(this.workOrderData.partNumber, [], false)
+                this.itemMasterControlFindFormComponent.getItemMasterHold(this.workOrderData.partNumber, [], false);
             }, 0);
         } else if ( this.validatingPhantomPart ) {
             this.assignPhantomPart();

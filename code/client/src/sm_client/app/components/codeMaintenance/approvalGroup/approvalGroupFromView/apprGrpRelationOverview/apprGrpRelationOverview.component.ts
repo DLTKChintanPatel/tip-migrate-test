@@ -75,7 +75,7 @@ export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonControl
             "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
             "queryLbu":      this.domain.usingChildren
         };
-        this.apprGrpRelationOverviewService.getApprGrpRelationOverview(params)
+        this.apprGrpRelationOverviewService.getApprGrpRelationOverview(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('apprGrpRelationOverviewGridData: ', data);
                 if (data.message) {

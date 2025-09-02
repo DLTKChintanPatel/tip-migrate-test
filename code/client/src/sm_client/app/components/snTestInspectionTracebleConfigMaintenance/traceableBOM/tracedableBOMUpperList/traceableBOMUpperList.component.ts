@@ -135,10 +135,10 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.traceableBOMUpperGridResults = this.domain.mapSource.store() ? (this.domain.mapSource.store() as any)_array : [];
+                this.domain.traceableBOMUpperGridResults = this.domain.mapSource.store() ? (this.domain.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.domain.mapSource.load()
+                    this.domain.mapSource.load();
                         .then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.traceableBOMUpperGridResults = items;
@@ -150,7 +150,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
             }
         };
 
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onRowClick = (e) => {
@@ -161,7 +161,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
             }
             if (!this.domain.recordEdited) {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.traceablebom.traceablebomlowerrel')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.traceablebom.traceablebomlowerrel')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -194,7 +194,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState)) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

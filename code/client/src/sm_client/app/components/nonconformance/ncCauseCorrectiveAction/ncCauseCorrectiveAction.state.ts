@@ -17,7 +17,7 @@ import { NcCauseCorrectiveActionComponent } from "./ncCauseCorrectiveAction.comp
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -28,7 +28,7 @@ import { NcCauseCorrectiveActionComponent } from "./ncCauseCorrectiveAction.comp
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/nccausecorrectiveaction'])
+// this.router.navigate(['/nccausecorrectiveaction']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('NcCauseCorrectiveAction')])
+// this.router.navigate([this.navigationService.getRouteForState('NcCauseCorrectiveAction')]);

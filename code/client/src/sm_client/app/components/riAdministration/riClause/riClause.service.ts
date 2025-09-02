@@ -16,7 +16,7 @@ export class RiClauseService {
   }
 
   deleteOrReactivateClauseCode(params: ClauseCodeDeleteOrReactivateRequestDTO) {
-    return this.angularDataService.deleteOrReactivateClauseCode(params)
+    return this.angularDataService.deleteOrReactivateClauseCode(params);
         .pipe(map(response => response.body));
   }
 }

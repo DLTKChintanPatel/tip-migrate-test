@@ -69,7 +69,7 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
                     container.addClass("internal-grid-container");
 
                     ($("<div>") as any)
-                        .addClass("internal-grid")
+                        .addClass("internal-grid");
                         .dxDataGrid({
                             "allowColumnReordering": true,
                             //allowColumnResizing: true,

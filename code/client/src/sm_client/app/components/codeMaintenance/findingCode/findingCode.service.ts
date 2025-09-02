@@ -17,7 +17,7 @@ export class FindingCodeService {
     }
 
     deleteOrReactivateFindingCode(params: FindingCodeDeleteOrReactivateRequestDTO) {
-      return this.angularDataService.deleteOrReactivateFindingCode(params)
+      return this.angularDataService.deleteOrReactivateFindingCode(params);
       .pipe(map(response => response.body));
     }
   

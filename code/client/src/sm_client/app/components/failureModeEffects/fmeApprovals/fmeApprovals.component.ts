@@ -120,8 +120,8 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     ngAfterViewInit(): void {
         this.fmeApprovalsGridHelper = new GridHelper(this.angularDataService, this.fmeApprovalsGridContainer, this.fmeApprovalsGridGenericName, this.fmeApprovalsGrid.getGridInstance());
         this.fmeApprovalsGridConfig = this.getApprovalsGridConfig();
-        this.setEditorConfigForComments(this.instructionsMemo)
-        this.setEditorConfigForComments(this.instructionsMemoForModal)
+        this.setEditorConfigForComments(this.instructionsMemo);
+        this.setEditorConfigForComments(this.instructionsMemoForModal);
     }
 
     setEditorConfigForComments(component: DxHtmlEditorComponent) {
@@ -258,7 +258,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
 
     addRequirement() {
         this.lockFme(this.fmeRecord.fmesn);
-        this.reassignFindForm.loadComponent()
+        this.reassignFindForm.loadComponent();
             .then(element => {
                 this.addApprovalGrp = true;
                 element.showPersonApprovalFindForm(false);
@@ -266,9 +266,9 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     }
 
     approvalGroupFindFormGridClickCancel() {
-        this.reassignFindForm.loadComponent()
+        this.reassignFindForm.loadComponent();
             .then(element => {
-                element.assigneeModelClickCancel()
+                element.assigneeModelClickCancel();
             })
         this.unlockFme(this.fmeRecord.fmesn);
     }
@@ -619,7 +619,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent()
+            .loadComponent();
             .then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,

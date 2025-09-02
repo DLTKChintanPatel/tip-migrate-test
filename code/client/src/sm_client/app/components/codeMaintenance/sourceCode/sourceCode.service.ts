@@ -16,7 +16,7 @@ export class SourceCodeService {
   }
 
   deleteReactiveSourceCode(params: SourceCodeUpdateRequestDTO) {
-    return this.angularDataService.updateSaveSourceCode(params)
+    return this.angularDataService.updateSaveSourceCode(params);
         .pipe(map(response => response.body));
   }
 }

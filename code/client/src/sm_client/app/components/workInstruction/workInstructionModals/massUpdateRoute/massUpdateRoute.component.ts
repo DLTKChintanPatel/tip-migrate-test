@@ -105,7 +105,7 @@ export class MassUpdateRouteController implements AfterViewInit {
             }
         }
 
-        this.angularDataService.getSFEInstructionData(request).then(result => result.data)
+        this.angularDataService.getSFEInstructionData(request).then(result => result.data);
             .then(data => {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -232,7 +232,7 @@ export class MassUpdateRouteController implements AfterViewInit {
                 "planRevision":      this.currentRouteCode.planRevision,
                 "businessUnit":      this.currentRouteCode.businessUnit ? this.currentRouteCode.businessUnit : this.userData.businessUnit
             };
-            this.angularDataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
+            this.angularDataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data);
                 .then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -477,7 +477,7 @@ export class MassUpdateRouteController implements AfterViewInit {
             "specificInstruction": this.specificInstruction,
             "businessUnit":        this.userData.businessUnit
         };
-        this.angularDataService.massUpdateWorkInstructionForRouteCode(params).then(result => result.data)
+        this.angularDataService.massUpdateWorkInstructionForRouteCode(params).then(result => result.data);
             .then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

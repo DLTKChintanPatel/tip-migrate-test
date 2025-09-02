@@ -187,7 +187,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "loadOptions":  this.domain.gridStateInfo.loadOptions
         };
 
-        this.auditProcessService.deleteAudit(params)
+        this.auditProcessService.deleteAudit(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
@@ -195,7 +195,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 } else {
 					this.domain.setDeletionPerformed(true, selectedRow.amsn);
                     this.reloadList(data);
-                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
                 }
             });
     }
@@ -295,7 +295,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "rStatus":      query.rStatus
         };
 
-        this.auditProcessService.reactivateAudit(params)
+        this.auditProcessService.reactivateAudit(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
@@ -332,7 +332,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "loginID":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        this.auditProcessService.getAuditSchedulingTypeSelect(params)
+        this.auditProcessService.getAuditSchedulingTypeSelect(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.amTypeListGridData = data;
@@ -466,7 +466,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     loadIdentificationtab(newAuditParams: any): void {
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditidentification')]), { queryParams: newAuditParams, { "reload": 'app.auditprocess.auditidentification' } });
+        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditidentification')]), { queryParams: newAuditParams, { reload: 'app.auditprocess.auditidentification' } });
     }
 
     //unlockAudit
@@ -615,7 +615,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "clearReview":  Boolean(input)
         };
 
-        this.auditProcessService.reverseAudit(params)
+        this.auditProcessService.reverseAudit(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
@@ -729,7 +729,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             "memoTextEdited": this.amTypeDomain.memoTextEdited
         };
 
-        return this.auditProcessService.updateSaveAmTypeRecord(params)
+        return this.auditProcessService.updateSaveAmTypeRecord(params);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -773,7 +773,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     showAuditTrail() {
         this.auditTrailComponent.loadComponent().then(element => {
-            element.showAuditTrail('AM', this.domain.sequenceNumber, this.userData.businessUnit)
+            element.showAuditTrail('AM', this.domain.sequenceNumber, this.userData.businessUnit);
         });
     }
 

@@ -91,7 +91,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     isScreenViewOnly: boolean;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
+        this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
@@ -690,7 +690,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
 
             if (this.checkPopupId(this.ncType.typeClsPopup)
-                && !this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls, null, this.ncType.typeClsPopup)
+                && !this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls, null, this.ncType.typeClsPopup);
             ) {
                 return false;
             }
@@ -711,7 +711,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     return false;
                 } else if (this.ncType.mustEnterClosureComment == "M" && !continueWithEmptyComments) {
                     this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.ncData.nclinesCls[i].letterAndLine + ". ";
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.validateNcLinesData(true);
@@ -905,11 +905,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
             "alreadyCheckedPopupData":    this.ncType.typeClsPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
-        this.ncClosureService.processToNextNcStatus(params)
+        this.ncClosureService.processToNextNcStatus(params);
             .subscribe(data => {
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"
                     && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED"
-                    && !this.IsJsonString(data.message)
+                    && !this.IsJsonString(data.message);
                     && data.message != "OPERATION_COMPLETED"
                     && data.message != "COMPLETE_LINKED_FAI_FROM_IP" &&
                     data.message != "COMPLETE_LINKED_FAI_FROM_RI"
@@ -1131,7 +1131,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.ncLineItem.clsCommentsText = clMemoText;
                 return Promise.resolve();
             } else {
-                return firstValueFrom(this.ncClosureService.getMemoText(descriptionMemoReqDto))
+                return firstValueFrom(this.ncClosureService.getMemoText(descriptionMemoReqDto));
                     .then(data => {
                         this.ncLineItem.clsCommentsText = data.text;
                         this.domain.setMemoText(descriptionMemoReqDto.mtsn, data.text);
@@ -1521,7 +1521,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "ncLetter":     this.ncLineItem.ncLetter,
                 "lineNumber":   this.ncLineItem.lineNumber
             };
-            this.ncClosureService.getAllocatedBasedOnLetterForCls(params)
+            this.ncClosureService.getAllocatedBasedOnLetterForCls(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1558,7 +1558,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         let params: NcSerialClsListDTO = {
             "ncSerialClsList": ncSerialClsList
         };
-        this.ncClosureService.saveNcSerialClsPerLetterPerTraceability(params)
+        this.ncClosureService.saveNcSerialClsPerLetterPerTraceability(params);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1584,7 +1584,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         let params: NcSerialClsListDTO = {
             "ncSerialClsList": ncSerialClsList
         };
-        this.ncClosureService.deleteNcSerialCls(params)
+        this.ncClosureService.deleteNcSerialCls(params);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1613,7 +1613,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     showStandardClosure(): void {
         this.standardClosureGridConfig = this.getStandardClosureGridConfig();
         this.standardClosureModalValue = '';
-        this.ncClosureService.getStandardClosureData()
+        this.ncClosureService.getStandardClosureData();
             .subscribe(data => {
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -1658,7 +1658,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             "businessUnit": selectedRowData.businessUnit
         };
         if (standardClosureMemoReqDto.mtsn != null && standardClosureMemoReqDto.mtsn != 0) {
-            this.ncClosureService.getMemoText(standardClosureMemoReqDto)
+            this.ncClosureService.getMemoText(standardClosureMemoReqDto);
                 .subscribe(data => {
                     this.standardClosureModalValue = data.text;
                 });
@@ -1700,7 +1700,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.clsAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.clsAttachSettings.attachmentGrp;
 
-            this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)
+            this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO);
                 .subscribe(result => {
                     this.ncLineItem.attachmentGrp = this.clsAttachSettings.attachmentGrp = result;
                     this.ncLineItem.isAttachmentRevised = 'T';
@@ -1728,7 +1728,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "businessUnit":  this.userData.businessUnit,
                 "approvalGroup": nextStatusAssignee
             };
-            this.ncClosureService.getApprovalData(params)
+            this.ncClosureService.getApprovalData(params);
                 .subscribe(appData => {
                     if (appData.message) {
                         this.tipSharedService.messageDialogBoxService.show(appData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1822,7 +1822,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
@@ -1977,7 +1977,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 // If there are Errors, user cannot continue.
                 this.savedDataWarningMsgs = [];
                 this.warningMessage = errorMsg;
-                this.showNcClosureWarningOk(null, (this.ncRecord.modLinkFrom == "RI" && ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT"))
+                this.showNcClosureWarningOk(null, (this.ncRecord.modLinkFrom == "RI" && ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT"));
                 // this.showNcClosureWarningYesNo(true);
             } else {
                 // If there are Warnings, user must accept them to continue
@@ -2045,7 +2045,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
 	showNcClosureWarningYesNo(dynamic: boolean = false, message?: string): void {
-		this.tipSharedService.messageDialogBoxService.show(message ? message : this.headerMessage + '\n' + this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+		this.tipSharedService.messageDialogBoxService.show(message ? message : this.headerMessage + '\n' + this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
         .then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 dynamic ? this.clickWarningYes() : this.clickWarningYesDynamic();
@@ -2056,7 +2056,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 	}
 
     showNcClosureWarningOk(message?: string, processToNextStatus = false): void {
-        this.tipSharedService.messageDialogBoxService.show(message ? message : this.headerMessage + '\n' + this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+        this.tipSharedService.messageDialogBoxService.show(message ? message : this.headerMessage + '\n' + this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         .then(response => {
             if(processToNextStatus) {
                 this.processToNextStatus();
@@ -2130,7 +2130,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     openPopup(popupVal): void {
         if(this.ncType.typeClsPopup && this.ncType.typePurchPopup && this.ncType.purchPopupScreen !== 'D'){
             let confirmMessage = this.vari[0].SHOW_PURCHASING_POP_UP_INSTEAD_OF_CLOSURE_POP_UP;
-            this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
+            this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.openPopupView(this.ncType.typePurchPopup);

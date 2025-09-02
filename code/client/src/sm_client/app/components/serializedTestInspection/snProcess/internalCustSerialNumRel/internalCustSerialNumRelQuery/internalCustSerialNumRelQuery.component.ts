@@ -176,7 +176,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             } else {
                 this.domain.clear();
                 this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
-                this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrellist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrellist')]);
             }
         });
     }
@@ -187,7 +187,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openPartNumberFindFormModal() {
         this.findFormLoaded.tipPartNumberFindForm = true;
-        this.partNumberFindForm.loadComponent()
+        this.partNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -201,7 +201,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openModelNumberFindFormModal() {
         this.findFormLoaded.tipModelNumberFindForm = true;
-        this.ModelNumberFindForm.loadComponent()
+        this.ModelNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -215,7 +215,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openWorkOrderFindFormModal() {
         this.findFormLoaded.tipWorkOrderFindForm = true;
-        this.WorkOrderFindForm.loadComponent()
+        this.WorkOrderFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -231,7 +231,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
         this.findFormParams.internalCustSerialNumRelQuery = 'T';
         this.findFormParams.unsetAll = true;
         this.findFormLoaded.tipOperationFindForm = true;
-        this.operationCodeFindForm.loadComponent()
+        this.operationCodeFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -245,7 +245,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openLocationFindFormModal() {
         this.findFormLoaded.tipLocationFindForm = true;
-        this.LocationFindForm.loadComponent()
+        this.LocationFindForm.loadComponent();
             .then(element => {
                 element.showFindForm({ "moduleType": "SN" },false);
             });
@@ -259,7 +259,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openSerialAssignFindFormModal() {
         this.findFormLoaded.tipSerialAssignFindForm = true;
-        this.SerialAssignFindForm.loadComponent()
+        this.SerialAssignFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -273,7 +273,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openProjectFindFormModal() {
         this.findFormLoaded.tipProjectFindForm = true;
-        this.ProjectFindForm.loadComponent()
+        this.ProjectFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -289,7 +289,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openContractFindFormModal() {
         this.findFormLoaded.tipContractFindForm = true;
-        this.ContractFindForm.loadComponent()
+        this.ContractFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -303,7 +303,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openCustomerFindFormModal() {
         this.findFormLoaded.tipCustomerFindForm = true;
-        this.CustomerFindForm.loadComponent()
+        this.CustomerFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             });

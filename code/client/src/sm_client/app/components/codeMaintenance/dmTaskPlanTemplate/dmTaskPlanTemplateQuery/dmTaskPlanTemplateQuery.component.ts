@@ -69,7 +69,7 @@ export class DmTaskPlanTemplateQuery extends BaseComponentController implements 
             "appliesToCM":  prepareCheckboxParams(this.domain.userData, 'appliesToCM'),
             "queryLbu":     this.domain.userData.usingChildren,
         };
-        this.dmTaskPlanTemplateQueryService.getGTaskPlanTemplateUpperList(params)
+        this.dmTaskPlanTemplateQueryService.getGTaskPlanTemplateUpperList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;

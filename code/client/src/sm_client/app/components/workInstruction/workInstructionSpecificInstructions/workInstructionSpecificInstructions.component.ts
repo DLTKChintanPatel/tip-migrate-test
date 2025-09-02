@@ -203,7 +203,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             };
 
             if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body))
+                return this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body));
                     .subscribe(data => {
                         if (data && !this.isNullOrEmpty(data.memoHtml)) {
                             this.domain.workInstructions.recordEdited = false;
@@ -340,7 +340,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
         this.domain.workInstructions.selectedRouting.planNumber === 0)
-        && this.isEditableBasedOnHoldStep()
+        && this.isEditableBasedOnHoldStep();
         && this.isEditableBasedOnOpStep();
     }
 
@@ -359,8 +359,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                  || (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == 'T' && this.domain.workInstructions.selectedWo.planApprovalStatus == 'APPROVED'))
                  || (this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.header && (this.domain.workInstructions.specificInstructionsHeader.workOrder && this.domain.workInstructions.specificInstructionsHeader.workOrder === this.domain.workInstructions.header.workOrder && this.domain.workInstructions.queryType != 'routing'))
                  || (this.domain.workInstructions.queryType == 'routing' && this.domain.workInstructions.selectedRouting && this.domain.workInstructions.selectedRouting.planNumber !== 0)
-                 || this.hasChangeEventParent()
-                 || !this.isEditableBasedOnHoldStep()
+                 || this.hasChangeEventParent();
+                 || !this.isEditableBasedOnHoldStep();
                  || !this.isEditableBasedOnOpStep();
     }
 
@@ -621,7 +621,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             "skipSpecificRouting":  true,
         };
         params.workOrderRecord.workOrderRevision = -1;
-        this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body))
+        this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body));
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -764,7 +764,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                         "mtsn":         instruction.specInstMtsn,
                         "businessUnit": instruction.businessUnit
                     };
-                    let newPromise: any = firstValueFrom(this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body)))
+                    let newPromise: any = firstValueFrom(this.angularDataService.getMemo(memoTextReqDto).pipe(map(response => response.body)));
                         .then(data => {
                             if (data.memoHtml) {
                                 return this.domain.workInstructions.queryType == 'routing' ?

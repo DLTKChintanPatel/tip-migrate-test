@@ -208,7 +208,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     }
 
     onBusinessUnitUpdated(userData: any): void {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any): void {

@@ -73,7 +73,7 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.activate();
     }
@@ -111,10 +111,10 @@ export class ProgramCodeList extends ProgramCodeCommonController implements OnIn
             superOnContentReady(e);
             this.programCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.programCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.programCodeGridDataSource.storeState(e.component, this.domain.setProgramCodeGridState.bind(this.domain));

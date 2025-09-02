@@ -95,7 +95,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
@@ -163,7 +163,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
 
                 if(deselectedRow) {
                     const matchingRows = this.supplierPartNumberGridData
-                        .filter(row => row.supplierNumber === deselectedRow.supplierNumber && row.siteCode === deselectedRow.siteCode)
+                        .filter(row => row.supplierNumber === deselectedRow.supplierNumber && row.siteCode === deselectedRow.siteCode);
                         .map(row => row.srPartNumberStatusPk);
                     e.component.deselectRows(matchingRows);
                 }
@@ -171,7 +171,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                     const matchingRowIds = new Set<number>();
                     selectedRows.forEach(selectedRow => {
                         this.supplierPartNumberGridData
-                            .filter(row => row.supplierNumber === selectedRow.supplierNumber && row.siteCode === selectedRow.siteCode)
+                            .filter(row => row.supplierNumber === selectedRow.supplierNumber && row.siteCode === selectedRow.siteCode);
                             .forEach(row => matchingRowIds.add(row.srPartNumberStatusPk));
                     });
                     e.component.selectRows([...matchingRowIds], true);
@@ -258,13 +258,13 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
             this.deleteRelation();
         } else {
             let params: GDmVendorRelRequestDTO = {
-                "dmVendorRelList":  this.getDmSmRelListToDelete(selectedRows)
+                "dmVendorRelList":  this.getDmSmRelListToDelete(selectedRows);
             };
             this.relationService.deleteSupplierDmRelationRecords(params).subscribe(response => {
                 if(response.success) {
                     //* remove SM-DM relation from domain
                     let filteredData = this.domain.dmData.suppliers.filter(supplier => {
-                        return !params.dmVendorRelList.some(vendorRel => vendorRel.GDmVendorRelPk == supplier.GDmVendorRelPk)
+                        return !params.dmVendorRelList.some(vendorRel => vendorRel.GDmVendorRelPk == supplier.GDmVendorRelPk);
                     });
                     this.domain.dmData.suppliers = lodash.cloneDeep(filteredData);
                     //* remove PN-DM relation
@@ -508,7 +508,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {

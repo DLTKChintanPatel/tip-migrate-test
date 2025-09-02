@@ -74,7 +74,7 @@ export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implem
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

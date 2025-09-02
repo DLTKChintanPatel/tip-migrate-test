@@ -30,52 +30,52 @@ export class ChApprovalsService {
     }
 
     getCHApprovalsData(param: ChApprovalsListRequestDTO): Observable<ChApprovalsListResponseDTO> {
-        return this.angularDataService.getCHApprovals(param)
+        return this.angularDataService.getCHApprovals(param);
             .pipe(map(response => response.body));
     }
 
     getMemoText(request: MemoRequestDTO): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemo(request)
+        return this.angularDataService.getMemo(request);
             .pipe(map(response => response.body));
     }
 
     updateApprovalComment(request: CHApprovalCommentsRequestDTO): Observable<CHApprovalCommentsResponseDTO> {
-        return this.angularDataService.updateCHApprovalComment(request)
+        return this.angularDataService.updateCHApprovalComment(request);
             .pipe(map(response => response.body));
     }
 
     sortApprovals(request: ChSortApprovalRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.sortChApprovals(request)
+        return this.angularDataService.sortChApprovals(request);
             .pipe(map(response => response.body));
     }
 
     createOrUpdateChApproval(param: ChProcessToNextStatusRequestDTO): Observable<ChProcessToNextStatusResponseDTO> {
-        return this.angularDataService.createOrUpdateChApproval(param)
+        return this.angularDataService.createOrUpdateChApproval(param);
             .pipe(map(response => response.body));
     }
 
     validateApprovedGrp(param: ValidateApprovedGrpRequestDTO): Observable<ValidateApprovedGrpResponseDTO> {
-        return this.angularDataService.validateApprovedGrp(param)
+        return this.angularDataService.validateApprovedGrp(param);
             .pipe(map(response => response.body));
     }
 
     processToNextChStatus(request: ChProcessToNextStatusRequestDTO): Observable<ChProcessToNextStatusResponseDTO> {
-        return this.angularDataService.processToNextChStatus(request)
+        return this.angularDataService.processToNextChStatus(request);
             .pipe(map(response => response.body));
     }
 
     getChRecord(request: ChRecordGetRequestDTO): Observable<ComplaintHandlingDTO> {
-        return this.angularDataService.getChRecord(request)
+        return this.angularDataService.getChRecord(request);
             .pipe(map(response => response.body));
     }
 
     getApprovalData(request: ApprovalGroupRequestDTO): Observable<ApprovalGroupResponseDTO> {
-        return this.angularDataService.getApprovalData(request)
+        return this.angularDataService.getApprovalData(request);
             .pipe(map(response => response.body));
     }
 
     getNextStatusAssignTo(request: ChProcessToNextStatusRequestDTO): Observable<ApprovalGroupResponseDTO> {
-        return this.angularDataService.getNextStatusAssignToCh(request)
+        return this.angularDataService.getNextStatusAssignToCh(request);
             .pipe(map(response => response.body));
     }
 

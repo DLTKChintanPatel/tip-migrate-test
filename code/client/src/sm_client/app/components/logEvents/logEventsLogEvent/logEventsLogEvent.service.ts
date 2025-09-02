@@ -20,12 +20,12 @@ export class LogEventsLogEventService {
     }
 
     getLogEventList(params: LogEventListRequestDTO) {
-        return this.angularDataService.getLogEventList(params)
+        return this.angularDataService.getLogEventList(params);
             .pipe(map(response => response.body));
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 

@@ -78,9 +78,9 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
         if (!this.domain.originalGridData || this.domain.originalGridData.length < 1) {
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "queryLbu":     this.showChildBUCheckBox()
+                "queryLbu":     this.showChildBUCheckBox();
             };
-            this.ncProcessReportTypeListService.getNcProcessReportList(params)
+            this.ncProcessReportTypeListService.getNcProcessReportList(params);
                 .subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -105,7 +105,7 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs(this);
     }
@@ -118,7 +118,7 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
     }
 
     getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.ncProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
@@ -139,10 +139,10 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
             superOnContentReady(e);
             this.ncProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.ncProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.ncProcessReportTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

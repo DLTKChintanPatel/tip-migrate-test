@@ -13,7 +13,7 @@ import { CmNotificationTemplate } from "./cmNotificationTemplate.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { CmNotificationTemplate } from "./cmNotificationTemplate.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmnotificationtemplate'])
+// this.router.navigate(['/cmnotificationtemplate']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmNotificationTemplate')])
+// this.router.navigate([this.navigationService.getRouteForState('cmNotificationTemplate')]);

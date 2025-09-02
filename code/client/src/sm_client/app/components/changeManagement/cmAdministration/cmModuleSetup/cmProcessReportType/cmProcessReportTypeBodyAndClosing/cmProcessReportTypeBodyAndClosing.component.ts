@@ -62,8 +62,8 @@ export class CmProcessReportTypeBodyAndClosing extends CmProcessReportTypeCommon
     }
 
     ngAfterViewInit(): void {
-        this.setEditorConfigForClose()
-        this.getEditorConfigForFooter()
+        this.setEditorConfigForClose();
+        this.getEditorConfigForFooter();
     }
 
     ngOnDestroy(): void {

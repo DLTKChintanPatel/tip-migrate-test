@@ -20,17 +20,17 @@ export class ChTypeRelCauseCodeService implements RelationTabServiceInterface {
     }
 
     getRelationRecordList(params: ChTypeToCauseCodeListRequestDTO): Observable<ChTypeToCauseCodeListResponseDTO> {
-        return this.angularDataService.getChTypeToCauseCodeList(params)
+        return this.angularDataService.getChTypeToCauseCodeList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: ChTypeToCauseCodeSaveRequestDTO): Observable<ChTypeToCauseCodeListResponseDTO> {
-        return this.angularDataService.saveUpdateChTypeToCauseCode(params)
+        return this.angularDataService.saveUpdateChTypeToCauseCode(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: ChTypeToCauseCodeDeleteDTO): Observable<BaseDTO> {
-        return this.angularDataService.deleteChTypeToCauseCode(params)
+        return this.angularDataService.deleteChTypeToCauseCode(params);
             .pipe(map(response => response.body));
     }
 

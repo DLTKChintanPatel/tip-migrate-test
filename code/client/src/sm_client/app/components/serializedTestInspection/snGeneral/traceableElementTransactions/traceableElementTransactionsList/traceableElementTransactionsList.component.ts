@@ -81,7 +81,7 @@ export class TraceableElementTransactionsList extends BaseComponentController im
                 "subStepOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub || null,
                 "businessUnit": this.userData.businessUnit
             };
-            this.traceableElementTransactionsListService.getTransactionsHistory( params )
+            this.traceableElementTransactionsListService.getTransactionsHistory( params );
                 .subscribe( data => {
                     if ( data.message && data.messageType == 'ERROR' ) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

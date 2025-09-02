@@ -80,7 +80,7 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.activate();
     }
@@ -118,10 +118,10 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
             superOnContentReady(e);
             this.workOrderTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.workOrderTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.workOrderTypeGridDataSource.storeState(e.component, this.domain.setWorkOrderTypeGridState.bind(this.domain));

@@ -16,7 +16,7 @@ export class KeyWordFormViewService {
     }
 
     saveKeywodFormView(params: KeywordRequestDTO) {
-        return this.angularDataService.saveKeywodFormView(params)
+        return this.angularDataService.saveKeywodFormView(params);
             .pipe(map(response => response.body));
     }
 }

@@ -96,7 +96,7 @@ export class OutToTransferComponent extends CheckOutTransactionCommonController 
             "securityGroup":     this.userData.securityGroups[0],
             "securityGroupList": this.userData.securityGroups
         };
-        this.outToTransferService.getSecGrpToGtTypeRelList(params)
+        this.outToTransferService.getSecGrpToGtTypeRelList(params);
             .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

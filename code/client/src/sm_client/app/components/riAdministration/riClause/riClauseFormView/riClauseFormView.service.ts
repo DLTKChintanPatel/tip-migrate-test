@@ -17,12 +17,12 @@ export class RiClauseFormViewService {
     }
 
     saveOrUpdateClauseCode(params: ClauseCodeUpdateRequestDTO) {
-        return this.angularDataService.saveOrUpdateClauseCode(params)
+        return this.angularDataService.saveOrUpdateClauseCode(params);
             .pipe(map(response => response.body));
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 }

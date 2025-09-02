@@ -96,7 +96,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.navigationService.getCurrentState()]).name, {}, { "reload": this.navigationService.getCurrentState().name });
+                    this.router.navigate([this.navigationService.getRouteForState(this.navigationService.getCurrentState()]).name, {}, { reload: this.navigationService.getCurrentState().name });
                 }
             }
             if (this.suppliermasterSelectedRow) {
@@ -318,7 +318,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
 
     drilldownRevisedBy(drilldownValue: string): void {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(drilldownValue, this.getVariMessage('REVISED_BY'), INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            element.viewInfoDrilldown(drilldownValue, this.getVariMessage('REVISED_BY'), INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 

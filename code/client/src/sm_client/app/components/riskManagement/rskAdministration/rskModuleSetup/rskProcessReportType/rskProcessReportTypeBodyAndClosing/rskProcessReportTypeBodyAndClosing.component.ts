@@ -64,8 +64,8 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
     }
 
     ngAfterViewInit(): void {
-        this.setEditorConfigForClose()
-        this.getEditorConfigForFooter()
+        this.setEditorConfigForClose();
+        this.getEditorConfigForFooter();
     }
 
     ngOnDestroy(): void {

@@ -60,39 +60,39 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element)
+        this.partNumberFindForm.componentSetter(element);
     }
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(element)
+        this.locationFindForm.componentSetter(element);
     }
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
     @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
-        this.departmentFindForm.componentSetter(element)
+        this.departmentFindForm.componentSetter(element);
     }
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(element)
+        this.loginIdFindForm.componentSetter(element);
     }
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element)
+        this.customerFindForm.componentSetter(element);
     }
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(element)
+        this.projectFindForm.componentSetter(element);
     }
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
-        this.factoryFindForm.componentSetter(element)
+        this.factoryFindForm.componentSetter(element);
     }
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
-        this.programFindForm.componentSetter(element)
+        this.programFindForm.componentSetter(element);
     }
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
     @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(element)
+        this.contractFindForm.componentSetter(element);
     }
     
     modalTitle: string;
@@ -117,7 +117,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
 	    this.showDmDocumentFindForm = false;
         this.findDmDocumentQuery = true;
         this.findDmDocumentQueryResult = false;     
@@ -134,7 +134,7 @@ export class DmDocumentFindFormComponent implements OnInit {
         }
         const useAsFillInTemplate = this.findFillInTemplates ? "T" : "F";
         this.filteredDmTypeCodes = this.dmTypeList
-            .filter(dmType => dmType.useAsFillInTemplate == useAsFillInTemplate)
+            .filter(dmType => dmType.useAsFillInTemplate == useAsFillInTemplate);
             .map(dmType =>  dmType.dmTypeCode);
     }
 
@@ -357,7 +357,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 
@@ -382,7 +382,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openDepartmentFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.departmentFindForm.loadComponent()
+        this.departmentFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -391,7 +391,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     openAssignedToFindForm() : void {
         this.loginIdFind = "assignedTo";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.loadComponent()
+        this.loginIdFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -400,7 +400,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     openOwnerFindForm() : void {
         this.loginIdFind = "owner";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.loadComponent()
+        this.loginIdFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -409,7 +409,7 @@ export class DmDocumentFindFormComponent implements OnInit {
     openAuthorFindForm() : void {
         this.loginIdFind = "author";
         this.findFormComponent.hideFindForm();
-        this.loginIdFindForm.loadComponent()
+        this.loginIdFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -417,7 +417,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openContractFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.contractFindForm.loadComponent()
+        this.contractFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -425,7 +425,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openProjectFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.projectFindForm.loadComponent()
+        this.projectFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -433,7 +433,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openCustomerFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.customerFindForm.loadComponent()
+        this.customerFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -441,7 +441,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openPartNumberFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.partNumberFindForm.loadComponent()
+        this.partNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -449,7 +449,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openFactoryFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.factoryFindForm.loadComponent()
+        this.factoryFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -457,7 +457,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openLocationFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.locationFindForm.loadComponent()
+        this.locationFindForm.loadComponent();
             .then(element => {
                 element.showFindForm({ moduleType: this.moduleType });
             })
@@ -465,7 +465,7 @@ export class DmDocumentFindFormComponent implements OnInit {
 
     openProgramFindForm() : void {
         this.findFormComponent.hideFindForm();
-        this.programFindForm.loadComponent()
+        this.programFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })

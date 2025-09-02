@@ -284,7 +284,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             "updateSchedule":   false,
             "updateOptions":    true
         };
-        this.optionsService.saveAgentsInfo(params)
+        this.optionsService.saveAgentsInfo(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -354,7 +354,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             "currentBusinessUnit":     this.currentBuRecord.businessUnit,
             "businessUnit":            this.domain.originalGridDataFromInterface.businessUnit
         };
-        return this.optionsService.saveAgentsInfo(params)
+        return this.optionsService.saveAgentsInfo(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

@@ -12,7 +12,7 @@ import {AmPartGroupList} from './amPartGroupList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AmPartGroupList} from './amPartGroupList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ampartgrouplist'])
+// this.router.navigate(['/ampartgrouplist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amPartGroupList')])
+// this.router.navigate([this.navigationService.getRouteForState('amPartGroupList')]);

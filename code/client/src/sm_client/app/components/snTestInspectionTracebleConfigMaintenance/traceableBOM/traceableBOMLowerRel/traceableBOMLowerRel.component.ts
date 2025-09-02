@@ -212,7 +212,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             let newSortOptions = getAllSortOptions(e.component);
             let isFilterOrSortChanged = this.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions);
 
-            this.domain.traceableBOMLowerGridResults = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
+            this.domain.traceableBOMLowerGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
             if (isFilterOrSortChanged) {
                 this.filter = newFilter;
@@ -269,7 +269,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             }
         };
 
-        gridConfig.stateStoring = this.gridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
@@ -313,7 +313,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         this.traceableBOMLowerRelService.getPartData(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.itemMaster) {
                     this.populatePartNumberFields(rowData, data.itemMaster);
@@ -441,7 +441,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
     deleteRecord() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.lowerAttachmentBarComponents).then(() => {
@@ -582,7 +582,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
             };
 
             if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.traceableBOMService.getMemoText(memoTextReqDto)
+                return this.traceableBOMService.getMemoText(memoTextReqDto);
                     .subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.domain.currentSelectedLowerRecord.memoText = data.memoHtml;
@@ -648,7 +648,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) || !this.domain.lowerRelSaveDeleteEnabled) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

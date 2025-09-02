@@ -54,7 +54,7 @@ export class ChReportsCommonController extends BaseComponentController {
     }
 
     addMRUEntry(params: string, value: string) {
-        return this.chReportsService.addMRUEntry(params,value)
+        return this.chReportsService.addMRUEntry(params,value);
     }
 
 }

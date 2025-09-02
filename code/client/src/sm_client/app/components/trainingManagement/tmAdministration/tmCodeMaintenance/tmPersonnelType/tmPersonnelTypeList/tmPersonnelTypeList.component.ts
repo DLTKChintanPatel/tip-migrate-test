@@ -73,7 +73,7 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -118,7 +118,7 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
                 forceSelection: true
             });
             this.tmPersonnelTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.tmPersonnelTypeGridDataSource.storeState(e.component, this.domain.setTmPersonnelTypeGridState.bind(this.domain));
@@ -137,8 +137,8 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
             }
         };
 
-        gridConfig.stateStoring = this.tmPersonnelTypeGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.tmPersonnelTypeGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.stateStoring = this.tmPersonnelTypeGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.tmPersonnelTypeGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }

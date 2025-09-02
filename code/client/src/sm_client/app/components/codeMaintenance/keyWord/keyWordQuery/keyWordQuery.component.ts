@@ -52,7 +52,7 @@ export class KeyWordQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.keyWordQueryService.getKeywordList(params)
+        this.keyWordQueryService.getKeywordList(params);
             .subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

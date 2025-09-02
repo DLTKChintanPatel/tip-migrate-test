@@ -20,17 +20,17 @@ export class ImportExportBuSettingsService {
     }
 
     getVersionInfo(): Observable<VersionInfoResponse> {
-        return this.angularDataService.getVersionInfo()
+        return this.angularDataService.getVersionInfo();
             .pipe(map(response => response.body));
     }
 
     getExportTypeLists(params: BaseRequestDTO): Observable<ExportTypeListResponseDTO> {
-        return this.angularDataService.getExportTypeLists(params)
+        return this.angularDataService.getExportTypeLists(params);
             .pipe(map(response => response.body));
     }
 
     importBuSettings(file: any, overwriteSettings: boolean, businessUnit: string): Observable<BaseDTO> {
-        return this.angularDataService.importBuSettings(file, overwriteSettings, businessUnit)
+        return this.angularDataService.importBuSettings(file, overwriteSettings, businessUnit);
             .pipe(map(response => response.body));
     }
 }

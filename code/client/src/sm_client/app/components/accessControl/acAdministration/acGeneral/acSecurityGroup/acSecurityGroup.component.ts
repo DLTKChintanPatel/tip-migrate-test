@@ -144,7 +144,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
             "businessUnit":       this.userData.businessUnit
         };
 
-        this.acSecurityGroupService.saveOrUpdateSecurityGroup( params )
+        this.acSecurityGroupService.saveOrUpdateSecurityGroup( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveOrUpdateSecurityGroup: ', data );
                 let message = data.message;
@@ -158,7 +158,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
                         this.domain.originalGridData.push( record );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                         let params1 = {
-                            "itemMasterUiConfig": this.defaultUiConfig()
+                            "itemMasterUiConfig": this.defaultUiConfig();
                         };
                         params1.itemMasterUiConfig.securityGroup = this.domain.currentSelectedRecord.securityGroup;
                         this.angularDataService.updateItemMasterUiConfig(params1).pipe(map(response => response.body )).subscribe(data1 => {
@@ -247,7 +247,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
 
     triggerDelete() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSecurityGroup();
@@ -258,7 +258,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SECURITY_GROUP);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reactivateSegment();
@@ -274,7 +274,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
         };
         params.securityGroup.RStatus = "A";
 
-        this.acSecurityGroupService.saveOrUpdateSecurityGroup( params )
+        this.acSecurityGroupService.saveOrUpdateSecurityGroup( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveOrUpdateSecurityGroup: ', data );
                 if (data.message ) {
@@ -310,7 +310,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
         };
         params.securityGroup.RStatus = "I";
 
-        this.acSecurityGroupService.saveOrUpdateSecurityGroup( params )
+        this.acSecurityGroupService.saveOrUpdateSecurityGroup( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveOrUpdateSecurityGroup: ', data );
                 if (data.message ) {

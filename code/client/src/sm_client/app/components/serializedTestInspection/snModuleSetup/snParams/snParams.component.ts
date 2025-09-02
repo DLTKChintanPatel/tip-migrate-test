@@ -116,14 +116,14 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
             } else {
                 this.dataChanged();
                 if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                    this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]));
+                    this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]);
                 }
             }
         } else {
             this.domain.selectedListRow = this.domain.getDefaults();
             this.dataChanged();
             if (this.tipSharedService.stateInfoService.getCurrentState() == "app.snparams.snparamshistlist") {
-                this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]));
+                this.router.navigate([this.navigationService.getRouteForState("app.snparams.snparamsvalidation")]);
             }
         }
     }
@@ -198,7 +198,7 @@ export class SnParams extends SnParamsCommonController implements OnInit, OnDest
                         this.domain.snParamsGridData.splice(0, 0, this.domain.selectedListRow);
                         this.domain.currentGridResults = lodash.cloneDeep(this.domain.snParamsGridData);
                         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('snparamsuiconfig')) {
-                            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {},  { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {},  { reload: this.tipSharedService.stateInfoService.getCurrentState() } );
                         }
                     }
                 });

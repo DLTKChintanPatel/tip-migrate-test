@@ -82,7 +82,7 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

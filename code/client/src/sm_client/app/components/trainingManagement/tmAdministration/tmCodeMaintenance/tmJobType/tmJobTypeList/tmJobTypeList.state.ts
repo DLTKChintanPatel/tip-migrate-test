@@ -13,7 +13,7 @@ import {TmJobTypeList} from './tmJobTypeList.component';
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {TmJobTypeList} from './tmJobTypeList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/tmjobtypelist'])
+// this.router.navigate(['/tmjobtypelist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmJobTypeList')])
+// this.router.navigate([this.navigationService.getRouteForState('tmJobTypeList')]);

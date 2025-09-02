@@ -94,7 +94,7 @@ export class AssetTransactionComponent extends BaseComponentController implement
         if (params.gtTransRecordDTO.customerName) {
             this.angularDataService.addMRUEntry('customerNumberMRU', params.gtTransRecordDTO.customerName);
         }
-        this.saveUpdateAssetTransaction(params)
+        this.saveUpdateAssetTransaction(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateAssetTransaction: ', data);
                 if (data) {
@@ -157,7 +157,7 @@ export class AssetTransactionComponent extends BaseComponentController implement
             "status":       "I"
         };
 
-        this.deleteAssetTransaction(params)
+        this.deleteAssetTransaction(params);
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('deleteAssetTransaction: ', data);
                 if (data) {
@@ -197,7 +197,7 @@ export class AssetTransactionComponent extends BaseComponentController implement
             "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
             "status":       "A"
         };
-        this.deleteAssetTransaction(params)
+        this.deleteAssetTransaction(params);
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('deleteAssetTransaction: ', data);
                 if (data.message) {

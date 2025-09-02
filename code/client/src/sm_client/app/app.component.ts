@@ -396,7 +396,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     ngAfterContentInit(): void {
         let url = new URL(window.location.href);
         if (url.href.includes("app/unauthorizeddocumentviewer")) {
-            this.router.navigate([this.navigationService.getRouteForState('app.unauthorizeddocumentviewer.unauthorizeddocumentviewerquery')])
+            this.router.navigate([this.navigationService.getRouteForState('app.unauthorizeddocumentviewer.unauthorizeddocumentviewerquery')]);
         } else {
             this.waitForUserData();
         }
@@ -1227,7 +1227,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.angularDataService.updateLoggedInUsers("ServiceCall", true);
                 sessionStorage.removeItem("overageCountExceededParams");
 			    if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
-					sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));
+					sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds});
 				}
                 this.router.navigate([this.navigationService.getRouteForState('app.transfer')], { queryParams: {"workFlowChangedFromFavorite": fromFavorite}, queryParamsHandling: 'merge' }).then(() => window.location.reload());
                 this.prepareModuleAccessMap();
@@ -1455,7 +1455,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         if (!isNullOrEmptyString(url.searchParams.toString())) {
             this.router.navigate([this.navigationService.getRouteForState('app.transfer')], { queryParams: getJsonObjFromUrl(url.searchParams.toString()) });
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.transfer')])
+            this.router.navigate([this.navigationService.getRouteForState('app.transfer')]);
         }
     }
 
@@ -1682,7 +1682,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     openOperationFind() {
         let findFormParams: any = {};
         findFormParams.appliesTo = [ 'APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC', 'APPLIES_TO_TC' ];
-        this.operationFindForm.loadComponent()
+        this.operationFindForm.loadComponent();
         .then(component => {
             component.showFindForm();
         });
@@ -1705,7 +1705,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             "businessUnit": this.userData.businessUnit
         };
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            this.angularDataService.getMemoText(memoTextReqDto).pipe(map(response => response.body))
+            this.angularDataService.getMemoText(memoTextReqDto).pipe(map(response => response.body));
                 .subscribe(data => {
                     if (data && data.text !== null && data.text !== "") {
                         this.buHomeScreenComment = data.text;
@@ -2416,14 +2416,14 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.PLANNING_APPROVAL_TYPE,
                                         "url":        "app.planningapprovaltype.planningapprovaltypequery",
                                         "parentName": "app.planningapprovaltype",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningApprovalType953')
+                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningApprovalType953');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmPlanningType953'),
                                         "name":       lang.PLANNING_TYPE,
                                         "url":        "app.masterdata.planningtype.planningtypequery",
                                         "parentName": "app.masterdata.planningtype",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningType953')
+                                        "accessType": this.getUserAccessTypeValue('MDfrmPlanningType953');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmProcess953'),
@@ -2582,7 +2582,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.PROGRAM_TO_PLAN_APPROVAL,
                                         "url":        "app.programtoplanapprovalrelation.programtoplanapprovalrelationquery",
                                         "parentName": "app.programtoplanapprovalrelation",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmProgramToPlanAprovalRelation953')
+                                        "accessType": this.getUserAccessTypeValue('MDfrmProgramToPlanAprovalRelation953');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmProgramToProject953'),
@@ -2596,7 +2596,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.PROJECT_TO_PLAN_APPROVAL,
                                         "url":        "app.masterdata.projecttoplanapprovalrelation.projecttoplanapprovalrelationquery",
                                         "parentName": "app.masterdata.projecttoplanapprovalrelation",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmProjectToPlanApprovalRelation953')
+                                        "accessType": this.getUserAccessTypeValue('MDfrmProjectToPlanApprovalRelation953');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmProjectToProgram953'),
@@ -3714,14 +3714,14 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.TRANSACTION_IN,
                                         "url":        "app.tcmtransactionin",
                                         "parentName": "app.tcmtransactionin",
-                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionIn998')
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionIn998');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TCMfrmTransactionOut998'),
                                         "name":       lang.TRANSACTION_OUT,
                                         "url":        "app.tcmtransactionout",
                                         "parentName": "app.tcmtransactionout",
-                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998')
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998');
                                     }]
                             } ]
                         }
@@ -3756,42 +3756,42 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.TRANSACTION_IN,
                                         "url":        "app.tcmtransactionin",
                                         "parentName": "app.tcmtransactionin",
-                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionIn998')
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionIn998');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TCMfrmTransactionOut998'),
                                         "name":       lang.TRANSACTION_OUT,
                                         "url":        "app.tcmtransactionout",
                                         "parentName": "app.tcmtransactionout",
-                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998')
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TCMfrmViewAllocations998'),
                                         "name":       lang.VIEW_ALLOCATIONS,
                                         "url":        "app.viewallocations.viewallocationslist",
                                         "parentName": "app.viewallocations",
-                                        "accessType": this.getUserAccessTypeValue('TCMfrmViewAllocations998')
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmViewAllocations998');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TCMfrmViewTransactions998'),
                                         "name":       lang.VIEW_TRANSACTIONS,
                                         "url":        "app.viewtransactions.viewtransactionslist",
                                         "parentName": "app.viewtransactions",
-                                        "accessType": this.getUserAccessTypeValue('TCMfrmViewTransactions998')
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmViewTransactions998');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TCMfrmWorkOrderRelation998'),
                                         "name":       lang.WORK_ORDER_RELATION,
                                         "url":        "app.tcmworkorderrelation.tcmworkorderrelationlist",
                                         "parentName": "app.tcmworkorderrelation",
-                                        "accessType": this.getUserAccessTypeValue('TCMfrmWorkOrderRelation998')
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmWorkOrderRelation998');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TCMfrmHostInventory998'),
                                         "name":       lang.HOST_INVENTORY,
                                         "url":        "app.tcmhostinventory.tcmhostinventorylist",
                                         "parentName": "app.tcmhostinventory",
-                                        "accessType": this.getUserAccessTypeValue('TCMfrmHostInventory998')
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmHostInventory998');
                                     }]
                             } ]
                         },
@@ -3807,14 +3807,14 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.ALLOCATION_STATUS,
                                         "url":        "app.codemaintenance.allocationstatus.allocationstatuslist",
                                         "parentName": "app.codemaintenance.allocationstatus",
-                                        "accessType": this.getUserAccessTypeValue('TCMfrmAllocationStatus1007')
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmAllocationStatus1007');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TCMfrmInventoryStatus1007'),
                                         "name":       lang.INVENTORY_STATUS,
                                         "url":        "app.codemaintenance.inventorystatus.inventorystatuslist",
                                         "parentName": "app.codemaintenance.inventorystatus",
-                                        "accessType": this.getUserAccessTypeValue('TCMfrmInventoryStatus1007')
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmInventoryStatus1007');
                                     }]
                             } ]
                         },
@@ -3827,7 +3827,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.TCM_PARAMETERS,
                                         "url":        "app.imsetup.revisionhistory",
                                         "parentName": "app.imsetup",
-                                        "accessType": this.getUserAccessTypeValue('TCMfrmIMSetup1010')
+                                        "accessType": this.getUserAccessTypeValue('TCMfrmIMSetup1010');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('TCMfrmNotificationTemplate1010'),
@@ -4953,7 +4953,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.FME_TRACKING,
                                         "url":        "app.fmereports.fmetrackingreport",
                                         "parentName": "app.fmereports",
-                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeTracking')
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeTracking');
                                     }
                                 ]
                             }
@@ -4970,28 +4970,28 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.CATEGORY_CODE,
                                         "url":        "app.codemaintenance.mdcategorycode.mdcategorycodequery",
                                         "parentName": "app.codemaintenance.mdcategorycode",
-                                        "accessType": this.getMenuAccessMatch('FMEfrmGCategoryCode')
+                                        "accessType": this.getMenuAccessMatch('FMEfrmGCategoryCode');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPageMatch('FMEfrmFmeDetectionControl'),
                                         "name":       lang.DETECTION_CONTROL,
                                         "url":        "app.codemaintenance.detectioncontrol.detectioncontrolquery",
                                         "parentName": "app.codemaintenance.detectioncontrol",
-                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeDetectionControl')
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeDetectionControl');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPageMatch('FMEfrmFmeFailureMode'),
                                         "name":       lang.FAILURE_MODE,
                                         "url":        "app.codemaintenance.failuremode.failuremodequery",
                                         "parentName": "app.codemaintenance.failuremode",
-                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeFailureMode')
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeFailureMode');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPageMatch('FMEfrmFmePreventionControl'),
                                         "name":       lang.PREVENTION_CONTROL,
                                         "url":        "app.codemaintenance.preventioncontrol.preventioncontrolquery",
                                         "parentName": "app.codemaintenance.preventioncontrol",
-                                        "accessType": this.getMenuAccessMatch('FMEfrmFmePreventionControl')
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmePreventionControl');
                                     }
                                 ]
                             },
@@ -5003,14 +5003,14 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.ESCALATION,
                                         "url":        "app.fmeescalation.fmeescalationquery",
                                         "parentName": "app.fmeescalation",
-                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeEscalation')
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeEscalation');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPageMatch('FMEfrmFmeVoid'),
                                         "name":       lang.VOID_FME,
                                         "url":        "app.fmevoid.fmevoidquery",
                                         "parentName": "app.fmevoid",
-                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeVoid')
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeVoid');
                                     }
                                 ]
                             },
@@ -5022,14 +5022,14 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "name":       lang.FME_PROCESS_REPORT_TYPE,
                                         "url":        "app.fmeprocessreporttype.fmeprocessreporttypelist",
                                         "parentName": "app.fmeprocessreporttype",
-                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeProcessReportType')
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeProcessReportType');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPageMatch('FMEfrmFmeType'),
                                         "name":       lang.FME_TYPE,
                                         "url":        "app.fmetype.fmetypelist",
                                         "parentName": "app.fmetype",
-                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeType')
+                                        "accessType": this.getMenuAccessMatch('FMEfrmFmeType');
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('FMEfrmNotificationTemplate1111'),
@@ -5235,9 +5235,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "moduleAccess": 'GTfrmGtRecordToolUsage233'
                             },
                             {
-                                "isVisible": this.userCanEditPageForGt('GTfrmCheckOutCustomer233')
-                                    || this.userCanEditPageForGt('GTfrmCheckOutEmp233')
-                                    || this.userCanEditPageForGt('GTfrmCheckOutSupplier233')
+                                "isVisible": this.userCanEditPageForGt('GTfrmCheckOutCustomer233');
+                                    || this.userCanEditPageForGt('GTfrmCheckOutEmp233');
+                                    || this.userCanEditPageForGt('GTfrmCheckOutSupplier233');
                                     || this.userCanEditPageForGt('GTfrmTransferOutEmp233'), //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
                                 "name":       lang.TRANSACTION_OUT,
                                 "url":        "app.gtcheckouttransaction.outbyemployee", // app.gageandtool.gtprocess app.gageandtool.gtprocess
@@ -5251,9 +5251,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "moduleAccess": 'GTfrmCheckOut'
                             },
                             {
-                                "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
-                                    || this.userCanEditPageForGt('GTfrmCheckInEmp233')
-                                    || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
+                                "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233');
+                                    || this.userCanEditPageForGt('GTfrmCheckInEmp233');
+                                    || this.userCanEditPageForGt('GTfrmCheckInSupplier233');
                                     || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
                                 "name":       lang.TRANSACTION_IN,
                                 "url":        "app.gtcheckintransaction.transferinbyemployee",
@@ -6336,7 +6336,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     }
 
     userCanEditPageForGt(menuItem) {
-        return (!objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem])
+        return (!objectIsEmpty(this.userData.gtData && this.userData.gtData.gtAccessMap && this.userData.gtData.gtAccessMap[menuItem]);
             && this.userData.gtData.gtAccessMap[menuItem].accessType == 'E');
     }
 
@@ -6463,7 +6463,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             "businessUnit": this.userData.businessUnit,
             "gtsnGroup":    selectedStockRoom.gtsnGroup
         };
-        return this.angularDataService.getGtMenuItemAccess(request)
+        return this.angularDataService.getGtMenuItemAccess(request);
             .subscribe(data => {
                 if (data?.message) {
                     this.router.navigate([this.navigationService.getRouteForState(error)], { queryParams: { "data": data?.message } });
@@ -6675,7 +6675,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         if (modList.length > 0) {
             this.motdPopUpLoaded = true;
             setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                this.motdPopUpComponent.loadComponent()
+                this.motdPopUpComponent.loadComponent();
                     .then(component => {
                         component.popMotdPopUp(modList);
                     });
@@ -6824,7 +6824,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
     getImageHeader(): string {
         let img: any = `data:image/*;base64,${this.userData.businessUnitObj.reportHeaderImage}`;
-        img = this.domSanitizer.bypassSecurityTrustResourceUrl(img)
+        img = this.domSanitizer.bypassSecurityTrustResourceUrl(img);
         return img;
     }
 

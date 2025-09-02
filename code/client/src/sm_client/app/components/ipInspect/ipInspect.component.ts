@@ -473,7 +473,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             "businessUnit": this.userData.businessUnit
         };
 
-        this.ipInspectService.getNcPwAdmin(params)
+        this.ipInspectService.getNcPwAdmin(params);
             .subscribe( data => {
                 if ( data.message ) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -583,7 +583,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
         if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
             this.setIpInspectMessage(this.getVariMessage(message));
-            this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 .then(()=> {
                     this.warningClickOk();
                 });
@@ -626,7 +626,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataWarningMsgs = [];
                 this.setIpInspectMessage( errorMsg );
-                this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 .then(()=> {
                     this.warningClickOk();
                 });
@@ -1205,7 +1205,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": this.canEditIP()
+            "allowUpdating": this.canEditIP();
         };
         // gridConfig.bindingOptions = {
         //     "dataSource":            'vm.results',
@@ -1418,7 +1418,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         return firstValueFrom(this.ipInspectService.saveIpdateDeleteIpType(params)).then(data =>{
             if (data.message) {
                 this.domain.ipInspectMessage = data.message;
-                this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 .then(()=> {
                     this.warningClickOk();
                 });
@@ -1443,7 +1443,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             } else if (this.domain.inspectDetails.ipRec.inspStatus == "S") {
                 if (this.domain.inspectDetails.ipRec.qtyAccepted > 0 || this.domain.inspectDetails.ipRec.qtyScrap > 0 || this.domain.inspectDetails.ipRec.qtyMrb > 0) {
                     this.domain.ipInspectMessage = this.vari[0].QUANTITY_OPEN_MUST_BE_EQUAL_TO_INSPECTION_QTY;
-                    this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 .then(()=> {
                     this.warningClickOk();
                 });
@@ -1471,7 +1471,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             this.ipInspectService.reverseInspectionRecord(params).subscribe(data =>{
                 if (data.message) {
                     this.domain.ipInspectMessage = data.message;
-                    this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 .then(()=> {
                     this.warningClickOk();
                 });
@@ -2238,7 +2238,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 this.currentKeyDataResults = (this.keyDataMapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.keyDataMapSource.load()
+                    this.keyDataMapSource.load();
                         .then((items) => {
                             this.currentKeyDataResults = items;
                         });
@@ -2448,7 +2448,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         let reversalComment = this.documentReversalCommentModel;
         if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForComInpRev === 'T') {
             if (this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
-                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
                     .then(()=>{
                         this.documentReversalCommentsContainer.instance.focus();
                     });

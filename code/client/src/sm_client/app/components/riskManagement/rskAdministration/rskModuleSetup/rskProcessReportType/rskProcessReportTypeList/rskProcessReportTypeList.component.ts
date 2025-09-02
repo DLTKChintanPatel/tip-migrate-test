@@ -81,7 +81,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.rskProcessReportTypeListService.getRskProcessReportList(params)
+            this.rskProcessReportTypeListService.getRskProcessReportList(params);
                 .subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -106,7 +106,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs(this);
     }
@@ -119,7 +119,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
     }
 
     getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.rskProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
@@ -130,10 +130,10 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
             superOnContentReady(e);
             this.rskProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.rskProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.rskProcessReportTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

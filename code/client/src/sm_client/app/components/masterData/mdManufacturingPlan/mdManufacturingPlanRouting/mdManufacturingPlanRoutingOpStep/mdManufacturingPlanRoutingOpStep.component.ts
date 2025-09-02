@@ -409,7 +409,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                 "forceCloneOperationList": lodash.get(this, "opStepListGridData", []).filter(r => r.commonOperation == false).map(r => r.operationCode)
             };
             this.domain.oldRouteCode = lodash.cloneDeep(this.domain.routingData.gRouteCode);
-            this.mdManufacturingPlanRoutingOpStepService.applyRoutingOperationStepsForMfg(params)
+            this.mdManufacturingPlanRoutingOpStepService.applyRoutingOperationStepsForMfg(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
@@ -518,8 +518,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                 this.selectStepRowByIndexOfOpStepListGridData(self.newRec, e.component);
             }
             if (this.domain.selectedRouteStepForNavigationPurpose && this.domain.selectedRouteStepForNavigationPurpose.operationCode) {
-                let rowToSelect = e.component.getVisibleRows()
-                    .filter(row => row.rowType == 'data')
+                let rowToSelect = e.component.getVisibleRows();
+                    .filter(row => row.rowType == 'data');
                     .find(row => {
                         if (this.domain.selectedRouteStepForNavigationPurpose.stepOrder && this.domain.selectedRouteStepForNavigationPurpose.stepOrderSub) {
                             return row.data.operationCode === this.domain.selectedRouteStepForNavigationPurpose.operationCode
@@ -1245,7 +1245,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         if (eventType != "stateChange") {
             return true;
         } else if ((this.opRecordedEdited || this.recordEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (!transitionInfo.goingToState.includes("routing") && this.canAddToPlan()) {
             return this.showMessageBox('WARN_ON_NO_ADD_TO_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {

@@ -46,7 +46,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -57,7 +57,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
                 gridContainer, 
                 this.getCaTaskPlanTemplateUpperListGridColumns(), 
                 this.multiSelect, 
-                this.caTaskPlanTemplateGridClickOK.bind(this)
+                this.caTaskPlanTemplateGridClickOK.bind(this);
                 ),
             "gridData":         []
         }
@@ -160,7 +160,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
             "RStatus":      'A'
         };
 
-        this.angularDataService.getCaTaskPlanTemplateList(params)
+        this.angularDataService.getCaTaskPlanTemplateList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -174,7 +174,7 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
     }
 
     caTaskPlanTemplateGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

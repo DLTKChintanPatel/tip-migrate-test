@@ -1028,7 +1028,7 @@ export class TcDetailService {
                 "dataSourceName":   "tccData",
                 "dataSource":       self.tccData,
                 "bindValue":        "operationCode",
-                "ngClickEvent":     self.openOperationFind.bind(self)
+                "ngClickEvent":     self.openOperationFind.bind(self);
             },
             {
                 "id":               "tccWorkOrder",
@@ -2433,12 +2433,12 @@ export class TcDetailService {
         thisScope.warningMessage = '';
         if (dupCheckResponse.ulSerialNumber || dupCheckResponse.ulPartNumber) {
             thisScope.warningMessage = thisScope.getVariMessage('WARN_PART_NUMBER_SERIAL_NUMBER_REVISION_EXIST');
-            thisScope.warningMessage = thisScope.warningMessage.replace("(%1%)", dupCheckResponse.ulSerialNumber)
+            thisScope.warningMessage = thisScope.warningMessage.replace("(%1%)", dupCheckResponse.ulSerialNumber);
                 .replace("(%2%)", dupCheckResponse.ulPartNumber).replace("(%3%)", dupCheckResponse.ulRev).concat(".\n");
         }
         if (thisScope.snSetupObj.allowDupLl == 'T') {
-            thisScope.warningMessage = thisScope.warningMessage.concat("This serial number ")
-                .concat(rowdData.llSerialNumber).concat(" / part number ").concat(rowdData.llPartNumber)
+            thisScope.warningMessage = thisScope.warningMessage.concat("This serial number ");
+                .concat(rowdData.llSerialNumber).concat(" / part number ").concat(rowdData.llPartNumber);
                 .concat(" combination exceeded the maximum allowed of ").concat(allowedMaxDuplicates).concat(".\n");
         }
         thisScope.warningMessage = thisScope.warningMessage.concat("Please re-enter the correct data on the selected row.");

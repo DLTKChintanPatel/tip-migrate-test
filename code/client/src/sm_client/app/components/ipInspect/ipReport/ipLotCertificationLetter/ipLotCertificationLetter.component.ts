@@ -73,7 +73,7 @@ export class IpLotCertificationLetter extends BaseComponentController implements
     showWarningAndFosucToSequenceNumberField(warningMessage) {
         warningMessage = this.getVariMessage(warningMessage);
         this.messageDialogBoxService
-            .show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            .show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             .then(() => $("#sequenceNum").trigger("focus"));
     }
 

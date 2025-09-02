@@ -48,7 +48,7 @@ export class TipQaUiDropDownComponent implements OnInit, OnChanges {
             this.uniqueGroups = [...new Set((this.dropDownSelectionOptions as TipQaDropDownSelectOptions[]).map(item => item.group))];
             this.groupedSelectionOptions =  this.uniqueGroups.map(group => ({
                 name: group,
-                values: this.dropDownSelectionOptions.filter(d => d.group === group)
+                values: this.dropDownSelectionOptions.filter(d => d.group === group);
             }));
         }
     }

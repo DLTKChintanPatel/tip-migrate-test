@@ -42,7 +42,7 @@ export class PreventionControlFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -53,7 +53,7 @@ export class PreventionControlFindFormComponent implements OnInit {
                 this.gridInfo.gridContainer, 
                 this.getPreventionControlListGridColumns(), 
                 this.multiSelect, 
-                this.preventionControlGridClickOK.bind(this)
+                this.preventionControlGridClickOK.bind(this);
                 ),
             "gridData":         []
         }
@@ -86,7 +86,7 @@ export class PreventionControlFindFormComponent implements OnInit {
             "rStatus":           'A',
             "businessUnit":      this.userData.businessUnit
         };
-        this.angularDataService.getPreventionControlList(params)
+        this.angularDataService.getPreventionControlList(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -99,7 +99,7 @@ export class PreventionControlFindFormComponent implements OnInit {
     }
 
     preventionControlGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

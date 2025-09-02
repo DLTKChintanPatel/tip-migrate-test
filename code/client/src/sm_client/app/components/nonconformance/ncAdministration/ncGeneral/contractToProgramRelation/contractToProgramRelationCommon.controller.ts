@@ -45,7 +45,7 @@ export class ContractToProgramRelationCommonController extends BaseComponentCont
                 "contract":     contractData.contract,
                 "queryLbu":     this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.contractToProgramRelationService.getContractProgramData(params))
+            return firstValueFrom(this.contractToProgramRelationService.getContractProgramData(params));
                 .then(data => {
                     // TODO: Fix hlog usage - $log.info('contractProgramData: ', data);
                     if (data.message) {

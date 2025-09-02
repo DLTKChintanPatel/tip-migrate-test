@@ -13,7 +13,7 @@ import { NcTypeSetupCauseCodeRelation } from './ncTypeSetupCauseCodeRelation.com
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { NcTypeSetupCauseCodeRelation } from './ncTypeSetupCauseCodeRelation.com
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/nctypesetupcausecoderelation'])
+// this.router.navigate(['/nctypesetupcausecoderelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupCauseCodeRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupCauseCodeRelation')]);

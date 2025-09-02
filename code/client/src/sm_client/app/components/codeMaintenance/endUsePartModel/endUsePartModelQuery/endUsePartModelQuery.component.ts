@@ -61,7 +61,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.endUsePartModelQueryService.getEndUsePartModelList(params)
+        this.endUsePartModelQueryService.getEndUsePartModelList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('endUsePartModelList: ', data);
                 if (data.message) {
@@ -70,7 +70,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
                     this.domain.originalGridData = data.endUsePartModelList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]);
                 }
             });
     }

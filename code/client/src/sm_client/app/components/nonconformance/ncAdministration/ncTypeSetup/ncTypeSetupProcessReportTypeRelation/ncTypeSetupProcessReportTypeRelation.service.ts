@@ -13,17 +13,17 @@ export class NcTypeSetupProcessReportTypeRelationService implements RelationTabS
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getNcTypeToNcProcessReportType(params)
+        return this.angularDataService.getNcTypeToNcProcessReportType(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.createUpdateDeleteNcTypeToNcProcReportType(params)
+        return this.angularDataService.createUpdateDeleteNcTypeToNcProcReportType(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.createUpdateDeleteNcTypeToNcProcReportType(params)
+        return this.angularDataService.createUpdateDeleteNcTypeToNcProcReportType(params);
             .pipe(map(response => response.body));
     }
 

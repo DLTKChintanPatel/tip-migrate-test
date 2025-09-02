@@ -127,7 +127,7 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
         let doLogout: boolean = true;
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.checkNavigationValidity() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');

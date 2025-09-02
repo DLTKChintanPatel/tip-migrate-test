@@ -229,7 +229,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
 
     openFactoryFindFormModal() {
         this.factoryFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -241,7 +241,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     }
 
     openLocationFindFormModal() {
-        this.locationFindForm.loadComponent()
+        this.locationFindForm.loadComponent();
         .then(element => {
             element.showFindForm({ "moduleType": "SN" },false);
         });
@@ -324,7 +324,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

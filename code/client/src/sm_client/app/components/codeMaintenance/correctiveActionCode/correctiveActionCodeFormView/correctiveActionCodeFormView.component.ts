@@ -109,7 +109,7 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
             "isReactivating":   false
         };
 
-        this.correctiveActionCodeFormViewService.saveUpdateCorrectiveActionCode( params ).toPromise()
+        this.correctiveActionCodeFormViewService.saveUpdateCorrectiveActionCode( params ).toPromise();
             .then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.message ) {
@@ -144,7 +144,7 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

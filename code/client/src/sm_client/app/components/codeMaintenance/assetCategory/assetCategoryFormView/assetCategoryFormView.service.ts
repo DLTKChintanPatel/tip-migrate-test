@@ -15,7 +15,7 @@ export class AssetCategoryFormViewService {
     }
 
     saveUpdateAssetCategory(params: GtCategoryRequestDTO) {
-        return this.angularDataService.saveUpdateAssetCategory(params)
+        return this.angularDataService.saveUpdateAssetCategory(params);
             .pipe(map(response => response.body));
     }
 }

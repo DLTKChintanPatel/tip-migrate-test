@@ -15,7 +15,7 @@ export class AssetCriticalityCodeFormViewService {
     }
 
     saveUpdateAssetCriticality(params: GtToolCriticalityRequestDTO) {
-        return this.angularDataService.saveUpdateAssetCriticality(params)
+        return this.angularDataService.saveUpdateAssetCriticality(params);
             .pipe(map(response => response.body));
     }
 

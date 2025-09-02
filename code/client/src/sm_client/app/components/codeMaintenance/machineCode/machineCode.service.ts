@@ -16,7 +16,7 @@ export class MachineCodeService {
     }
 
     deleteOrReactivateSpcMachine(params: SpcMachineDeleteOrReactivateRequestDTO) {
-        return this.angularDataService.deleteOrReactivateSpcMachine(params)
+        return this.angularDataService.deleteOrReactivateSpcMachine(params);
             .pipe(map(response => response.body));
     }
 }

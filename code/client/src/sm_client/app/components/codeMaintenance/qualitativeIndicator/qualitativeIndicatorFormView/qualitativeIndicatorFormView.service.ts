@@ -17,12 +17,12 @@ export class QualitativeIndicatorFormViewService {
     }
 
     updateQICCode(params: CodeUpdateRequestDTO) {
-        return this.angularDataService.updateQICCode(params)
+        return this.angularDataService.updateQICCode(params);
             .pipe(map(response => response.body));
     }
 
     createQICCode(params: CodeCreateRequestDTO) {
-        return this.angularDataService.createQICCode(params)
+        return this.angularDataService.createQICCode(params);
             .pipe(map(response => response.body));
     }
 }

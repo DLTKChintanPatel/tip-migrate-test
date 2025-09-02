@@ -75,7 +75,7 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.activate();
     }
@@ -94,7 +94,7 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
     }
 
     getListGridConfig(self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = self.departmentListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -117,10 +117,10 @@ export class DepartmentList extends DepartmentCommonController implements OnInit
             superOnContentReady(e);
             this.departmentGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.departmentGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.departmentGridDataSource.storeState(e.component, this.domain.setDepartmentGridState.bind(this.domain));

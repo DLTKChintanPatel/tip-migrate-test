@@ -12,7 +12,7 @@ import {CaEscalationFormView} from './caEscalationFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {CaEscalationFormView} from './caEscalationFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/caescalationformview'])
+// this.router.navigate(['/caescalationformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caEscalationFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('caEscalationFormView')]);

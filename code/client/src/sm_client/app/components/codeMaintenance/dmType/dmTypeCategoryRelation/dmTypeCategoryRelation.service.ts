@@ -15,17 +15,17 @@ export class DmTypeCategoryRelationService implements RelationTabServiceInterfac
     }
 
     getRelationRecordList(params: DmTypeRequestDTO) {
-        return this.angularDataService.getDmTypeToCatRelList(params)
+        return this.angularDataService.getDmTypeToCatRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: DmTypeToCatRelRequestDTO) {
-        return this.angularDataService.saveOrUpdateDmTypeToCatRel(params)
+        return this.angularDataService.saveOrUpdateDmTypeToCatRel(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: DmTypeToCatRel) {
-        return this.angularDataService.deleteDmTypeToCatRel(params)
+        return this.angularDataService.deleteDmTypeToCatRel(params);
             .pipe(map(response => response.body));
     }
 

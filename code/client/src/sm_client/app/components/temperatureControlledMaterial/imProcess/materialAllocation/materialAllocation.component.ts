@@ -1148,7 +1148,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
                 "businessUnit": this.userData.businessUnit,
                 "partNumber":   partNumber
             };
-            this.materialAllocationService.getItemMaster( params )
+            this.materialAllocationService.getItemMaster( params );
                 .subscribe( result => {
                     this.lowerItemMaster = result.itemMaster;
                 });
@@ -1156,7 +1156,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
-        this.infoDrillDown.loadComponent()
+        this.infoDrillDown.loadComponent();
             .then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,

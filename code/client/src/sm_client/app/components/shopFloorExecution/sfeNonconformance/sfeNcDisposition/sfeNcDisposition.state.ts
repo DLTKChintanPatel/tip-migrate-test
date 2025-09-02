@@ -12,7 +12,7 @@ import { NcDispositionComponent } from "../../../nonconformance/ncDisposition/nc
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { NcDispositionComponent } from "../../../nonconformance/ncDisposition/nc
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfencdisposition'])
+// this.router.navigate(['/sfencdisposition']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeNcDisposition')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeNcDisposition')]);

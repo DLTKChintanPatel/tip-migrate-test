@@ -151,7 +151,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             if (this.validateCreatingData()){
-                TipAttachmentBarComponent.saveAttachmentBars([this.commentAttachment])
+                TipAttachmentBarComponent.saveAttachmentBars([this.commentAttachment]);
                     .then(() => {
                         this.saveData();
                     });
@@ -159,7 +159,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.commentAttachment])
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentAttachment]);
                 .then(() => {
                     this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                     this.setMemoAndAttachment();
@@ -257,7 +257,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
             "elsn":         this.domain.record.elsn,
             "businessUnit": this.domain.record.businessUnit
         };
-        this.exportLicenseFormViewService.getExportLicenseAuditTrailData(params)
+        this.exportLicenseFormViewService.getExportLicenseAuditTrailData(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('getExportLicenseAuditTrailData ', data);
                 if (data.message) {
@@ -330,7 +330,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
             "businessUnit": this.currentSelecteAuditExportLicenseRecord?.businessUnit,
             "revision":     this.currentSelecteAuditExportLicenseRecord?.revision
         };
-        this.exportLicenseFormViewService.getExportLicenseData(params)
+        this.exportLicenseFormViewService.getExportLicenseData(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
                 if (data.message) {

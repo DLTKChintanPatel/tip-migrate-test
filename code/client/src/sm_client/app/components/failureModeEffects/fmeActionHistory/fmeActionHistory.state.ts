@@ -12,7 +12,7 @@ import { FmeActionHistoryComponent } from "./fmeActionHistory.component";
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeActionHistoryComponent } from "./fmeActionHistory.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmeactionhistory'])
+// this.router.navigate(['/fmeactionhistory']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeActionHistory')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeActionHistory')]);

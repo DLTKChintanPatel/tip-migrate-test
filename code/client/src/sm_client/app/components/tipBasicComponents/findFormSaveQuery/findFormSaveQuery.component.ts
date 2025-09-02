@@ -231,7 +231,7 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
         if (!confirm &&  this.savedQueries.length > 0) {
             this.warningMessage = this.lang.DELETE_SAVED_QUERY;
             this.warningMessage = this.warningMessage.replace("%1%", this.currentSelectedQuery.configName);
-            this.openModal(this.deletePromptElement.nativeElement)
+            this.openModal(this.deletePromptElement.nativeElement);
             return;
         }
         if (this.currentSelectedQuery.gUserSettingPk) {

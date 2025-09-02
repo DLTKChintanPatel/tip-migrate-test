@@ -41,7 +41,7 @@ export class BusinessUnitPoDetailCommonController extends BaseComponentControlle
             "agentType":    AGENT_TYPE,
         };
 
-        this.businessUnitPoDetailService.getAgentDetail(params)
+        this.businessUnitPoDetailService.getAgentDetail(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -88,7 +88,7 @@ export class BusinessUnitPoDetailCommonController extends BaseComponentControlle
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
             params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
-        this.businessUnitPoDetailService.changeAgentStatus(params)
+        this.businessUnitPoDetailService.changeAgentStatus(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -102,7 +102,7 @@ export class BusinessUnitPoDetailCommonController extends BaseComponentControlle
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -669,7 +669,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     isApplyButtonDisable(): boolean {
-        return (this.isTmClassReadOnly()
+        return (this.isTmClassReadOnly();
             || this.record.updatePersonnelToSkillRel == 'F'
             || !this.domain.saveDataDisable
             || (this.record.testingReq == 'F' && this.skillLevelData && this.skillLevelData.testingReq == 'T')
@@ -681,7 +681,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         this.skillLevelData = this.domain.skillLevelList.find(item => {
             return item.skillLevel == this.record.skillLevel;
         });
-        return this.isTmClassReadOnly()
+        return this.isTmClassReadOnly();
             || isNullOrEmpty(personnelToSkillRelScreenAccess)
             || personnelToSkillRelScreenAccess.accessType != 'E'
             || (this.record.testingReq == 'F' && this.skillLevelData && this.skillLevelData.testingReq == 'T');
@@ -691,7 +691,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);

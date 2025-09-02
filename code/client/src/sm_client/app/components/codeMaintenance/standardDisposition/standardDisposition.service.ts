@@ -15,7 +15,7 @@ export class StandardDispositionService {
   }
 
   saveUpdateStandardDisposition(params: StandardDispositionUpdateRequestDTO) {
-    return this.angularDataService.saveUpdateStandardDisposition(params)
+    return this.angularDataService.saveUpdateStandardDisposition(params);
       .pipe(map(response => response.body));
   }
 }

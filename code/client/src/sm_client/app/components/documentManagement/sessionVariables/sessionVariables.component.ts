@@ -30,7 +30,7 @@ export class SessionVariables extends DocumentManagementController implements On
 
     dmTypeFindForm = new LazyLoadedChildHelper<DmTypeFindFormComponent>();
     @ViewChild(DmTypeFindFormComponent) set dmTypeFindFormComponentInit (e: DmTypeFindFormComponent) {
-            this.dmTypeFindForm.componentSetter(e)
+            this.dmTypeFindForm.componentSetter(e);
     }
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, private sessionVariablesService: SessionVariablesService, 
@@ -134,7 +134,7 @@ export class SessionVariables extends DocumentManagementController implements On
 
     openDmTypeFindForm() {
 
-        this.dmTypeFindForm.loadComponent()
+        this.dmTypeFindForm.loadComponent();
                 .then( component => {
                     component.showFindForm();
                 })

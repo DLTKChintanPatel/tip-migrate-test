@@ -73,7 +73,7 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
             params.autoCompleteReceiver = this.domain.userData.autoCompleteReceiver ? 'T' : 'F';
         }
 
-        this.warehouseQueryService.getWarehouseList(params)
+        this.warehouseQueryService.getWarehouseList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('warehouseList: ', data);
                 if (data.message) {

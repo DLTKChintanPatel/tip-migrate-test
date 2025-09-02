@@ -249,7 +249,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     }
 
     openProductGroupFindForm() {
-        this.productGroupFindForm.loadComponent()
+        this.productGroupFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -277,7 +277,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
         let params = {
             "forceAvailableForMtbf": true
         };
-        this.partNumberFindFormComponent.loadComponent()
+        this.partNumberFindFormComponent.loadComponent();
         .then(component => {
             component.showFindForm(false,params);
         });
@@ -291,7 +291,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     }
 
     openProgramFindForm () {
-        this.programFindFormComponent.loadComponent()
+        this.programFindFormComponent.loadComponent();
         .then(component => {
             component.showFindForm();
         });
@@ -304,7 +304,7 @@ export class MtbfReporting extends SnReportsCommonController implements OnInit, 
     }
 
     openCommodityFindForm () {
-        this.commodityFindFormComponent.loadComponent()
+        this.commodityFindFormComponent.loadComponent();
         .then(component => {
             component.showFindForm();
         });

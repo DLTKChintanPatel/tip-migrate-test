@@ -43,7 +43,7 @@ export class ModelNumberFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -54,7 +54,7 @@ export class ModelNumberFindFormComponent implements OnInit {
                 gridContainer, 
                 this.getModelNumberListGridColumns(), 
                 this.multiSelect, 
-                this.modelNumberGridClickOK.bind(this)
+                this.modelNumberGridClickOK.bind(this);
                 ),
             "gridData":         []
         }
@@ -94,7 +94,7 @@ export class ModelNumberFindFormComponent implements OnInit {
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
-        this.angularDataService.findModelNumberList(params)
+        this.angularDataService.findModelNumberList(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -107,7 +107,7 @@ export class ModelNumberFindFormComponent implements OnInit {
     }
 
     modelNumberGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -90,7 +90,7 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
             "isDeleting":   isDeleting,
         };
 
-        this.snProcessReportTypeService.saveUpdateDelSnProcessRptType( params )
+        this.snProcessReportTypeService.saveUpdateDelSnProcessRptType( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -130,7 +130,7 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.saveDataToDb(true);

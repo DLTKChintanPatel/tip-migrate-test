@@ -119,7 +119,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
                 this.domain.originalGridData = modifiedData;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
-                this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.recordlock.recordlocklist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.recordlock.recordlocklist')]);
             }
         } );
     }

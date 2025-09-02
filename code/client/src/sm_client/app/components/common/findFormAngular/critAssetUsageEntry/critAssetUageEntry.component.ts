@@ -169,7 +169,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
             } else {
                 this.requiredAssetListingAllData = data.riCritRequiredToolsList ? data.riCritRequiredToolsList : [];
             }
-        }));
+        });
     }
 
     setAssetRecordedAndListingData() {
@@ -323,7 +323,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
         if(!duplicateFound) {
             return this.doToolValidation(toolNum).pipe(map(result => {
                 return result;
-            }));
+            });
         }
         return of(validation);
     }
@@ -337,7 +337,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                 "askToContinue": result.askToContinue,
                 "toolNumDesc":   result.toolNumDesc
             }
-        }));
+        });
     }
 
     saveToolNumEntered(defaultAll) {
@@ -403,7 +403,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
                     }
                     toolUsageList.forEach((toolUsageItem) => {
                         let assetIndex = this.allAssetsRecordedData.findIndex(
-                            (recordedAsset) => toolUsageItem.toolNum === recordedAsset.toolNum && this.compareCriteria(toolUsageItem, recordedAsset)
+                            (recordedAsset) => toolUsageItem.toolNum === recordedAsset.toolNum && this.compareCriteria(toolUsageItem, recordedAsset);
                         );
                         if (assetIndex !== -1) {
                             this.allAssetsRecordedData.splice(assetIndex, 1, toolUsageItem);
@@ -691,7 +691,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     openAssetNumberFindForm() {
         if (!this.toolNumEntry.toolBeingValidated) {
             this.assetNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
             });
         }
     }
@@ -792,7 +792,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
 
     pruneAssetList(assetList, assetRow) {
         const assetIndex = assetList.findIndex(
-            (assetItem) => assetItem.toolNum === assetRow.toolNum && this.compareCriteria(assetItem, assetRow)
+            (assetItem) => assetItem.toolNum === assetRow.toolNum && this.compareCriteria(assetItem, assetRow);
         );
         if (assetIndex !== -1) {
             assetList.splice(assetIndex, 1);

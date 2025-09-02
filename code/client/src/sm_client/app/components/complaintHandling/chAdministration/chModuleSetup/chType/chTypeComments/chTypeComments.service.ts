@@ -16,7 +16,7 @@ export class ChTypeCommentsService {
     }
 
     getMemoText(params: MemoRequestDTO): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 }

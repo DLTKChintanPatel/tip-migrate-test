@@ -105,7 +105,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
             this.domain.getCurrentOperationToCommonCritRecordIndex.bind(this.domain),
             this.domain.setCurrentOperationToCommonCritGridList.bind(this.domain),
             this.domain.setCurrentOperationToCommonCritGridData.bind(this.domain),
-            this.domain.setCurrentOperationToCommonCritRecordIndex.bind(this.domain)
+            this.domain.setCurrentOperationToCommonCritRecordIndex.bind(this.domain);
         );
         this.operationToCommonCritListGridConfig = this.getOperationToCommonCritGridConfig();
         this.loadOpToCritList();
@@ -170,7 +170,7 @@ export class OperationToCommonCrit extends BaseComponentController implements On
             });
 
             this.operationToCommonCritGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
         };
         gridConfig['onRowClick'] = (e) => {

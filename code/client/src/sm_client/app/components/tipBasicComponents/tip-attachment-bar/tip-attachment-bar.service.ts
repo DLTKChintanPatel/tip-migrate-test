@@ -68,7 +68,7 @@ export class TipAttachmentBarService {
         data.body.resultList.sort(this.compareDocRevs);
         let attachmentExtra: ExtendedTipAttachment = {
           filenameShort: data.body.resultList[0].filename,
-          ...lodash.cloneDeep(attachment)
+          ...lodash.cloneDeep(attachment);
         };
         this.fillExtendedAttachmentWithDmInfo(attachmentExtra, data.body.resultList[0]);
         attachmentExtra.isDmTemplate = data.body.resultList[0].isFillInTemplate == 'T';
@@ -238,7 +238,7 @@ export class TipAttachmentBarService {
 
   async uploadSecuredFileSystemFile(aFile, existingAttachments: ExtendedTipAttachment[], settings: TipAttachmentSettings, next: (attachmentGrp: number) => any) {
     if (existingAttachments.findIndex(attachment => attachment.filename == aFile.filename) != -1) {
-      const file = await aFile.fileHandle.getFile()
+      const file = await aFile.fileHandle.getFile();
       if (file.lastModified != aFile.initialLastModified) {
         const attachmentUploadDTO: AttachmentUpdateRequestDTO = {};
         attachmentUploadDTO.updateKind = "Update";
@@ -393,13 +393,13 @@ export class TipAttachmentBarService {
       if (allowUpdate) {
 
         if (newFileNamesCount > 0) { // we need to do Proprietary check for the new files
-          this.doProprietaryCheck(settings, vari)
+          this.doProprietaryCheck(settings, vari);
             .then(proprietary => {
               this.updateAttachmentDTOForEachFile(fileList, proprietary);
-              this.uploadFileRefList(fileList, settings, vari, onSaveEachAttachment)
+              this.uploadFileRefList(fileList, settings, vari, onSaveEachAttachment);
             })
         } else {
-          this.uploadFileRefList(fileList, settings, vari, onSaveEachAttachment)
+          this.uploadFileRefList(fileList, settings, vari, onSaveEachAttachment);
         }
       }
     });
@@ -459,13 +459,13 @@ export class TipAttachmentBarService {
   }
 
   isAttachmentWebLink(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO | ExtendedTipAttachment) {
-    return attachment.filename.startsWith('http://')
-    || attachment.filename.startsWith('https://')
+    return attachment.filename.startsWith('http://');
+    || attachment.filename.startsWith('https://');
     || attachment.filename.indexOf('ftp://') !== -1;
   }
 
   isAttachmentLink(attachment: AttachmentResponseDTO | AttachmentUpdateRequestDTO) {
-    return this.isAttachmentWebLink(attachment)
+    return this.isAttachmentWebLink(attachment);
       || attachment.filename.indexOf('file:///');
   }
 
@@ -495,11 +495,11 @@ export class TipAttachmentBarService {
         vari[0].WARNING + ":"
       ).then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES ? "T" : "F");
     }
-    return Promise.resolve("F")
+    return Promise.resolve("F");
   }
 
   showGenericErrorInModal(message: string, vari): Promise<string> {
-    return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":")
+    return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, vari[0].ERROR + ":");
   }
 
   updateDmWhereUsedList(params: DmWhereUsedRequestDTO): Observable<BaseDTO> {

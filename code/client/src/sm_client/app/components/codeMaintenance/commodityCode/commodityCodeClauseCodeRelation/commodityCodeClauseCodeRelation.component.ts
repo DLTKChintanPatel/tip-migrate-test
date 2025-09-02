@@ -191,7 +191,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
     }
 
     commodityCodeClauseCodeRelationSetGridConfig (  ) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.commodityCodeClauseCodeRelationService.getListGridColumns( this.vari[0], this.clauseList );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -312,7 +312,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
             "businessUnit": businessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-            this.commodityCodeClauseCodeRelationService.getMemo(memoRequestDto)
+            this.commodityCodeClauseCodeRelationService.getMemo(memoRequestDto);
                 .subscribe(data => {
                     this.setCommentsElement(data.memoHtml);
                 });
@@ -493,7 +493,7 @@ export class CommodityCodeClauseCodeRelation extends BaseComponentController imp
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdit && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -144,7 +144,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
     validateGridData(): boolean {
         let valid = true;
         if (!this.domain.applicableProcList.every(item => item.appProcedure && item.appProcedure != undefined && item.appProcedure != "")
-            || !this.domain.preqSkillsReqList.every(item => item.prereqSkill && item.prereqSkill != undefined && item.prereqSkill != "")
+            || !this.domain.preqSkillsReqList.every(item => item.prereqSkill && item.prereqSkill != undefined && item.prereqSkill != "");
             || !this.domain.courseTempList.every(item => item.courseId && item.courseId != undefined && item.courseId != "") ) {
             valid = false;
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_VALID_NON_NULL_VALUES_IN_GRID"), MESSAGE_DIALOG_BOX.OK);
@@ -207,7 +207,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             let fieldName: string = savedDataWarningMsgs.pop();
             let  errorMsg: string = this.getVariMessage("YES_NO_VARIABLE");
             errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.showNextWarningMessage(savedDataWarningMsgs);

@@ -15,7 +15,7 @@ export class IpSkipLotQueryService {
     }
 
     getIpSkipLotList(params: IpSkipLotListRequestDTO) {
-        return this.angularDataService.getIpSkipLotList(params)
+        return this.angularDataService.getIpSkipLotList(params);
         .pipe(map(response => response.body));
     }
 }

@@ -117,7 +117,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
             "businessUnit": this.userData.businessUnit
         };
 
-        this.supplierMasterService.getDmPwAdmin( params )
+        this.supplierMasterService.getDmPwAdmin( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'get pwadmin: ', data );
                 if ( data.message ) {
@@ -162,7 +162,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         if (this.navigationService.getCurrentState().name.includes('smgeneral')) {
             this.domain.dispatchEvent('SR_RECORD_CREATE');
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.smgeneral')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.smgeneral')]);
         }
 
         if ( this.domain.smRecords && this.domain.smRecords.smResults ) {

@@ -99,7 +99,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setSelectedListRow.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
 
         this.loadListData();
@@ -159,13 +159,13 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
             }
             this.domain.ipTypeParamsGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.domain.ipTypeParamsGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.domain.ipTypeParamsGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.domain.ipTypeParamsGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         gridConfig.stateStoring = this.ipTypeParamsGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.onRowClick = ( e ) => {
@@ -199,7 +199,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
     }
 
     navigateToActivationPage() {
-        this.router.navigate([this.navigationService.getRouteForState('app.iptypeparams.iptypeparamsactivation')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.iptypeparams.iptypeparamsactivation')]);
     }
     
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {

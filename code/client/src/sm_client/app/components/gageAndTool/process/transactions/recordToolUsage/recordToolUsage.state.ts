@@ -12,7 +12,7 @@ import {RecordToolUsage} from './recordToolUsage.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RecordToolUsage} from './recordToolUsage.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/recordtoolusage'])
+// this.router.navigate(['/recordtoolusage']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('RecordToolUsage')])
+// this.router.navigate([this.navigationService.getRouteForState('RecordToolUsage')]);

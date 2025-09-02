@@ -83,7 +83,7 @@ export class TipDxListHelper {
                         ? Promise.resolve(predefinedState) : this.getGridLayout();
                 } else {
                     return !objectIsEmpty(predefinedState) 
-                        ? Promise.resolve(predefinedState) 
+                        ? Promise.resolve(predefinedState);
                         : this.getGridLayout().then((state) => state.selectedRowKeys = []);
                 }
                 
@@ -206,7 +206,7 @@ export class TipDxListHelper {
             "hasSecGroups": true
         };
         //Update the map with changed configuration
-        this.configListMap.delete(newConfig.configPk)
+        this.configListMap.delete(newConfig.configPk);
         this.configListMap.set(newConfig.configPk, newConfig);
         this.selectedLayoutConfig = lodash.cloneDeep(newConfig);
 
@@ -251,7 +251,7 @@ export class TipDxListHelper {
                     this.configListMap.delete(this.selectedLayoutConfig.configPk);
                     this.mapSecurityGroupAndSelectGridLayoutConfig();
                     this.restoreOriginalGridConfig();
-                    this.selectBoxInstance.reset()
+                    this.selectBoxInstance.reset();
                 }
             });
         }
@@ -275,7 +275,7 @@ export class TipDxListHelper {
         if (this.selectedGridColumnsWithOriginalOrder && this.selectedGridColumnsWithOriginalOrder.length > 0) {
             columns = this.selectedGridColumnsWithOriginalOrder;
         } else {
-            columns = (listInstance as any).option("columns")
+            columns = (listInstance as any).option("columns");
         }
         listInstance.beginUpdate();
         if(!(listInstance instanceof dxTreeList)) {
@@ -386,7 +386,7 @@ export class TipDxListHelper {
             this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
             //Get the grid config from map
             if(this.instance instanceof dxPivotGrid) {
-                this.instance.getDataSource().state(this.configListMap.get(selectedValue).ldata)
+                this.instance.getDataSource().state(this.configListMap.get(selectedValue).ldata);
             } else {
                 this.instance.state(this.configListMap.get(selectedValue).ldata);
             }
@@ -434,7 +434,7 @@ export class TipDxListHelper {
         }
         let configPk = this.selectedLayoutConfig.configPk || overWriteConfigPk;
         //Save the settings in database
-        this.angularDataService.updateGridLayoutCofig(this.getUser(), this.genericConfigName, configPk, this.selectedLayoutConfig.configName, gridSetting, this.selectedLayoutConfig.isPublic, securityGroups)
+        this.angularDataService.updateGridLayoutCofig(this.getUser(), this.genericConfigName, configPk, this.selectedLayoutConfig.configName, gridSetting, this.selectedLayoutConfig.isPublic, securityGroups);
             .subscribe(result => {
             if (!result.message && result.success) {
                 let newConfig = {

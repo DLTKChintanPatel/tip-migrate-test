@@ -65,7 +65,7 @@ export class ContractToProgramRelationQuery extends ContractToProgramRelationCom
             "contract":     this.domain.userData.contract ? lodash.toUpper(this.domain.userData.contract) : "",
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.contractToProgramRelationQueryService.getContractList(params)
+        this.contractToProgramRelationQueryService.getContractList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ContractList: ', data);
                 if (data.message) {

@@ -314,7 +314,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.domain.getCurrentRiTraceableResultIndex.bind(this.domain),
             this.domain.setCurrentRiTraceableResultList.bind(this.domain),
             this.domain.setcurrentRiTraceableResultRecord.bind(this.domain),
-            this.domain.setCurrentRiTraceableResultIndex.bind(this.domain)
+            this.domain.setCurrentRiTraceableResultIndex.bind(this.domain);
         );
         this.RITraceableResultGridConfig = this.getListGridConfig();
         this.getEditorConfigForResult();
@@ -442,7 +442,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             });
 
             this.riTraceableResultGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
         };
@@ -1044,7 +1044,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        return this.traceableResultService.getSnPwAdmin(params)
+        return this.traceableResultService.getSnPwAdmin(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('getSnPwAdmin: ', data);
                 if (data.message) {

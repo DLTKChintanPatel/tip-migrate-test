@@ -12,7 +12,7 @@ import { CaTypeComments } from "./caTypeComments.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CaTypeComments } from "./caTypeComments.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/catypecomments'])
+// this.router.navigate(['/catypecomments']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeComments')])
+// this.router.navigate([this.navigationService.getRouteForState('caTypeComments')]);

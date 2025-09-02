@@ -14,19 +14,19 @@ export class NcTypeSetupCauseCodeRelationService implements RelationTabServiceIn
 
     getRelationRecordList(params) {
         // Use appropriate api call
-        return this.angularDataService.getNcTypeToCauseCodeList(params)
+        return this.angularDataService.getNcTypeToCauseCodeList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
         // Use appropriate api call
-        return this.angularDataService.createUpdateDeleteNcTypeToCauseCodeList(params)
+        return this.angularDataService.createUpdateDeleteNcTypeToCauseCodeList(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
         // Use appropriate api call
-        return this.angularDataService.createUpdateDeleteNcTypeToCauseCodeList(params)
+        return this.angularDataService.createUpdateDeleteNcTypeToCauseCodeList(params);
             .pipe(map(response => response.body));
     }
 

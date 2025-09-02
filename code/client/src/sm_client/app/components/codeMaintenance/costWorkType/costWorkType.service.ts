@@ -15,7 +15,7 @@ export class CostWorkTypeService {
     this.angularDataService = angularDataService;
   }
   updateSaveCostWorkType(params: CostWorkTypeUpdateRequestDTO) {
-    return this.angularDataService.updateSaveCostWorkType(params)
+    return this.angularDataService.updateSaveCostWorkType(params);
       .pipe(map(response => response.body));
   }
 

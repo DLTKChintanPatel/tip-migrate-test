@@ -76,7 +76,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-		this.dataSegmentFindForm.componentSetter(element)
+		this.dataSegmentFindForm.componentSetter(element);
 	}
 	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
 
@@ -789,7 +789,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			if (closeMemoText != null) {
 				this.caLineItem.closureComment = closeMemoText;
 			} else {
-				this.caClosureService.getMemoText(closureMemoReqDto)
+				this.caClosureService.getMemoText(closureMemoReqDto);
 					.subscribe(data => {
 						this.caLineItem.closureComment = data?.text;
 						// this.domain.setMemoText( closureMemoReqDto.mtsn, data.text );
@@ -812,7 +812,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			if (effectMemoText != null) {
 				this.caRecord.effectivenessText = effectMemoText;
 			} else {
-				this.caClosureService.getMemoText(effectivenessMemoReqDto)
+				this.caClosureService.getMemoText(effectivenessMemoReqDto);
 					.subscribe(data => {
 						this.caRecord.effectivenessText = data?.text;
 						this.domain.setMemoText(effectivenessMemoReqDto.mtsn, data?.text);
@@ -982,7 +982,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				super.saveAndCleanup(params, cleanup);
 				return Promise.resolve();
 			} else {
-				return firstValueFrom(this.caClosureService.saveCaClosure(params))
+				return firstValueFrom(this.caClosureService.saveCaClosure(params));
 					.then(async data => {
 						// TODO: Fix hlog usage - $log.info('Received: ', data);
 						let message = data?.message;
@@ -1029,7 +1029,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		coRecordParams.businessUnit = this.userData.businessUnit;
 		coRecordParams.followupText = this.caRecord.followupText;
 		coRecordParams.effectivenessText = this.caRecord.effectivenessText;
-		return firstValueFrom(this.caClosureService.saveCaRecord( coRecordParams ))
+		return firstValueFrom(this.caClosureService.saveCaRecord( coRecordParams ));
 			.then( data => {
 				let message = data?.message;
 				if ( message ) {
@@ -1060,7 +1060,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	async process(reassignTo?: string): Promise<void> {
 		if (this.validateCaData()) {
 			this.updateHeader = false;
-			let promiseSaveData = this.saveData()
+			let promiseSaveData = this.saveData();
 			Promise.all([promiseSaveData]).then(async () => {
 				await new Promise(resolve => setTimeout(resolve, 1000));
 				let promise1 = this.loadCustomElementsDataForValidation(this.caData.caClosure);
@@ -1078,7 +1078,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	isElementValid(element) {
         // TODO: Fix hlog usage - $log.info("isElementValid");
-        if (element.isRequired && (element.isCustomElement && isNullOrEmpty(this.customElementData[element.bindValue]))) {
+        if (element.isRequired && (element.isCustomElement && isNullOrEmpty(this.customElementData[element.bindValue])) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {
@@ -1386,7 +1386,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     openZoomMemoFormCaClosure: TipQaUiEvent = (e, element) => {
         if (this.caRecord) {
             this.zoomElement = element;
-			this.zoomMemoForm.openZoomMemoForm(element)
+			this.zoomMemoForm.openZoomMemoForm(element);
         }
     }
 
@@ -1502,7 +1502,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                         this.goingToStateWithoutSaving = event.goingToState;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
 						this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();

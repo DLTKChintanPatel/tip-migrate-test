@@ -83,7 +83,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
             "repairNumber": this.record.repairNumber,
             "businessUnit": this.record.businessUnit
         };
-        this.repairOrderFormViewService.checkRepairOrderClose( params )
+        this.repairOrderFormViewService.checkRepairOrderClose( params );
             .subscribe( data => {
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -169,7 +169,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
             "businessUnit":      this.userData.businessUnit
         };
 
-        this.repairOrderFormViewService.saveUpdateRepairOrder(params)
+        this.repairOrderFormViewService.saveUpdateRepairOrder(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateRepairOrder: ', data );
                 if ( data.message ) {
@@ -204,7 +204,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

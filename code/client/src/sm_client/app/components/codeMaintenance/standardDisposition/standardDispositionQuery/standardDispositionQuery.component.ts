@@ -52,7 +52,7 @@ export class StandardDispositionQuery extends BaseComponentController implements
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.standardDispositionQueryService.getStandardDispositionList(params)
+        this.standardDispositionQueryService.getStandardDispositionList(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'standardDispositionList: ', data );
                 if (data.message) {

@@ -100,11 +100,11 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                 } );
             }
            this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+                this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
             });
         }
        this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
         });
     }
 
@@ -227,7 +227,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
             "rStatus":      "A"
         };
         this.currentActionHistoryComments = '';
-        this.dmActionHistoryService.getComments( params )
+        this.dmActionHistoryService.getComments( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
@@ -263,7 +263,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
-        this.infoDrillDown.loadComponent()
+        this.infoDrillDown.loadComponent();
             .then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
@@ -283,7 +283,7 @@ export class DmActionHistory extends DmProcessCommonController implements OnInit
                     if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         let warningMessage = this.getVariMessage(this.vari[0].WARN_ON_NAVIGATION);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {

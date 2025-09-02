@@ -63,7 +63,7 @@ export class NcTaskCodeFindFormComponent implements OnInit {
                 this.getNcTaskCodeListGridColumns(), 
                 this.multiSelect, 
                 this.ncTaskCodeGridClickOK.bind(this),
-                this.getMemoTextAndAttachment.bind(this)
+                this.getMemoTextAndAttachment.bind(this);
                 ),
             "gridData":         []
         }
@@ -110,7 +110,7 @@ export class NcTaskCodeFindFormComponent implements OnInit {
             "businessUnit": this.userData.businessUnit,
             "skillLevel":   this.findFormData.skillLevel
         };
-        this.angularDataService.findTaskCodeList(params)
+        this.angularDataService.findTaskCodeList(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -131,7 +131,7 @@ export class NcTaskCodeFindFormComponent implements OnInit {
     }
 
     ncTaskCodeGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -92,19 +92,19 @@ export class ApprovalGroupSupplierAccessService {
     }
 
     addOrDeleteApprGrSuppRel(params: ApprGrSuppRelAddDeleteRequestDTO) {
-        return this.angularDataService.addOrDeleteApprGrSuppRel(params)
+        return this.angularDataService.addOrDeleteApprGrSuppRel(params);
             .pipe(map(response => response.body));
     }
 
     getApprovalGroupSupplierAccessList(params: ApprovalGroupSuppRelRequestDTO) {
         return this.angularDataService
-            .getApprovalGroupSupplierAccessList(params)
+            .getApprovalGroupSupplierAccessList(params);
              .pipe(map(response => response.body));
     }
 
     getApprovalGroupSupplierAccessAuditList(params: ApprovalGroupSuppRelRequestDTO) {
         return this.angularDataService
-            .getApprovalGroupSupplierAccessAuditList(params)
+            .getApprovalGroupSupplierAccessAuditList(params);
              .pipe(map(response => response.body));
     }
 }

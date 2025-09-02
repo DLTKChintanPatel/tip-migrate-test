@@ -14,7 +14,7 @@ import { AcSecurityGroupDispCdRelComponent } from "./acSecurityGroupDispCdRel.co
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ import { AcSecurityGroupDispCdRelComponent } from "./acSecurityGroupDispCdRel.co
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/acsecuritygroupdispcdrel'])
+// this.router.navigate(['/acsecuritygroupdispcdrel']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('acSecurityGroupDispCdRel')])
+// this.router.navigate([this.navigationService.getRouteForState('acSecurityGroupDispCdRel')]);

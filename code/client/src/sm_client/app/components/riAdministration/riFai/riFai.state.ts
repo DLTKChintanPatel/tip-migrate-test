@@ -13,7 +13,7 @@ import { RiFai } from "./riFai.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { RiFai } from "./riFai.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rifai'])
+// this.router.navigate(['/rifai']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riFai')])
+// this.router.navigate([this.navigationService.getRouteForState('riFai')]);

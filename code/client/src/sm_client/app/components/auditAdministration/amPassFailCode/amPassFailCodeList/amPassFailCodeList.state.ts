@@ -12,7 +12,7 @@ import {AmPassFailCodeList} from './amPassFailCodeList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AmPassFailCodeList} from './amPassFailCodeList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ampassfailcodelist'])
+// this.router.navigate(['/ampassfailcodelist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amPassFailCodeList')])
+// this.router.navigate([this.navigationService.getRouteForState('amPassFailCodeList')]);

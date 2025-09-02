@@ -194,7 +194,7 @@ export  class ReceivingInspectionCriteriaService {
                     $(container).prop('readonly', 'true');
                 }
                 if(options.data.measure !== null && options.data.measure !== undefined && !options.data.isMeasurementFailed) {
-                    cellElement.addClass('tip-green-background')
+                    cellElement.addClass('tip-green-background');
                 } else if (options.data.measure !== null && options.data.measure !== undefined  && options.data.isMeasurementFailed) {
                     cellElement.addClass('tip-red-background');
                 }

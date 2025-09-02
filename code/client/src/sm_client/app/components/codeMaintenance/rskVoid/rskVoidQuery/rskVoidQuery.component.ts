@@ -116,7 +116,7 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
                 "bindValue":         "rskStatus",
                 "allOpenEvent":  this.allOpenRSKStatus.bind(this),
                 "maxlength":         3,
-                "clearEvent":    this.clearRSKStatus.bind(this)
+                "clearEvent":    this.clearRSKStatus.bind(this);
             },
             {
                 "id":             "rskPo",
@@ -203,7 +203,7 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.rskvoid.' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { reload: pagePath } }).then(() => window.location.reload());
         } else {
             this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }

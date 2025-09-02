@@ -119,7 +119,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
             "isReactivating": false
         };
 
-        this.binLocationFormViewService.saveUpdateBinLocation( params )
+        this.binLocationFormViewService.saveUpdateBinLocation( params );
             .subscribe( data => {
                 // $log.info( 'binLocation: ', data );
                 if ( data.message ) {
@@ -148,7 +148,7 @@ export class BinLocationFormView extends BinLocationCommonController implements 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

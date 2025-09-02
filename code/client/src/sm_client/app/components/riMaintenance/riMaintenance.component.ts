@@ -251,7 +251,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.riMaintenanceService.getSIConfig(params)
+        this.riMaintenanceService.getSIConfig(params);
             .subscribe(result => {
                 if (result.message) {
                     this.router.navigate(['error'], { queryParams: {
@@ -269,7 +269,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
             "businessUnit": this.userData.businessUnit
         };
 
-        return firstValueFrom (this.receivingMaintenanceService.getSiPwAdmin(params))
+        return firstValueFrom (this.receivingMaintenanceService.getSiPwAdmin(params));
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
@@ -352,7 +352,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                 "createNewRecord": true,
                 "createInspOrigin": this.createInspOrigin
             };
-            this.router.navigate([this.navigationService.getRouteForState('app.rimaintenance.rimaintenanceidentification')]), { queryParams: params, { "reload": 'app.rimaintenance.rimaintenanceidentification' } });
+            this.router.navigate([this.navigationService.getRouteForState('app.rimaintenance.rimaintenanceidentification')]), { queryParams: params, { reload: 'app.rimaintenance.rimaintenanceidentification' } });
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
@@ -423,7 +423,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         let reversalComment = this.documentReversalCommentModel;
         if (this.domain.riSetup && this.domain.riSetup.promptUserForComInpRev === 'T') {
             if (this.domain.riSetup.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
-                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
                     .then(() => {
                         this.documentReversalCommentsContainer.instance.focus();
                     });

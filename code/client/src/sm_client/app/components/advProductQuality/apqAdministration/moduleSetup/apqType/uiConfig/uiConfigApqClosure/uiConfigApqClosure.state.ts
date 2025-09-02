@@ -12,7 +12,7 @@ import { ApqClosureComponent } from 'src/sm_client/app/components/advProductQual
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ApqClosureComponent } from 'src/sm_client/app/components/advProductQual
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqclosure'])
+// this.router.navigate(['/apqclosure']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeUiConfigApqClosure')])
+// this.router.navigate([this.navigationService.getRouteForState('apqTypeUiConfigApqClosure')]);

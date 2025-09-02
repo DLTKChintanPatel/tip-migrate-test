@@ -12,7 +12,7 @@ import { PersonnelClassUpdateRequestDTO } from 'src/sm_client/app/common/dataser
       this.angularDataService = angularDataService;
     }
     saveUpdateTmPersonnelClass(params: PersonnelClassUpdateRequestDTO) {
-      return this.angularDataService.saveUpdateTmPersonnelClass(params)
+      return this.angularDataService.saveUpdateTmPersonnelClass(params);
       .pipe(map(response => response.body));
   }
 }

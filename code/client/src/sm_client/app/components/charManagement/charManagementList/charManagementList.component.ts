@@ -94,7 +94,7 @@ export class CharManagementList extends CharManagementCommonController implement
             "store":    this.domain.originalGridData.slice(),
             "paginate": false
         });
-        this.domain.charManagementListGridData = (this.domain.mapSource.store() as any)_array;
+        this.domain.charManagementListGridData = (this.domain.mapSource.store() as any)._array;
         this.sortOptions = null;
         this.filter = null;
     }
@@ -158,7 +158,7 @@ export class CharManagementList extends CharManagementCommonController implement
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
-                    self.domain.charManagementListGridData = self.domain.mapSource.store()_array.slice();
+                    self.domain.charManagementListGridData = self.domain.mapSource.store()._array.slice();
 
                     if (self.filter || self.sortOptions) {
                         self.domain.mapSource.load().done((items) => {

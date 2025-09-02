@@ -63,7 +63,7 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
             "escTransDate": this.domain.userData.escTransDate ? dateToFrmtDate(this.domain.userData.escTransDate) : null,
             "businessUnit": this.userData.businessUnit,
         };
-        this.gtEscalationQueryService.getGtEscalationResultList(params)
+        this.gtEscalationQueryService.getGtEscalationResultList(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'gtEscalationList: ', data );
                 if (data.message) {

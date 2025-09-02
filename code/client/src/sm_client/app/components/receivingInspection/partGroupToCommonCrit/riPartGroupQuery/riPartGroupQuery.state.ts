@@ -14,7 +14,7 @@ export const riPartGroupQueryState: Ng2StateDeclaration = { // declares that 'co
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ export const riPartGroupQueryState: Ng2StateDeclaration = { // declares that 'co
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ripartgroupquery'])
+// this.router.navigate(['/ripartgroupquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riPartGroupQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('riPartGroupQuery')]);

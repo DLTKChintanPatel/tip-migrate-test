@@ -13,7 +13,7 @@ import { NcTypeSetupCaTypeRelation } from './ncTypeSetupCaTypeRelation.component
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { NcTypeSetupCaTypeRelation } from './ncTypeSetupCaTypeRelation.component
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/catyperelation'])
+// this.router.navigate(['/catyperelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupCaTypeRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupCaTypeRelation')]);

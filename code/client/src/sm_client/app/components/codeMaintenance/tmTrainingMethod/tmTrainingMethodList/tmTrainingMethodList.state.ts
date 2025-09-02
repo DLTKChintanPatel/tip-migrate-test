@@ -12,7 +12,7 @@ import {TmTrainingMethodList} from './tmTrainingMethodList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {TmTrainingMethodList} from './tmTrainingMethodList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/tmtrainingmethodlist'])
+// this.router.navigate(['/tmtrainingmethodlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmTrainingMethodList')])
+// this.router.navigate([this.navigationService.getRouteForState('tmTrainingMethodList')]);

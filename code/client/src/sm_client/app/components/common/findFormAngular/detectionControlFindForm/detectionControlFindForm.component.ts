@@ -43,7 +43,7 @@ export class DetectionControlFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -54,7 +54,7 @@ export class DetectionControlFindFormComponent implements OnInit {
                 gridContainer, 
                 this.getDetectionControlListGridColumns(), 
                 this.multiSelect, 
-                this.detectionControlGridClickOK.bind(this)
+                this.detectionControlGridClickOK.bind(this);
                 ),
             "gridData":         []
         }
@@ -88,7 +88,7 @@ export class DetectionControlFindFormComponent implements OnInit {
             "businessUnit":     this.userData.businessUnit
         };
 
-        this.angularDataService.getDetectionControlList(params)
+        this.angularDataService.getDetectionControlList(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -101,7 +101,7 @@ export class DetectionControlFindFormComponent implements OnInit {
     }
 
     detectionControlGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

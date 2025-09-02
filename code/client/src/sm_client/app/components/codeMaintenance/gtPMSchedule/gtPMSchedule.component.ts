@@ -281,7 +281,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
 
     openAssetNumberFindForm() {
         this.assetNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 

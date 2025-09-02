@@ -16,7 +16,7 @@ export class RskVoidFormViewService {
     }
 
     voidRsk(params: RskVoidRequestDTO) {
-        return this.angularDataService.voidRsk(params)
+        return this.angularDataService.voidRsk(params);
         .pipe(map(response => response.body));
     }
 }

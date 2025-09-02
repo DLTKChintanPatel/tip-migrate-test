@@ -17,37 +17,37 @@ export class SfeDashboardService {
     }
 
     getOperatorStatus(params: SFEDashboardOperatorRequestDTO){
-        return this.angularDataService.getOperatorStatus(params)
+        return this.angularDataService.getOperatorStatus(params);
             .pipe(map(response => response.body));
     }
 
     getOperatorRecentActivity(params: SFEDashboardRecentActivityRequestDTO){
-        return this.angularDataService.getOperatorRecentActivity(params)
+        return this.angularDataService.getOperatorRecentActivity(params);
             .pipe(map(response => response.body));
     }
 
     reorderDashboardRecentActivityRows(params: SFEDashboardRecentActivityRequestDTO){
-        return this.angularDataService.getOperatorRecentActivity(params)
+        return this.angularDataService.getOperatorRecentActivity(params);
             .pipe(map(response => response.body));
     }
 
     getOperatorNcActivity(params: SFEDashboardRecentActivityRequestDTO) {
-        return this.angularDataService.getOperatorNcActivity(params)
+        return this.angularDataService.getOperatorNcActivity(params);
             .pipe(map(response => response.body));
     }
 
     getOperatorSkills(params: SFEDashboardRecentActivityRequestDTO) {
-        return this.angularDataService.getOperatorSkills(params)
+        return this.angularDataService.getOperatorSkills(params);
             .pipe(map(response => response.body));
     }
 
     getWorkAssignments(params: SFEDashboardOperatorRequestDTO) {
-        return this.angularDataService.getWorkAssignments(params)
+        return this.angularDataService.getWorkAssignments(params);
             .pipe(map(response => response.body));
     }
 
     saveSfeOperator(request: SFEDashboardSaveOperatorRequestDTO) {
-        return this.angularDataService.saveSfeOperator(request)
+        return this.angularDataService.saveSfeOperator(request);
             .pipe(map(response => response.body));
     }
 

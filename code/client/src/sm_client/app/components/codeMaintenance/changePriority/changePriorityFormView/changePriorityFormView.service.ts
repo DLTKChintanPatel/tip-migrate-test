@@ -16,7 +16,7 @@ export class ChangePriorityFormViewService {
     }
 
     saveChangePriority(params: ChangePriorityUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateChangePriority(params)
+        return this.angularDataService.saveUpdateChangePriority(params);
             .pipe(map(response => response.body));
     }
 }

@@ -66,7 +66,7 @@ export class TmPersonnelToSkillRelationDomain extends EventQueueService<TmPerson
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

@@ -62,7 +62,7 @@ export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommon
     }
 
     ngAfterViewInit(): void {
-        this.getEditorConfigForFooter()
+        this.getEditorConfigForFooter();
     }
 
     ngOnDestroy(): void {

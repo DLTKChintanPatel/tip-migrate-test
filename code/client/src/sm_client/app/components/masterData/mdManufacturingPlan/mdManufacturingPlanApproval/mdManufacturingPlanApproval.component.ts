@@ -169,7 +169,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body ))
+        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body ));
             .subscribe(data => {
                 this.sfeSetup = data.sfePwAdmin;
             });
@@ -231,7 +231,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         };
 
         if (param.planNumber && param.planRevision) {
-            this.mdManufacturingPlanApprovalService.getGAApprovalsData(param)
+            this.mdManufacturingPlanApprovalService.getGAApprovalsData(param);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
@@ -533,7 +533,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             "responsibleForAppr": this.selectedRowDataList[this.currentSelectedIndex].approvedBy,
             "moduleName":         'SFE'
         };
-        this.mdManufacturingPlanApprovalService.validateApprovedGrp(params)
+        this.mdManufacturingPlanApprovalService.validateApprovedGrp(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -563,7 +563,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             };
             //angular.element('#changeApprovalModel').modal('hide');
             hideModal("#changeApprovalModel");
-            this.mdManufacturingPlanApprovalService.validateApprovedGrp(params)
+            this.mdManufacturingPlanApprovalService.validateApprovedGrp(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
@@ -597,7 +597,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         let uniqueResult = "";
         uniqueResult = [ ... new Set(this.selectedRowDataList.map(row => row.approvedBy)) ].join(',');
         message = message.replace("%1%", uniqueResult);
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.continueMarkApprovalAs(status);
@@ -657,7 +657,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             "mtsn":         this.parentObject.approvalMtsn ? this.parentObject.approvalMtsn : 0,
             "businessUnit": this.userData.businessUnit
         };
-        this.mdManufacturingPlanApprovalService.getMemoText(params)
+        this.mdManufacturingPlanApprovalService.getMemoText(params);
             .subscribe(res => {
                 if (res.message) {
                     this.showWarningMessage(res.message);
@@ -690,7 +690,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                 "businessUnit":        this.userData.businessUnit
             };
 
-            this.mdManufacturingPlanApprovalService.updateApprovalComment(params)
+            this.mdManufacturingPlanApprovalService.updateApprovalComment(params);
                 .subscribe(data => {
                     this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                     if (data.message) {
@@ -752,9 +752,9 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         let self = this;
         let sortApprovalsReqDto = {
             "businessUnit": this.userData.businessUnit,
-            "approvalList": this.gaApprovalsGridData.filter(row => row.planItem == this.planItem)
+            "approvalList": this.gaApprovalsGridData.filter(row => row.planItem == this.planItem);
         };
-        this.mdManufacturingPlanApprovalService.sortApprovals(sortApprovalsReqDto)
+        this.mdManufacturingPlanApprovalService.sortApprovals(sortApprovalsReqDto);
             .subscribe((data) => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

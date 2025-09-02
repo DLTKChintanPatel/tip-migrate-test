@@ -12,7 +12,7 @@ import { IpTypeParamsComments } from './ipTypeParamsComments.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { IpTypeParamsComments } from './ipTypeParamsComments.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/iptypeparamscomments'])
+// this.router.navigate(['/iptypeparamscomments']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipTypeParamsComments')])
+// this.router.navigate([this.navigationService.getRouteForState('ipTypeParamsComments')]);

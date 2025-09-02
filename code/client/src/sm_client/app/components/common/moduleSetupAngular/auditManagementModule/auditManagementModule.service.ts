@@ -13,12 +13,12 @@ export class AuditManagementModuleService{
     }
 
     getModuleSetupDataForAM(params) {
-        return this.angularDataService.getModuleSetupDataForAM(params)
+        return this.angularDataService.getModuleSetupDataForAM(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateAuditManagementModule(params) {
-        return this.angularDataService.saveOrUpdateAuditManagementModule(params)
+        return this.angularDataService.saveOrUpdateAuditManagementModule(params);
             .pipe(map(response => response.body));
     }
 }

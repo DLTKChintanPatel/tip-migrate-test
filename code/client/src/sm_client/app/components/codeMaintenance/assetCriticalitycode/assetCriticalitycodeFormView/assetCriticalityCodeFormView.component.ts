@@ -75,7 +75,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
             "isDefault":           this.record.isDefault 
         };
 
-        this.assetCriticalityCodeFormViewService.saveUpdateAssetCriticality(params)
+        this.assetCriticalityCodeFormViewService.saveUpdateAssetCriticality(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateAssetCriticalityCode: ', data);
                 if (data.message) {
@@ -98,7 +98,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
             "status":       "A",
             "businessUnit": this.userData.businessUnit
         };
-        this.assetCriticalityCodeFormViewService.listAssetCriticality(params)
+        this.assetCriticalityCodeFormViewService.listAssetCriticality(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -127,7 +127,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

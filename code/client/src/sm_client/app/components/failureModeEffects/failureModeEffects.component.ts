@@ -191,12 +191,12 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             (
                 (this.domain.currentTab == "fmeProcessing" && this.canProcessFmeRecordOnProcessingTab()) ||
                 (this.domain.currentTab == "fmeApproval" && this.getFmeRecordToRead().fmeStatus == "WA") ||
-                (this.domain.currentTab == "fmeClosure" && this.canProcessFmeRecordOnClosureTab())
+                (this.domain.currentTab == "fmeClosure" && this.canProcessFmeRecordOnClosureTab());
             );
     }
 
     canProcessFmeRecordOnProcessingTab() {
-        return (this.getFmeRecordToRead().fmeStatus == "NEW" && lodash.get(this, "domain.fmePwadmin.allowProcNew", "F") == "T")
+        return (this.getFmeRecordToRead().fmeStatus == "NEW" && lodash.get(this, "domain.fmePwadmin.allowProcNew", "F") == "T");
             || (this.getFmeRecordToRead().fmeStatus == "WP" && lodash.get(this, "domain.fmePwadmin.allowProcWp", "F") == "T");
     }
 
@@ -378,7 +378,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentFmeRecordIndex]);
                 } else {
                     this.domain.currentFmeRecordIndex = 0;
-                    this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmelist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmelist')]);
                 }
             }
         });
@@ -398,7 +398,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setFmeDataInScreen(this.getEmptyFmeData());
-                this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmelist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmelist')]);
             }
         });
     }
@@ -483,7 +483,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         }
 
         let reportTypeRelList = this.domain.fmeTypeToFmeProcessReportList
-            .filter(item => selectedFmeType.includes(item.fmeType))
+            .filter(item => selectedFmeType.includes(item.fmeType));
             .map(item => item.fmeRptType);
 
         this.reportTypeList = this.domain.fmeProcessReportTypeList.map(item => item.fmeRptType);
@@ -494,7 +494,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         if (this.reportTypeList != null && this.reportTypeList.length > 0
             && (!this.processReport.reportType
                  || (this.processReport.reportType
-                    && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
+                    && this.reportTypeList.indexOf(this.processReport.reportType) < 0);
             )) {
         }
         this.fmeProcessReportTypeChanged();
@@ -574,7 +574,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     openSubscriptionPromp() {
-        this.fmeSubscriptionComponent.loadComponent()
+        this.fmeSubscriptionComponent.loadComponent();
             .then(element => {
                 element.openFmeSubscriptionPrompt(
                     this.domain.getFmeRecord(),
@@ -703,7 +703,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             "businessUnit":    this.domain.selectedFmeListRow.businessUnit ? this.domain.selectedFmeListRow.businessUnit : this.userData.businessUnit,
             "reverseToStatus": this.documentReversalFmeStatus,
             "comments":        this.documentReversalComment,
-            "conditions":      this.getListQueryConditions()
+            "conditions":      this.getListQueryConditions();
         };
         this.failureModeEffectsService.reverseFmeRecord(params).subscribe( data => {
             if ( data.message ) {
@@ -737,7 +737,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                         showCCLoginFld: this.domain.fmePwadmin.allowReassignEmailCc == 'T',
                     }
 
-                    this.reassignFindForm.loadComponent()
+                    this.reassignFindForm.loadComponent();
                         .then(element => {
                             element.openReassignModal(false, supplierRestObj);
                         })
@@ -779,7 +779,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                         "newFmeWhoResp":       newWhoResp,
                         "ccLoginId":           ccLoginId ? ccLoginId : "",
                         "reassignCommentText": reassignComntText ? reassignComntText : null,
-                        "conditions":          this.getListQueryConditions()
+                        "conditions":          this.getListQueryConditions();
                     };
                     this.failureModeEffectsService.reassignFmeRecord(params).subscribe(data => {
                         if (data?.message) {
@@ -832,9 +832,9 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent()
+        this.auditTrailComponent.loadComponent();
             .then(element => {
-                element.showAuditTrail("FME", this.domain.fmeData.fmeRecord.fmesn, this.domain.fmeData.fmeRecord.businessUnit)
+                element.showAuditTrail("FME", this.domain.fmeData.fmeRecord.fmesn, this.domain.fmeData.fmeRecord.businessUnit);
             })
     }
 

@@ -12,7 +12,7 @@ export class ApprovalGroupFormViewService {
 
     getApprovalGroupSupplierAccessList(params: ApprovalGroupSuppRelRequestDTO) {
         return this.angularDataService
-            .getApprovalGroupSupplierAccessList(params)
+            .getApprovalGroupSupplierAccessList(params);
             .pipe(map(response => response.body));
     }
 

@@ -92,7 +92,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
             });
 			this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
@@ -107,7 +107,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
                     this.setCurrentRecordFromSelected();
                 }
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiinspect')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifaiinspect')]);
                 }
             }
         };

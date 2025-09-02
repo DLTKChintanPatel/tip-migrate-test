@@ -178,7 +178,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -287,10 +287,10 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentTmJobToSkillRelationGridResults = (this.mapSource.store() as any)_array.slice();
+                this.domain.currentTmJobToSkillRelationGridResults = (this.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentTmJobToSkillRelationGridResults = items;

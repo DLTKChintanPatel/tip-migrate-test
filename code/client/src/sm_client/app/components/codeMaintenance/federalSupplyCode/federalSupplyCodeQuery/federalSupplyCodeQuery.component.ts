@@ -49,7 +49,7 @@ export class FederalSupplyCodeQuery extends BaseComponentController implements O
             "businessUnit":      this.userData.businessUnit,
             "queryLbu":          this.domain.userData.usingChildren
         };
-        this.federalSupplyCodeQueryService.listFederalSupplyCode(params)
+        this.federalSupplyCodeQueryService.listFederalSupplyCode(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'federalSupplyCodeList: ', data );
                 if (data.message) {

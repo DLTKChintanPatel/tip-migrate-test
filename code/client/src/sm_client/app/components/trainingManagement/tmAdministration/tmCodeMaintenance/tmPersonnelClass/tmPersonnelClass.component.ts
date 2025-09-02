@@ -99,7 +99,7 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
             "reactivating":         isReactivating
         };
         params.personnelClassRecord.RStatus = (isReactivating) ? "A" : "I";
-        this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params )
+        this.tmPersonnelClassService.saveUpdateTmPersonnelClass( params );
         .subscribe( data => {
             // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelClass: ', data );
             if ( data.message ) {
@@ -137,7 +137,7 @@ export class TmPersonnelClassComponent extends TmPersonnelClassCommonController 
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PERSONNEL_CLASS);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSegment(true);

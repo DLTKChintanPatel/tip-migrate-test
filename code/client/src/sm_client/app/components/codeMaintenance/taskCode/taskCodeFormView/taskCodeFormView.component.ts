@@ -63,7 +63,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             this.setMemoAndAttachment();
          } else  {
             this.recordChange();
-            this.setMemoAndAttachment()
+            this.setMemoAndAttachment();
         }
 
     }
@@ -74,7 +74,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             this.setMemoAndAttachment();
          } else  {
             this.recordChange();
-            this.setMemoAndAttachment()
+            this.setMemoAndAttachment();
         }
          this.setEditorConfig();
     }
@@ -88,7 +88,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
 
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             if (this.record.taskCode && this.record.taskCode != "") {
-                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
+                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]);
                 .then(() => {
                     this.saveData(this.record, this.commentsText, this.commentEdited);
                 })
@@ -100,7 +100,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]);
             .then(() => {
                 this.recordChange();
                 this.setMemoAndAttachment();
@@ -152,7 +152,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
                 "moduleType":   "NC",
                 "businessUnit": this.record.businessUnit
             };
-            this.taskCodeFormViewService.getMemo( params )
+            this.taskCodeFormViewService.getMemo( params );
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'getMemoText: ', data );
                     if ( data.message ) {
@@ -269,7 +269,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
             "businessUnit": this.userData.businessUnit
         };
 
-            this.taskCodeFormViewService.saveUpdateTaskCode( params )
+            this.taskCodeFormViewService.saveUpdateTaskCode( params );
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'saveUpdateTaskCode: ', data );
                     if ( data.message ) {
@@ -325,7 +325,7 @@ export class TaskCodeFormView extends TaskCodeCommonController implements OnInit
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

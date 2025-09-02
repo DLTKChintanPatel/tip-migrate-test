@@ -14,7 +14,7 @@ import { TraceableBOMComponent } from "./traceableBOM.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ import { TraceableBOMComponent } from "./traceableBOM.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/traceablebom'])
+// this.router.navigate(['/traceablebom']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('traceableBOM')])
+// this.router.navigate([this.navigationService.getRouteForState('traceableBOM')]);

@@ -97,7 +97,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-           TipAttachmentBarComponent.cancelAttachmentBars([this.taskAttachmentsComponent])
+           TipAttachmentBarComponent.cancelAttachmentBars([this.taskAttachmentsComponent]);
             .then(() => {
                 this.setMemoAndAttachment();
             }) 
@@ -207,7 +207,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
                 moduleType:   "G",
                 businessUnit: this.record.businessUnit
             };
-            this.mdTaskCodeFormViewService.getMemoText(params)
+            this.mdTaskCodeFormViewService.getMemoText(params);
                 .subscribe(data => {
                     if (data?.message) {
                         let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -281,7 +281,7 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -309,8 +309,8 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     }
 
 	isRecordReadonly() : boolean {
-		return this.domain.isViewOnly() 
-			|| (objectIsEmpty(this.record) && !this.domain.isNewRecord()) 
+		return this.domain.isViewOnly();
+			|| (objectIsEmpty(this.record) && !this.domain.isNewRecord());
 			|| (this.record.businessUnit != this.userData.businessUnit) 
 			|| this.domain.currentSelectedRecord?.rstatus == 'I';
 	}

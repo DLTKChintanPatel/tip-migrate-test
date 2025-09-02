@@ -55,7 +55,7 @@ export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeComm
 
         this.domain.isActiveQuery = this.domain.queryModel.active;
 
-        this.planningApprovalTypeQueryService.getPlanningApprovalTypeList(params)
+        this.planningApprovalTypeQueryService.getPlanningApprovalTypeList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;

@@ -88,7 +88,7 @@ export const ncConcProdPermitPopup: TipPopupUiElement = {
                 "cssStyleParent":       {'height': '34px'},
                 "cssStyleLabel":        {'font-weight': 'bolder', 'font-size': '25px'}
             },
-            ...getNcConcessionProdPopupEndorsment(self)
+            ...getNcConcessionProdPopupEndorsment(self);
         ]         
     }
 }
@@ -142,18 +142,18 @@ function createNcConcessionProdPopupElements(labels1: string[], labels2: string[
         }
         
         obj.label = labels1[i];
-        elements.push(obj)
+        elements.push(obj);
         
         if(labels2 != null && labels2.length > 0) {                
             let obj2 = lodash.cloneDeep(obj);
             obj2.label = i < labels2.length ?  labels2[i] : " ";
-            elements.push(obj2)
+            elements.push(obj2);
         }
 
         if(labels3 != null && labels3.length > 0) { 
             let obj3 = lodash.cloneDeep(obj);
             obj3.label = i < labels3.length ?  labels3[i] : " ";
-            elements.push(obj3)
+            elements.push(obj3);
         }
     }
 

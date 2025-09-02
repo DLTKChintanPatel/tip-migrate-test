@@ -63,7 +63,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
             this.tipSharedService.angularDataService,
             this.amCommodityCodeListGridContainer,
             this.amCommodityCodeListGenericName,
-            this.dataGrid.getGridInstance()
+            this.dataGrid.getGridInstance();
         );
         this.amCommodityCodeListGridConfig = this.getGridConfig();
         this.amCommodityListGridData = this.domain.getCommodityListForUI();
@@ -120,8 +120,8 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
                 
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-                this.domain.commodityList = (this.mapSource.store() as any)_array;
-                this.domain.setCommodityListForUI((this.mapSource.store() as any)_array);
+                this.domain.commodityList = (this.mapSource.store() as any)._array;
+                this.domain.setCommodityListForUI((this.mapSource.store() as any)._array);
                 
                 if (filter || sortOptions) {
                     this.mapSource.load().then((items)=>{

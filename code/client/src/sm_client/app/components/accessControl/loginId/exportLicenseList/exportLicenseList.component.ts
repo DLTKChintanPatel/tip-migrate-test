@@ -111,7 +111,7 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
                 "masterBusinessUnit": this.userData.masterBusinessUnit
             };
 
-            this.exportLicenseListService.getLoginIdExportLicenseList(request)
+            this.exportLicenseListService.getLoginIdExportLicenseList(request);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {

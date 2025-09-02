@@ -13,7 +13,7 @@ import {ProgramToProjectRelation} from './programToProjectRelation.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {ProgramToProjectRelation} from './programToProjectRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/programtoprojectrelation'])
+// this.router.navigate(['/programtoprojectrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('programToProjectRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('programToProjectRelation')]);

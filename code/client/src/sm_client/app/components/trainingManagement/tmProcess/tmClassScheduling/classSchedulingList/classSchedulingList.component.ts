@@ -114,7 +114,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
                 forceSelection: true, changeRecordSelection: this.updateGridRow.bind(this)
             });
             this.tmTrainingClassListDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.domain.gridSettings = e.component.state();
             e.component.endUpdate();
@@ -192,7 +192,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
     }
 

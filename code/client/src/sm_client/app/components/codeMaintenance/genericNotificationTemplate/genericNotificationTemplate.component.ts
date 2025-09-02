@@ -146,7 +146,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
 
     saveEditTemplate() {
         if (this.validateAllFields()) {
-            this.saveTemplateInDb(this.currentSelectedTemplate)
+            this.saveTemplateInDb(this.currentSelectedTemplate);
                 .then((updatedTemplate: ModGNotificationTemplate) => {
                     if (this.newRecord) {
                         setTimeout(()=> {
@@ -282,7 +282,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WISH_TO_DELETE_THIS_NOTIFICATION_TEMPLATE'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO).then(pressedButton => {
             if (pressedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteTemplateFromDb(template)
+                this.deleteTemplateFromDb(template);
                     .then(() => {
                         setTimeout(()=>{
                             this.templateList = this.templateList.filter(row =>

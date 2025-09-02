@@ -21,11 +21,11 @@ export function makeAllTipUsedModalResizableAndDraggable() {
 }
 
 export function showModal(selector: string | HTMLElement) {
-    ($(selector as any) as any).modal('show')
+    ($(selector as any) as any).modal('show');
 }
 
 export function hideModal(selector: string | HTMLElement) {
-    ($(selector as any) as any).modal('hide')
+    ($(selector as any) as any).modal('hide');
 }
 
 //When findform is open form such a screen where background tab is not implemented as Component.

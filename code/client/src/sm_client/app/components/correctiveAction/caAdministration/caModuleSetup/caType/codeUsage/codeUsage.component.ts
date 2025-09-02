@@ -90,7 +90,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	}
 
 	ngAfterViewInit(): void {
-		this.setEditorConfig()
+		this.setEditorConfig();
 	}
 
 	ngOnDestroy(): void {
@@ -275,7 +275,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 			"businessUnit": selectedRowData.businessUnit
 		};
 		if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
-			this.caTypeCodeUsageService.getMemoText(standardTextMemoReqDto)
+			this.caTypeCodeUsageService.getMemoText(standardTextMemoReqDto);
 				.subscribe(data => {
 					this.standardTextModalValue = data?.text;
 				});

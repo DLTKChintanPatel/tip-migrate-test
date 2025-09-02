@@ -21,23 +21,23 @@ export class LogEventsService {
     }
 
     getLogEventSummaryList(params: LogEventSummaryListRequestDTO) {
-        return this.angularDataService.getLogEventSummaryList(params)
+        return this.angularDataService.getLogEventSummaryList(params);
             .pipe(map(response => response.body));
     }
     saveUpdateEvent(params: EventUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateEvent(params)
+        return this.angularDataService.saveUpdateEvent(params);
             .pipe(map(response => response.body));
     }
     getEventList(params: EventListRequestDTO) {
-        return this.angularDataService.getEventList(params)
+        return this.angularDataService.getEventList(params);
             .pipe(map(response => response.body));
     }
     getIntervalControl(params: GetIntervalControlRequestDTO) {
-        return this.angularDataService.getIntervalControl(params)
+        return this.angularDataService.getIntervalControl(params);
             .pipe(map(response => response.body));
     }
     getEventAuditAtRevision(params: EventAuditAtRevisionRequestDTO) {
-        return this.angularDataService.getEventAuditAtRevision(params)
+        return this.angularDataService.getEventAuditAtRevision(params);
             .pipe(map(response => response.body));
     }
 

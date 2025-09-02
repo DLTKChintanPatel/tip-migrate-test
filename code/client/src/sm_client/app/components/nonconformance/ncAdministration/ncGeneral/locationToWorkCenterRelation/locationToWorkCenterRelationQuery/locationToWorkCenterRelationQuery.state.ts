@@ -12,7 +12,7 @@ import { LocationToWorkCenterRelationQueryComponent } from "./locationToWorkCent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { LocationToWorkCenterRelationQueryComponent } from "./locationToWorkCent
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/locationtoworkCenterrelationquery'])
+// this.router.navigate(['/locationtoworkCenterrelationquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('locationToWorkCenterRelationQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('locationToWorkCenterRelationQuery')]);

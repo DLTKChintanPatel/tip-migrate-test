@@ -130,7 +130,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
     triggerDelete() {
         this.warningMessage = this.getVariMessage('DELETE_RECORD_CONFIRM');
-        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
@@ -151,7 +151,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         };
         params.tmPersonnelDTO.RStatus = "I";
 
-        this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
+        this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
                 if (data && data.message) {
@@ -184,7 +184,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     reactivateSegment() {
         let warningMessage = this.getVariMessage('REACTIVATE_CONFIRMATION_MESSAGE');
         warningMessage = warningMessage.replace("%1%", this.getVariMessage('PERSONNEL_MASTER'));
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     let recordToReactivate = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -198,7 +198,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                     };
                     params.tmPersonnelDTO.RStatus = "A";
 
-                    this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
+                    this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params);
                         .subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
                             if (data && data.message) {
@@ -359,7 +359,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
                 "businessUnit": this.userData.businessUnit,
                 "includeChild": false
             };
-            this.tmPersonnelMasterService.getDepartmentListForCodeMaintenance(params)
+            this.tmPersonnelMasterService.getDepartmentListForCodeMaintenance(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('departmentList: ', data);
                     if (data.message) {

@@ -66,7 +66,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     
     stockRoomLocFindForm = new LazyLoadedChildHelper<StockRoomLocFindFormComponent>();
     @ViewChild(StockRoomLocFindFormComponent) set stockRoomLocFindFormInit(element: StockRoomLocFindFormComponent) {
-        this.stockRoomLocFindForm.componentSetter(element)
+        this.stockRoomLocFindForm.componentSetter(element);
     }
 
     constructor(private gtMasterStockRoomLocationService: GtMasterStockRoomLocationService, 
@@ -146,7 +146,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
             "store":    this.originalGridData.slice(),
             "paginate": false
         });
-        this.gtAssetToStockRoomLocationGridData = (this.mapSource.store() as any)_array.slice();
+        this.gtAssetToStockRoomLocationGridData = (this.mapSource.store() as any)._array.slice();
         this.sortOptions = null;
         this.filter = null;
     }
@@ -190,7 +190,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
                 "stockRoom":    this.userData.gtData.stockRoom,
                 "businessUnit": this.userData.businessUnit,
             };
-            this.gtMasterStockRoomLocationService.getAssetToStockRoomLocationRelList(params)
+            this.gtMasterStockRoomLocationService.getAssetToStockRoomLocationRelList(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -239,7 +239,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
                 let datagrid = this.assetToStockRoomLocationGridComponent.getGridInstance();
                 this.stockRoomLocationGridKey = datagrid.getKeyByRowIndex(index);
             }
-            component.showFindForm(isMultiSelect)
+            component.showFindForm(isMultiSelect);
         });
     }
 
@@ -394,7 +394,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         if (this.currentStockLocationSelectedRecord) {
             this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteStockRoomRel()
+                    this.deleteStockRoomRel();
                 }
             });
         }
@@ -435,7 +435,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
             "deleting":                     this.isDeleting,
             "assetToStockRoomLocationList": relationRecords
         };
-        this.gtMasterStockRoomLocationService.saveUpdateDeleteGtRoomLocationRel(params)
+        this.gtMasterStockRoomLocationService.saveUpdateDeleteGtRoomLocationRel(params);
             .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

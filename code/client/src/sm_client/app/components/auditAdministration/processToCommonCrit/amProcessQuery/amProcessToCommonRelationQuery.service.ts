@@ -16,7 +16,7 @@ export class AmProcessToCommonRelationQueryService {
   }
 
   getProcessListForCommToCommonRel(params : GetAmProccessCodeListRequestDTO){
-    return this.angularDataService.getProcessListForProcessToCommonRel(params)
+    return this.angularDataService.getProcessListForProcessToCommonRel(params);
         .pipe(map(response => response.body));
   }
 }

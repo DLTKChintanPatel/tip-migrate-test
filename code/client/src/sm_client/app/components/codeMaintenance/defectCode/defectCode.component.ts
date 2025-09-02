@@ -93,7 +93,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
             "isReactivating": false
         };
 
-        this.defectCodeService.saveUpdateDefectCode( params )
+        this.defectCodeService.saveUpdateDefectCode( params );
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectCode: ', data );
                 if ( data.message ) {
@@ -122,7 +122,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
 
     triggerDelete() {
         this.messageDialogBoxService.show(
-            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO)
+            this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM), MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
                 });
@@ -137,7 +137,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
         };
         params.defectRecord.RStatus = "I";
 
-        this.defectCodeService.saveUpdateDefectCode( params )
+        this.defectCodeService.saveUpdateDefectCode( params );
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectCode: ', data );
                 if ( data.message ) {
@@ -154,7 +154,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : DefectCodeUpdateRequestDTO = {
@@ -165,7 +165,7 @@ export class DefectCode extends DefectCodeCommonController implements OnInit, On
                     };
                     params.defectRecord.RStatus = "A";
 
-                    this.defectCodeService.saveUpdateDefectCode( params )
+                    this.defectCodeService.saveUpdateDefectCode( params );
                         .subscribe(data => {
                             // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectCode: ', data );
                             if ( data.message ) {

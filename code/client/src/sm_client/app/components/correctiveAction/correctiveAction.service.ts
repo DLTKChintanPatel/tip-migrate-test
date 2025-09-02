@@ -44,7 +44,7 @@ export class CorrectiveActionService {
             }
 
             return result.body;
-        }));
+        });
     }
 
     reverseCa(params: CaReverseRequestDTO) {
@@ -59,7 +59,7 @@ export class CorrectiveActionService {
             }
 
             return result.body;
-        }));
+        });
     }
 
     unlockCa(params: RecordLockingRequestDTO, cleanUp: boolean, hideLoadPanel: boolean) {

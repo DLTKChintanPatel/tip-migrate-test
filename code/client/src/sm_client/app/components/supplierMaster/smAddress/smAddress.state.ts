@@ -15,7 +15,7 @@ import { SmAddressComponent } from "./smAddress.component";
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { SmAddressComponent } from "./smAddress.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/smaddress'])
+// this.router.navigate(['/smaddress']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('smAddress')])
+// this.router.navigate([this.navigationService.getRouteForState('smAddress')]);

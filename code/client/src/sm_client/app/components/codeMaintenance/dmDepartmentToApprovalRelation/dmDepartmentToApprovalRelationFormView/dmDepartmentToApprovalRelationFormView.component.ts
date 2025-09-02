@@ -178,7 +178,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
                 this.domain.currentRelationGridResults = (this.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentRelationGridResults = items;
@@ -320,7 +320,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
         // TODO: Fix hlog usage - $log.info("openInsertMultiple");
         this.insertMultiple = true;
         this.reassignFindForm
-        .loadComponent()
+        .loadComponent();
         .then(element => {
             element.showPersonApprovalFindForm(this.insertMultiple);
         });
@@ -343,7 +343,7 @@ export class DmDepartmentToApprovalRelationFormView extends BaseComponentControl
             this.insertMultiple = false;
             // TODO: Fix hlog usage - $log.info("insertMultiple: ", this.insertMultiple);
             this.reassignFindForm
-            .loadComponent()
+            .loadComponent();
             .then(element => {
                 element.showPersonApprovalFindForm(this.insertMultiple);
             });

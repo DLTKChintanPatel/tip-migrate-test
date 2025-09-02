@@ -74,7 +74,7 @@ export class SupplierStatusQuery extends BaseComponentController implements OnIn
             "businessUnit":       this.userData.businessUnit,
             "queryLbu":           this.domain.userData.usingChildren
         };
-        this.supplierStatusQueryService.getSupplierStatusList( params )
+        this.supplierStatusQueryService.getSupplierStatusList( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

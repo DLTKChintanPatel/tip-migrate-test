@@ -95,7 +95,7 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
         this.domain.lastSelectedRecord = this.domain.currentSelectedRecord;
         this.domain.previousExcludedLocationGridData = this.domain.excludedLocationGridData.slice();
         if (maxRevision > 0 && this.domain.currentSelectedRecord.revision < maxRevision) {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('SELECTING_A_PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMETERS_TO_MATCH_THE_SETTING_OF_THE_HIGHLIGHTED_EARLIER_REVISION_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(res => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -180,14 +180,14 @@ export class ImSetup extends ImSetupCommonController implements OnInit, OnDestro
                     "businessUnit": this.userData.businessUnit,
                     "gtype": this.domain.currentSelectedRecord.gtype,
                 };
-                this.tipSharedService.angularDataService.getGTTypeList(params)
+                this.tipSharedService.angularDataService.getGTTypeList(params);
                     .subscribe((data) => {
                         if (!data.gtTypeList || !data.gtTypeList.length) {
                             this.validStockRoomTypeCombination = false;
                             resolve(true);
                         } else {
                             params.stockRoom = this.domain.currentSelectedRecord.stockRoom;
-                            this.tipSharedService.angularDataService.listStockRoom(params)
+                            this.tipSharedService.angularDataService.listStockRoom(params);
                                 .subscribe((dataStockRoom) => {
                                     if (!dataStockRoom.gtStockRoomList || !dataStockRoom.gtStockRoomList.length) {
                                         this.validStockRoomTypeCombination = false;

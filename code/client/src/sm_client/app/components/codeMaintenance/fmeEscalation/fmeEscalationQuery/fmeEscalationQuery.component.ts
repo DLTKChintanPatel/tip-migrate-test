@@ -99,7 +99,7 @@ export class FmeEscalationQuery extends BaseComponentController {
                 "selectedFMEStatus":   this.domain.userData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
-            this.fmeEscalationQueryService.getFmeListForEscFme(params)
+            this.fmeEscalationQueryService.getFmeListForEscFme(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('FMEList: ', data);
                     if (data.message) {

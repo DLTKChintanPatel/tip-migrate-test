@@ -89,7 +89,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
             appliesToDm:  this.convertCheckbox(this.domain.userData.appliesToDm),
             queryLbu:     this.domain.userData.usingChildren
         };
-        this.factoryCodeQueryService.listFactoryCodes(params)
+        this.factoryCodeQueryService.listFactoryCodes(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('listFactoryCodes: ', data);
                 if (data.message) {
@@ -100,7 +100,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
                     this.domain.gridSettings = {};
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.factorycode.factorycodelist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.factorycode.factorycodelist')]);
                 }
             });
     }

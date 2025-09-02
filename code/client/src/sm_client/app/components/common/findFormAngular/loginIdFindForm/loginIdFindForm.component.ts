@@ -62,7 +62,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -172,7 +172,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

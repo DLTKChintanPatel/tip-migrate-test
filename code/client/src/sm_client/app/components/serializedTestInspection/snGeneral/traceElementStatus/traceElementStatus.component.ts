@@ -91,7 +91,7 @@ export class TraceElementStatus extends BaseComponentController {
         })
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, ()=> {
-            this.saveDataToDb(false)
+            this.saveDataToDb(false);
         })
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, ()=> {
@@ -186,7 +186,7 @@ export class TraceElementStatus extends BaseComponentController {
                             }
                         }
                         if (!this.domain.originalGridData || this.domain.originalGridData.length == 0 ) {
-                            this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.QUERY)
+                            this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.QUERY);
                         }
                         this.domain.dispatchEvent('DELETE_RECORD');
                         return;

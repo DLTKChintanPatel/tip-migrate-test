@@ -543,7 +543,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
         let conditionalFormatMap = CONDITIONAL_FORMAT_COLUMN_MAP.get(conditionalFormatMapKey);
         if ( e && e.rowType == 'data' && getterMap && conditionalFormatMap && formattingConditions) {
             formattingConditions
-                .filter(cf => cf.enabled == 'T' && (cf.fillColor || cf.textColor) && this.processFormatGroup(cf.details, e.data, getterMap, conditionalFormatMap))
+                .filter(cf => cf.enabled == 'T' && (cf.fillColor || cf.textColor) && this.processFormatGroup(cf.details, e.data, getterMap, conditionalFormatMap));
                 .forEach( cf => {
                     //If condition conflicts with each other than later condition will override previous condition
                     if (cf.fillColor) {

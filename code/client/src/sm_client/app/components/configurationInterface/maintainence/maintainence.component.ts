@@ -77,7 +77,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
         });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].YOU_HAVE_EDITED_A_HOST_INTEGRATION_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].YOU_HAVE_EDITED_A_HOST_INTEGRATION_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         let promises = [];
@@ -262,7 +262,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
 
         gridConfig.onCellClick = ( e ) => {
             if (this.editedGridRows.get(agent) != null) {
-                let index = this.editedGridRows.get(agent)
+                let index = this.editedGridRows.get(agent);
                 if (index !== e.rowIndex) {
                     e.component.selectRowsByIndexes([index]);
                     let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
@@ -897,7 +897,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                 this.angularDataService,
                 this.gridAgentMaintenanceContainer[this.agentGrids[i].grid],
                 this.basicGridContainerName + this.agentGrids[i].grid,
-                gridComponentList[i].getGridInstance()
+                gridComponentList[i].getGridInstance();
             );
             this.gridAgentMaintenanceConfig[this.agentGrids[i].grid] = this.getGridMaintenanceConfig(this.arrayOfGridColumns[this.agentGrids[i].grid], this.agentGrids[i].grid);
         }
@@ -1248,7 +1248,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
                 }
                 $clonedRow
-                    .width($originalRow.width())
+                    .width($originalRow.width());
                     .addClass('drag-helper');
             }
         });
@@ -1397,7 +1397,7 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
                     let dataGrid = gridComponentList[i].getGridInstance();
                     this.agentMaintenanceGrid[this.agentParentGrids[i].grid] = dataGrid.getDataSource().items();
                     let editedIndex = dataGrid.getRowIndexByKey(key);
-                    this.editedGridRows.set(this.agentParentGrids[i].grid, editedIndex)
+                    this.editedGridRows.set(this.agentParentGrids[i].grid, editedIndex);
                     this.agentMaintenanceGrid[this.agentParentGrids[i].grid][editedIndex] = { ...this.agentMaintenanceGrid[this.agentParentGrids[i].grid][editedIndex],
                         ...values };
                     return Promise.resolve([]);

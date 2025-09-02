@@ -13,12 +13,12 @@ export class TrainingManagementModuleService {
     }
 
     getModuleSetupData(params: ModuleSetupRequestDTO) {
-        return this.angularDataService.getModuleSetupDataForTM(params)
+        return this.angularDataService.getModuleSetupDataForTM(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateTrainingManagementModule(params: SaveTrainingManagementModuleDTO) {
-        return this.angularDataService.saveOrUpdateTrainingManagementModule(params)
+        return this.angularDataService.saveOrUpdateTrainingManagementModule(params);
             .pipe(map(response => response.body));
     }
 }

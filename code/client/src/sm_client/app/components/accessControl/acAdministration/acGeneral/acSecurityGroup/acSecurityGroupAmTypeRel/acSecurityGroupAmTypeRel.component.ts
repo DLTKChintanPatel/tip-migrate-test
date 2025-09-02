@@ -119,7 +119,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
             "businessUnit":  this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedRecord.securityGroup,
         };
-        this.angularDataService.getSecGrpToAmTypeRelList(params).pipe(map(response => response.body ))
+        this.angularDataService.getSecGrpToAmTypeRelList(params).pipe(map(response => response.body ));
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToAmTypeRelationGridData: ', data);
                 if (data.message) {
@@ -163,7 +163,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
@@ -496,7 +496,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
             "typeIdentifier": "AmType",   //Must be same as class name in java domain
             "businessUnit":   this.userData.businessUnit
         };
-        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )))
+        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )));
             .then( result => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', result );
                 if ( result.message ) {
@@ -529,7 +529,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
         });
         list = list.concat(this.secGrpToAmTypeRelationGridData.map(item => {
             return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.amTypeDesc };
-        }));
+        });
         this.activeInactiveAuditTypeList = list.filter((item, index) => {
             return list.map(item => item.auditTypeCode).indexOf(item.auditTypeCode) == index;
         });
@@ -539,7 +539,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

@@ -438,7 +438,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             "ngChangeEvent":           this.screenDataModified.bind(this),
             "ngBlurEvent":             this.checkSupplier.bind(this),
             "isDrilldown":             true,
-            "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this)
+            "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this);
 
         },
         {
@@ -815,7 +815,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             case this.getVariMessage('CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB'):
                 this.skipPassFailValidation = false;
                 setTimeout( () => {
-                    $("#passOrFail").trigger('focus')
+                    $("#passOrFail").trigger('focus');
                 }, 200);
                 break;
             case this.getVariMessage('GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO').replace("%1%", this.critCodeString):

@@ -53,7 +53,7 @@ export class CommodityFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -103,7 +103,7 @@ export class CommodityFindFormComponent implements OnInit {
         this.angularDataService.getCommodityList( params ).subscribe( data =>{
             if ( data?.message ) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.commodityCodeList;
                 this.findFormComponent.navigateToListTab();
@@ -115,7 +115,7 @@ export class CommodityFindFormComponent implements OnInit {
     }
 
     clickCommodityOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -52,7 +52,7 @@ export class TipDownloadFileComponent implements OnInit {
 
   private checkFileAlreadyDownloaded(filename: string) {
     let index = this.angularDataService
-      .getEditedFilesInDefinedDownloadDirectory()
+      .getEditedFilesInDefinedDownloadDirectory();
       .findIndex(item => item.filename == filename);
     if (index != -1) {
       this.messageDialogBoxService.show(
@@ -161,8 +161,8 @@ export class TipDownloadFileComponent implements OnInit {
           responseType: "blob",
           observe: "response"
         }
-      ).toPromise()
-        .then(response => response)
+      ).toPromise();
+        .then(response => response);
         .finally(() => this.angularDataService.updateResponses(false));
 
       // promise = this.$http({
@@ -190,7 +190,7 @@ export class TipDownloadFileComponent implements OnInit {
     let filename = overrideFilename;
     let blob = null;
     if (!filename) {
-      const response = await this.getFileFromServer(downloadParams)
+      const response = await this.getFileFromServer(downloadParams);
       blob = response.body;
       filename = this.getFilename(response);
       const warningMessage = response.headers.get('Warning');
@@ -234,7 +234,7 @@ export class TipDownloadFileComponent implements OnInit {
 
   private appendFileWithRefToGlobalStore(fileData) {
     let savedFiles = this.angularDataService
-      .getSavedFilesInDefinedDownloadDirectory()
+      .getSavedFilesInDefinedDownloadDirectory();
       .filter(other => other.filename != fileData.filename);
     savedFiles.push(fileData);
     this.angularDataService.setSavedFilesInDefinedDownloadDirectory(savedFiles);
@@ -242,7 +242,7 @@ export class TipDownloadFileComponent implements OnInit {
 
   private appendFileWithRefToGlobalEditStore(fileData) {
     let savedFiles = this.angularDataService
-      .getEditedFilesInDefinedDownloadDirectory()
+      .getEditedFilesInDefinedDownloadDirectory();
       .filter(other => other.filename != fileData.filename);
     savedFiles.push(fileData);
     this.angularDataService.setEditedFilesInDefinedDownloadDirectory(savedFiles);
@@ -274,23 +274,23 @@ export class TipDownloadFileComponent implements OnInit {
     forEdit: boolean) {
     try {
       if (!blob) {
-        const response = await this.getFileFromServer(downloadParams)
+        const response = await this.getFileFromServer(downloadParams);
         blob = response.body;
         const warningMessage = response.headers.get('Warning');
         if (warningMessage) {
-          await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+          await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
           return false;
         }
       }
 
       const filename = fileInfo.filename;
       const fileHandle = await this.angularDataService
-        .getDefinedDownloadDirectoryHandle()
+        .getDefinedDownloadDirectoryHandle();
         .getFileHandle(filename, { "create": true });
       const stream = await fileHandle.createWritable({ "keepExistingData": false });
-      await stream.truncate(0)
-      await stream.write(blob)
-      await stream.close()
+      await stream.truncate(0);
+      await stream.write(blob);
+      await stream.close();
       const file = await fileHandle.getFile();
       let thisFile = {
         ...fileInfo,
@@ -347,7 +347,7 @@ export class TipDownloadFileComponent implements OnInit {
     fileInfo?: T,
     afterSavingFileToDirectory?: (forEdit: boolean) => any) {
     if (!(window as any).showDirectoryPicker || !this.isActivated()) {
-      return this.downloadFileAsLegacy(downloadParams, overrideFilename)
+      return this.downloadFileAsLegacy(downloadParams, overrideFilename);
         .then(successful => {
           if (successful && afterSavingFileToDirectory) {
             afterSavingFileToDirectory(false);

@@ -237,7 +237,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     }
 
     validateNewRiSubTiers(riSubTierList) {
-        let subTierList = riSubTierList.filter(item => (item.isNew && item.associatedToReceipt))
+        let subTierList = riSubTierList.filter(item => (item.isNew && item.associatedToReceipt));
             .map(item => item.supplierNumber);
         if (subTierList.length > 0) {
             let params: any = {
@@ -304,7 +304,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
         return new Promise((resolve, reject) => {
             if (valid === false) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
                     .then(() => {
                         resolve(false);
                     });

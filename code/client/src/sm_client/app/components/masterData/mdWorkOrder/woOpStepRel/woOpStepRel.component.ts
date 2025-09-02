@@ -472,7 +472,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 //skip adding a template
                 "skipSpecificRouting":  true,
             };
-            this.woOpStepRelService.saveOrUpdateWorkOrderData(params)
+            this.woOpStepRelService.saveOrUpdateWorkOrderData(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
@@ -584,7 +584,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         gridConfig.onRowPrepared = (e) => {
             // TODO: Fix hlog usage - $log.info('onRowPrepared', e);
             if (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost) {
-                e.rowElement.classList.add('disabled-row')
+                e.rowElement.classList.add('disabled-row');
             }
         };
 
@@ -876,7 +876,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.woOpStepRelService.getWoOpStepRel(params)
+            this.woOpStepRelService.getWoOpStepRel(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
@@ -935,7 +935,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         if (data) {
             this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly
                 || (data.fromHost == 'T' && !this.allowEditRouteFromHost)
-                || !this.canEditSteps()
+                || !this.canEditSteps();
                 || this.viewOnly
                 || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
             this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
@@ -1045,7 +1045,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         return  this.viewOnly || this.domain.active == false || this.domain.screenIsViewOnly == true
             || (this.domain.workInstructions.selectedOperationStep 
                 && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'C' ))
-            || !this.canEditSteps()
+            || !this.canEditSteps();
             || (this.selectedStep && this.selectedStep.fromHost == 'T' && !this.allowEditRouteFromHost)
             || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
      }
@@ -1072,7 +1072,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.opRecordedEdited || !this.isApplied) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

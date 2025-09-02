@@ -200,7 +200,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.woQueryService.getPreWOQueryData(params)
+        this.woQueryService.getPreWOQueryData(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);

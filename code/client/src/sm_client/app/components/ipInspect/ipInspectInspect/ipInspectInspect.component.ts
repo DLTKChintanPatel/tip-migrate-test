@@ -347,7 +347,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     ngAfterViewInit(): void {
             this.attachmentBarSetup();
             this.getEditorConfigForIns();
-            this.getEditorConfigForResult()
+            this.getEditorConfigForResult();
             this.ipInspectInspectionGridHelper = new GridHelper(this.angularDataService,this.ipInspectInspectionGridContainer, this.ipInspectInspectionGridGenericName, this.dataGrid.getGridInstance());
             this.ipOperationToCommRelGridDataSource = new TipGridDataSource(
             this.domain.getOriginalInspectionGridDataList.bind(this.domain),
@@ -356,7 +356,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.domain.getSelectedRowIndex.bind(this.domain),
             this.domain.setCurrentInspectionGridDataList.bind(this.domain),
             this.domain.setSelectedCriteriaRecord.bind(this.domain),
-            this.domain.setSelectedRowIndex.bind(this.domain)
+            this.domain.setSelectedRowIndex.bind(this.domain);
         );
         this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
         if(!this.gridConfigInitialized && this?.ipType && this?.inspectionData?.ipRec && this?.domain?.inspectDetails?.ipPwadmin){
@@ -548,7 +548,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             });
 
             this.ipOperationToCommRelGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.selectRowsByIndexes([this.domain.selectedRowIndex]);
             e.component.endUpdate();
@@ -561,7 +561,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             let self = this;
             if (e.parentType == 'dataRow') {
                 if (e.dataField == 'defectCode' 
-                    && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && this.countResultRows(e.row.data.pk) == 1 && e.row.data.failQty > 0) 
+                    && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && this.countResultRows(e.row.data.pk) == 1 && e.row.data.failQty > 0);
                     || e.row.data.isMeasurementFailed 
                     || (e.row.data.measurementType == 'A' && e.row.data.attribute == 'FAIL'))) {
                     e.cancel = true;
@@ -836,7 +836,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 //     e.cancel = true;
                 // }
                 if (((e.data.measurementType === 'V' && !e.data.measurementRequired)
-                    || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1)))
+                    || (e.data.measurementType === 'A' && (this.countResultRows(e.data.pk) != 1)));
                     && !overrideNoEdit) {
                     e.cancel = true;
                 }
@@ -1197,8 +1197,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             // reference: RI validateCriteria logic in server
             const criteriaGroup = lodash.groupBy(rows, (criteria) => lodash.join([ criteria.critSN, criteria.originatingBusinessUnit, criteria.critCode ], '#'));
             const ipInspectInspectWarningData: string[] = lodash
-                .values(criteriaGroup)
-                .filter(sameCriteriaRows => this.doesCriteriaListExceedLotQty(sameCriteriaRows))
+                .values(criteriaGroup);
+                .filter(sameCriteriaRows => this.doesCriteriaListExceedLotQty(sameCriteriaRows));
                 .map(sameCriteriaRows => sameCriteriaRows[0].critCode);
             if (ipInspectInspectWarningData.length) {
                 const message = this.getVariMessage("PASS_FAIL_QTY_GREATER_THAN_LOT_QTY").replace("%1%", ipInspectInspectWarningData.join(", "));
@@ -1218,8 +1218,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             }
             const lotQty = numberRowsPerPiece * lodash.get(this, "inspectionData.ipRec.lotQty", 0);
             const totalQty = criteriaList
-                .filter(criteria => criteria.critType != 'X')
-                .map(criteria => this.getTotalQtyOfCriteriaRow(criteria))
+                .filter(criteria => criteria.critType != 'X');
+                .map(criteria => this.getTotalQtyOfCriteriaRow(criteria));
                 .reduce((total, current) => total + current, 0);
 
             return firstCriteria.critType != 'X' && totalQty > lotQty;
@@ -2872,7 +2872,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
                     let warningMessage = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     warningMessage = warningMessage.replace("%1%", rows[0].critCode);
-                    return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
                             return Promise.resolve(false);
                         })

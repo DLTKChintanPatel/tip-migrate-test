@@ -68,7 +68,7 @@ export class AssetTransactionDomain extends EventQueueService<AssetInstructionEv
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

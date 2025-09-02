@@ -78,7 +78,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                 "label":  method.planCode + ' - ' + method.planName,
                 "method": method.planCode
             };
-        }));
+        });
         this.sampMthdDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.inspLevelDfltOptions = lodash.cloneDeep(this.domain.inspectionLevelList
             .filter(level => (['F', '1916', 'Z14', '%'].indexOf(this.domain.currentSelectedRevision.sampMthdDflt) < 0) ||
@@ -88,14 +88,14 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
                 };
-            }));
+            });
         this.inspLevelDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.asSampMthdDfltOptions = lodash.cloneDeep(this.domain.methodList.map(method => {
             return {
                 "label":  method.planCode + ' - ' + method.planName,
                 "method": method.planCode
             };
-        }));
+        });
         this.asSampMthdDfltOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.riDfltInspLevelOptions = lodash.cloneDeep(this.domain.inspectionLevelList
             .filter(level => (['F', '1916', 'Z14', '%'].indexOf(this.domain.currentSelectedRevision.asSampMthdDflt) < 0) ||
@@ -105,7 +105,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
                 };
-            }));
+            });
         this.riDfltInspLevelOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.getAqlSampleListByPlanCode();
         this.getAsAqlSampleListByPlanCode();
@@ -121,7 +121,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
                 };
-            }));
+            });
         this.valueChanged();
     }
 
@@ -135,7 +135,7 @@ export class Default extends RiParametersCommonController implements OnInit, OnD
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
                 };
-            }));
+            });
         this.valueChanged();
     }
 

@@ -124,12 +124,12 @@ export class OutToSupplierService {
     }
 
     getSupplierName(request: SupplierNameRequestDTO): Observable<SupplierNameResponseDTO> {
-        return this.angularDataService.getSupplierName(request)
+        return this.angularDataService.getSupplierName(request);
             .pipe(map(response => response.body));
     }
 
     getPoNumberList(request: FindFormPoListRequestDTO): Observable<FindFormPoListResponseDTO> {
-        return this.angularDataService.getPoNumberList(request)
+        return this.angularDataService.getPoNumberList(request);
             .pipe(map(response => response));
     }
 }

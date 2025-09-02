@@ -56,7 +56,7 @@ export class OperationToCommonList extends BaseComponentController implements On
         this.firstLoad = true;
         this.loadData();
         this.subscribeToEventQueueService(this.domain, "OPERATION_RECORD_CHANGED", (event) => {
-            this.changeSelectedRow()
+            this.changeSelectedRow();
         });
     }
 
@@ -74,7 +74,7 @@ export class OperationToCommonList extends BaseComponentController implements On
             this.domain.getCurrentOperationToCommonRecordIndex.bind(this.domain),
             this.domain.setCurrentOperationToCommonGridList.bind(this.domain),
             this.domain.setCurrentOperationToCommonGridData.bind(this.domain),
-            this.domain.setCurrentOperationToCommonRecordIndex.bind(this.domain)
+            this.domain.setCurrentOperationToCommonRecordIndex.bind(this.domain);
         );
         this.operationToCommonListGridConfig = this.listGetGridConfig();
     }
@@ -111,7 +111,7 @@ export class OperationToCommonList extends BaseComponentController implements On
             });
 
             this.ipOperationToCommRelGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             self.domain.gridSettings = e.component.state();
             e.component.endUpdate();
@@ -142,7 +142,7 @@ export class OperationToCommonList extends BaseComponentController implements On
     }
 
     navToRelTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.operationtocommonrelation.operationtocommoncriteria')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.operationtocommonrelation.operationtocommoncriteria')]);
     }
 
     changeSelectedRow () {

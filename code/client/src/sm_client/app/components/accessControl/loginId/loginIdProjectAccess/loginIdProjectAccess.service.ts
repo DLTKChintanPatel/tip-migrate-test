@@ -129,7 +129,7 @@ export class LoginIdProjectAccessService {
 
     getLoginIdProjectAccess(params: BaseLoginIdRequestDTO) {
         return this.angularDataservice
-            .getLoginIdProjectAccess(params)
+            .getLoginIdProjectAccess(params);
              .pipe(
                 map(response => response.body)
              )
@@ -137,7 +137,7 @@ export class LoginIdProjectAccessService {
 
     getLoginIdProjectAccessAuditTrail(params: BaseLoginIdRequestDTO) {
         return this.angularDataservice
-            .getLoginIdProjectAccessAuditTrail(params)
+            .getLoginIdProjectAccessAuditTrail(params);
             .pipe(
                 map(response => response.body)
              )
@@ -145,7 +145,7 @@ export class LoginIdProjectAccessService {
 
     getLoginIdProjectAccessAllBusinessUnits(params: BaseLoginIdRequestDTO) {
         return this.angularDataservice
-            .getLoginIdProjectAccessAllBusinessUnits(params)
+            .getLoginIdProjectAccessAllBusinessUnits(params);
             .pipe(
                 map(response => response.body)
              )

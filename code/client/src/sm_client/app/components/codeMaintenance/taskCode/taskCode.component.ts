@@ -132,7 +132,7 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
             params.isReactivating = true;
         }
 
-        this.taskCodeService.saveUpdateTaskCode( params )
+        this.taskCodeService.saveUpdateTaskCode( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTaskCode: ', data );
                 if ( data.message ) {
@@ -170,7 +170,7 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
     openReactivateConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSegment("A");

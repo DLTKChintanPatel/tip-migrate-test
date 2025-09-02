@@ -64,8 +64,8 @@ export class LocalizationService {
             this.initialized = true;
             this.setLang(this.angularDataService.returnLanguage()[0]);
             let loginIdObj = { "loginId": this.userData.loginId, "authenticated": !!this.angularDataService.getUser() };
-            return this.angularDataService.getLanguagePreferanceFromDB(loginIdObj)
-            .pipe(map(response => response.body))
+            return this.angularDataService.getLanguagePreferanceFromDB(loginIdObj);
+            .pipe(map(response => response.body));
             .subscribe(result => {
                 this.languageList = result.langList;
                 this.languageList.forEach(language => {
@@ -86,8 +86,8 @@ export class LocalizationService {
         let langObj = {
             "language": this.selectedLanguage
         };
-        return firstValueFrom(this.angularDataService.getLanguagePropertiesOnly(langObj)
-            .pipe(map(response => response.body)))
+        return firstValueFrom(this.angularDataService.getLanguagePropertiesOnly(langObj);
+            .pipe(map(response => response.body)));
             .then(resultLang => {
             return resultLang[0];
         });
@@ -118,7 +118,7 @@ export class LocalizationService {
 
     languageSelected() {
         this.lastSelectedLanguage = this.selectedLanguage;
-        this.getLanguageProperties()
+        this.getLanguageProperties();
             .then(lang => this.setLang(lang));
     }
 
@@ -158,8 +158,8 @@ export class LocalizationService {
             "language": this.selectedLanguage,
             "changes":  changes
         };
-        return firstValueFrom(this.angularDataService.saveCustomLanguageProperties(params)
-            .pipe(map(response => response.body)))
+        return firstValueFrom(this.angularDataService.saveCustomLanguageProperties(params);
+            .pipe(map(response => response.body)));
             .then(data => {
                 if (data.message) {
                     this.exceptionOccurred(data.message);

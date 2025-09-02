@@ -13,7 +13,7 @@ import { SnParamsOperationRoutes } from "./snParamsOperationRoutes.component";
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { SnParamsOperationRoutes } from "./snParamsOperationRoutes.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/snparamsoperationroutes'])
+// this.router.navigate(['/snparamsoperationroutes']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('snParamsOperationRoutes')])
+// this.router.navigate([this.navigationService.getRouteForState('snParamsOperationRoutes')]);

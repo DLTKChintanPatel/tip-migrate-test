@@ -112,7 +112,7 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
         if (eventType != "stateChange") {
             return true;
         } else if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (!transitionInfo.goingToState.includes("routing") && this.canAddToPlan()) {
             return this.showMessageBox('WARN_ON_NO_ADD_TO_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {

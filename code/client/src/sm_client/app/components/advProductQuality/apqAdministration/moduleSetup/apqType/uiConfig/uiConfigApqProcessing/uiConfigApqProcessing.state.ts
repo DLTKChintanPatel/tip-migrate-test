@@ -12,7 +12,7 @@ import { ApqProcessingComponent } from 'src/sm_client/app/components/advProductQ
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ApqProcessingComponent } from 'src/sm_client/app/components/advProductQ
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqprocessing'])
+// this.router.navigate(['/apqprocessing']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeUiConfigApqProcessing')])
+// this.router.navigate([this.navigationService.getRouteForState('apqTypeUiConfigApqProcessing')]);

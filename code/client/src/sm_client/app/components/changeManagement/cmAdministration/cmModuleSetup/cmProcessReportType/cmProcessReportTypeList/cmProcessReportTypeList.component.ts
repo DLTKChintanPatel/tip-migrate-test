@@ -80,7 +80,7 @@ export class CmProcessReportTypeList extends CmProcessReportTypeCommonController
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.cmProcessReportTypeListService.getCmProcessReportList(params)
+            this.cmProcessReportTypeListService.getCmProcessReportList(params);
                 .subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -105,7 +105,7 @@ export class CmProcessReportTypeList extends CmProcessReportTypeCommonController
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs(this);
     }
@@ -118,7 +118,7 @@ export class CmProcessReportTypeList extends CmProcessReportTypeCommonController
     }
 
     getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.cmProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
@@ -129,10 +129,10 @@ export class CmProcessReportTypeList extends CmProcessReportTypeCommonController
             superOnContentReady(e);
             this.cmProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.cmProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.cmProcessReportTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

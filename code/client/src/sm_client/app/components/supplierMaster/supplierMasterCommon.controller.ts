@@ -548,7 +548,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     /**Called when user click on Add Data segment from Sr Category setup */
 
     addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
+        this.dataSegmentFindForm.loadComponent();
             .then(element => {
                 let findFormParams = {
                     "appliesTo": "SR"
@@ -696,7 +696,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     }
 
     showErrorMessageForInvalidFields(errorMessage: string): void {
-        this.showMessageBox(errorMessage, MESSAGE_DIALOG_BOX.OK)
+        this.showMessageBox(errorMessage, MESSAGE_DIALOG_BOX.OK);
             .then(() => this.doFocus());
     }
 

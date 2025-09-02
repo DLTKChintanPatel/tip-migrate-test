@@ -264,7 +264,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             this.domain.getCurrentKeyDataIndex.bind(this.domain),
             this.domain.setCurrentKeyDataGridResult.bind(this.domain),
             this.domain.setCurrentKeyData.bind(this.domain),
-            this.domain.setCurrentKeyDataIndex.bind(this.domain)
+            this.domain.setCurrentKeyDataIndex.bind(this.domain);
         );
 
         // this.purchaseDetailsGridDataSource = new TipGridDataSource(
@@ -425,7 +425,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 revertInitiatedStatus: true  // New flag to indicate this is an initiation reversal
             };
 
-            this.receivingInspectionService.riReverseRiRecord(params)
+            this.receivingInspectionService.riReverseRiRecord(params);
                 .subscribe(data => {
                     // Update client-side status directly in both places to ensure consistency
                     if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
@@ -594,7 +594,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 lessInventoryWarning = true;
             }
             currentTransact.shelfLifeExpire = dateToFrmtDateDetailed(currentTransact.shelfLifeExpire);
-            const currentInventoryList = firstIndex === -1 ? [] : sortedInventories.splice(firstIndex, inventoriesToTake)
+            const currentInventoryList = firstIndex === -1 ? [] : sortedInventories.splice(firstIndex, inventoriesToTake);
                 .map(inventory => inventory.inventoryItemNumber);
             groupedInventories.push({ "transact": currentTransact, "inventoryList": currentInventoryList });
         });
@@ -611,7 +611,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             //     self.invalidInventoryGridConfig = new GridController().getGridDefaultConfig();
             //     angular.element('#riinvalidinventories').modal('show');
             } else if (lessInventoryWarning) {
-                self.tipSharedService.messageDialogBoxService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                self.tipSharedService.messageDialogBoxService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                     .then(response => {
                         if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
                             resolve(groupedInventories);
@@ -632,7 +632,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
              self.hideRiInventoryMasterModal();
              return self.resolveInventoryPromise();
          }
-        self.validateAndGroupInventories(selectedRows)
+        self.validateAndGroupInventories(selectedRows);
             .then((groupedInventories:RiTransactWithInventoriesDTO[])  => {
                 if(!groupedInventories){
                     self.hideRiInventoryMasterModal();
@@ -836,7 +836,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         // Records with status "S" should remain in non-edit mode after RiNcHistory modal closes
                         if(!this.tipSharedService.stateInfoService.getCurrentState().includes("receivinginspectionidentification")) {
                             this.domain.setIdentificationToEditMode = this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S";
-                            this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')])); 
+                            this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]); 
                         }
                         else if(this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S") {
                             // Only put into edit mode if it's not status "S"
@@ -1128,7 +1128,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
                         this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
                     } else if(!this.domain.isInitiationStarted) { 
-                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectioncriteria')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectioncriteria')]);
                     }
                 } else {
                     this.warningMessage = this.vari[0].NO_CRIT_FOUND;
@@ -1254,7 +1254,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             });
 
             this.keyDataGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedKeyData.bind(this)
+                changeRecordSelection: this.changeSelectedKeyData.bind(this);
             });
 
         };
@@ -1823,7 +1823,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         let reversalComment = this.documentReversalCommentModel;
         if (this.domain.riSetup && this.domain.riSetup.promptUserForComInpRev === 'T') {
             if (this.domain.riSetup.forceReversalComment === 'T' && !this.isReversalCommentValid()) {
-                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show("PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK);
                     .then(() => {
                         this.documentReversalCommentsContainer.instance.focus();
                     });

@@ -13,7 +13,7 @@ import { AmTypeComponent } from './amType.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { AmTypeComponent } from './amType.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/amtype'])
+// this.router.navigate(['/amtype']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amType')])
+// this.router.navigate([this.navigationService.getRouteForState('amType')]);

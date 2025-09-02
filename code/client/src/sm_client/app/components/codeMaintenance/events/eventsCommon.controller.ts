@@ -69,7 +69,7 @@ export class EventsCommonController extends BaseComponentController {
             "event":        record,
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.tipSharedService.angularDataService.saveUpdateEvent( params ).pipe(map(response => response.body)))
+        return firstValueFrom(this.tipSharedService.angularDataService.saveUpdateEvent( params ).pipe(map(response => response.body)));
             .then( data => {
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE" ) {

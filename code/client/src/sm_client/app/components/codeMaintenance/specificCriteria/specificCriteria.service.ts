@@ -24,32 +24,32 @@ export class SpecificCriteriaService {
     }
 
     getIpCriteriaReqToolList(params: IpCriteriaReqToolListRequestDTO) {
-        return this.angularDataService.getIpCriteriaReqToolList(params)
+        return this.angularDataService.getIpCriteriaReqToolList(params);
         .pipe(map(response => response.body));
     }
 
     getIpSetup() {
-        return this.angularDataService.getIpSetup()
+        return this.angularDataService.getIpSetup();
         .pipe(map(response => response.body));
     }
 
     getIPPwAdmin() {
-        return this.angularDataService.getIPPwAdmin()
+        return this.angularDataService.getIPPwAdmin();
         .pipe(map(response => response.body));
     }
 
     getItemMaster(params: ItemMasterRequestDTO) {
-        return this.angularDataService.getItemMaster(params)
+        return this.angularDataService.getItemMaster(params);
         .pipe(map(response => response.body));
     }
 
     validatePermissionToDelete(params: ValidatePermissionToDeleteRequestDTO) {
-        return this.angularDataService.validatePermissionToDelete(params)
+        return this.angularDataService.validatePermissionToDelete(params);
         .pipe(map(response => response.body));
     }
 
     deleteIpCriteria(params: IpCriteriaBaseRequestDTO) {
-        return this.angularDataService.deleteIpCriteria(params)
+        return this.angularDataService.deleteIpCriteria(params);
         .pipe(map(response => response.body));
     }
 
@@ -59,27 +59,27 @@ export class SpecificCriteriaService {
     }
 
     validateIpSpecCritList(params: SaveMultipleIpSpecCritRequestDTO) {
-        return this.angularDataService.validateIpSpecCritList(params)
+        return this.angularDataService.validateIpSpecCritList(params);
         .pipe(map(response => response.body));
     }
 
     createMultipleIpCriteriaFromCopyWiz(params: SaveMultipleIpSpecCritRequestDTO) {
-        return this.angularDataService.createMultipleIpCriteriaFromCopyWiz(params)
+        return this.angularDataService.createMultipleIpCriteriaFromCopyWiz(params);
         .pipe(map(response => response.body));
     }
     
     uploadIpCriteria(params: QIFUploadDTO) {
-        return this.angularDataService.uploadIpCriteria(params)
+        return this.angularDataService.uploadIpCriteria(params);
         .pipe(map(response => response.body));
     }
 
     getAllCustomElements(params: CustomElementGetRequestDTO) {
-        return this.angularDataService.getAllCustomElements(params)
+        return this.angularDataService.getAllCustomElements(params);
         .pipe(map(response => response.body));
     }
 
     saveIpCriteriaRecord(params: SaveIpCriteriaRequestDTO) {
-        return this.angularDataService.saveIpCriteriaRecord(params)
+        return this.angularDataService.saveIpCriteriaRecord(params);
         .pipe(map(response => response.body));
     }
 

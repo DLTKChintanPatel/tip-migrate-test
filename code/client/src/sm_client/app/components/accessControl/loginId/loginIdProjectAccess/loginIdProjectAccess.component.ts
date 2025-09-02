@@ -163,10 +163,10 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
+                this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.loginIdSupplierAccessGridData = items;
@@ -206,7 +206,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
                 "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
-            return firstValueFrom(this.loginIdProjectAccessService.getLoginIdProjectAccess(params))
+            return firstValueFrom(this.loginIdProjectAccessService.getLoginIdProjectAccess(params));
                 .then(data => {
                     if (data.message) {
                         let warningMessage = data.message;
@@ -385,7 +385,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
         this.domain.deletedProjectAccessList = [];
 
         return Promise
-            .all(projectAccessPromises)
+            .all(projectAccessPromises);
             .then(() => {
                 this.domain.isEditMode = false;
                 this.loadLoginIdProjectAccess();

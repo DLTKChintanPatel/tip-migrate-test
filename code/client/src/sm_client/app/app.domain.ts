@@ -21,7 +21,7 @@ export class AppDomain extends EventQueueService<AppDomainEvents, any> implement
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

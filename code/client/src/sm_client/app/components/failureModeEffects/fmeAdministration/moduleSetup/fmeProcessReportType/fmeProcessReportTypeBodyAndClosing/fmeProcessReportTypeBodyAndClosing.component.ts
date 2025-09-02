@@ -64,8 +64,8 @@ export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeComm
     }
 
     ngAfterViewInit(): void {
-        this.setEditorConfigForClose()
-        this.getEditorConfigForFooter()
+        this.setEditorConfigForClose();
+        this.getEditorConfigForFooter();
     }
 
     ngOnDestroy(): void {

@@ -197,7 +197,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     createNc(): void {
         //Clear domain data
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
-        this.sfeTestInspectNcCreateService.getNcTypeList()
+        this.sfeTestInspectNcCreateService.getNcTypeList();
             .subscribe(data => {
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -350,7 +350,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             }, 0);
             return;
         }
-        this.sfeTestInspectNcCreateService.createNcFromSi(this.ncRecordParams)
+        this.sfeTestInspectNcCreateService.createNcFromSi(this.ncRecordParams);
             .subscribe(data => {
                 if (data.message) {
                     this.handleValidationErrors(data.message);
@@ -358,7 +358,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                     this.getNcRecord(data.nonconformance.ncnumber, data.nonconformance.ncsn).then(()=> {
                         this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
                         this.domain.dispatchEvent("UPDATE_OP_STATUS"); 
-                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy')]);
                     })
                 }
             });
@@ -374,7 +374,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             "supplierNumber": this.ncRecord.ncSupplier,
             "securityGroups": this.userData.securityGroups
         };
-        return firstValueFrom(this.sfeTestInspectNcCreateService.getNcRecord(reqParams))
+        return firstValueFrom(this.sfeTestInspectNcCreateService.getNcRecord(reqParams));
             .then(ncData => {
                 if (ncData.message) {
                     this.showWarningMessageOk(ncData.message);

@@ -16,7 +16,7 @@ export class TcManageIndentureConfigService {
     }
 
     updateGSerialAssign(params: updateGSerialAssignRequestDTO) {
-        return this.angularDataService.updateGSerialAssign(params)
+        return this.angularDataService.updateGSerialAssign(params);
             .pipe(map(response => response.body));
     }
 }

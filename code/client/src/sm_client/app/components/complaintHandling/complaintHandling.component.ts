@@ -199,7 +199,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         // for standalone this should always be true, from external need to set according to their rules
         this.domain.externalCreateFlag = (!this.domain.isShopFloorCh);
 
-        this.resetEditFlags()
+        this.resetEditFlags();
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
             this.createCa(this.domain.currentNumber);
@@ -498,7 +498,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         } else {
             this.chTypeListGridConfig = this.getChTypeListGridConfigs();
 
-            this.complainthandlingservice.getChTypeList()
+            this.complainthandlingservice.getChTypeList();
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
@@ -781,7 +781,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         let typeSrClass = this.domain.isShopFloorCh ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating CH.
         let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating CH from RI should assign RI, CH from IP = IP, etc. Only use CH when we're doing a failchaing (creating child CH from existing CH)
 
-        this.complainthandlingservice.getChTypeList()
+        this.complainthandlingservice.getChTypeList();
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
@@ -958,7 +958,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     allowChSubscriptionFirst(): boolean {
-        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance()
+        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance();
             : null;
         let keys: ChSubscriptionInfoDTO[];
         if (!lodash.isNull(dataGrid)) {
@@ -975,7 +975,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     allowChSubscriptionPrev(): boolean {
-        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance()
+        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance();
             : null;
         let keys: ChSubscriptionInfoDTO[];
         if (!lodash.isNull(dataGrid)) {
@@ -992,7 +992,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     allowChSubscriptionNext(): boolean {
-        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance()
+        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance();
             : null;
         let keys: ChSubscriptionInfoDTO[];
         if (!lodash.isNull(dataGrid)) {
@@ -1009,7 +1009,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     allowChSubscriptionLast(): boolean {
-        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance()
+        let dataGrid = !lodash.isUndefined(this.chSubscriptionDataGrid) ? this.chSubscriptionDataGrid.getGridInstance();
             : null;
         let keys: ChSubscriptionInfoDTO[];
         if (!lodash.isNull(dataGrid)) {
@@ -1629,14 +1629,14 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             "businessUnit":       this.userData.businessUnit,
             "loginId":            this.userData.loginId
         };
-        return firstValueFrom(this.complainthandlingservice.saveChProductComplaint(params_C)) 
+        return firstValueFrom(this.complainthandlingservice.saveChProductComplaint(params_C));
             .then(data2 => {
                 if (data2.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data2.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.caIdentificationStateRedirectionParams = {
                         "casn": caRecord.casn, 
-                        "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()
+                        "caReturnState": this.tipSharedService.stateInfoService.getCurrentState();
                     }
                     this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: this.caIdentificationStateRedirectionParams });
                 }
@@ -1802,9 +1802,9 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent()
+        this.auditTrailComponent.loadComponent();
             .then(element => {
-                element.showAuditTrail("CH", this.domain.chData.chRecord.chsn, this.domain.chData.chRecord.businessUnit)
+                element.showAuditTrail("CH", this.domain.chData.chRecord.chsn, this.domain.chData.chRecord.businessUnit);
             })
         
     }

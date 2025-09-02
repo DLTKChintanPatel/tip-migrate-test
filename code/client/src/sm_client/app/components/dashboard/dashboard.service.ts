@@ -162,7 +162,7 @@ export class DashboardService {
     }
 
     checkNavigatePermissionToState(self, menuAccessMap, menuItem) {
-        return (!self.isNullOrEmpty(menuAccessMap) && !self.isNullOrEmpty(menuItem)
+        return (!self.isNullOrEmpty(menuAccessMap) && !self.isNullOrEmpty(menuItem);
             && menuAccessMap[menuItem] && menuAccessMap[menuItem].accessType !== 'N');
     }
 
@@ -205,8 +205,8 @@ export class DashboardService {
                     container.append(options.data.workOrderCount);
                     if (options.data.workOrderCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let navigateToState = 'app.workinstruction.workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
@@ -225,8 +225,8 @@ export class DashboardService {
                     container.append(options.data.ncAssignedCount);
                     if (options.data.ncAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -269,8 +269,8 @@ export class DashboardService {
                     container.append(options.data.ncApprCount);
                     if (options.data.ncApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -312,8 +312,8 @@ export class DashboardService {
                     container.append(options.data.ncTaskCount);
                     if (options.data.ncTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -356,8 +356,8 @@ export class DashboardService {
                     container.append(options.data.caAssignedCount);
                     if (options.data.caAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -400,8 +400,8 @@ export class DashboardService {
                     container.append(options.data.caApprCount);
                     if (options.data.caApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -443,8 +443,8 @@ export class DashboardService {
                     container.append(options.data.caTaskCount);
                     if (options.data.caTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -487,8 +487,8 @@ export class DashboardService {
                     container.append(options.data.chAssignedCount);
                     if (options.data.chAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -531,8 +531,8 @@ export class DashboardService {
                     container.append(options.data.chApprCount);
                     if (options.data.chApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -574,8 +574,8 @@ export class DashboardService {
                     container.append(options.data.amCount);
                     if (options.data.amCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click",() => {
                                 //Do something with options.data;
                                 let params = {
@@ -613,8 +613,8 @@ export class DashboardService {
                     container.append(options.data.dmAssignedCount);
                     if (options.data.dmAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -653,8 +653,8 @@ export class DashboardService {
                     container.append(options.data.dmApprCount);
                     if (options.data.dmApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -696,8 +696,8 @@ export class DashboardService {
                     container.append(options.data.dmTaskCount);
                     if (options.data.dmTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -740,8 +740,8 @@ export class DashboardService {
                     container.append(options.data.manufacturingPlanCount);
                     if (options.data.manufacturingPlanCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -763,8 +763,8 @@ export class DashboardService {
                     container.append(options.data.apqAssignedCount);
                     if (options.data.apqAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
@@ -807,8 +807,8 @@ export class DashboardService {
                     container.append(options.data.apqApprCount);
                     if (options.data.apqApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
@@ -849,8 +849,8 @@ export class DashboardService {
                     container.append(options.data.apqTaskCount);
                     if (options.data.apqTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
@@ -897,8 +897,8 @@ export class DashboardService {
                     container.append(options.data.rskAssignedCount);
                     if (options.data.rskAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
@@ -940,8 +940,8 @@ export class DashboardService {
                     container.append(options.data.rskApprCount);
                     if (options.data.rskApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
@@ -982,8 +982,8 @@ export class DashboardService {
                     container.append(options.data.rskTaskCount);
                     if (options.data.rskTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
@@ -1029,8 +1029,8 @@ export class DashboardService {
                     container.append(options.data.fmeAssignedCount);
                     if (options.data.fmeAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
@@ -1072,8 +1072,8 @@ export class DashboardService {
                     container.append(options.data.fmeApprCount);
                     if (options.data.fmeApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
@@ -1114,8 +1114,8 @@ export class DashboardService {
                     container.append(options.data.fmeTaskCount);
                     if (options.data.fmeTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
@@ -1161,8 +1161,8 @@ export class DashboardService {
                     container.append(options.data.cmAssignedCount);
                     if (options.data.cmAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
@@ -1205,8 +1205,8 @@ export class DashboardService {
                     container.append(options.data.cmApprCount);
                     if (options.data.cmApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
@@ -1247,8 +1247,8 @@ export class DashboardService {
                     container.append(options.data.cmTaskCount);
                     if (options.data.cmTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
@@ -1294,8 +1294,8 @@ export class DashboardService {
                     container.append(options.data.sfeActionItemCount);
                     if (options.data.sfeActionItemCount > 0 && self.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "loginId":           options.data.loginid,
@@ -1347,8 +1347,8 @@ export class DashboardService {
                     container.append(options.data.workOrderCount);
                     if (options.data.workOrderCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let navigateToState = 'app.workinstruction.workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
@@ -1367,8 +1367,8 @@ export class DashboardService {
                     container.append(options.data.ncAssignedCount);
                     if (options.data.ncAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1411,8 +1411,8 @@ export class DashboardService {
                     container.append(options.data.ncApprCount);
                     if (options.data.ncApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1454,8 +1454,8 @@ export class DashboardService {
                     container.append(options.data.ncTaskCount);
                     if (options.data.ncTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1498,8 +1498,8 @@ export class DashboardService {
                     container.append(options.data.caAssignedCount);
                     if (options.data.caAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1542,8 +1542,8 @@ export class DashboardService {
                     container.append(options.data.caApprCount);
                     if (options.data.caApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1585,8 +1585,8 @@ export class DashboardService {
                     container.append(options.data.caTaskCount);
                     if (options.data.caTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1629,8 +1629,8 @@ export class DashboardService {
                     container.append(options.data.chAssignedCount);
                     if (options.data.chAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1673,8 +1673,8 @@ export class DashboardService {
                     container.append(options.data.chApprCount);
                     if (options.data.chApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1716,8 +1716,8 @@ export class DashboardService {
                     container.append(options.data.amCount);
                     if (options.data.amCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1755,8 +1755,8 @@ export class DashboardService {
                     container.append(options.data.dmAssignedCount);
                     if (options.data.dmAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1794,8 +1794,8 @@ export class DashboardService {
                     container.append(options.data.dmApprCount);
                     if (options.data.dmApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1837,8 +1837,8 @@ export class DashboardService {
                     container.append(options.data.dmTaskCount);
                     if (options.data.dmTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1901,8 +1901,8 @@ export class DashboardService {
                     container.append(options.data.manufacturingPlanCount);
                     if (options.data.manufacturingPlanCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1924,8 +1924,8 @@ export class DashboardService {
                     container.append(options.data.apqAssignedCount);
                     if (options.data.apqAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
@@ -1967,8 +1967,8 @@ export class DashboardService {
                     container.append(options.data.apqApprCount);
                     if (options.data.apqApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
@@ -2009,8 +2009,8 @@ export class DashboardService {
                     container.append(options.data.apqTaskCount);
                     if (options.data.apqTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
@@ -2053,8 +2053,8 @@ export class DashboardService {
                     container.append(options.data.rskAssignedCount);
                     if (options.data.rskAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
@@ -2096,8 +2096,8 @@ export class DashboardService {
                     container.append(options.data.rskApprCount);
                     if (options.data.rskApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
@@ -2138,8 +2138,8 @@ export class DashboardService {
                     container.append(options.data.rskTaskCount);
                     if (options.data.rskTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
@@ -2186,8 +2186,8 @@ export class DashboardService {
                     container.append(options.data.fmeAssignedCount);
                     if (options.data.fmeAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
@@ -2230,8 +2230,8 @@ export class DashboardService {
                     container.append(options.data.fmeApprCount);
                     if (options.data.fmeApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
@@ -2273,8 +2273,8 @@ export class DashboardService {
                     container.append(options.data.fmeTaskCount);
                     if (options.data.fmeTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
@@ -2321,8 +2321,8 @@ export class DashboardService {
                     container.append(options.data.cmAssignedCount);
                     if (options.data.cmAssignedCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
@@ -2365,8 +2365,8 @@ export class DashboardService {
                     container.append(options.data.cmApprCount);
                     if (options.data.cmApprCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
@@ -2408,8 +2408,8 @@ export class DashboardService {
                     container.append(options.data.cmTaskCount);
                     if (options.data.cmTaskCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
@@ -2452,8 +2452,8 @@ export class DashboardService {
                     container.append(options.data.sfeWitnessCount);
                     if (options.data.sfeWitnessCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "approvalGroup":   options.data.approvalGroup,
@@ -2478,8 +2478,8 @@ export class DashboardService {
                     container.append(options.data.sfeActionItemCount);
                     if (options.data.sfeActionItemCount > 0 && self.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "loginId":                           options.data.loginid,
@@ -3362,8 +3362,8 @@ export class DashboardService {
                     }
                     if (options.data.isDefined == "T" || (options.data.drillDownTable != null && options.data.drillDownTable != "")) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 self.drillDownClicked(options.data);
                             })
@@ -3525,8 +3525,8 @@ export class DashboardService {
                     container.append(options.data.sfeInspectionCount);
                     if (options.data.sfeInspectionCount > 0) {
                         $('<i/>')
-                            .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .addClass('glyphicon glyphicon-info-sign pull-right');
+                            .attr('style', 'cursor: pointer');
                             .on("click", () => {
                                 let params = {
                                     "approvalGroup":     options.data.approvalGroup,

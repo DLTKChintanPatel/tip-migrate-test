@@ -115,9 +115,9 @@ export class NcNcToChRelation extends NcReportsCommonController implements OnIni
     openLocationFindForm() {
         let findFormParams : any = {};
         findFormParams.moduleType = "NC";
-        this.locationFindFormComponent.loadComponent()
+        this.locationFindFormComponent.loadComponent();
         .then( component => {
-            component.showFindForm(findFormParams)
+            component.showFindForm(findFormParams);
         })
     }
 

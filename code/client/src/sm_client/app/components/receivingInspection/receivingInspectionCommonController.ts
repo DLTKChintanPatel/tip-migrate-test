@@ -101,7 +101,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         });
 
         if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState())
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')
+            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection');
             && !this.tipSharedService.stateInfoService.getPreviousState().includes('app.nonconformance')) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
@@ -349,7 +349,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     getAttachmentSettings(isFieldReadOnly) {
@@ -738,7 +738,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.receivingInspectionService.getSIConfig(params)
+        this.receivingInspectionService.getSIConfig(params);
             .subscribe(result => {
                 if (result.message) {
                     this.router.navigate(['error'], { queryParams: {
@@ -757,7 +757,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             "businessUnit": this.userData.businessUnit
         };
 
-        return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params))
+        return firstValueFrom(this.receivingInspectionService.getSiPwAdmin(params));
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
@@ -943,7 +943,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
                 },
-                "onClickOkInPrompt": () => this.clearRecordChanged()
+                "onClickOkInPrompt": () => this.clearRecordChanged();
             });
         }
     }
@@ -1338,7 +1338,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             "supplierNumber": this.domain.currentSelectedRI.supplier,
             "siteCode":       this.domain.currentSelectedRI.siteCode,
         };
-        return firstValueFrom(this.receivingInspectionService.getPartStatusRecord(partStatusRequestDTO))
+        return firstValueFrom(this.receivingInspectionService.getPartStatusRecord(partStatusRequestDTO));
             .then(data => {
                 if (data.message) {
                     let msg = data.message;
@@ -1570,7 +1570,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
     takeConfirmationToOpenTraceableElementSelectModal() {
         return this.tipSharedService.messageDialogBoxService
-            .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .show(this.getVariMessage("THIS_INSPECTION_CURRENTLY_TRACEABLE_ELEMENT_CONTROLLED_DO_YOU_WISH_TO_CONTINUE"), this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
     }
 

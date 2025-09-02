@@ -117,7 +117,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dayOfWeekService.getDayOfWeekData(params)
+        this.dayOfWeekService.getDayOfWeekData(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('dayOfWeekData: ', data);
                 if (data?.message) {
@@ -185,7 +185,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
                 "gAgeHours":    this.objectData.currentSelectedData,
                 "businessUnit": this.userData.businessUnit
             };
-            this.dayOfWeekService.saveDayData(params)
+            this.dayOfWeekService.saveDayData(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('deleteDayData: ', data);
                     if (data?.message) {
@@ -208,7 +208,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
             "dow":          this.objectData.currentSelectedData.dow,
             "businessUnit": this.userData.businessUnit
         };
-        this.dayOfWeekService.deleteDayData(params)
+        this.dayOfWeekService.deleteDayData(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('deleteDayData: ', data);
                 if (data?.message) {

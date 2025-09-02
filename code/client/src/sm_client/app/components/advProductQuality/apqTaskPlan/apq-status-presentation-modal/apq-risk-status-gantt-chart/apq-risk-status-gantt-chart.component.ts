@@ -98,7 +98,7 @@ export class ApqRiskStatusGanttChartComponent {
     getCurrentDbDate() {
         let dbDatePromise = Promise.resolve(this.currentDbDate);
         if (!this.currentDbDate) {
-            dbDatePromise = firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime())
+            dbDatePromise = firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime());
                 .then(data => {
                     if (data.currentDate) {
                         this.currentDbDate = new Date(data.currentDate);
@@ -131,7 +131,7 @@ export class ApqRiskStatusGanttChartComponent {
             this.ganttChartConfig = this.getGanttConfig();
             this.showGanttChartModal();
             if(this.ganttComponent) {
-                this.ganttComponent.getGanttInstance().refresh()
+                this.ganttComponent.getGanttInstance().refresh();
             }
         });
     }
@@ -294,7 +294,7 @@ export class ApqRiskStatusGanttChartComponent {
                 "exportConfig":        {
                     "headerFields":            this.getHeaderFields(),
                     "footerFields":            this.getFooterFields(),
-                    "exportGanttToPdfOnClick": () => this.openExportToPdfModal()
+                    "exportGanttToPdfOnClick": () => this.openExportToPdfModal();
                 }
             });
         ganttChartConfig.onContextMenuPreparing = (e) => {

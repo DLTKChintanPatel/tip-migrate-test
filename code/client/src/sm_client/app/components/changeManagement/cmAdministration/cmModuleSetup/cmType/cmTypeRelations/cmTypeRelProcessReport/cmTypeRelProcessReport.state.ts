@@ -12,7 +12,7 @@ import { CmTypeRelProcessReportComponent } from './cmTypeRelProcessReport.compon
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CmTypeRelProcessReportComponent } from './cmTypeRelProcessReport.compon
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmtyperelprocessreport'])
+// this.router.navigate(['/cmtyperelprocessreport']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTypeRelProcessReport')])
+// this.router.navigate([this.navigationService.getRouteForState('cmTypeRelProcessReport')]);

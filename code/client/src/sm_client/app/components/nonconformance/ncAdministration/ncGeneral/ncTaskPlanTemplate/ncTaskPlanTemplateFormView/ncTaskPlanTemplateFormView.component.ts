@@ -119,7 +119,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         super.onInit();
         this.subscribeToEventQueueService(this.domain as any, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
             this.recordChanged(this.domain.getCurrentSelectedRecord());
-            this.fetchNcTaskPlanTemplateLowerDataFromDb()
+            this.fetchNcTaskPlanTemplateLowerDataFromDb();
                 .then(() => {
                     this.setGridDataSource();
                     this.refreshNcTaskPlanTemplateGrid();
@@ -216,7 +216,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             this.getCurrentRecordIndex.bind(this),
             this.setCurrentGridResults.bind(this),
             this.setCurrentSelectedRecord.bind(this),
-            this.setCurrentRecordIndex.bind(this)
+            this.setCurrentRecordIndex.bind(this);
         );
     }
 
@@ -274,7 +274,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 e.component.selectRows([this.selectedRelation], false);
             }
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.setRelationRecord.bind(this)
+                changeRecordSelection: this.setRelationRecord.bind(this);
             });
             if (this.currentNcTaskPlanTemplateRelationGridData.length > 0) {
                 e.component.selectRows([this.selectedRelation], false);
@@ -378,7 +378,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_WITH_RELATIONS_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -502,10 +502,10 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             return;
         }
         TipAttachmentBarComponent
-            .saveAttachmentBars([this.ncTaskCodeAttachment])
+            .saveAttachmentBars([this.ncTaskCodeAttachment]);
             .then(() => {
                 this.ncTaskPlanTemplateFormViewService
-                    .saveNcTaskPlanTaskCodeTemplate(params)
+                    .saveNcTaskPlanTaskCodeTemplate(params);
                     .subscribe(data => {
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -534,7 +534,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 "businessUnit": this.record.businessUnit,
                 "templateUlsn": this.record.templateUlsn,
             };
-            return firstValueFrom(this.ncTaskPlanTemplateFormViewService.getNcTaskPlanTemplateNameData(params))
+            return firstValueFrom(this.ncTaskPlanTemplateFormViewService.getNcTaskPlanTemplateNameData(params));
                 .then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -562,7 +562,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     }
 
     rowCancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.ncTaskCodeAttachment])
+        TipAttachmentBarComponent.cancelAttachmentBars([this.ncTaskCodeAttachment]);
             .then(() => {
                 this.selectedRelationIndex = this.ncTaskPlanTemplateRelationGridData.findIndex(item => item.templateLlsn == this.selectedRelation.templateLlsn);
                 if (this.relationNewRecord) {
@@ -670,7 +670,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 }
                 this.multiSelectFormViewFindForm = false;
             }
-            this.ncTaskCodeFindForm.loadComponent()
+            this.ncTaskCodeFindForm.loadComponent();
                 .then( component => {
                     component.showFindForm(this.multiSelectFormViewFindForm);
                 });
@@ -709,7 +709,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             if (!this.domain.relationDataEdited) {
                 this.setRelationRecord(formViewGridkey);
             }
-            this.reassigneeFindForm.loadComponent()
+            this.reassigneeFindForm.loadComponent();
                 .then( component => {
                     component.openReassignModal(false);
                 });
@@ -749,7 +749,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
                 "LastQueriedTemplateName": this.domain.userData.templateName,
                 "LastQueriedTemplateDesc": this.domain.userData.templateDesc,
             };
-            this.ncTaskPlanTemplateFormViewService.saveTaskPlanUpperData(params)
+            this.ncTaskPlanTemplateFormViewService.saveTaskPlanUpperData(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateNcTaskPlanTemplate: ', data);
                     if (data.message) {
@@ -774,7 +774,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

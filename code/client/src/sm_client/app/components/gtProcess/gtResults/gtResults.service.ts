@@ -27,27 +27,27 @@ export class GtResultsService {
     }
 
     getSupplierName(params: SupplierNameRequestDTO): Observable<SupplierNameResponseDTO> {
-        return this.angularDataService.getSupplierName(params)
+        return this.angularDataService.getSupplierName(params);
             .pipe(map(response => response.body));
     }
 
     getGtStdToolsUsed(request: GtProcCalibPmResultsRequestDTO): Observable<StandardToolUsedResponseList> {
-        return this.angularDataService.getGtStdToolsUsed(request)
+        return this.angularDataService.getGtStdToolsUsed(request);
             .pipe(map(response => response.body));
     }
 
     getGtCalResultList(request: GtCalResultRequestDTO): Observable<GtCalResultResponseDTO> {
-        return this.angularDataService.getGtCalResultList(request)
+        return this.angularDataService.getGtCalResultList(request);
             .pipe(map(response => response.body));
     }
 
     getGtStdToolsUsedHistoryList(request: GtProcCalibPmResultsRequestDTO): Observable<StandardToolUsedHistoryResponseDTO> {
-        return this.angularDataService.getGtStdToolsUsedHistoryList(request)
+        return this.angularDataService.getGtStdToolsUsedHistoryList(request);
             .pipe(map(response => response.body));
     }
 
     getMemoText(request: MemoRequestDTO): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemo(request)
+        return this.angularDataService.getMemo(request);
             .pipe(map(response => response.body));
     }
 

@@ -109,7 +109,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
         }
     }
     navigationClicked(data): void {
-        this.selectGridRow(data)
+        this.selectGridRow(data);
     }
     selectGridRow(data): void {
         if (data.index > -1) {
@@ -170,7 +170,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
                 "businessUnit": this.userData.businessUnit,
                 "workOrder":    this.domain.selectedListRow.workOrder
             };
-            this.mdWorkOrderService.deleteWorkOrderData(params)
+            this.mdWorkOrderService.deleteWorkOrderData(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('workOrderList: ', data);
                     if (data.message) {
@@ -355,7 +355,7 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
     reactiveWorkOrder(): void {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_ORDER);
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.domain.selectedListRow.rstatus = "A";
@@ -401,14 +401,14 @@ export class  MdWorkOrderComponent extends MdWorkOrderCommonController implement
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        this.mdWorkOrderService.getSFEPwAdmin(params)
+        this.mdWorkOrderService.getSFEPwAdmin(params);
             .subscribe(data => {
                 this.domain.sfeSetup = data.sfePwAdmin;
             });
     }
 
     showWoAuditTrails(): void {
-        this.domain.auditTrailComponent.loadComponent()
+        this.domain.auditTrailComponent.loadComponent();
             .then(element => {
                 element.showAuditTrail("G", this.domain.selectedListRow.workOrder, this.domain.selectedListRow.businessUnit);
             })

@@ -49,7 +49,7 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
             "businessUnit":          this.userData.businessUnit,
             "queryLbu":              this.domain.userData.usingChildren
         };
-        this.changeDispositionQueryService.getChangeDispositionList(params)
+        this.changeDispositionQueryService.getChangeDispositionList(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'changeDispositionList: ', data );
                 if (data.message) {

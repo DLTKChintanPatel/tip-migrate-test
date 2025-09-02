@@ -15,7 +15,7 @@ export class ChangeDispositionQueryService {
   }
 
   getChangeDispositionList( params: ChangeDispositionListRequestDTO ) {
-    return this.angularDataService.getChangeDispositionList( params )
+    return this.angularDataService.getChangeDispositionList( params );
       .pipe(map(response => response.body));
   }
 }

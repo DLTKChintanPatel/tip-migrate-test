@@ -103,7 +103,7 @@ export class RecordLock extends RecordLockCommonController implements OnInit, On
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0]['DELETE_RECORD_CONFIRM'];
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();

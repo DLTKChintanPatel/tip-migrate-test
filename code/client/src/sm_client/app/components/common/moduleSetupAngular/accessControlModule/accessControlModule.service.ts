@@ -11,12 +11,12 @@ export class AccessControlModuleService {
     }
 
     getModuleSetupData(params) {
-        return this.angularDataService.getModuleSetupDataForAC(params)
+        return this.angularDataService.getModuleSetupDataForAC(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateAccessControlModule(params) {
-        return this.angularDataService.saveOrUpdateAccessControlModule(params)
+        return this.angularDataService.saveOrUpdateAccessControlModule(params);
             .pipe(map(response => response.body));
     }
 }

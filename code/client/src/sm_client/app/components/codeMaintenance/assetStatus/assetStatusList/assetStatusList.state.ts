@@ -12,7 +12,7 @@ import {AssetStatusList} from './assetStatusList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AssetStatusList} from './assetStatusList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/assetstatuslist'])
+// this.router.navigate(['/assetstatuslist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetStatusList')])
+// this.router.navigate([this.navigationService.getRouteForState('assetStatusList')]);

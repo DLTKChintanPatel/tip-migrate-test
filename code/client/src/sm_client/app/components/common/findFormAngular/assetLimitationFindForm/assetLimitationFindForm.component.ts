@@ -41,7 +41,7 @@ export class AssetLimitationFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -52,7 +52,7 @@ export class AssetLimitationFindFormComponent implements OnInit {
                 gridContainer, 
                 this.getCaLimitationListGridColumns(), 
                 this.multiSelect, 
-                this.assetLimitationGridClickOK.bind(this)
+                this.assetLimitationGridClickOK.bind(this);
                 ),
             "gridData":         []
         }
@@ -89,7 +89,7 @@ export class AssetLimitationFindFormComponent implements OnInit {
             "toolLimitationDesc": this.findFormData.toolLimitationDesc
         };
 
-        this.angularDataService.listAssetLimitation(params)
+        this.angularDataService.listAssetLimitation(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -102,7 +102,7 @@ export class AssetLimitationFindFormComponent implements OnInit {
     }
 
     assetLimitationGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -71,7 +71,7 @@ export class DataSegmentList extends DataSegmentCommonController implements OnIn
             this.angularDataService,
             this.dataSegmentListGridContainer,
             this.dataSegmentListGenericName,
-            this.dataGrid.getGridInstance()
+            this.dataGrid.getGridInstance();
         );
         this.dataSegmentListGridConfig = this.getListGridConfig();
         this.refreshMapSource();

@@ -140,7 +140,7 @@ export class SupplierGridView extends ViewMonthlyResultsCommonController impleme
             self1.viewMonthlyResultsService.sortedFilteredSupplierList = this.mapSource.store()._array;
             // self1.supplierGridViewService.multipleSuppliers =  self1.supplierGridViewService.sortedFilteredSupplierList.length > 0;
             if (filter || sortOptions) {
-                this.mapSource.load()
+                this.mapSource.load();
                     .done(function (items) {
                         self1.viewMonthlyResultsService.sortedFilteredSupplierList = items;
                         // self1.supplierGridViewService.multipleSuppliers =  self1.supplierGridViewService.sortedFilteredSupplierList.length > 0;

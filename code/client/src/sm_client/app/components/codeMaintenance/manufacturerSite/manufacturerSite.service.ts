@@ -16,7 +16,7 @@ export class ManufacturerSiteService {
   }
 
   deleteReactiveManufacturerSite(params: ManufacturerSiteUpdateRequestDTO) {
-    return this.angularDataService.saveOrUpdateManufacturerSite(params)
+    return this.angularDataService.saveOrUpdateManufacturerSite(params);
         .pipe(map(response => response.body));
   }
 }

@@ -68,7 +68,7 @@ export class ItemMasterControlFindFormComponent implements OnInit {
             "businessUnit": this.userData.businessUnit
         };
         if ( param.mtsn != null && param.mtsn != 0 ) {
-            this.angularDataService.getMemo( param ).pipe(map(response => response.body))
+            this.angularDataService.getMemo( param ).pipe(map(response => response.body));
                 .subscribe( data => {
                     if ( data.message ) {
                         this.memoText = "";
@@ -161,7 +161,7 @@ export class ItemMasterControlFindFormComponent implements OnInit {
             "businessUnit": this.userData.businessUnit,
             "partNumber":   passedPartNumber
         };
-        return firstValueFrom(this.angularDataService.getItemMasterHold( params ))
+        return firstValueFrom(this.angularDataService.getItemMasterHold( params ));
             .then( data => {
                 let result = [];
                 if ( data.message ) {

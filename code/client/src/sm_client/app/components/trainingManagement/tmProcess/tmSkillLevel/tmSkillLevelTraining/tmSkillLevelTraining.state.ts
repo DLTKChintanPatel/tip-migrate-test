@@ -12,7 +12,7 @@ import { TmSkillLevelTraining } from "./tmSkillLevelTraining.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -22,7 +22,7 @@ import { TmSkillLevelTraining } from "./tmSkillLevelTraining.component";
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage: // this.router.navigate(['/tmskillleveltraining'])
+// Navigation usage: // this.router.navigate(['/tmskillleveltraining']);
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmSkillLevelTraining')])
+// this.router.navigate([this.navigationService.getRouteForState('tmSkillLevelTraining')]);

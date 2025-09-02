@@ -119,7 +119,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
             });
 			this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
         };
@@ -167,6 +167,6 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
     }
 
     navigateToDetailPage() {
-        this.router.navigate([this.navigationService.getRouteForState('app.ricommoncriteria.ricommoncriteriadetail')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.ricommoncriteria.ricommoncriteriadetail')]);
     }
 }

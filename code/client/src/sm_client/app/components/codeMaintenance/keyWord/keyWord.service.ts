@@ -16,7 +16,7 @@ export class KeyWordService {
   }
 
   deleteOrReactivateKeywordRecord(params: KeywordRequestDTO) {
-    return this.angularDataService.deleteOrReactivateKeywordRecord(params)
+    return this.angularDataService.deleteOrReactivateKeywordRecord(params);
         .pipe(map(response => response.body));
   }
 }

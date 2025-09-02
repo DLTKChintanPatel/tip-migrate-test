@@ -66,7 +66,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
             return;
         }
         if (!this.domain.newRecord) {
-            this.updateRecord()
+            this.updateRecord();
         } else {
             this.createRecord();
         }
@@ -79,13 +79,13 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
             "businessUnit":         this.record.businessUnit
         };
 
-        this.surveyApprovalFormViewService.createSurveyApprovalClass( params )
+        this.surveyApprovalFormViewService.createSurveyApprovalClass( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateSurveyApproval: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let gAppClassRecord = data.gAppClass;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(gAppClassRecord, this.filterBy.bind(this));
@@ -103,13 +103,13 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
             "businessUnit":         this.record.businessUnit
         };
 
-        this.surveyApprovalFormViewService.updateSurveyApprovalClass( params )
+        this.surveyApprovalFormViewService.updateSurveyApprovalClass( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatesurveyApproval: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let gAppClassRecord = data.gAppClass;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(gAppClassRecord, this.filterBy.bind(this));
@@ -133,7 +133,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -159,7 +159,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

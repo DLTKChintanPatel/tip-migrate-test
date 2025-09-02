@@ -222,8 +222,8 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        return firstValueFrom(this.angularDataService.getSFEPwAdmin(params)
-            .pipe(map(response => response.body )))
+        return firstValueFrom(this.angularDataService.getSFEPwAdmin(params);
+            .pipe(map(response => response.body )));
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('get sfepwadmin: ', data);
                 if (data.message) {
@@ -474,12 +474,12 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     disableAddToPlan () {
         let isDisable = (
             (this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord) || !this.domain.currentSelectedSpecificInstructionRecord.businessUnit)
-        || (this.objectIsEmpty(this.mdManufacturingPlanDomain))
-        || (this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord))
+        || (this.objectIsEmpty(this.mdManufacturingPlanDomain));
+        || (this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord));
         || (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"));
 
         if (!this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
-            && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain);
             && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == this.domain.currentSelectedSpecificInstructionRecord.planNumber) {
             isDisable = true;
         }
@@ -490,7 +490,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     goToRoutingOperationSteps() {
         this.mdManufacturingPlanDomain.currentSelectedSpecificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose = this.domain.selectedStep;
-        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep')]);
     }
 
     // getOperationStepsOfRoutingUnderMFGPlan() {
@@ -624,7 +624,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     // broadCastToRefreshSpecList() {
     //     this.domain.goToFormViewWithSingleInst = true;
-    //     this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]));
+    //     this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
     // }
 
     // setCurrentOpFilter(flag) {
@@ -698,19 +698,19 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     }
 
     goToQuery(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionquery')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionquery')]);
     }
 
     goToList(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionlist')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionlist')]);
     }
 
     goToDetails(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]);
     }
 
     goToApprovals(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionapprovals')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructionapprovals')]);
     }
  }
 

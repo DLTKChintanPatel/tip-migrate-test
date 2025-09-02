@@ -14,17 +14,17 @@ export class CaTypeRelCorrectiveActionService implements RelationTabServiceInter
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getCaTypeCorrectCdRelList(params)
+        return this.angularDataService.getCaTypeCorrectCdRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveCaTypeCorrectCdRelRecord(params)
+        return this.angularDataService.updateSaveCaTypeCorrectCdRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteCaTypeCorrectCdRelRecord(params)
+        return this.angularDataService.deleteCaTypeCorrectCdRelRecord(params);
             .pipe(map(response => response.body));
     }
 

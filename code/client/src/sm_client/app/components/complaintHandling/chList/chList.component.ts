@@ -118,7 +118,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
     }
     ngAfterViewInit(): void {
         this.chListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.chListGridContainer, 
-            this.chListGenericName, this.chListDataGrid.getGridInstance())
+            this.chListGenericName, this.chListDataGrid.getGridInstance());
         if (this.vari) {
             this.chListGridConfig = this.listGetGridConfig();
         } else {

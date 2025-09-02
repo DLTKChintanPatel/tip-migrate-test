@@ -68,7 +68,7 @@ export class DataSegmentFindFormComponent implements OnInit {
                 gridContainer, 
                 this.getDataSegmentListGridColumns(), 
                 this.multiSelect,
-                this.dataSegmentGridClickOK.bind(this)
+                this.dataSegmentGridClickOK.bind(this);
                 ),
             "gridData":         []
         }
@@ -282,7 +282,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             "machineCapable":           null,
             "RStatus":                  'A'
         };
-        this.angularDataService.findCustomElement(params)
+        this.angularDataService.findCustomElement(params);
             .subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -341,7 +341,7 @@ export class DataSegmentFindFormComponent implements OnInit {
     }
 
     dataSegmentGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

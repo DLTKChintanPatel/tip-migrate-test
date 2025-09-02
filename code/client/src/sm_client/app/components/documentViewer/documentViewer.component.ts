@@ -72,7 +72,7 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
                 "forDmViewerQuery": true,
             };
 
-            this.documentViewerService.getDmPwAdmin(params)
+            this.documentViewerService.getDmPwAdmin(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {

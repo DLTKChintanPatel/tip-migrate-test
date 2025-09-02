@@ -22,19 +22,19 @@ export class ChTypeRelProcessReportTypeService implements RelationTabServiceInte
 
     }
     getChProcessReportList(params: ChProcessReportListRequestDTO): Observable<ChProcessReportListResponseDTO> {
-        return this.angularDataService.getChProcessReportList(params)
+        return this.angularDataService.getChProcessReportList(params);
             .pipe(map(response => response.body));
     }
     getRelationRecordList(params: ChTypeToProcessReportTypeListRequestDTO): Observable<ChTypeToProcessReportTypeListResponseDTO> {
-        return this.angularDataService.getChTypeToProcessReportTypeList(params)
+        return this.angularDataService.getChTypeToProcessReportTypeList(params);
             .pipe(map(response => response.body));
     }
     updateSaveRelationRecord(params: ChTypeToProcessReportTypeSaveUpdateRequestDTO): Observable<ChTypeToProcessReportTypeSaveUpdateResponseDTO> {
-        return this.angularDataService.saveUpdateChTypeToProcessReportType(params)
+        return this.angularDataService.saveUpdateChTypeToProcessReportType(params);
             .pipe(map(response => response.body));
     }
     deleteRelationRecord(params: ChTypeToProcessReportTypeDeleteRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.deleteChTypeToProcessReportType(params)
+        return this.angularDataService.deleteChTypeToProcessReportType(params);
             .pipe(map(response => response.body));
     }
 

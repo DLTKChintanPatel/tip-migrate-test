@@ -186,7 +186,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                                 }
                         }
                     } else {
-                        let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                        let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn});
                         this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.RISerialData.push({
@@ -283,7 +283,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
-                let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn}));
+                let originalSerialGridData: TraceableElementDTO[] = this.RISerialData.map(item => ({serialNumber: item.beginningSn});
                 this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 let serialsList = data.serialNumbers;
                 if (serialsList.length + this.serialNumberParams.numberOfSn <= this.getLotQuantity()) {
@@ -293,7 +293,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                             "endingSn":     this.serialNumberParams.endingSerial,
                             "businessUnit": this.domain.currentSelectedRI.businessUnit
                         };
-                    }));
+                    });
                     this.serialNumberParams.numberOfSn = this.RISerialData.length;
                     this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
                     this.invalidInput = false;

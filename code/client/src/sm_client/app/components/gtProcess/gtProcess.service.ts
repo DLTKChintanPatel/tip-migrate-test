@@ -178,17 +178,17 @@ export class GtProcessService {
     }
 
     getgtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO): Observable<GtPreventMaintenanceResponseListDTO> {
-        return this.angularDataService.getgtMasterPreventiveMaintenance(params)
+        return this.angularDataService.getgtMasterPreventiveMaintenance(params);
             .pipe(map(result => result.body));
     }
 
     reverseCalibrationRecord(params: GtReverseRequestDTO) {
-        return this.angularDataService.reverseCalibrationRecord(params)
+        return this.angularDataService.reverseCalibrationRecord(params);
             .pipe(map(result => result.body));
     }
 
     lockGtRecord(params: RecordLockingRequestDTO): Observable<RecordLockingResponseDTO> {
-        return this.angularDataService.lockRecord(params)
+        return this.angularDataService.lockRecord(params);
             .pipe(map(response => response.body));
     }
 }

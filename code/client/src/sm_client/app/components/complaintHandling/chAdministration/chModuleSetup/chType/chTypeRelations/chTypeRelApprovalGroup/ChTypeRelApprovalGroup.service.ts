@@ -20,17 +20,17 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
     }
 
     getRelationRecordList(params: ChTypeToApprovalGroupListRequestDTO): Observable<ChTypeToApprovalGroupListResponseDTO> {
-        return this.angularDataService.getChTypeToApprovalGroupList(params)
+        return this.angularDataService.getChTypeToApprovalGroupList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: ChTypeToApprovalGroupSaveUpdateRequestDTO): Observable<ChTypeToApprovalGroupListResponseDTO> {
-        return this.angularDataService.saveUpdateChTypeToApprovalGroup(params)
+        return this.angularDataService.saveUpdateChTypeToApprovalGroup(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: ChTypeToApprovalGroupDeleteRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.deleteChTypeToApprovalGroup(params)
+        return this.angularDataService.deleteChTypeToApprovalGroup(params);
             .pipe(map(response => response.body));
     }
 

@@ -421,7 +421,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
             "ncType":       this.domain.ncType.typeCode,
             "businessUnit": this.userData.businessUnit
         };
-        this.relationService.getTaskPlanTemplate( request )
+        this.relationService.getTaskPlanTemplate( request );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: taskPlanTemplates', data );
                 if ( data.message ) {
@@ -491,7 +491,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
                 "businessUnit": this.userData.businessUnit
             };
             if ( ncTaskTemplateCodeTextReqDto.mtsn != null && ncTaskTemplateCodeTextReqDto.mtsn != 0 ) {
-                this.relationService.getMemoText( ncTaskTemplateCodeTextReqDto )
+                this.relationService.getMemoText( ncTaskTemplateCodeTextReqDto );
                     .subscribe( data => {
                         rowData.ncTaskCodeText = data.text;
                         this.ncTaskTemplateCodeText = data.text;

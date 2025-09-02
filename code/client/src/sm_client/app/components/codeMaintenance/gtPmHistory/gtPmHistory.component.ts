@@ -213,7 +213,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
 
     openAssetNumberFindForm() {
         this.assetNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 

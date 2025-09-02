@@ -199,7 +199,7 @@ export class TcmTransactionOutComponent extends BaseComponentController implemen
             workOrderPromise = firstValueFrom(this.tcmTransactionOutService.getWorkOrder({
                 "workOrder":    this.currentRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
-            }));
+            });
         }
 
         return workOrderPromise.then(data => {

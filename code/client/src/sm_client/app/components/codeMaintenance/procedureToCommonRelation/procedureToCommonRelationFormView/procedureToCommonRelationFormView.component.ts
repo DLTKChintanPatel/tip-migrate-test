@@ -137,7 +137,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     }
 
     deleteCriteriaRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -152,7 +152,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         selected.push(deletingRecord);
         let params: GtCommToCritRequestListDTO = {
             "commRefNum":          this.domain.currentSelectedRecord.commRefNum,
-            "gtCommtoCritRequest": lodash.cloneDeep(selected)
+            "gtCommtoCritRequest": lodash.cloneDeep(selected);
         };
         this.procedureToCommonRelationFormViewService.saveProcedureToCommCode(params).subscribe(data => {
             if (data.message) {
@@ -208,7 +208,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         this.newRec = this.selectedRelationIndex;
         let gtCommToCritRequestListDTO = {
             "commRefNum":          this.domain.currentSelectedRecord.commRefNum,
-            "gtCommtoCritRequest": lodash.cloneDeep(resp)
+            "gtCommtoCritRequest": lodash.cloneDeep(resp);
         };
         return this.procedureToCommonRelationFormViewService.saveProcedureToCommCode(gtCommToCritRequestListDTO).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("saveCommonCriteria:", data);
@@ -426,7 +426,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -81,7 +81,7 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.apqProcessReportTypeListService.getApqProcessReportList(params)
+            this.apqProcessReportTypeListService.getApqProcessReportList(params);
                 .subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -106,7 +106,7 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs(this);
     }
@@ -119,7 +119,7 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
     }
 
     getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.apqProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
@@ -130,10 +130,10 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
             superOnContentReady(e);
             this.apqProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.apqProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.apqProcessReportTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

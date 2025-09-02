@@ -326,7 +326,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                         "updateOptions":  false,
                         "agentServer":    this.userData.agentServer
                     };
-                    this.scheduleService.saveAgentsInfo(params)
+                    this.scheduleService.saveAgentsInfo(params);
                         .subscribe(data => {
                             if (data.message) {
                                 this.showWarningMessage(data.message);
@@ -382,7 +382,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
             "agentStatusPk": this.userData.agentStatusPk,
             "businessUnit":  this.domain.originalGridDataFromInterface.businessUnit
         };
-        this.scheduleService.getAgentInfo(params)
+        this.scheduleService.getAgentInfo(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

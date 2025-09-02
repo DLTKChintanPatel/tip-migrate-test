@@ -3349,7 +3349,7 @@ export class AngularDataService {
             this.startApiTimer();
             this.showLoadPanel();
             setTimeout(()=> {
-                this.setLoadPanelDefaultValues()
+                this.setLoadPanelDefaultValues();
             }, this.LOADING_WHEEL_PAUSE_LATENCY);
         }
     }

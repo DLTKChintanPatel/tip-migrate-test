@@ -13,12 +13,12 @@ export class RiskManagementModuleService {
     }
 
     getModuleSetupDataRSK(params: ModuleSetupRequestDTO) {
-        return this.angularDataService.getModuleSetupDataForRSK(params)
+        return this.angularDataService.getModuleSetupDataForRSK(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateRiskManagementModule(params) {
-        return this.angularDataService.saveOrUpdateRiskManagementModule(params)
+        return this.angularDataService.saveOrUpdateRiskManagementModule(params);
             .pipe(map(response => response.body));
     }
 }

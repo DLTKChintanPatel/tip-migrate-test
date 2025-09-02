@@ -208,7 +208,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         let request = {
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.gtMasterGridViewService.getToolTypeToStockRoom(request))
+        return firstValueFrom(this.gtMasterGridViewService.getToolTypeToStockRoom(request));
             .then(data => {
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -293,7 +293,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentGridResults = (this.domain.mapSource.store() as any)_array.slice();
+                this.domain.currentGridResults = (this.domain.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
                     this.domain.mapSource.load().then((items) => {
@@ -341,7 +341,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     navToListTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmasteridentification')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmasteridentification')]);
     }
 
     queryData(queryParams: QueryParamsType) {
@@ -498,7 +498,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     openContractFind () {
         this.contractFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -510,7 +510,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     openCustomerFindForm () {
         this.customerFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -522,7 +522,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     openPartNumberFindForm() {
         this.partNumberFindForm.loadComponent().then(component => {
-            component.showFindForm(true)
+            component.showFindForm(true);
         });
     }
 
@@ -534,7 +534,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     openAssetFamilyFindForm () {
         this.assetFamilyFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 

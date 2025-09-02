@@ -365,12 +365,12 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     }
 
     disabledCreateRelation(): boolean {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
+        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly();
             || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation(): boolean {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() 
+        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly();
             || this.disableDeleteButton || (this.userData.businessUnit != this.selectedRelation?.businessUnit);
     }
 
@@ -382,7 +382,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);

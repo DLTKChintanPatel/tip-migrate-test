@@ -62,7 +62,7 @@ export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonC
             "factoryCode":  this.domain.userData.factoryCode,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.factoryToDefectRelationQueryService.getNcFactoryList(params)
+        this.factoryToDefectRelationQueryService.getNcFactoryList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;

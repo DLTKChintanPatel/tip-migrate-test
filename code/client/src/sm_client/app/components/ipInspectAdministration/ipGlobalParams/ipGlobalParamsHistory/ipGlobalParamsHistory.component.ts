@@ -227,7 +227,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
             // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
       
-        gridConfig.stateStoring = this.ipGlobalParamsHistGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.ipGlobalParamsHistGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.ipGlobalParamsHistGridHelper.getToolBarConfig(gridConfig.columns);
     
         return gridConfig;
@@ -271,7 +271,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
     }
 
     navigateToActivationPage() {
-        this.router.navigate([this.navigationService.getRouteForState('app.ipglobalparams.ipglobalparamsactivation')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.ipglobalparams.ipglobalparamsactivation')]);
     }
 }
 

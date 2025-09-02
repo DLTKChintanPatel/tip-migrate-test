@@ -87,7 +87,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
-        this.factoryFindForm.componentSetter(element)
+        this.factoryFindForm.componentSetter(element);
     }
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -532,7 +532,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 "drawRedBorder":     false,
                 "dataSource":       this.domain.currentRecord,
                 "bindValue":         "configEffectiveDate",
-                "ngChangeEvent":    this.valChanged.bind(this)
+                "ngChangeEvent":    this.valChanged.bind(this);
             },
             {
                 "id":                "productionLapse",
@@ -711,7 +711,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 "isDisabled":       this.userViewOnly || this.domain.userViewOnly,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "ngClickEvent":     this.openStandardTextFind.bind(this)
+                "ngClickEvent":     this.openStandardTextFind.bind(this);
             },
             {
                 "id":                "faiOrgCode",
@@ -724,7 +724,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 "drawRedBorder":     false,
                 "dataSource":       this.domain.currentRecord,
                 "bindValue":         "faiOrgCode",
-                "ngChangeEvent":    this.valChanged.bind(this)
+                "ngChangeEvent":    this.valChanged.bind(this);
             },
             {
                 "id":                "poNumber",
@@ -784,7 +784,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                         this.goingToStateWithoutSaving = goingToState;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;      
                         
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then((response: string) => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.changeState();
@@ -1210,7 +1210,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         }
     }
     openPartFind () {
-        this.partNumberFindForm.loadComponent()
+        this.partNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -1250,7 +1250,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     openFactoryFind () {
-        this.factoryFindForm.loadComponent()
+        this.factoryFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -1263,7 +1263,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     openLoginFind () {
-        this.loginIdFindForm.loadComponent()
+        this.loginIdFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -1289,7 +1289,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
             "attachmentGrp": this.faiScopeAttachSettings.attachmentGrp
         };
         this.standardTextFindForm.loadComponent().then(component => {
-            component.showFindForm(false, copyToAttachmentDTO, "appliesToIpFaiScope")
+            component.showFindForm(false, copyToAttachmentDTO, "appliesToIpFaiScope");
         });
     }
 

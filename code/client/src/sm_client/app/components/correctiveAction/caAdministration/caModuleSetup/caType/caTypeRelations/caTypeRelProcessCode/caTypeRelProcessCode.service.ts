@@ -14,17 +14,17 @@ export class CaTypeRelProcessCodeService implements RelationTabServiceInterface 
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getCaTypeProcessCdRelList(params)
+        return this.angularDataService.getCaTypeProcessCdRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveCaTypeProcessCdRelRecord(params)
+        return this.angularDataService.updateSaveCaTypeProcessCdRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteCaTypeProcessCdRelRecord(params)
+        return this.angularDataService.deleteCaTypeProcessCdRelRecord(params);
             .pipe(map(response => response.body));
     }
 

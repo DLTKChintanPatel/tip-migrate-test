@@ -152,7 +152,7 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
             "store":    this.revisionHistoryData.slice(),
             "paginate": false
         });
-        this.currentRevisionHistoryGridResults = (this.mapSource.store() as any)_array.slice();
+        this.currentRevisionHistoryGridResults = (this.mapSource.store() as any)._array.slice();
     }
 }
 

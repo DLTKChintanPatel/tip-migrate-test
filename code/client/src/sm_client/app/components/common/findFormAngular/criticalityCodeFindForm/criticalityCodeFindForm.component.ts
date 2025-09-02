@@ -48,7 +48,7 @@ export class CriticalityCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -111,7 +111,7 @@ export class CriticalityCodeFindFormComponent implements OnInit {
     }
 
 	clickCriticalityCodeOkFunction() {
-		this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+		this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

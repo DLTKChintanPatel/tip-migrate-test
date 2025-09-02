@@ -64,7 +64,7 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
             "businessUnit":     this.userData.businessUnit,
             "queryLbu":         this.domain.userData.usingChildren
         };
-        this.productGroupQueryService.getProductGroupList( params )
+        this.productGroupQueryService.getProductGroupList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'productGroupList: ', data );
                 if ( data.message ) {

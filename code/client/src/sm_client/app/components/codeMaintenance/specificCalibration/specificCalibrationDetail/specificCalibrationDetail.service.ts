@@ -27,27 +27,27 @@ export class SpecificCalibrationDetailService {
     }
 
     getIpCommCritDescriptionListsData(): Observable<CriteriaDetailDropDownInfoResponseDTO> {
-        return this.angularDataService.getIpCommCritDescriptionListsData()
+        return this.angularDataService.getIpCommCritDescriptionListsData();
             .pipe(map(response => response.body));
     }
 
     getMemoHistText(request: MemoRequestDTO): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemoHistText(request)
+        return this.angularDataService.getMemoHistText(request);
             .pipe(map(response => response.body));
     }
 
     getDescriptionListsData(request: DefaultListsForCriteriaRequestDTO): Observable<IpCriteriaDetailDropDownInfoResponseDTO> {
-        return this.angularDataService.getDescriptionListsData(request)
+        return this.angularDataService.getDescriptionListsData(request);
             .pipe(map(response => response.body));
     }
 
     getAqlSampleList(request: GetAQLListRequestDTO): Observable<GetAQLListResponseDTO> {
-        return this.angularDataService.getAqlSampleList(request)
+        return this.angularDataService.getAqlSampleList(request);
             .pipe(map(response => response.body));
     }
 
     getMemoText(request: MemoRequestDTO): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemo(request)
+        return this.angularDataService.getMemo(request);
             .pipe(map(response => response.body));
     }
 
@@ -57,7 +57,7 @@ export class SpecificCalibrationDetailService {
     }
 
     getRequiredToolsGridList(params: GtCriteriaReqToolListRequestDTO): Observable<GtCriteriaReqToolListResponseDTO> {
-        return this.angularDataService.getGtCriteriaReqToolList(params)
+        return this.angularDataService.getGtCriteriaReqToolList(params);
             .pipe(map(response => response.body));
     }
 

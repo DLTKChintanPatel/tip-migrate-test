@@ -16,12 +16,12 @@ export class RepairOrderFormViewService {
     }
 
     checkRepairOrderClose(params: RepairOrderCloseCheckRequestDTO) {
-        return this.angularDataService.checkRepairOrderClose(params)
+        return this.angularDataService.checkRepairOrderClose(params);
           .pipe(map(response => response.body));
     }
 
     saveUpdateRepairOrder(params: RepairOrderUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateRepairOrder(params)
+        return this.angularDataService.saveUpdateRepairOrder(params);
             .pipe(map(response => response.body));
     }
 }

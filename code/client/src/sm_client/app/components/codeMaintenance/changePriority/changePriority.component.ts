@@ -59,7 +59,7 @@ export class ChangePriority extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CHANGE_PRIORITY);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
@@ -81,7 +81,7 @@ export class ChangePriority extends BaseComponentController implements OnInit, O
             "businessUnit":         this.userData.businessUnit,
             "isReactivating":      isReactivating
         };
-        this.changePriorityService.deleteReactiveChangePriority( params )
+        this.changePriorityService.deleteReactiveChangePriority( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);

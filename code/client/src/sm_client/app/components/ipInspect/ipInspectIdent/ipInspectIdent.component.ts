@@ -141,7 +141,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
+        this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('inspectionIdentProcessCodeModal', { static: false }) processCodeElement: ElementRef;
@@ -275,7 +275,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     getData () {
         const canPoupulateData = (
             (this.domain.ipsn != null || (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk))
-            && !this.domain.getIsStateFromIpUIConfig()
+            && !this.domain.getIsStateFromIpUIConfig();
         );
         if (canPoupulateData) {
             var self = this;
@@ -1235,7 +1235,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     viewInfoDrilldown() {
-        this.domain.infoDrillDown.loadComponent()
+        this.domain.infoDrillDown.loadComponent();
             .then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
@@ -1560,15 +1560,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent()
+        this.auditTrailComponent.loadComponent();
             .then(element => {
-                element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit)
+                element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit);
             });
     }
 
     openPartFind () {
         this.findFormLoaded.partNumberFindForm = true;
-        this.partNumberFindForm.loadComponent()
+        this.partNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -1592,7 +1592,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             params.project = this.domain.inspectDetails.ipRec.project;
         }
         this.findFormLoaded.programFindForm = true;
-        this.programCodeFindForm.loadComponent()
+        this.programCodeFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(params,false);
             });
@@ -1609,7 +1609,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openCommodityFind () {
         this.findFormLoaded.commodityFindForm = true;
-        this.commodityCodeFindForm.loadComponent()
+        this.commodityCodeFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -1625,7 +1625,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     openPartGroupFind () {
         this.findFormLoaded.partGroupFindForm = true;
 
-        this.partGroupFindForm.loadComponent()
+        this.partGroupFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -1639,7 +1639,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openWorkOrderFind () {
-        this.workOrderFindForm.loadComponent()
+        this.workOrderFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -1654,7 +1654,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openContractFind () {
         this.findFormLoaded.contractFindForm = true;
-        this.contractFindForm.loadComponent()
+        this.contractFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -1672,7 +1672,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
             let params: any = {};
             params.programCode = this.domain.inspectDetails.ipRec.programCode;
-        this.projectFindForm.loadComponent()
+        this.projectFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(params,false);
             });
@@ -1719,7 +1719,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     openWorkCenterFind () {
         this.findFormLoaded.workCenterFindForm = true;
 
-        this.workCenterFindForm.loadComponent()
+        this.workCenterFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -1751,7 +1751,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     openFactoryCodeFindForm () {
         let useLocatioToFactoryRel = this.myType.useLocationFactoryRel == "T";
-        this.factoryFindForm.loadComponent()
+        this.factoryFindForm.loadComponent();
             .then(element => {
                 element.showFindForm("IP", false, useLocatioToFactoryRel ? this.domain.inspectDetails.ipRec.location : null);
             });
@@ -1774,7 +1774,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openWarehouseFindForm () {
-        this.warehouseFindForm.loadComponent()
+        this.warehouseFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             });
@@ -1994,7 +1994,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if ( duplicateElement ) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = lodash.cloneDeep( selectedElements[i] );
                     // newElementToAdd.isRequired = 'T';

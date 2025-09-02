@@ -16,12 +16,12 @@ export class SurveyApprovalService {
   }
 
   reactivateSurveyApprovalClass(params: CodeUpdateRequestDTO) {
-    return this.angularDataService.reactivateSurveyApprovalClass(params)
+    return this.angularDataService.reactivateSurveyApprovalClass(params);
         .pipe(map(response => response.body));
   }
 
   deleteSurveyApprovalClass(params: CodeUpdateRequestDTO) {
-    return this.angularDataService.deleteSurveyApprovalClass(params)
+    return this.angularDataService.deleteSurveyApprovalClass(params);
         .pipe(map(response => response.body));
   }
 

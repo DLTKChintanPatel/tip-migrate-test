@@ -579,7 +579,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         allTools = this.selectedRows.map((row: GtMaster) => row.toolNum);
         while (parentList.length) {
             let assetNumberListTmp = this.assetNumberListGridData as GtMaster[];
-            let newList  = assetNumberListTmp.filter((row: GtMaster) => (!allTools.includes(row.toolNum)) 
+            let newList  = assetNumberListTmp.filter((row: GtMaster) => (!allTools.includes(row.toolNum));
                 && (parentList.includes(row.testStationNum)));
             parentList = [];
             newList.forEach(row=>{

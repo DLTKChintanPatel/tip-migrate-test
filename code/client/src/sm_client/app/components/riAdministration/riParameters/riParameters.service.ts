@@ -19,7 +19,7 @@ export class RiParametersService {
       this.angularDataService = angularDataService;
     }
     getMemoText(params: MemoRequestDTO) {
-      return this.angularDataService.getMemo(params)
+      return this.angularDataService.getMemo(params);
           .pipe(map(response => response.body));
     }
 

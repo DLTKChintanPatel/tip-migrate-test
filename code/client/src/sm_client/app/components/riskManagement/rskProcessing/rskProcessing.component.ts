@@ -74,7 +74,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         this.infoDrillDown.componentSetter(element);
     }
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
+        this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
@@ -385,7 +385,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         this.rskRecord.categoryList = lodash.cloneDeep(this.domain.getCategoryList()).map(item => ({
             "id":   item.category,
             "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
-        }));
+        });
         this.rskRecord.categoryList.sort((item1, item2) => item1.name < item2.name ? -1 : 1);
     }
 
@@ -436,10 +436,10 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
-                this.saveCustomElementsData(this.domain.getRskRecord())
+                this.saveCustomElementsData(this.domain.getRskRecord());
                     .then(() => {
                         this.saveDataCompleted(data?.rskData, data?.rskListRow, rskRecordParams.isCreating);
-                        this.initializeRskProcessingFields()
+                        this.initializeRskProcessingFields();
                      });
             }
         });
@@ -678,7 +678,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     openTaskPlanning(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsktaskplan')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsktaskplan')]);
     }
 
     disableTaskPlanButton(): boolean {
@@ -696,8 +696,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     openAddDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element))
+        this.dataSegmentFindForm.loadComponent();
+            .then(element => super.addDataSegment(element));
     }
 
     updateDmWhereUsedList(): void {

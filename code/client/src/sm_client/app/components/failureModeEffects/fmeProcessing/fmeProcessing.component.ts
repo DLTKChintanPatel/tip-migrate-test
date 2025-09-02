@@ -386,11 +386,11 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     getCategoryList() {
-        this.fmeRecord.categoryList = lodash.cloneDeep(this.domain.getCategoryList())
+        this.fmeRecord.categoryList = lodash.cloneDeep(this.domain.getCategoryList());
             .map(item => ({
                 "id":   item.category,
                 "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
-            }));
+            });
         this.fmeRecord.categoryList.sort((item1, item2) => item1.name < item2.name ? -1 : 1);
     }
 
@@ -445,7 +445,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                 this.saveDataCompleted(data.fmeData, data.fmeListRow, fmeRecordParams.isCreating);
                 this.subscribeForRecordLockNotification();
                 this.fmeRecord = lodash.cloneDeep(this.domain.getFmeRecord());
-                this.saveCustomElementsData(this.domain.getFmeRecord())
+                this.saveCustomElementsData(this.domain.getFmeRecord());
                     .then(() => this.initializeFmeProcessingFields());
             }
         });
@@ -745,7 +745,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     openTaskPlanning() {
-        this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmetaskplan')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmetaskplan')]);
     }
 
     disableAllValidationIcons() {

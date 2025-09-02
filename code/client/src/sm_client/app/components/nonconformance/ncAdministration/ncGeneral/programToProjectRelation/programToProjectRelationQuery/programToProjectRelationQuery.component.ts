@@ -71,7 +71,7 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
             "useProgramMrbAppr": null,
             "queryLbu":          this.domain.userData.usingChildren
         };
-        this.programToProjectRelationQueryService.getNCProgramList(params)
+        this.programToProjectRelationQueryService.getNCProgramList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ProgramList: ', data);
                 if (data.message) {

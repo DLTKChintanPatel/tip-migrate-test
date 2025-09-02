@@ -83,7 +83,7 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
                 "useRelation":  useRelation,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncTypeSetupCodeUsageForceService.getCauseCodesFromNcType( req )
+            this.ncTypeSetupCodeUsageForceService.getCauseCodesFromNcType( req );
                 .subscribe( data =>{
                     if ( data.message ) {
                         this.warningMessage = data.message;
@@ -111,7 +111,7 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
                 "useRelation":  useRelation,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncTypeSetupCodeUsageForceService.findDispositionCodeList( req )
+            this.ncTypeSetupCodeUsageForceService.findDispositionCodeList( req );
                 .subscribe( data =>{
                     if ( data.message ) {
                         this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -135,7 +135,7 @@ export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController imple
             let req = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncTypeSetupCodeUsageForceService.findProcessCodeList( req )
+            this.ncTypeSetupCodeUsageForceService.findProcessCodeList( req );
                 .subscribe( data =>{
                     if ( data.message ) {
                         this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

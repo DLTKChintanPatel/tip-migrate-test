@@ -136,7 +136,7 @@ export class LoginIdProgramCodeAccessService {
 
     getLoginIdProgramCodeAccess(params: BaseLoginIdRequestDTO) {
         return this.angularDataService
-            .getLoginIdProgramCodeAccess(params)
+            .getLoginIdProgramCodeAccess(params);
             .pipe(
                 map(response => response.body)
             );
@@ -144,7 +144,7 @@ export class LoginIdProgramCodeAccessService {
 
     getLoginIdProgramCodeAccessAuditTrail(params: BaseLoginIdRequestDTO) {
         return this.angularDataService
-            .getLoginIdProgramCodeAccessAuditTrail(params)
+            .getLoginIdProgramCodeAccessAuditTrail(params);
             .pipe(
                 map(response => response.body)
             );
@@ -152,7 +152,7 @@ export class LoginIdProgramCodeAccessService {
 
     getLoginIdProgramCodeAccessAllBusinessUnits(params: BaseLoginIdRequestDTO) {
         return this.angularDataService
-            .getLoginIdProgramCodeAccessAllBusinessUnits(params)
+            .getLoginIdProgramCodeAccessAllBusinessUnits(params);
             .pipe(
                 map(response => response.body)
             );
@@ -160,7 +160,7 @@ export class LoginIdProgramCodeAccessService {
 
     saveOrUpdateLoginIdProgramCodeAccess(params: LoginIdProgramCodeAccessSaveRequestDTO) {
         return this.angularDataService
-            .saveOrUpdateLoginIdProgramCodeAccess(params)
+            .saveOrUpdateLoginIdProgramCodeAccess(params);
             .pipe(
                 map(response => response.body)
             );

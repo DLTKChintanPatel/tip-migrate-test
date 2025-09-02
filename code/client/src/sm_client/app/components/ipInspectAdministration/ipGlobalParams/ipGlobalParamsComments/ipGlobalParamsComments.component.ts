@@ -90,7 +90,7 @@ export class IpGlobalParamsComments extends IpGlobalParamsController implements 
             };
 
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.ipGlobalParamsCommentsService.getMemoText(memoTextReqDto)
+                return this.ipGlobalParamsCommentsService.getMemoText(memoTextReqDto);
                     .subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.ipSetupComments = data.memoHtml;

@@ -77,7 +77,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setRskTypeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -137,13 +137,13 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
             }
             this.rskTypeListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.rskTypeListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.rskTypeListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.rskTypeListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.onRowClick = (e) => {

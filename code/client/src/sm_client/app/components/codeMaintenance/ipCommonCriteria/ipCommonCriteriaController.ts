@@ -372,7 +372,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (saveToDb) {
                 let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.saveDataToDb();
@@ -642,7 +642,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                     .show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (reqCritApproval != 'T' || data.isValid === true) {
                 let warningMessage = self.vari[0].DELETE_RECORD_CONFIRM;
-                self.tipSharedService.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
+                self.tipSharedService.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO);
                     .then(response => {
                         if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
                             softWarningMessageClickYes(parentScope);

@@ -76,10 +76,10 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
             "location":     this.record.location,
             "warehouse":    this.record.warehouse
         };
-        this.riMaintainLocByInspectionFormViewService.updateRiRecordLocation( params )
+        this.riMaintainLocByInspectionFormViewService.updateRiRecordLocation( params );
             .subscribe( data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let riMaintainLocByInsp = data.riMaintainLocByInsp;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(riMaintainLocByInsp, this.filterBy.bind(this));
@@ -112,7 +112,7 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

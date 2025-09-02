@@ -426,7 +426,7 @@ export class NcDispositionService {
     }
 
     updateDispositionLine(data: NcDispositionManagerSaveRequestDto) {
-        return this.angularDataService.updateDispositionLine(data).pipe(map(result => result.body))
+        return this.angularDataService.updateDispositionLine(data).pipe(map(result => result.body));
     }
 
     getNcDispositionManagerColumns (lang: Map<string, string>): TipGridColumn[] {

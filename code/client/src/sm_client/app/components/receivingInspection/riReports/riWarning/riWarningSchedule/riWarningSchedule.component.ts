@@ -160,7 +160,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
         let hh = Number.parseInt(timeList[0]);
         let mm = Number.parseInt(timeList[1]);
         let ss = Number.parseInt(timeList[2]);
-        detailedTime.setHours(hh, mm, ss, 0)
+        detailedTime.setHours(hh, mm, ss, 0);
         const hours = (detailedTime.getHours() % 12) ? detailedTime.getHours() % 12 : 12;
         const minutes = detailedTime.getMinutes();
         const seconds = detailedTime.getSeconds();
@@ -215,7 +215,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
             "updateOptions":  false,
             "agentServer":    this.userData.agentServer
         };
-        this.riWarningScheduleService.saveAgentsInfo(params)
+        this.riWarningScheduleService.saveAgentsInfo(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -245,7 +245,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
                 "interfaceType": this.userData.interfaceType,
                 "businessUnit":  this.userData.businessUnit
             };
-            this.riWarningScheduleService.runOnceAgentBackgroundProcessSendEmail(params)
+            this.riWarningScheduleService.runOnceAgentBackgroundProcessSendEmail(params);
                 .subscribe(data => {
                     if (data.messageType == 'ERROR' && data.message) {
                         this.showWarningMessage(data.message);
@@ -266,7 +266,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
             "businessUnit":     this.queryData.businessUnit,
             "mrpType":          this.queryData.mrpType
         };
-        this.riWarningScheduleService.changeAgentStatus(params)
+        this.riWarningScheduleService.changeAgentStatus(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

@@ -13,17 +13,17 @@ export class NcTypeSetupCaTypeRelationService implements RelationTabServiceInter
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getNcTypeCaRelation(params)
+        return this.angularDataService.getNcTypeCaRelation(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateNcTypeCaRelation(params)
+        return this.angularDataService.updateNcTypeCaRelation(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.updateNcTypeCaRelation(params)
+        return this.angularDataService.updateNcTypeCaRelation(params);
             .pipe(map(response => response.body));
     }
 

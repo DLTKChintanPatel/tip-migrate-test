@@ -512,7 +512,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "dataSource":        this.domain.inspectDetails.ipRec,
                 "bindValue":         "partGroup",
                 "ngClickEvent":      this.openPartGroupFind.bind(this),
-                "ngChangeEvent":     this.valChanged.bind(this) 
+                "ngChangeEvent":     this.valChanged.bind(this);
             }
     ];
 

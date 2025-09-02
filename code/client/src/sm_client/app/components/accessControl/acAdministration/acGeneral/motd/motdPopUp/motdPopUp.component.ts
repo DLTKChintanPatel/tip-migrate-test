@@ -80,7 +80,7 @@ export class MotdPopUp implements OnInit, AfterViewInit {
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.tipSharedService.angularDataService.getMemoText( motdTextParams )
+            this.tipSharedService.angularDataService.getMemoText( motdTextParams );
                 .pipe(map(response => (response as any).body)).subscribe( (data: any) => {
                     this.currMotdText = data.text;
                 } );

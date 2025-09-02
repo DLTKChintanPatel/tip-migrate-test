@@ -122,7 +122,7 @@ export class outToTransferService {
     }
 
     getSecGrpToGtTypeRelList(request: SecGrpRelListRequestDTO): Observable<SecGrpToGtTypeRelResponseDTO> {
-        return this.angularDataService.getSecGrpToGtTypeRelList(request)
+        return this.angularDataService.getSecGrpToGtTypeRelList(request);
             .pipe(map(response => response.body));
     }
 }

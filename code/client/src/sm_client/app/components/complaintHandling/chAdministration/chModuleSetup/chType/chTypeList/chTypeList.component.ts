@@ -71,7 +71,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setChTypeGridData.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
 
         this.domain.refreshMapSource();
@@ -125,13 +125,13 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
             e.component.beginUpdate();
             this.domain.chTypeListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.domain.chTypeListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.domain.chTypeListGridDataSource.storeState(e.component, this.domain.setChTypeListGridState.bind(this.domain))
+            this.domain.chTypeListGridDataSource.storeState(e.component, this.domain.setChTypeListGridState.bind(this.domain));
         };
         gridConfig.stateStoring = this.chTypeListGridHelper.initGridStateStoring(this.domain.getChTypeListGridState());
         gridConfig.toolbar = this.chTypeListGridHelper.getToolBarConfig(gridConfig.columns);

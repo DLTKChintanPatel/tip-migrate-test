@@ -70,7 +70,7 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
         this.domain.getCurrentRecordIndex.bind(this.domain),
         this.domain.setCurrentTitleOccupationGridResults.bind(this.domain),
         this.domain.setCurrentSelectedRecord.bind(this.domain),
-        this.domain.setCurrentRecordIndex.bind(this.domain)
+        this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -124,13 +124,13 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
             superOnContentReady(e);
             this.titleOccupationGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.titleOccupationGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.titleOccupationGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.titleOccupationGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.stateStoring = this.titleOccupationGridHelper.initGridStateStoring(this.domain.getGridSetting());

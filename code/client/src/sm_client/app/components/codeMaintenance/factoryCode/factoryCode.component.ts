@@ -94,7 +94,7 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
             });
@@ -109,7 +109,7 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
         };
         params.factoryRecord.RStatus = "I";
 
-        this.factoryCodeService.saveUpdateFactoryCode( params )
+        this.factoryCodeService.saveUpdateFactoryCode( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data?.message ) {
@@ -126,7 +126,7 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: FactoryCodeUpdateRequestDTO = {
@@ -137,7 +137,7 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
                     };
                     params.factoryRecord.RStatus = "A";
 
-                    this.factoryCodeService.saveUpdateFactoryCode( params )
+                    this.factoryCodeService.saveUpdateFactoryCode( params );
                         .subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                             if ( data?.message ) {
@@ -145,7 +145,7 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
                                 //DUPLICATE_RECORD_IN_OTHER_BU
                                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                                 this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
-                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();
                             }

@@ -170,7 +170,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
                 "toolNum":      this.domain.currentSelectedRecord.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
-            this.gtMasterTestStationService.getgtMasterTestStation(params)
+            this.gtMasterTestStationService.getgtMasterTestStation(params);
                 .subscribe(data=>{
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -237,7 +237,7 @@ export class GtMasterTestStationComponent extends GtMasterCommonController imple
             this.gtMasterTestStationListGridData.push(params);
             this.currentTestStationSelectedRecord = params;
             this.masterTestStationRecordIndex = this.gtMasterTestStationListGridData.length - 1;
-            this.updateGridRow()
+            this.updateGridRow();
         }
     }
 

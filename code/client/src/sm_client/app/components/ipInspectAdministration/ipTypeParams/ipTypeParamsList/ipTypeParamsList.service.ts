@@ -12,7 +12,7 @@ export class IpTypeParamsListService {
     }
     
     getIPTypeList() {
-        return this.angularDataService.getIPTypeList()
+        return this.angularDataService.getIPTypeList();
             .pipe(map(response => response.body));
     }
 

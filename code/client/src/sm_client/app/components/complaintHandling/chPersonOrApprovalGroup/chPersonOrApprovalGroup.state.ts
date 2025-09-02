@@ -13,7 +13,7 @@ import {ChPersonOrApprovalGroup} from './chPersonOrApprovalGroup.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {ChPersonOrApprovalGroup} from './chPersonOrApprovalGroup.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chpersonorapprovalgroup'])
+// this.router.navigate(['/chpersonorapprovalgroup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chPersonOrApprovalGroup')])
+// this.router.navigate([this.navigationService.getRouteForState('chPersonOrApprovalGroup')]);

@@ -133,10 +133,10 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.amTypeGridResults = (this.domain.mapSource.store() as any)_array.slice();
+                this.domain.amTypeGridResults = (this.domain.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.domain.mapSource.load()
+                    this.domain.mapSource.load();
                         .then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.amTypeGridResults = items;
@@ -161,7 +161,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]))
+                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]);
                 } else {
                     this.domain.currentRecordIndex = this.domain.amTypeGridResults.indexOf(e.data);
                     this.setRecord(e.data);

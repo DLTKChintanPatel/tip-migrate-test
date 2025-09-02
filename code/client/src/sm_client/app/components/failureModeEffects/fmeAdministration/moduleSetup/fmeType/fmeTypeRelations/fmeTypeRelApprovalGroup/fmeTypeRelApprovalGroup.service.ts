@@ -15,17 +15,17 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
     }
 
     getRelationRecordList(params: FmeTypeRequestDTO) {
-        return this.angularDataService.getFmeTypeApprGroupRelList(params)
+        return this.angularDataService.getFmeTypeApprGroupRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: FmeTypeApprGroupRelUpdateSaveRequestDTO) {
-        return this.angularDataService.updateSaveFmeApprGroupRelRecord(params)
+        return this.angularDataService.updateSaveFmeApprGroupRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: FmeTypeApprGroupRelUpdateSaveRequestDTO) {
-        return this.angularDataService.deleteFmeTypeApprGroupRelRecord(params)
+        return this.angularDataService.deleteFmeTypeApprGroupRelRecord(params);
             .pipe(map(response => response.body));
     }
 

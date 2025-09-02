@@ -46,7 +46,7 @@ export class ChangeManagementFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -118,7 +118,7 @@ export class ChangeManagementFindFormComponent implements OnInit {
         this.angularDataService.findChangeManagement(params).subscribe(data => {
                 if (data?.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.changeManagementList;
                     this.findFormComponent.navigateToListTab();
@@ -127,7 +127,7 @@ export class ChangeManagementFindFormComponent implements OnInit {
     }
 
     changeManagementGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

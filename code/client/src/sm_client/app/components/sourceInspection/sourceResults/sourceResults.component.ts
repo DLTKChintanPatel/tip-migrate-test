@@ -300,7 +300,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "isReadOnly":    this.currentRowIsReadOnly || this.suppressCriteria || this.recordIsViewOnly,
             "dataSource":    this,
             "bindValue":     "resultRemarks",
-            "ngChangeEvent": this.resultsRemarksChanged.bind(this)
+            "ngChangeEvent": this.resultsRemarksChanged.bind(this);
         };
 
         this.instElement = {
@@ -315,7 +315,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "isReadOnly":    this.recordIsViewOnly,
             "dataSource":    this,
             "bindValue":     "inspectorRemarks",
-            "ngChangeEvent":  this.inspectorRemarksChanged.bind(this)
+            "ngChangeEvent":  this.inspectorRemarksChanged.bind(this);
         };
     }
 
@@ -762,7 +762,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             // $("#Incomplete").prop("checked", true);
             this.setCriteriaFilterByIncomplete(true);
             //$("#gridContainer").dxDataGrid('instance').filter(["failed", "=", true]);
-            dataGrid.filter([ "failed", "=", true ])
+            dataGrid.filter([ "failed", "=", true ]);
             setTimeout(() => {
                 //$("#gridContainer").dxDataGrid('instance').selectRowsByIndexes([0]);
                 dataGrid.selectRowsByIndexes([0]);
@@ -922,7 +922,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             this.saveInspectionRowRequestDTO.riCrit = [];
             param.saveInspectionRowRequestDTO = this.saveInspectionRowRequestDTO;
             console.log(param);
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourcenccriteriaselect')]), { queryParams: { "data": param } });
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourcenccriteriaselect')], { queryParams: { "data": param } });
         });
     }
 
@@ -1135,7 +1135,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             if (incompleteCrit.length > 0) {
                 this.currentRowIsReadOnly = true;
                 this.resultAttachSettings.isViewOnly = true; //TODO: Work around until Attachment bar uses ng-disable.
-                this.warningMessage = "Warning. Criteria ".concat(rowData.critCode)
+                this.warningMessage = "Warning. Criteria ".concat(rowData.critCode);
                     .concat(" has other Criteria Code line item(s) which need to be completed first.  Criteria parameters are enabled for Criteria Code(s) ")
                     .concat(incompleteCrit.join(","));
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1373,7 +1373,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 };
 
                 if (instructionParams.mtsn != null) {
-                    this.sourceResultsService.getInstructionMemo(instructionParams)
+                    this.sourceResultsService.getInstructionMemo(instructionParams);
                         .subscribe(data => {
                             //$log.info(angular.toJson(data));
                             let htmlMemo;
@@ -1791,7 +1791,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 setTimeout(() => { //This allows the first change row to finish before changing rows again.
                     // $("#gridContainer").dxDataGrid('instance').selectRows(e.key, false);
                     // gridSelectRows(this.sourceResultsGridContainer, e.key, false);
-                    this.sourceResultsGridComponent.getGridInstance().selectRows([e.key], false)
+                    this.sourceResultsGridComponent.getGridInstance().selectRows([e.key], false);
                 }, 100);
             }
             this.criteriaErrorModalAllowsUserToContinue = allowUserToContinue;
@@ -2191,8 +2191,8 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
                 e.editorOptions.itemTemplate = (itemData, itemIndex, itemElement) => {
                     $('<div>')
-                        .appendTo(itemElement)
-                        .text(itemData.defectCode)
+                        .appendTo(itemElement);
+                        .text(itemData.defectCode);
                         .attr('title', itemData.defLongDesc);
                 };
             }
@@ -2712,7 +2712,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "businessUnit": selectedRowData.businessUnit
         };
         if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
-            this.sourceResultsService.getMemoText(standardTextMemoReqDto)
+            this.sourceResultsService.getMemoText(standardTextMemoReqDto);
                 .subscribe(data => {
                     this.standardTextModalValue = data.text;
                 });
@@ -2730,7 +2730,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             "businessUnit":        this.userData.businessUnit,
             "appliesToRiCriteria": "T",
         };
-        this.sourceResultsService.getSiStandardText(params)
+        this.sourceResultsService.getSiStandardText(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
@@ -2766,7 +2766,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.resultAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.resultAttachSettings.attachmentGrp;
 
-            this.sourceResultsService.copyAttachments(copyAttachmentsDTO)
+            this.sourceResultsService.copyAttachments(copyAttachmentsDTO);
                 .subscribe(data => {
                     this.resultAttachSettings.attachmentGrp = this.resultAttachSettings.attachmentGrp = data;
                     this.isAttachmentRevised = 'T';
@@ -2791,7 +2791,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.ncAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.ncAttachSettings.attachmentGrp;
 
-            this.sourceResultsService.copyAttachments(copyAttachmentsDTO)
+            this.sourceResultsService.copyAttachments(copyAttachmentsDTO);
                 .subscribe(data => {
                     this.ncAttachSettings.attachmentGrp = this.ncAttachSettings.attachmentGrp = data;
                     this.isAttachmentRevised = 'T'; 
@@ -2901,7 +2901,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
 
     getImage(): string {
         let img: any = `data:image/*;base64,${this.inpsectionImage}`;
-        img = this.domSanitizer.bypassSecurityTrustResourceUrl(img)
+        img = this.domSanitizer.bypassSecurityTrustResourceUrl(img);
         return img;
 
    }
@@ -2929,7 +2929,7 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
     // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
     switch (eventType) {
         case "stateChange":
-            super.cleanup()
+            super.cleanup();
             // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
             if (transitionInfo.goingToState != "app.sourceinspection.sourceidentification") {
                 this.unlockInspection(false);

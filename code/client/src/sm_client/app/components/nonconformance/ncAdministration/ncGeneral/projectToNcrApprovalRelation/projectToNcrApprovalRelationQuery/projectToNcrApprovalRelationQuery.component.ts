@@ -73,7 +73,7 @@ export class ProjectToNcrApprovalRelationQuery extends BaseComponentController i
             "priorityRating": this.domain.userData.priorityRating ? this.domain.userData.priorityRating : "",
             "queryLbu":       this.domain.userData.usingChildren
         };
-        this.projectToNcrApprovalRelationQueryService.getNCProjectList(params)
+        this.projectToNcrApprovalRelationQueryService.getNCProjectList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ProjectList: ', data);
                 if (data.message) {

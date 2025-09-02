@@ -174,7 +174,7 @@ export class PurchasingDetailService {
                 "businessUnit": userData.businessUnit
             };
             
-            this.getSiPwAdmin(params)
+            this.getSiPwAdmin(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
@@ -195,7 +195,7 @@ export class PurchasingDetailService {
         let params: SiCreateBeginRequestDTO = {
             "businessUnit": userData.businessUnit
         };
-        this.getSIConfig(params)
+        this.getSIConfig(params);
             .subscribe(result => {
                 // TODO: Fix hlog usage - $log.info('Received: ', result);
                 if (result.message) {

@@ -12,7 +12,7 @@ import {ProcessToDefectRelationDefectCode} from './processToDefectRelationDefect
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ProcessToDefectRelationDefectCode} from './processToDefectRelationDefect
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/processtodefectrelationdefectcode'])
+// this.router.navigate(['/processtodefectrelationdefectcode']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('processToDefectRelationDefectCode')])
+// this.router.navigate([this.navigationService.getRouteForState('processToDefectRelationDefectCode')]);

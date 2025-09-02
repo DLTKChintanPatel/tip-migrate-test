@@ -243,7 +243,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
         let res = this.validate();
         if (res.success) {
             if(!isNullOrEmpty(this.domain.chNumber)) {
-                this.validateChNumber()
+                this.validateChNumber();
                     .then(pass => {
                         if (pass) {
                             this.showChNumberRead = false;

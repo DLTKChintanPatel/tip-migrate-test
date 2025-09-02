@@ -123,14 +123,14 @@ export class TipProcessSubscriptionComponent implements OnInit {
 
     loadSubscriptionList() {
         this.dataSource
-            .getSubscriptionList(this.userData.businessUnit, this.parentInfo)
+            .getSubscriptionList(this.userData.businessUnit, this.parentInfo);
             .then(data => {
                 this.processSubscriptionGridData = data;
                 this.mapSource = new DataSource({
                     "store":    lodash.cloneDeep(this.processSubscriptionGridData),
                     "paginate": false
                 });
-                this.currentGridResults = this.mapSource.store()_array;
+                this.currentGridResults = this.mapSource.store()._array;
                 if(this.processSubscriptionGrid) {
                     this.processSubscriptionGrid.getGridInstance().refresh();
                 }
@@ -274,9 +274,9 @@ export class TipProcessSubscriptionComponent implements OnInit {
                         if (this.currentSubscriptionIndex != -1) {
                             lastSelectedRow = this.currentGridResults[this.currentSubscriptionIndex];
                         }
-                        this.currentGridResults = this.mapSource.store() ? this.mapSource.store()_array : [];
+                        this.currentGridResults = this.mapSource.store() ? this.mapSource.store()._array : [];
                         if (newFilter || newSortOptions) {
-                            this.mapSource.load()
+                            this.mapSource.load();
                                 .done( (items) => {
                                     // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     this.currentGridResults = items;
@@ -360,7 +360,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         };
 
         gridConfig.stateStoring = this.processSubscriptionGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.processSubscriptionGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.processSubscriptionGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -389,8 +389,8 @@ export class TipProcessSubscriptionComponent implements OnInit {
             "businessUnit":      this.userData.businessUnit,
             "includeChild":      false
         };
-        return firstValueFrom(this.angularDataService.getSubscriptionIdentsForCodeMaintenance(params))
-            .then(result => result.body)
+        return firstValueFrom(this.angularDataService.getSubscriptionIdentsForCodeMaintenance(params));
+            .then(result => result.body);
             .then(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -404,9 +404,9 @@ export class TipProcessSubscriptionComponent implements OnInit {
         if (!this.modified || this.dataSource.areSameRecord(this.currentGridResults[rowIndex], this.modifiedRow)) {
             this.loginIdRowIndex = rowIndex;
             let supplierRestObj = getRestrictSupplierParamInfoObj(this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
-            this.loginFindForm.loadComponent()
+            this.loginFindForm.loadComponent();
                 .then( component => {
-                    component.showFindForm(supplierRestObj, false)
+                    component.showFindForm(supplierRestObj, false);
                 })
         }
     }
@@ -598,7 +598,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         if (keys.length > 0) {
             const rowIndex = dataGrid.getRowIndexByKey(keys[0]);
             const row = this.currentGridResults[rowIndex];
-            this.dataSource.deleteSubscriptionRelation(row)
+            this.dataSource.deleteSubscriptionRelation(row);
                 .then(() => {
                     let index = this.processSubscriptionGridData.findIndex(item => this.dataSource.areSameRecord(row, item));
                     if (index != -1) {

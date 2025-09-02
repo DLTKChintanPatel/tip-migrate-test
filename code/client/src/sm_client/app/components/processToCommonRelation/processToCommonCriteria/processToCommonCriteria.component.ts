@@ -177,7 +177,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     }
 
     openDeleteRelationConfirmation(): void {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRow();
@@ -345,7 +345,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     } 
 
     commonCriteriaFindFormGridClickOK ( selectedCriterias: IpCommCrit[] ): void {
-        console.log(selectedCriterias.length)
+        console.log(selectedCriterias.length);
         if (lodash.size(selectedCriterias) > 0) {
            
             if (!this.selectMultipleRelation) {
@@ -454,7 +454,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     }
 
     showFindForms(): boolean {
-        return !lodash.isEmpty(this.domain) && !this.domain.isViewOnly() 
+        return !lodash.isEmpty(this.domain) && !this.domain.isViewOnly();
             && !lodash.isEmpty(this.selectedRelation) && this.selectedRelation.businessUnit == this.userData.businessUnit;
     }
 
@@ -462,7 +462,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

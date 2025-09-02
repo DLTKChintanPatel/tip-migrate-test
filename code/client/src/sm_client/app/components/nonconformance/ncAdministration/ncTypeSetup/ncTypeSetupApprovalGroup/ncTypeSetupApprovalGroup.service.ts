@@ -14,19 +14,19 @@ export class NcTypeSetupApprovalGroupService implements RelationTabServiceInterf
 
     getRelationRecordList(params) {
         // Use appropriate api call
-        return this.angularDataService.ncApprovalGroupByNcTypeList(params)
+        return this.angularDataService.ncApprovalGroupByNcTypeList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
         // Use appropriate api call
-        return this.angularDataService.createUpdateDeleteNcApproval(params)
+        return this.angularDataService.createUpdateDeleteNcApproval(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
         // Use appropriate api call
-        return this.angularDataService.createUpdateDeleteNcApproval(params)
+        return this.angularDataService.createUpdateDeleteNcApproval(params);
             .pipe(map(response => response.body));
     }
 

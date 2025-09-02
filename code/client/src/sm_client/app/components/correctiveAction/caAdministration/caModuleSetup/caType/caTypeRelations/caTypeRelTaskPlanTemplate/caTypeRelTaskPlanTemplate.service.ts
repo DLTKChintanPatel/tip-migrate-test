@@ -14,17 +14,17 @@ export class CaTypeRelTaskPlanTemplateService implements RelationTabServiceInter
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getCaTypeTaskPlanTempRelList(params)
+        return this.angularDataService.getCaTypeTaskPlanTempRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveCaTypeTaskPlanTempRelRecord(params)
+        return this.angularDataService.updateSaveCaTypeTaskPlanTempRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteCaTypeTaskPlanTempRelRecord(params)
+        return this.angularDataService.deleteCaTypeTaskPlanTempRelRecord(params);
             .pipe(map(response => response.body));
     }
 

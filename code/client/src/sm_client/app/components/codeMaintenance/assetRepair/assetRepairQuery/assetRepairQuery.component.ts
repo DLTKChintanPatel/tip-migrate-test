@@ -207,7 +207,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
             "ncRequired":       this.domain.userData.ncRequired ==  true ? 'T' : this.domain.userData.ncRequired == false ? 'F' : null,
             "replaceAction":    this.domain.userData.replaceAction == true ? 'T' : this.domain.userData.replaceAction == false ? 'F' : null            
         };
-        this.assetRepairQueryService.getAssetRepairList( params )
+        this.assetRepairQueryService.getAssetRepairList( params );
             .subscribe( data => {
                 console.log( 'listAssetRepair: ', data );
                 if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {

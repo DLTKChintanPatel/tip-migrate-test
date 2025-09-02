@@ -1562,7 +1562,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "workOrder":     this.dataObject.workOrder,
                 "businessUnit":  this.userData.businessUnit
             };
-            this.testInspectCreateService.getShopRecordToolsData(params)
+            this.testInspectCreateService.getShopRecordToolsData(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -1847,8 +1847,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         if (e.parentType == 'dataRow' && e.dataField == 'defectCode') {
             e.editorOptions.itemTemplate = (itemData, itemIndex, itemElement) => {
                 $('<div>')
-                    .appendTo(itemElement)
-                    .text(itemData.defectCode)
+                    .appendTo(itemElement);
+                    .text(itemData.defectCode);
                     .attr('title', itemData.defLongDesc);
             };
         }
@@ -2155,7 +2155,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     deleteToolList(): void {
         const deleteAssets: SFEToolUsageDTO[] = this.shopToolsDeleted.filter((deleteAsset) =>
-            !this.shopToolsGridData.some((asset) => asset.toolNum === deleteAsset.toolNum)    
+            !this.shopToolsGridData.some((asset) => asset.toolNum === deleteAsset.toolNum);
         );
         const params: SnToolUsageListDTO = {
             "snToolUsageList": deleteAssets
@@ -2199,7 +2199,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     getStandardRemarkMemo(selectedRowData: any): void {
-        this.testInspectCreateService.getStandardRemarkMemo(selectedRowData)
+        this.testInspectCreateService.getStandardRemarkMemo(selectedRowData);
             .subscribe(data => {
                 this.standardRemarkModalValue = (data.text || '');
             });
@@ -2235,7 +2235,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
         this.saveGridRowChanges();
         if (keys[0]) {
-            let copiedDefObj: any = this.newCopiedItem(keys[0])
+            let copiedDefObj: any = this.newCopiedItem(keys[0]);
             copiedDefObj.defectCode = defectCode;
             this.setDefectGridRow(copiedDefObj, defectCode);
             this.addRowToGrid(copiedDefObj);
@@ -2562,7 +2562,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 'partNumber':   this.dataObject.partNumber,
                 'businessUnit': this.userData.businessUnit
             };
-            this.testInspectCreateService.getTestInspectSerialAssign(params)
+            this.testInspectCreateService.getTestInspectSerialAssign(params);
                 .subscribe(results => {
                     let data = results;
                     if (data.message) {
@@ -2743,7 +2743,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "isTypeAhead":  false,
                 "partNumber":   this.dataObject.partNumber
             };
-            this.testInspectCreateService.getPartNumberList(params)
+            this.testInspectCreateService.getPartNumberList(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.validationWarningMessage = data.message;
@@ -2763,7 +2763,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "businessUnit": this.userData.businessUnit,
                 "workOrder":    this.dataObject.workOrder
             };
-            this.testInspectCreateService.findWorkOrderList(params)
+            this.testInspectCreateService.findWorkOrderList(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.validationWarningMessage =  this.getVariMessage(data.message);
@@ -2924,7 +2924,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     viewInfoDrilldown(fieldData: string, caption: string, type: number, fieldData2?: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.infoDrillDownComponent.loadComponent()
+            this.infoDrillDownComponent.loadComponent();
                 .then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,

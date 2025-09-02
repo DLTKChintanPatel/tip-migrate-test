@@ -111,7 +111,7 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
                         "processType":  SERVICE_TYPE,
                         "agentType":    AGENT_TYPE
                     };
-                    return firstValueFrom(this.agentLogService.getAgentLog(params))
+                    return firstValueFrom(this.agentLogService.getAgentLog(params));
                         .then((data) => {
                             if (data.message) {
                                 this.showWarningMessage(data.message);
@@ -181,7 +181,7 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
             "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
         };
 
-    this.agentLogService.changeAgentStatus(params)
+    this.agentLogService.changeAgentStatus(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -199,7 +199,7 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
                 "businessUnit":  this.domain.agentData.businessUnit,
                 "interfaceType": this.domain.agentData.interfaceType,
             };
-            this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params)
+            this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params);
                 .subscribe(data => {
                     this.showWarningMessage(data.message);
                     if (data.messageType == 'INFO') {
@@ -221,7 +221,7 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
             "agentStatusPk": this.domain.agentData.agentStatusPk,
             "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit
         };
-        this.agentLogService.getAgentInfo(params)
+        this.agentLogService.getAgentInfo(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -232,12 +232,12 @@ export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController
     }
 
     isScheduleTypePopulated() {
-        let laborOptionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
+        let laborOptionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {});
         return !isNullOrEmptyString(laborOptionsData.ScheduleType);
     }
 
     isAPIConnectionFieldsNotPopulated() {
-        let laborOptionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
+        let laborOptionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {});
         return isNullOrEmptyString(laborOptionsData.Username) || isNullOrEmptyString(laborOptionsData.Password)
             || isNullOrEmptyString(laborOptionsData.ApiUrl) || isNullOrEmptyString(laborOptionsData.ApiKey);
     }

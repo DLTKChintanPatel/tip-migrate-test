@@ -260,7 +260,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
           filterPanel: grid.option('filterPanel'),
           searchPanel: grid.option('searchPanel'),
           grouping: grid.option('grouping'),
-          sorting: grid.option('sorting')
+          sorting: grid.option('sorting');
       };
 
       // Update the store with new values

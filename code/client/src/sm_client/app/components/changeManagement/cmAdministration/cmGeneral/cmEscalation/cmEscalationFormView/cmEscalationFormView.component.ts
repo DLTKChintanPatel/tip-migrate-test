@@ -70,7 +70,7 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
                     "loginId":      this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.cmEscalationFormViewService.validateAssignToData( params )
+                this.cmEscalationFormViewService.validateAssignToData( params );
                     .subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
@@ -89,7 +89,7 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
     }
 
     saveData() {
-        this.validateEscalationId()
+        this.validateEscalationId();
             .then((isResolved: boolean) => {
                 if (isResolved) {
                     this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
@@ -102,7 +102,7 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
                         "selectedStatus": this.domain.userData.selectedStatus,
                     };
 
-                    this.cmEscalationFormViewService.saveCmEscalationData(params)
+                    this.cmEscalationFormViewService.saveCmEscalationData(params);
                         .subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveUpdateCmEscalation: ', data);
                             if (data.message) {
@@ -132,7 +132,7 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

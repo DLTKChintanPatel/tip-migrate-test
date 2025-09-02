@@ -12,7 +12,7 @@ import {DocumentViewerQuery} from './documentViewerQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {DocumentViewerQuery} from './documentViewerQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/documentviewerquery'])
+// this.router.navigate(['/documentviewerquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('documentViewerQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('documentViewerQuery')]);

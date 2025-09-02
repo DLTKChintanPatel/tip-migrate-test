@@ -47,7 +47,7 @@ export class ClauseIdFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -109,7 +109,7 @@ export class ClauseIdFindFormComponent implements OnInit {
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     false
         };
-        this.angularDataService.listClauseCodes(params)
+        this.angularDataService.listClauseCodes(params);
         .pipe(map(response => response.body)).subscribe(data =>{
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -122,7 +122,7 @@ export class ClauseIdFindFormComponent implements OnInit {
     }
 
     clauseIdGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

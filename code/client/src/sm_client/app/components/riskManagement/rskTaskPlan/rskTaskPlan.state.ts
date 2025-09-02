@@ -12,7 +12,7 @@ import { RskTaskPlanComponent } from "./rskTaskPlan.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RskTaskPlanComponent } from "./rskTaskPlan.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rsktaskplan'])
+// this.router.navigate(['/rsktaskplan']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTaskPlan')])
+// this.router.navigate([this.navigationService.getRouteForState('rskTaskPlan')]);

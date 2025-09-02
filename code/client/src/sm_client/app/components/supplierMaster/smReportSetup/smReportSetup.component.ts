@@ -258,7 +258,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
         };
         let self = this;
-        this.smReportSetupService.getReportSetupRecord(vendorReportSetupRequestDTO)
+        this.smReportSetupService.getReportSetupRecord(vendorReportSetupRequestDTO);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("reportSetup: ", data);
                 if (data.message) {
@@ -298,7 +298,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         let destinationView = uiLayoutUtils.getViewWithoutDataSources(this.destinationView, true);
         let ratingAlertView = uiLayoutUtils.getViewWithoutDataSources(this.ratingAlertView, true);
         let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true)
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
 
         let uiLayout = {
             "criticalView":    criticalView,
@@ -658,7 +658,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
             smRecordParams.siteCode = this.activateBySiteCode == true ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             smRecordParams.rstatus = 'A';
-            this.smReportSetupService.saveReportSetupRecord(smRecordParams)
+            this.smReportSetupService.saveReportSetupRecord(smRecordParams);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     let message = data.message;
@@ -1047,7 +1047,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {

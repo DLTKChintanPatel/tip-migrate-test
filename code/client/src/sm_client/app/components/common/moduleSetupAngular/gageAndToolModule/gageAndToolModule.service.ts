@@ -13,12 +13,12 @@ export class GageAndToolModuleService{
     }
 
     getModuleSetupDataForGT(params) {
-        return this.angularDataService.getModuleSetupDataForGT(params)
+        return this.angularDataService.getModuleSetupDataForGT(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateGageAndToolModule(params) {
-        return this.angularDataService.saveOrUpdateGageAndToolModule(params)
+        return this.angularDataService.saveOrUpdateGageAndToolModule(params);
             .pipe(map(response => response.body));
     }
 }

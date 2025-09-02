@@ -109,7 +109,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
                 "name": "history",
                 "url": "app.accesscontrol.globalproductparameters.globalproductparametershistory",
                 "title": "HISTORY",
-                "isVisible":this.showHistory.bind(this)
+                "isVisible":this.showHistory.bind(this);
             }
         ]
     }

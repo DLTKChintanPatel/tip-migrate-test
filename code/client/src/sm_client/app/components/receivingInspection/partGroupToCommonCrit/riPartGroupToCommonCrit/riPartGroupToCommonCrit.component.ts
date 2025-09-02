@@ -93,7 +93,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
         this.loadCommonCritList();
         var self = this;
         this.subscribeToEventQueueService(this.domain, "PART_GROUP_RECORD_CHANGED", (event) => {
-            self.loadCommonCritList()
+            self.loadCommonCritList();
         });
     }
 
@@ -111,7 +111,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             this.domain.getCurrentPGCritIndex.bind(this.domain),
             this.domain.setPartGroupCritList.bind(this.domain),
             this.domain.setCurrentPGCritData.bind(this.domain),
-            this.domain.setCurrentPGCritIndex.bind(this.domain)
+            this.domain.setCurrentPGCritIndex.bind(this.domain);
         );
         this.riPartGroupToCommonCritListGridConfig = this.getPartGroupToCommonCritGridConfig();
         this.loadCommonCritList();
@@ -184,7 +184,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             });
 
             this.riPGCritGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
            this.domain.partGroupToCommonRelationGridState = e.component.state();
             e.component.endUpdate();
@@ -371,7 +371,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deactivatePartGroupToCommonCritData();

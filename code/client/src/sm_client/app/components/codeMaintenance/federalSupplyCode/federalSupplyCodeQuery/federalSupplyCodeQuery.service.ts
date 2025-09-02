@@ -15,7 +15,7 @@ export class FederalSupplyCodeQueryService {
   }
 
   listFederalSupplyCode( params: GtFedSupplyCodeRequestDTO ) {
-    return this.angularDataService.listFederalSupplyCode(params)
+    return this.angularDataService.listFederalSupplyCode(params);
       .pipe(map(response => response.body));
   }
 }

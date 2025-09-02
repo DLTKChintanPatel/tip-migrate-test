@@ -59,7 +59,7 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
@@ -86,7 +86,7 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
             "doDeleteCode": true,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.capabilityCodeService.deleteCapability( params )
+        this.capabilityCodeService.deleteCapability( params );
             .subscribe( data => {
                 if ( data.message && data.message == "CAPABILITY_CODE_BEING_USED") {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -111,7 +111,7 @@ export class CapabilityCode extends BaseComponentController implements OnInit, O
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "reactivating": true
         };
-        this.capabilityCodeService.reactivateCapability( params )
+        this.capabilityCodeService.reactivateCapability( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);

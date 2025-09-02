@@ -12,7 +12,7 @@ import { CaTypeCaPopUp } from "./caPopUp.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CaTypeCaPopUp } from "./caPopUp.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/capopup'])
+// this.router.navigate(['/capopup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caTypeCaPopUp')])
+// this.router.navigate([this.navigationService.getRouteForState('caTypeCaPopUp')]);

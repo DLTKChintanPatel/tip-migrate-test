@@ -70,7 +70,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
       animated: false
     });
     this.modalRef.onHidden
-      .pipe(first())
+      .pipe(first());
       .subscribe(() => {
         if (this.restoreTabIndex) {
           this.restoreTabIndex();
@@ -106,7 +106,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
       "attachment": "",
       "proprietary": "F"
     };
-    this.tipAttachmentBarService.doProprietaryCheck(this.settings, this.vari)
+    this.tipAttachmentBarService.doProprietaryCheck(this.settings, this.vari);
       .then((proprietary: string) => {
         params.proprietary = proprietary;
         this.linkUrl(params);
@@ -114,7 +114,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
   }
 
   linkUrl(params: AttachmentUpdateRequestDTO): void {
-    const promise = this.tipAttachmentBarService.linkUrl(params)
+    const promise = this.tipAttachmentBarService.linkUrl(params);
       .then(response => {
         params.atSn = response.atSn;
         params.atRev = response.atRev;
@@ -124,7 +124,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
       })
       .catch(err => {
         let message = err.message ? err.message : err;
-        this.messageDialogService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":")
+        this.messageDialogService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":");
         console.log(err);
       })
     this.allPromisesUsedForSave.push(promise);
@@ -132,7 +132,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
 
   async complete(): Promise<void> {
     try {
-      await Promise.all(this.allPromisesUsedForSave)
+      await Promise.all(this.allPromisesUsedForSave);
     } catch (ex) {
       console.log(ex);
     }

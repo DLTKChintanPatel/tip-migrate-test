@@ -16,7 +16,7 @@ export class ChangePriorityQueryService {
   }
 
   getChangePriorityList(params: ChangePriorityListRequestDTO) {
-    return this.angularDataService.getChangePriorityList(params)
+    return this.angularDataService.getChangePriorityList(params);
         .pipe(map(response => response.body));
   }
 }

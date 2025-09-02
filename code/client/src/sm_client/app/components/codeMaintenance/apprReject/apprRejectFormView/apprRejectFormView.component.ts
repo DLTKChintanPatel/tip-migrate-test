@@ -121,7 +121,7 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
             "isReactivating": false
         };
 
-        this.apprRejectFormViewService.saveUpdateApprReject( params )
+        this.apprRejectFormViewService.saveUpdateApprReject( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'apprReject: ', data );
                 if ( data.message ) {
@@ -151,7 +151,7 @@ export class ApprRejectFormView extends ApprRejectCommonController implements On
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

@@ -113,7 +113,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     cleanup(eventType, transitionInfo?) {
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

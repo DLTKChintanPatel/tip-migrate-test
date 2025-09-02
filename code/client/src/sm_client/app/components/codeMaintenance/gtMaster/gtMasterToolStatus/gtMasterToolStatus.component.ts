@@ -500,7 +500,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.gtMasterToolStatusService.getMemo(memoRequestDto)
+                this.gtMasterToolStatusService.getMemo(memoRequestDto);
                     .subscribe(data => {
                         this.domain.gtMaster.toolLimitationComments = data.text;
                         this.domain.gtMaster.toolLimitationMtsnLoaded = lodash.cloneDeep(memoRequestDto.mtsn);
@@ -1134,7 +1134,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     openDepartmentFindForm() {
         this.departmentFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1146,7 +1146,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     openCriticalityCodeFindForm() {
         this.criticalityFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1160,7 +1160,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             let findFormParams = {
                 moduleType: "GT"
             };
-            component.showFindForm(findFormParams)
+            component.showFindForm(findFormParams);
         });
     }
 
@@ -1173,7 +1173,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     assetLimitaionQuery() {
         this.assetLimitationFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1195,7 +1195,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     showWarningMessageWithFocus(message: string) {
         this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.warningClickOk()
+            this.warningClickOk();
         });
     }
 } 

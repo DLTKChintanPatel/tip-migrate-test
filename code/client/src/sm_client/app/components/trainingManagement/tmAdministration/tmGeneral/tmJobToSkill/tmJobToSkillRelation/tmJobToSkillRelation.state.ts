@@ -12,7 +12,7 @@ import {TmJobToSkillRelation} from './tmJobToSkillRelation.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -22,7 +22,7 @@ import {TmJobToSkillRelation} from './tmJobToSkillRelation.component';
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage: // this.router.navigate(['/tmjobtoskillrelation'])
+// Navigation usage: // this.router.navigate(['/tmjobtoskillrelation']);
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmJobToSkillRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('tmJobToSkillRelation')]);

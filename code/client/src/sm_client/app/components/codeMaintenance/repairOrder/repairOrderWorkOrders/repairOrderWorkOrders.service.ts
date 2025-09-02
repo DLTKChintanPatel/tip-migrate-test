@@ -17,7 +17,7 @@ export class RepairOrderWorkOrdersService {
   }
 
   getWorkOrderRepairNumList(params: WorkOrderRepairNumListRequestDTO) {
-    return this.angularDataService.getWorkOrderRepairNumList(params)
+    return this.angularDataService.getWorkOrderRepairNumList(params);
       .pipe(map(response => response.body));
   }
 

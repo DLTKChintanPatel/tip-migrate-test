@@ -12,7 +12,7 @@ import {NcDailyActivityLog} from './ncDailyActivityLog.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {NcDailyActivityLog} from './ncDailyActivityLog.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncdailyactivitylog'])
+// this.router.navigate(['/ncdailyactivitylog']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncDailyActivityLog')])
+// this.router.navigate([this.navigationService.getRouteForState('ncDailyActivityLog')]);

@@ -17,7 +17,7 @@ export class CapabilityCodeQueryService {
   }
 
   getCapabilityCodeList(params: CapabilityCodesListRequestDTO) {
-    return this.angularDataService.getCapabilityCodeList(params)
+    return this.angularDataService.getCapabilityCodeList(params);
         .pipe(map(response => response.body));
   }
 }

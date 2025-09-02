@@ -186,7 +186,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             "isReadOnly":    false,
             "dataSource":    this,
             "bindValue":     "taskPlanText",
-            "ngChangeEvent": this.updateTaskPlanText.bind(this)
+            "ngChangeEvent": this.updateTaskPlanText.bind(this);
         };
 
         this.resultElement = {
@@ -194,7 +194,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             "isReadOnly":    false,
             "dataSource":    this,
             "bindValue":     "resultsText",
-            "ngChangeEvent": this.updateResultText.bind(this)
+            "ngChangeEvent": this.updateResultText.bind(this);
         };
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
@@ -423,10 +423,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 				let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
+				this.currentGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then((items) => {
                             this.currentGridResults = items;
 							let currentRowIndex = -1;
@@ -611,7 +611,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 GridHelper.disableCheckboxes(
                     e,
                     currentSelectedRows,
-                    (row) => this.isTaskInspectionComplete(row)
+                    (row) => this.isTaskInspectionComplete(row);
                 );
             }
         };
@@ -675,7 +675,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     let taskPlan: NcTaskPlanExtended =  result.taskPlanData[i];
                     taskPlan.taskCompleteIsEditable = this.isTaskCompleteEditable(taskPlan.taskPlanType);
                     taskPlan.inspectCompleteIsEditable = this.isInspectionCompleteEditable(taskPlan.taskPlanType);
-                    dataList.push(taskPlan)
+                    dataList.push(taskPlan);
                 }
                 // convert to Boolean from String
                 this.ncTaskPlanGridData = this.decideRowEditOrNot(dataList, isSortGridData);
@@ -824,7 +824,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             };
             this.taskPlanMtsnInProgress = rowData.taskPlanMtsn;
             if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
-                this.ncTaskPlanService.getMemoText(taskPlanTextReqDto)
+                this.ncTaskPlanService.getMemoText(taskPlanTextReqDto);
                     .then(data => {
                         if (this.taskPlanMtsnInProgress == rowData.taskPlanMtsn) {//Update only if that was last requested
                             this.taskPlanText = data.text;
@@ -845,7 +845,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             };
             this.resultMtsnInProgress = rowData.resultMtsn;
             if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
-                this.ncTaskPlanService.getMemoText(resultTextReqDto)
+                this.ncTaskPlanService.getMemoText(resultTextReqDto);
                     .then(data => {
                         if (this.resultMtsnInProgress == rowData.resultMtsn) {//Update only if that was last requested
                             this.resultsText = data.text;
@@ -1370,7 +1370,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
+                let promise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO));
                     .then(result => {
                         rowData.attachGrpTaskPlan = result;
                     });
@@ -1386,7 +1386,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     "businessUnit": rowData.businessUnit
                 };
                 if (ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0) {
-                    let promise = this.ncTaskPlanService.getMemoText(ncTaskCodeTextReqDto)
+                    let promise = this.ncTaskPlanService.getMemoText(ncTaskCodeTextReqDto);
                         .then(data => {
                             rowData.ncTaskCodeText = data.text;
                         });
@@ -1449,7 +1449,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 "businessUnit": rowData.businessUnit
             };
             if (ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0) {
-                this.ncTaskPlanService.getMemoText(ncTaskCodeTextReqDto)
+                this.ncTaskPlanService.getMemoText(ncTaskCodeTextReqDto);
                     .then(data => {
                         this.ncTaskCodeText = data.text;
                     });
@@ -1481,7 +1481,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             "disposition":  this.currentDisp,
             "businessUnit": this.userData.businessUnit
         };
-        this.ncTaskPlanService.getTaskPlanTemplate(request)
+        this.ncTaskPlanService.getTaskPlanTemplate(request);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1542,7 +1542,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                 "businessUnit": this.userData.businessUnit
             };
             if (ncTaskTemplateCodeTextReqDto.mtsn != null && ncTaskTemplateCodeTextReqDto.mtsn != 0) {
-                this.ncTaskPlanService.getMemoText(ncTaskTemplateCodeTextReqDto)
+                this.ncTaskPlanService.getMemoText(ncTaskTemplateCodeTextReqDto);
                     .then(data => {
                         rowData.ncTaskCodeText = data.text;
                         this.ncTaskTemplateCodeText = data.text;
@@ -1760,7 +1760,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     showWarningEmptyAssignToOrComment(message: string, continueWithoutResultComment: boolean = false, continueWithoutAssignTo: boolean = false): void {
         message = message + '\n' + this.vari[0].DO_YOU_WISH_TO_CONTINUE;
-        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.saveTaskPlans(true, false, continueWithoutResultComment, continueWithoutAssignTo);

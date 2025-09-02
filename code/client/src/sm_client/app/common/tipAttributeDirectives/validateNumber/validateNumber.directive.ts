@@ -42,9 +42,9 @@ export class ValidateNumber{
     }
     if (!valid) {
       let warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
-      this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+      this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         .then(() => {
-          this.element.nativeElement.focus()
+          this.element.nativeElement.focus();
         });
     }
     if (value !== null && value !== undefined && value.length > 0 && valid) {
@@ -73,9 +73,9 @@ export class ValidateNumber{
         } else {
           warningMessage = this.vari[0].INVALID_NUMERIC_RANGE;
         }
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
           .then(() => {
-            this.element.nativeElement.focus()
+            this.element.nativeElement.focus();
           });
       }
     }

@@ -15,7 +15,7 @@ import { CaActionHistoryComponent } from "./caActionHistory.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { CaActionHistoryComponent } from "./caActionHistory.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/caactionhistory'])
+// this.router.navigate(['/caactionhistory']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('CaActionHistory')])
+// this.router.navigate([this.navigationService.getRouteForState('CaActionHistory')]);

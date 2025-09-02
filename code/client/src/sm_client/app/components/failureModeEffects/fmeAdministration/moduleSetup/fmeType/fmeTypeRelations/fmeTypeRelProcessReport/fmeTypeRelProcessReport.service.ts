@@ -16,22 +16,22 @@ export class FmeTypeRelProcessReportService implements RelationTabServiceInterfa
     }
 
     getFmeProcessReportList(params: BaseRequestDTO) {
-        return this.angularDataService.getFmeProcessReportList(params)
+        return this.angularDataService.getFmeProcessReportList(params);
             .pipe(map(response => response.body));
     }
 
     getRelationRecordList(params: FmeProcessReportTypeRelListRequestDTO) {
-        return this.angularDataService.getFmeTypeReportTypeRelList(params)
+        return this.angularDataService.getFmeTypeReportTypeRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: FmeProcessReportTypeRelSaveUpdateRequestDTO) {
-        return this.angularDataService.updateSaveFmeReportTypeRelRecord(params)
+        return this.angularDataService.updateSaveFmeReportTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: FmeProcessReportTypeRelSaveUpdateRequestDTO) {
-        return this.angularDataService.deleteFmeTypeReportTypeRelRecord(params)
+        return this.angularDataService.deleteFmeTypeReportTypeRelRecord(params);
             .pipe(map(response => response.body));
     }
 

@@ -230,7 +230,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !this.editedTraceableCode) {
-                this.domain.currentTraceableCodesIndex = this.domain.currentTraceableCodesGridResults.indexOf(e.data)
+                this.domain.currentTraceableCodesIndex = this.domain.currentTraceableCodesGridResults.indexOf(e.data);
                 this.setTraceableCode(e.data);
             }
         };

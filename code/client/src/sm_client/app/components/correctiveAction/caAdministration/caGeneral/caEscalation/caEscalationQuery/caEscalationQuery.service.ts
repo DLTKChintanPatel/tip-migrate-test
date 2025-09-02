@@ -16,12 +16,12 @@ export class CaEscalationQueryService {
   }
 
   getCaTypeCurrentList( params: CaTypeRequestDTO ) {
-    return this.angularDataService.getCaTypeCurrentList(params)
+    return this.angularDataService.getCaTypeCurrentList(params);
       .pipe(map(response => response.body));
   }
 
   getCaListForEsca( params: CaListEscalationRequestDTO ) {
-    return this.angularDataService.getCaListForEsca(params)
+    return this.angularDataService.getCaListForEsca(params);
       .pipe(map(response => response.body));
   }
 }

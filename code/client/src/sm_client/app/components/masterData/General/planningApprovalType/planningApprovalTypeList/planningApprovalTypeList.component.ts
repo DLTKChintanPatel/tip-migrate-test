@@ -51,7 +51,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setVisibleItems.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.subscribeToEvents();
         this.planningApprovalTypeGridConfig = this.getListGridConfig();
@@ -74,7 +74,7 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
 	}
 
 	ngOnDestroy(): void {
-        super.onDestroy()
+        super.onDestroy();
 	}
 
     updateFocusedRow(row?: GPlanningApprovalType) {
@@ -116,13 +116,13 @@ export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommo
             superOnContentReady(e);
             this.planningApprovalTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateFocusedRow.bind(this)
+                changeRecordSelection: this.updateFocusedRow.bind(this);
             });
             this.planningApprovalTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateFocusedRow.bind(this)
+                changeRecordSelection: this.updateFocusedRow.bind(this);
             });
             e.component.endUpdate();
-            this.planningApprovalTypeGridDataSource.storeState(e.component, this.domain.setGridSettings.bind(this.domain))
+            this.planningApprovalTypeGridDataSource.storeState(e.component, this.domain.setGridSettings.bind(this.domain));
             this.domain.setBrowseModeBtnState();
         };
 

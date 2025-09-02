@@ -423,16 +423,16 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.certValue = {
             "S": this.getVariMessage('SUPPLIER_MASTER'),
             "P": this.getVariMessage('PART_NUMBER'),
-            "B": this.getVariMessage('BOTH')
+            "B": this.getVariMessage('BOTH');
         };
         this.RateMethod = {
             "Window": this.getVariMessage('WINDOW'),
-            "Scale":  this.getVariMessage('SCALE')
+            "Scale":  this.getVariMessage('SCALE');
         };
         this.PoRateMethods = {
             "":       "",
             "Window": this.getVariMessage('WINDOW'),
-            "Scale":  this.getVariMessage('SCALE')
+            "Scale":  this.getVariMessage('SCALE');
         };
         this.ratingOptions = {
             "O03": this.getVariMessage('OVERALL_3_MONTH'),
@@ -443,7 +443,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "Q12": this.getVariMessage('QUALITY_12_MONTH'),
             "D03": this.getVariMessage('DELIVERY_3_MONTH'),
             "D06": this.getVariMessage('DELIVERY_6_MONTH'),
-            "D12": this.getVariMessage('DELIVERY_12_MONTH')
+            "D12": this.getVariMessage('DELIVERY_12_MONTH');
         };
         this.SkipLotRatingOptions = {
             "O03": this.getVariMessage('OVERALL_3_MONTH'),
@@ -454,7 +454,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "Q12": this.getVariMessage('QUALITY_12_MONTH'),
             "D03": this.getVariMessage('DELIVERY_3_MONTH'),
             "D06": this.getVariMessage('DELIVERY_6_MONTH'),
-            "D12": this.getVariMessage('DELIVERY_12_MONTH')
+            "D12": this.getVariMessage('DELIVERY_12_MONTH');
         };
 
         this.alertUseRateOptions = {
@@ -469,7 +469,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "D01": this.getVariMessage('DELIVERY_1_MONTH'),
             "D03": this.getVariMessage('DELIVERY_3_MONTH'),
             "D06": this.getVariMessage('DELIVERY_6_MONTH'),
-            "D12": this.getVariMessage('DELIVERY_12_MONTH')
+            "D12": this.getVariMessage('DELIVERY_12_MONTH');
         };
 
         this.caStatusRates = {
@@ -477,7 +477,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "WA":  this.getVariMessage('WA'),
             "WFL": this.getVariMessage('WFL'),
             "WCL": this.getVariMessage('WCL'),
-            "CLS": this.getVariMessage('CLS')
+            "CLS": this.getVariMessage('CLS');
         };
     }
 
@@ -558,10 +558,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             superOnContentReady(e);
             this.categoryListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.categoryListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.categoryListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
@@ -902,7 +902,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
     }
 
@@ -1255,7 +1255,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
         this.emptyCategoryInfo();
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('suppliercategoryuiconfig')) {
-            this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]);
         }
         setTimeout(()=> {
             $('#generalTab').trigger('click');
@@ -1806,7 +1806,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 if(this.domain.saveDataDisable) {
                     this.uiConfigTabActive = true;
                     $('#generalUiConfig').trigger('click');
-                    this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory.suppliercategoryuiconfig.general')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory.suppliercategoryuiconfig.general')]);
                     setTimeout(()=> {
                         this.openTab(event, tabId);
                     }, 300);
@@ -1821,7 +1821,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         this.openTab(event, tabId);
                     }, 300);
                 }
-                this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]);
                 break;
         }
     }
@@ -1844,7 +1844,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             showModal('#SrCatUpdateWarningMess');
         } else {
             this.uiConfigTabActive = false;
-            this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]);
             setTimeout(()=> {
                 this.openTab(event, 'list');
             }, 300);
@@ -1878,7 +1878,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 this.openTab(event, 'history');
             }, 300);
         }
-        this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]);
     }
 
     openTab(event: Event, tabId: string): void {
@@ -1964,7 +1964,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     allowNext(): boolean {
-        return this.domain.categoryListGridData && this.domain.saveDataDisable && !this.isLanguageEdited()
+        return this.domain.categoryListGridData && this.domain.saveDataDisable && !this.isLanguageEdited();
             && this.domain.currentRecordIndex < (this.domain.categoryListGridData.length - 1) && this.domain.categoryListGridData.length > 1;
     }
 

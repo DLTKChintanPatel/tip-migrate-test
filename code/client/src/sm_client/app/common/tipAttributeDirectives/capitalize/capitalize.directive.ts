@@ -13,7 +13,7 @@ export class CapitalizeDirective {
 
     @HostListener('input', ['$event']) onInput($event) {
         if (this.capitalize) {
-            this.capitalizeInput()
+            this.capitalizeInput();
         }
     }
 

@@ -65,7 +65,7 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
             this.domain.getCurrentSelectedIndex.bind(this.domain),
             this.domain.setCurrentSampleMethodListGridData.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentSelectedIndex.bind(this.domain)
+            this.domain.setCurrentSelectedIndex.bind(this.domain);
         )
         this.loadGridData();
     }
@@ -107,10 +107,10 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
             this.domain.firstLoad = false;
             this.sampleMethodGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.sampleMethodGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.sampleMethodGridDataSource.storeState(e.component, this.domain.setSampleMethodGridListState.bind(this.domain));

@@ -12,7 +12,7 @@ import {RiSpecificCriteriaQuery} from './riSpecificCriteriaQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RiSpecificCriteriaQuery} from './riSpecificCriteriaQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rispecificcriteriaquery'])
+// this.router.navigate(['/rispecificcriteriaquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riSpecificCriteriaQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('riSpecificCriteriaQuery')]);

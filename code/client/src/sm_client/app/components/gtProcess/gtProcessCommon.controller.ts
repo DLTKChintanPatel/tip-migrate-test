@@ -400,7 +400,7 @@ export class GtProcessCommonController extends BaseComponentController {
             "toolNum":      this.domain.gtSelectRow.toolNum,
             "businessUnit": this.domain.gtSelectRow.businessUnit
         };
-        return firstValueFrom(this.gtProcessService.getgtMasterPreventiveMaintenance(params))
+        return firstValueFrom(this.gtProcessService.getgtMasterPreventiveMaintenance(params));
             .then(data=>{
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -481,7 +481,7 @@ export class GtProcessCommonController extends BaseComponentController {
 
     navigateToState(stateName, params?, reloadPage?) {
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(stateName)], { queryParams: params,{ "reload": stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(stateName)], { queryParams: params,{ reload: stateName } }).then(() => window.location.reload());
         } else {
             this.router.navigate([this.navigationService.getRouteForState(stateName)], { queryParams: params });
         }
@@ -757,7 +757,7 @@ export class GtProcessCommonController extends BaseComponentController {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
                 },
-                "onClickOkInPrompt": () => this.clearRecordChanged()
+                "onClickOkInPrompt": () => this.clearRecordChanged();
             });
         }
     }
@@ -781,7 +781,7 @@ export class GtProcessCommonController extends BaseComponentController {
                 } else if (this.domain.gtSelectRow.ncsn == null || this.domain.gtSelectRow.ncsn == 0) {
                     this.gtProcessYesNoMessage = this.vari[0].REVERSE_CALIBRATION_TO_W_WARNING;
                     this.ynSelect = "statusSToWWarn";
-                    this.messageDialogBoxService.show(this.gtProcessYesNoMessage, MESSAGE_DIALOG_BOX.YESNO)
+                    this.messageDialogBoxService.show(this.gtProcessYesNoMessage, MESSAGE_DIALOG_BOX.YESNO);
                     .then(response => {
                         if (response == MESSAGE_DIALOG_BOX.YES) {
                             this.clickWarningYes();
@@ -838,7 +838,7 @@ export class GtProcessCommonController extends BaseComponentController {
                         this.domain.gtProcessListGridData = this.domain.gtProcessListGridData.filter(element => element.gtsn != gtsn);
                         // this.domain.gtSelectRow.inspStatus = "W";
                         // this.domain.gtSelectRow.gtsn = "";
-                        this.router.navigate(['app.gtprocess.gtprocesslist'], { queryParams: {},  { "reload": 'app.gtprocess.gtprocesslist' }  });
+                        this.router.navigate(['app.gtprocess.gtprocesslist'], { queryParams: {},  { reload: 'app.gtprocess.gtprocesslist' }  });
                     }
                 }
             });
@@ -853,7 +853,7 @@ export class GtProcessCommonController extends BaseComponentController {
             "businessUnit": self.userData.businessUnit,
             "gtsn":         this.domain.gtSelectRow.gtsn,
         };
-        this.gtProcessService.getgtProcessData(request)
+        this.gtProcessService.getgtProcessData(request);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("changeRecord getgtProcessData: ", data);
                 if ( data.message ) {
@@ -981,7 +981,7 @@ export class GtProcessCommonController extends BaseComponentController {
             "gtsn":         this.domain.gtSelectRow.gtsn,
         };
 
-        this.gtProcessService.getgtProcessData(request)
+        this.gtProcessService.getgtProcessData(request);
         .subscribe(data => {
             // TODO: Fix hlog usage - $log.info("changeRecord getgtProcessData: ", data);
             if ( data.message ) {

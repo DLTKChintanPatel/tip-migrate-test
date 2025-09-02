@@ -18,12 +18,12 @@ export class CapabilityCodeFormViewService {
     }
 
     updateCapability(params: CodeUpdateRequestDTO) {
-        return this.angularDataService.updateCapability(params)
+        return this.angularDataService.updateCapability(params);
             .pipe(map(response => response.body));
     }
 
     createCapability(params: CodeCreateRequestDTO) {
-        return this.angularDataService.createCapability(params)
+        return this.angularDataService.createCapability(params);
             .pipe(map(response => response.body));
     }
 }

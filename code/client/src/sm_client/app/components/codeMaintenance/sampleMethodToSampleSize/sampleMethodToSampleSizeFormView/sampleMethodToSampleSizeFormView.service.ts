@@ -16,12 +16,12 @@ export class SampleMethodToSampleSizeFormViewService {
     }
 
     getSampleMethodToSampleSizeList(params: GetSampleMethodToSampleSizeListRequestDTO) {
-        return this.angularDataService.getSampleMethodToSampleSizeList(params)
+        return this.angularDataService.getSampleMethodToSampleSizeList(params);
         .pipe(map(response => response.body));
     }
 
     sampleMethodToSampleSizeSaveOrUpdate(params: SampleMethodToSampleSizeSaveOrUpdateRequestDTO) {
-        return this.angularDataService.sampleMethodToSampleSizeSaveOrUpdate(params)
+        return this.angularDataService.sampleMethodToSampleSizeSaveOrUpdate(params);
         .pipe(map(response => response.body));
     }
 

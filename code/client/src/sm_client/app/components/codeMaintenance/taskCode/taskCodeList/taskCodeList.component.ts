@@ -77,7 +77,7 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentTaskCodeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -130,7 +130,7 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
                 forceSelection: true
             });
             this.taskCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.taskCodeGridDataSource.storeState(e.component, this.domain.setTaskCodeGridState.bind(this.domain));
@@ -139,7 +139,7 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.taskcode.taskcodeformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.taskcode.taskcodeformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();
@@ -149,8 +149,8 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
             }
         };
 
-        gridConfig.stateStoring = this.taskCodeGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.taskCodeGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.stateStoring = this.taskCodeGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.taskCodeGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }

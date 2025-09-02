@@ -56,7 +56,7 @@ export default class MessageDialogBoxService {
                 onModalReady(this.bsModalRef);
             }
             this.bsModalRef.onHidden
-            .pipe(first())
+            .pipe(first());
             .subscribe(() => {
                 resolve("");
                 setTimeout(() => {

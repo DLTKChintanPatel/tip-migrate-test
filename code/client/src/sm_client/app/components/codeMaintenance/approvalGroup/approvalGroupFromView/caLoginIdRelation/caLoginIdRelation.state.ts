@@ -12,7 +12,7 @@ import { CaLoginIdRelationComponent } from './caLoginIdRelation.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CaLoginIdRelationComponent } from './caLoginIdRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/caloginidrelation'])
+// this.router.navigate(['/caloginidrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caLoginIdRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('caLoginIdRelation')]);

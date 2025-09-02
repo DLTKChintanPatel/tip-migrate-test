@@ -94,7 +94,7 @@ export class RiParametersCommonController extends BaseComponentController {
         let params : BusinessUnitOnlyRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.riParametersService.getRiSetup(params))
+        return firstValueFrom(this.riParametersService.getRiSetup(params));
             .then(data => {
                 if (data.message) {
                     let message = this.getVariMessage(data.message);
@@ -227,7 +227,7 @@ export class RiParametersCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordIsEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

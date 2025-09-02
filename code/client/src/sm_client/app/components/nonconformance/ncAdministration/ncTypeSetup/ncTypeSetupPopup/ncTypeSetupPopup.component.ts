@@ -103,7 +103,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
             "module":       "NC",
-            "dllFormSnList": this.ncTypeSetupPopupService.getNcPopupIds()
+            "dllFormSnList": this.ncTypeSetupPopupService.getNcPopupIds();
         };
         this.ncTypeSetupPopupService.getPopupListData(params).subscribe(data =>{
             if (data.message) {
@@ -273,16 +273,16 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     populateDropdownDataForNcConclusionPop(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.dropDownData = {
             "methodCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_METHOD_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_METHOD_CODE && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "resultCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_RESULT_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_RESULT_CODE && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "conclusionCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_CONCLUSION_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_CONCLUSION_CODE && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "remedialActionCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CONCLUSION_POPUP_REMEDIAL_ACTION_CODE && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };
     }
@@ -290,13 +290,13 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     populateDropDownDataForNcCustInterface(additionalParams: PopupAdditionalParamsType) {
         additionalParams.dropDownData = {
             "endCategoryList": this.domain.popupCodeSetupData.gDllCodes
-                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_END_CATEGORY && code.rstatus == 'A')
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_END_CATEGORY && code.rstatus == 'A');
                                         .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "classCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_CLASS_CODE && code.rstatus == 'A')
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_CLASS_CODE && code.rstatus == 'A');
                                         .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "defectClassCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE && code.rstatus == 'A')
+                                        .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUST_INTERFACE_POPUP_DEFECT_CLASS_CODE && code.rstatus == 'A');
                                         .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };
     }
@@ -304,7 +304,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     populateDropdownDataForNcPredispPop9(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.dropDownData = {
             "postMortemAnalysisCodeList": this.domain.popupCodeSetupData.gDllCodes
-                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_9_POST_MORTEM_ANALYSIS_CODE && code.rstatus == 'A')
+                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_9_POST_MORTEM_ANALYSIS_CODE && code.rstatus == 'A');
                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };
     }
@@ -312,16 +312,16 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     populateDropdownDataForNcClosurePop4(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.dropDownData = {
             "testTypeCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEST_TYPE_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
             "activityCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_ACTIVITY_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_ACTIVITY_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
             "temperatureCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEMPERATURE_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_TEMPERATURE_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
             "faultCorrectedCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CLOSURE_POPUP_4_FAULT_CORRECTED_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc}  }),
         };
     }
@@ -329,13 +329,13 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     populateDropdownDataForNcCustInterfacePopup2(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.dropDownData = {
             "endCategoryList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_END_CATEGORY && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "classCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLASS_CODE && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "clifscodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_CUSTOMER_INTERFACE_POPUP_2_CLIFS_CODE && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}})
         };
     }
@@ -343,10 +343,10 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     populateDropdownDataForNcDisPopup7(additionalParams: PopupAdditionalParamsType): void {
         additionalParams.dropDownData = {
             "siteCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_SITE_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_SITE_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
             "inspectionCodeList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_INSPECTION_CODE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_DISP_POPUP_7_INSPECTION_CODE && code.rstatus == 'A');
                                 .map((code) => { return {"name": code.codeId, "description": code.codeDesc} }),
         };
     }

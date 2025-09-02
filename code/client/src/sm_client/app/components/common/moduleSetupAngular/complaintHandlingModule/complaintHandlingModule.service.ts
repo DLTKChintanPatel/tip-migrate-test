@@ -13,12 +13,12 @@ export class ComplaintHandlingModuleService{
     }
 
     getModuleSetupDataForCH(params) {
-        return this.angularDataService.getModuleSetupDataForCH(params)
+        return this.angularDataService.getModuleSetupDataForCH(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateComplaintHandlingModule(params) {
-        return this.angularDataService.saveOrUpdateComplaintHandlingModule(params)
+        return this.angularDataService.saveOrUpdateComplaintHandlingModule(params);
             .pipe(map(response => response.body));
     }
 }

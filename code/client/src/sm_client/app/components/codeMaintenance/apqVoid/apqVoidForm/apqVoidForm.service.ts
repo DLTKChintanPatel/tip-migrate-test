@@ -14,7 +14,7 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
     }
 
     voidApq(params: ApqVoidRequestDTO) {
-      return this.angularDataService.voidApq(params)
+      return this.angularDataService.voidApq(params);
       .pipe(map(response => response.body));
     }
 

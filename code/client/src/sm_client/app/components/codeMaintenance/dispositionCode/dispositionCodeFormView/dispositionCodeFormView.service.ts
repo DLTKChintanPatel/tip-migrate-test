@@ -15,7 +15,7 @@ export class DispositionCodeFormViewService {
     }
 
     saveUpdateDispositionCode(params: DispositionCodeUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateDispositionCode(params)
+        return this.angularDataService.saveUpdateDispositionCode(params);
             .pipe(map(response => response.body));
     }
 }

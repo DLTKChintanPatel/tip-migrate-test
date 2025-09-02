@@ -197,7 +197,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setSelectedListRow.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
 
         this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );

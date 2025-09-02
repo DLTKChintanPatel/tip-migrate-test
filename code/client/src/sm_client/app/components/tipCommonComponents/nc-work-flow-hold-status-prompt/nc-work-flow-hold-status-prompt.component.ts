@@ -58,7 +58,7 @@ export class NcWorkFlowHoldStatusPromptComponent extends BaseComponentController
                 if (showPrompt) {
                     this.ncWorkflowHoldStatusGridData = data.serialList;
                     let warningMessage = this.parentInfo.moduleType == "NC" ?
-                        this.getVariMessage("ONE_OR_MORE_SERIAL_UNDER_NC_WORKFLOW_AND_CANT_BE_ADDED_TO_SECOND_NC")
+                        this.getVariMessage("ONE_OR_MORE_SERIAL_UNDER_NC_WORKFLOW_AND_CANT_BE_ADDED_TO_SECOND_NC");
                         : this.getVariMessage("ONE_OR_MORE_SERIAL_UNDER_NC_WORKFLOW_AND_CANT_BE_TRANSACTED") ;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         showModal('#ncWorkFlowHoldStatusPrompt');

@@ -315,7 +315,7 @@ export  class TraceableResultService {
                 "drawRedBorder":    false,
                 "dataSource":       self.tccData,
                 "bindValue":        "operationCode",
-                "ngClickEvent":     self.openOperationFind.bind(self)
+                "ngClickEvent":     self.openOperationFind.bind(self);
             },
             {
                 "id":               "tccWorkOrder",

@@ -74,7 +74,7 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
                 "businessUnit":  this.userData.businessUnit,
                 "mrpType":       this.userData.mrpType
             };
-            this.overwriteSettingsService.getAgentOverwriteSettings(params)
+            this.overwriteSettingsService.getAgentOverwriteSettings(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
@@ -113,7 +113,7 @@ export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonCont
             "businessUnit":      this.userData.businessUnit,
             "mrpType":           this.userData.mrpType
         };
-        return this.overwriteSettingsService.saveAgentOverwriteSettings(params)
+        return this.overwriteSettingsService.saveAgentOverwriteSettings(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

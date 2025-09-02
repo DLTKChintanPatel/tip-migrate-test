@@ -45,7 +45,7 @@ export class CaHumanFactoryCategoryQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.caHumanFactoryCategoryQueryService.getCaHumanFactoryCategoryListByQuery(params)
+        this.caHumanFactoryCategoryQueryService.getCaHumanFactoryCategoryListByQuery(params);
             .subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

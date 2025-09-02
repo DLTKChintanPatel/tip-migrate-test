@@ -425,7 +425,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 "siteCode":     ""
             };
 
-            this.getCaData( params )
+            this.getCaData( params );
                 .then( data => {
                     if ( !data?.message || data.messageType === 'INFO' ) {
                         this.domain.setCaData( data );
@@ -1054,7 +1054,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     getAttachmentSettings(isReadOnly: boolean) {
@@ -1219,8 +1219,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.domain.getCaRecord()?.caStatus != 'CLS' && this.domain.getCaRecord()?.caStatus != 'VD' &&
             !this.domain.lockedByOther &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T'
-            && ((this.domain.getCaType() && this.domain.getCaType()?.limitReassignToAuthor == "T")
-                ? this.userData.loginId == this.domain.getCaRecord()?.caInspector : true)
+            && ((this.domain.getCaType() && this.domain.getCaType()?.limitReassignToAuthor == "T");
+                ? this.userData.loginId == this.domain.getCaRecord()?.caInspector : true);
             && this.domain.relatedCaTypeAllowsEdit);
     }
 
@@ -1252,7 +1252,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     isCustomElementValid(element, chLetter): void {
         // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
         let customElementData = this.customElementDataByLetter[chLetter];
-        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue]))) {
+        if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue])) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {
@@ -1330,7 +1330,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
                 },
-                "onClickOkInPrompt": () => this.resetEditFlags()
+                "onClickOkInPrompt": () => this.resetEditFlags();
             });
         }
     }
@@ -1440,7 +1440,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     /**Called when user click on Add Data segment from CA Type setup */
     addDataSegment() {
-        this.dataSegmentFindForm.loadComponent()
+        this.dataSegmentFindForm.loadComponent();
         .then(element => {
             let findFormParams = {
                 "appliesTo": "CA"
@@ -1504,7 +1504,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     showInfoDrillDown(caption: string, params: InfoDrilldownRequestDTO): void {
-        this.domain.infoDrillDown.loadComponent()
+        this.domain.infoDrillDown.loadComponent();
             .then(element => {
                 element.showInfoDrilldown(caption, params);
             })
@@ -1751,7 +1751,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     isPopupEditable(popupModalStatus: string, editPopupWoReverseProperty: string): boolean {
 	    return !this.isStatusViewOnly && (this.caRecord?.caStatus === popupModalStatus 
 		    || (this.caRecord?.caStatus == 'CLS' && editPopupWoReverseProperty === 'T' 
-			    && this.domain.getCaPwadmin().alwEditWoRevCls === 'T')
+			    && this.domain.getCaPwadmin().alwEditWoRevCls === 'T');
 		    || (!['NEW','CLS', 'VD'].includes(this.caRecord?.caStatus) && editPopupWoReverseProperty === 'T'
 			    && this.domain.getCaPwadmin().alwEditWoRev === 'T'));
     }
@@ -1762,7 +1762,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
     isPopupComplete(frcCmplt: string, caLines: CalineD[] | CalineCaCo[], warningMessage?: string): boolean {
         if (frcCmplt == 'T') {
-            let incompleteLetterAndLineList = caLines.filter(caLine => caLine.popupComplete == 'F')
+            let incompleteLetterAndLineList = caLines.filter(caLine => caLine.popupComplete == 'F');
                 .map((caLine) => {
                     return caLine.caLetter;
                 });
@@ -1825,16 +1825,16 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         additionalParams.modalWidth = "1200px";
         additionalParams.dropDownData = {
             "validationRequiredList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VALIDATION_REQUIRED && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VALIDATION_REQUIRED && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "verifiedList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VERIFIED && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VERIFIED && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "caEffectivityRequiredList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_CA_EFFECTIVITY_REQUIRED && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_CA_EFFECTIVITY_REQUIRED && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "adverseEffectOnDeviceList": this.domain.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_ADVERSE_EFFECT_ON_DEVICE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_ADVERSE_EFFECT_ON_DEVICE && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };
     }

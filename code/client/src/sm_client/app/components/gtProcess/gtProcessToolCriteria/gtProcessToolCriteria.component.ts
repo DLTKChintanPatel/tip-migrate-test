@@ -807,7 +807,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             this.warningMessage = this.vari[0].RESULT_TEXT_HAS_NOT_BEEN_ENTERED_WARN;
             this.warningMessage = this.warningMessage.replace("%1%", this.selectedCriteria.critCode);
             let warningMessage = this.warningMessage;
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.saveCritRows().then( () => {
@@ -846,7 +846,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             this.zoom = 1;
             this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.resultAttachmentGrp;
             this.instructionAttachSettings.attachmentGrp = this.selectedCriteria.instAttachmentGrp;
-            this.getAttachmentImage(this.selectedCriteria ? this.selectedCriteria.attachmentGrpViewable : 0)
+            this.getAttachmentImage(this.selectedCriteria ? this.selectedCriteria.attachmentGrpViewable : 0);
         }
     }
 
@@ -1352,7 +1352,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
     findFormCommonCrit () {
         this.commonCriteriaFindForm.loadComponent().then(component => {
-            component.showFindForm("GT", false)
+            component.showFindForm("GT", false);
         });
     }
 
@@ -1772,7 +1772,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
 
     showAuditTrail(): void {
-        this.auditTrailComponent.loadComponent()
+        this.auditTrailComponent.loadComponent();
             .then(element => {
                 element.showAuditTrail('GT_CAL_RESULT', this.selectedCriteria.gtCalResultPk, this.selectedCriteria.businessUnit);
             });

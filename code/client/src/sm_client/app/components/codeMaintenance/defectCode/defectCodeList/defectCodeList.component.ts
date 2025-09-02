@@ -72,7 +72,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentDefectCodeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -126,13 +126,13 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
             superOnContentReady(e);
             this.defectCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.defectCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.defectCodeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.defectCodeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.stateStoring = this.defectCodeGridHelper.initGridStateStoring(this.domain.getGridSetting());
@@ -164,7 +164,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
     clearGridSelection() {
         this.domain.currentRecordIndex = -1;
         this.domain.currentSelectedRecord = null;
-        let dataGrid = this.domain.dataGrid.getGridInstance()
+        let dataGrid = this.domain.dataGrid.getGridInstance();
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);

@@ -16,7 +16,7 @@ export class ApqVoidService {
       this.angularDataService = angularDataService;
     }
     saveUpdateTmJobCode(params: JobTypeListRequestDTO) {
-      return this.angularDataService.saveUpdateTmJobCode(params)
+      return this.angularDataService.saveUpdateTmJobCode(params);
       .pipe(map(response => response.body));
   }
 }

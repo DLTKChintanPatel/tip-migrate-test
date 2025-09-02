@@ -114,7 +114,7 @@ export class CharManagement extends CharManagementCommonController implements On
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CHAR_MANAGEMENT);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateRecord(true);
@@ -154,7 +154,7 @@ export class CharManagement extends CharManagementCommonController implements On
             "workerPath": './scripts/worker.min.js',
             "corePath":   './scripts/tesseract-core.wasm.js',
             "gzip":       false,
-            "logger":     m => console.log(m)
+            "logger":     m => console.log(m);
         }).then(worker => {
             this.domain.tesseractWorker = worker;
             (async () => {

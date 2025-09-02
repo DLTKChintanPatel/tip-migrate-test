@@ -70,7 +70,7 @@ export class ChToCaRelation extends ChReportsCommonController implements OnInit,
     }
 
     triggerReport() {
-        this.validateChNumber()
+        this.validateChNumber();
             .then(pass => {
                 if (pass) {
                     this.updateMRUs();

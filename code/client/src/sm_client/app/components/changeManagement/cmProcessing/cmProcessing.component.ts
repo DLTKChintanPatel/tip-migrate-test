@@ -152,7 +152,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         this.infoDrillDown.componentSetter(element);
     }
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
+        this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
@@ -562,7 +562,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     getCategoryList(): void {
-        this.cmRecord.categoryList = lodash.cloneDeep(this.domain.categoryList)
+        this.cmRecord.categoryList = lodash.cloneDeep(this.domain.categoryList);
             .map(item => ({
                 "id":   item.category,
                 "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
@@ -571,7 +571,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     getChangeDispositionList(): void {
-        this.cmRecord.changeDispositionList = lodash.cloneDeep(this.domain.changeDispositionList)
+        this.cmRecord.changeDispositionList = lodash.cloneDeep(this.domain.changeDispositionList);
             .map(item => ({
                 "id":   item.changeDisposition,
                 "name": item.changeDisposition + (item.changeDispositionDesc ? (' - ' + item.changeDispositionDesc) : '')
@@ -589,7 +589,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     getChangePriorityList(): void {
-        this.cmRecord.changePriorityList = lodash.cloneDeep(this.domain.changePriorityList)
+        this.cmRecord.changePriorityList = lodash.cloneDeep(this.domain.changePriorityList);
             .map(item => ({
                 "id":   item.changePriority,
                 "name": item.changePriority + (item.changePriorityDesc ? (' - ' + item.changePriorityDesc) : '')
@@ -659,7 +659,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
                 this.domain.doNotCheckRecordLockStatus = true;
                 this.subscribeForRecordLockNotification();
                 this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
-                this.saveCustomElementsData(this.domain.getCmRecord())
+                this.saveCustomElementsData(this.domain.getCmRecord());
                     .then(() => this.initializeCmProcessingFields());
             }
         });
@@ -1122,7 +1122,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     openTaskPlanning(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmtaskplan')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmtaskplan')]);
     }
 
     openPersonApprovalGroupModal(): void {
@@ -1959,7 +1959,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     clearSearchableInputWithStatusField(event: Event, element: TipQaUiElement): void {
-        if ((element.dataSource[element.bindValue] || element.dataSource[element.bindValue2])
+        if ((element.dataSource[element.bindValue] || element.dataSource[element.bindValue2]);
                 && this.isFindFormValidlyOpenedFromInputField()) {
             element.dataSource[element.bindValue] = "";
             element.dataSource[element.bindValue2] = "";

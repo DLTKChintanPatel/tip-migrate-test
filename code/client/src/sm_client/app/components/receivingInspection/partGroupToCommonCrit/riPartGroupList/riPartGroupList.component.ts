@@ -55,7 +55,7 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
         this.gridcanedit = false;
 
         this.subscribeToEventQueueService(this.domain, "PART_GROUP_RECORD_CHANGED", (event) => {
-            this.changeSelectedRow()
+            this.changeSelectedRow();
         });
     }
 
@@ -72,7 +72,7 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setPartGroupList.bind(this.domain),
             this.domain.setCurrentPartGroupData.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.riPartGroupListGridConfig = this.getGridConfig();
     }
@@ -102,7 +102,7 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
             });
 
             this.riPartGroupGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
 
         };
@@ -125,7 +125,7 @@ export class RiPartGroupList extends BaseComponentController implements OnInit, 
     }
 
     changeState() {
-        this.router.navigate([this.navigationService.getRouteForState('app.ripartgrouptocommonrelation.ripartgrouptocommoncrit')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.ripartgrouptocommonrelation.ripartgrouptocommoncrit')]);
     }
 
     updateHeaderInfo(data) {

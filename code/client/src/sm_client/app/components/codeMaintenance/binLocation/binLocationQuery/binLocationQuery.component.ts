@@ -64,7 +64,7 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
             "businessUnit":        this.userData.businessUnit,
             "queryLbu":            this.domain.userData.usingChildren
         };
-        this.binLocationQueryService.getBinLocationList( params )
+        this.binLocationQueryService.getBinLocationList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'binLocationList: ', data );
                 if ( data.message ) {

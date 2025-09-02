@@ -142,7 +142,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
             "businessUnit": this.userData.businessUnit
         };
         let tempCurrentRecordIndex = this.currentRecordIndex ? this.currentRecordIndex : 0;
-        this.getgtMasterPreventiveMaintenance(params)
+        this.getgtMasterPreventiveMaintenance(params);
             .then(data=>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -427,7 +427,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
             "rstatus":       "A",
             "businessUnit": this.userData.businessUnit
         };
-        this.gtMasterPreventiveMaintenanceService.listIntervalType( params )
+        this.gtMasterPreventiveMaintenanceService.listIntervalType( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'listIntervalType: ', data );
                 if ( data.message ) {
@@ -617,7 +617,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     openSupplierFindForm () {
         if (this.gridCanEdit) {
             this.supplierFindForm.loadComponent().then(component => {
-                component.showFindForm()
+                component.showFindForm();
             });
         }
     }
@@ -631,7 +631,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     showMaintenanceDetails() {
         this.maintenanceDetails.loadComponent().then(component => {
-            component.showMaintenanceDetails(this.currentSelectedRecord, true)
+            component.showMaintenanceDetails(this.currentSelectedRecord, true);
         });
 
     }
@@ -639,7 +639,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     openProcedureCodeFindForm() {
         if (this.gridCanEdit) {
             this.procedureCodeFindForm.loadComponent().then(component => {
-                component.showFindForm()
+                component.showFindForm();
             });
         }
     }

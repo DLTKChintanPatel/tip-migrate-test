@@ -18,7 +18,7 @@ import { NcClosureComponent } from "./ncClosure.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -29,7 +29,7 @@ import { NcClosureComponent } from "./ncClosure.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncclosure'])
+// this.router.navigate(['/ncclosure']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('NcClosure')])
+// this.router.navigate([this.navigationService.getRouteForState('NcClosure')]);

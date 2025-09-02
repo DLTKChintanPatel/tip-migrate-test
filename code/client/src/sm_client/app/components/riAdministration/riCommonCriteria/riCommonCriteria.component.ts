@@ -165,7 +165,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 				this.showOkWarningMessage(data.message);
 			} else if (this.domain.riSetup.reqCritApproval != 'T' || data.isValid === true) {
 				let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-				this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO)
+				this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO);
 					.then(response => {
 						if (response == MESSAGE_DIALOG_BOX.YES) {
 							this.saveDataToDb(true);

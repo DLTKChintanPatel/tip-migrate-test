@@ -199,9 +199,9 @@ export class CmListComponent extends ChangemanagementCommonController implements
                         if (this.cmMapSource) {
                             this.cmMapSource.filter(this.filter ? this.filter : null);
                             this.cmMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                            this.domain.currentGridResults = this.cmMapSource.store() ? (this.cmMapSource.store() as any)_array.slice() : [];
+                            this.domain.currentGridResults = this.cmMapSource.store() ? (this.cmMapSource.store() as any)._array.slice() : [];
                             if (newFilter || newSortOptions) {
-                                this.cmMapSource.load()
+                                this.cmMapSource.load();
                                     .then((items) => {
                                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                         this.domain.currentGridResults = items;

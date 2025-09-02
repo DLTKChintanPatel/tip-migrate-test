@@ -125,7 +125,7 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
         this.clear ();
     }
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
     setUserData(userData: any) {
         this.userData = userData;

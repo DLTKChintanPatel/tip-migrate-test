@@ -16,7 +16,7 @@ export class RiMasterRelationSkipLotService {
     }
 
     getRiSkipLotHistoryList(params: RiFirstRcptSkipLotSampleListRequestDTO) {
-        return this.angularDataService.getRiSkipLotHistoryList(params)
+        return this.angularDataService.getRiSkipLotHistoryList(params);
           .pipe(map(response => response.body));
     }
 

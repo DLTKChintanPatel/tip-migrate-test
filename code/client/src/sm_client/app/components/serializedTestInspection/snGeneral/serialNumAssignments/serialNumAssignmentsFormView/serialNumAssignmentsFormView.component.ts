@@ -165,7 +165,7 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
             };
 
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                this.serialNumAssignmentsFormViewService.getMemoText(memoTextReqDto)
+                this.serialNumAssignmentsFormViewService.getMemoText(memoTextReqDto);
                     .subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
@@ -369,7 +369,7 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
             "storedUid":       this.domain.selectedListRow.storedUid,
             "rawUid":          this.domain.selectedListRow.rawUid,
             "concatenatedUid": this.domain.selectedListRow.concatenatedUid,
-            "isViewOnly":      this.isSerialNumAssignmentsViewOnly()
+            "isViewOnly":      this.isSerialNumAssignmentsViewOnly();
         } ];
 
         this.tipUidFormComponent.openUidForm(this, rows, true);

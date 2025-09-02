@@ -59,7 +59,7 @@ export class ViewAllocationsCommonController extends BaseComponentController {
             "moduleType":   'TCM'
         };
 
-        this.viewAllocationsService.getModuleSetupData(params)
+        this.viewAllocationsService.getModuleSetupData(params);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

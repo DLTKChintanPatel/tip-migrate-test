@@ -14,17 +14,17 @@ export class CaTypeRelDefectLocationService implements RelationTabServiceInterfa
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getCaTypeDefectLocRelList(params)
+        return this.angularDataService.getCaTypeDefectLocRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveCaTypeDefectLocRelRecord(params)
+        return this.angularDataService.updateSaveCaTypeDefectLocRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteCaTypeDefectLocRelRecord(params)
+        return this.angularDataService.deleteCaTypeDefectLocRelRecord(params);
             .pipe(map(response => response.body));
     }
 

@@ -217,7 +217,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             let params : BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.changeManagementService.getCmAuxiliaryData(params)
+            this.changeManagementService.getCmAuxiliaryData(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -409,7 +409,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     getAttachmentSettings(isReadOnly: boolean) {
@@ -778,7 +778,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     subscribeForRecordLockNotification(): void {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-            this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
+            this.checkRecordLockStatus(this.getCurrentRecordSn(), true);
                 .then( () => {
                     if ( this.shouldSubscribeToRecordLockForCurrentRecord() ) {
                         this.subscribeCmRecord();
@@ -829,7 +829,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     handleRecordLockedByLoggedInUser(lockSn, lockedInOtherSession, recordLockStatus) {
         if (lockedInOtherSession === 'T') {
-            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO)
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         return this.updateRecordLockWithNewSession("CM", lockSn);
@@ -854,7 +854,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },
-                "onClickOkInPrompt": () => this.resetEditFlags()
+                "onClickOkInPrompt": () => this.resetEditFlags();
             });
         }
     }
@@ -866,7 +866,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "lockSN":       lockSn,
             "moduleCode":   moduleCode
         };
-        return firstValueFrom(this.changeManagementService.updateRecordLockWithNewSession(params))
+        return firstValueFrom(this.changeManagementService.updateRecordLockWithNewSession(params));
             .then(data => {
                 if (data) {
                     if (data.message) {
@@ -905,8 +905,8 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 "moduleCode":   "CM",
             };
 
-            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params))
-                .then(result => result.body)
+            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params));
+                .then(result => result.body);
                 .then(data => {
                     this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
                 });
@@ -1016,7 +1016,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 const goingToState = transitionInfo.goingToState;
                 const leavingState = transitionInfo.leavingState;
                 if (transitionInfo) {
-                    let processRecordEdited = !this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited)
+                    let processRecordEdited = !this.isFromUIConfig && (this.isEditingRecord() || this.domain.processingGridDataEdited);
                         && !this.isGoingToIdentificationToCreate(goingToState);
                     if (processRecordEdited) {
                         this.goingToStateWithoutSaving = goingToState;
@@ -1163,7 +1163,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     showErrorMessageForInvalidFields(errorMessage): void {
-        this.showWarningMessage(errorMessage)
+        this.showWarningMessage(errorMessage);
             .then(() => this.doFocus());
     }
 
@@ -1307,7 +1307,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         return (
             this.domain.cmPwadmin && this.domain.cmPwadmin.alwReassign == 'T' &&
             this.domain.selectedCmListRow && this.domain.selectedCmListRow.cmsn > 0 && this.domain.selectedCmListRow.cmStatus != "VD" &&
-            !this.isEditingRecord() && this.isReassignAuthorOnly()
+            !this.isEditingRecord() && this.isReassignAuthorOnly();
         );
     }
 
@@ -1317,7 +1317,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             this.domain.getCmType().limitReassignToAuthor &&
             (
                 this.domain.getCmType().limitReassignToAuthor != "T" ||
-                this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getCmRecord().cmInspector, MODULE_NAME.CM)
+                this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getCmRecord().cmInspector, MODULE_NAME.CM);
             )
         );
     }
@@ -1359,7 +1359,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         if ( this.isFromUIConfig ) {
             return;
         }
-        this.infoDrillDown.loadComponent()
+        this.infoDrillDown.loadComponent();
             .then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
                     drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
@@ -1380,7 +1380,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
             "cmsn":         this.domain.cmData.cmRecord.cmsn,
         };
               
-        this.changeManagementService.getCmData(params)
+        this.changeManagementService.getCmData(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

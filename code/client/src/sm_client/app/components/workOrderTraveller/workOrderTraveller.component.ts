@@ -219,7 +219,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
         let downloadParams: DownloadAttachmentHttpParams = {
     name: 'workOrderTravelerReport',
             method: "PUT",
-            fields: this.prepParamsForReport()            
+            fields: this.prepParamsForReport();
         }
         this.tipDownloadFileComponent.downloadFileFromServer(downloadParams);
     }

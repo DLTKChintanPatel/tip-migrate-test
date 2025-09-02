@@ -68,7 +68,7 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
             queryLbu:     this.domain.userData.usingChildren
         }
 
-        this.contractToLocationRelationQueryService.getContractList(params)
+        this.contractToLocationRelationQueryService.getContractList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;

@@ -12,7 +12,7 @@ import {IpInspectCreateUi} from 'src/sm_client/app/components/ipInspect/ipInspec
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {IpInspectCreateUi} from 'src/sm_client/app/components/ipInspect/ipInspec
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ipinspectcreateuiuiconfigcreate'])
+// this.router.navigate(['/ipinspectcreateuiuiconfigcreate']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipTypeParamsUiConfigCreate')])
+// this.router.navigate([this.navigationService.getRouteForState('ipTypeParamsUiConfigCreate')]);

@@ -68,7 +68,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
                     "loginId":      this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.ncEscalationFormViewService.validateAssignToData( params )
+                this.ncEscalationFormViewService.validateAssignToData( params );
                     .subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
@@ -87,7 +87,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
     }
 
     saveData() {
-        this.validateEscalationId()
+        this.validateEscalationId();
             .then((isResolved: boolean) => {
                 if (isResolved) {
                     this.record.whoModified = this.userData.loginId;
@@ -99,7 +99,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
                         "selectedNcStatus": this.domain.userData.selectedStatus,
                     };
 
-                    this.ncEscalationFormViewService.saveEscalationData(params)
+                    this.ncEscalationFormViewService.saveEscalationData(params);
                         .subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveUpdateNcEscalation: ', data);
                             if (data.message) {
@@ -130,7 +130,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

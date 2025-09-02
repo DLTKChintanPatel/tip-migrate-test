@@ -57,7 +57,7 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
             "templateDesc": this.domain.userData.templateDesc,
             "queryLbu":     this.domain.userData.usingChildren,
         };
-        this.caTaskPlanTemplateQueryService.getCaTemplateNameList(params)
+        this.caTaskPlanTemplateQueryService.getCaTemplateNameList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;

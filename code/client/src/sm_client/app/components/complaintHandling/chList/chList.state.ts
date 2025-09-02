@@ -15,7 +15,7 @@ import { ChListComponent } from "./chList.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { ChListComponent } from "./chList.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chlist'])
+// this.router.navigate(['/chlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chList')])
+// this.router.navigate([this.navigationService.getRouteForState('chList')]);

@@ -76,7 +76,7 @@ export class TipGridDataSource<T> {
     storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
         const state = dataGrid.state();
         delete state.selectedRowKeys;
-        setter(dataGrid.state())
+        setter(dataGrid.state());
     }
 
     getNewSelectedIndexIfNothingSelected() {
@@ -101,10 +101,10 @@ export class TipGridDataSource<T> {
                 this.sortOptions = newSortOptions;
                 this.mapSource.filter(this.filters ? this.filters : null);
                 this.mapSource.sort(this.sortOptions ? this.sortOptions : null);
-                this.setResultantList(this.getStoredArrayInMapSource())
+                this.setResultantList(this.getStoredArrayInMapSource());
 
                 if (this.filters || this.sortOptions) {
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then((items) => {
                             this.setResultantList(items);
                             this.setRecordAfterSortOrFilterChanged(items, dataGrid, options);

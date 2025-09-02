@@ -81,7 +81,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
                 "businessUnit": this.userData.businessUnit,
                 "queryLbu":     this.showChildBUCheckBox(),
             };
-            this.caProcessReportTypeListService.getCaProcessReportList(params)
+            this.caProcessReportTypeListService.getCaProcessReportList(params);
                 .subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -106,7 +106,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs(this);
     }
@@ -119,7 +119,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
     }
 
     getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.caProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
@@ -133,10 +133,10 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
             superOnContentReady(e);
             this.caProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.caProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.caProcessReportTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

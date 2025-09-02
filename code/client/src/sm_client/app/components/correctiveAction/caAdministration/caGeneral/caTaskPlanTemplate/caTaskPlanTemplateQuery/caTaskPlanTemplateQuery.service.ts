@@ -15,7 +15,7 @@ export class CaTaskPlanTemplateQueryService {
   }
 
   getCaTemplateNameList(params: CaTemplateNameListRequestDTO) {
-    return this.angularDataService.getCaTemplateNameList(params)
+    return this.angularDataService.getCaTemplateNameList(params);
       .pipe(map(response => response.body));
   }
 }

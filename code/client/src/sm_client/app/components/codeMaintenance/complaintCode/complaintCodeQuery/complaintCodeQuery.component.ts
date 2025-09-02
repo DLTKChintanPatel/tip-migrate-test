@@ -72,7 +72,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
             businessUnit:  this.userData.businessUnit,
             queryLbu:      this.domain.userData.usingChildren
         };
-        this.complaintCodeQueryService.getComplaintCodeList( params )
+        this.complaintCodeQueryService.getComplaintCodeList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getComplaintCodeList: ', data );
                 if ( data.message ) {

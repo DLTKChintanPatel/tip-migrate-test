@@ -26,7 +26,7 @@ export class CommodityCodeQueryService {
   }
 
   addMRUEntry(params: string, commRefNum: string) {
-    return this.angularDataService.addMRUEntry(params,commRefNum)
+    return this.angularDataService.addMRUEntry(params,commRefNum);
   }
 
 }

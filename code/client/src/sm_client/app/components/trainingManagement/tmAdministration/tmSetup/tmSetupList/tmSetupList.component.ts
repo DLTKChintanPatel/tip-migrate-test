@@ -101,7 +101,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             "businessUnit": this.userData.businessUnit
         };
 
-        this.tmSetupListService.getTmParametersList( params )
+        this.tmSetupListService.getTmParametersList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTmParametersList: ', data );
                 if ( data.message ) {
@@ -203,10 +203,10 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
             
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-               changeRecordSelection: this.updateGridRow.bind(this)
+               changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
@@ -259,7 +259,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && !transitionInfo.goingToState.includes("tmsetup")) {
                     this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");

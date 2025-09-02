@@ -88,7 +88,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.fetchProgramToPlanApprovalRelDataFromDb(this.domain.currentSelectedRecord)
+            this.fetchProgramToPlanApprovalRelDataFromDb(this.domain.currentSelectedRecord);
             .then(() => {
                 this.refreshProgramToPlanApprovalRelationGrid();
             });
@@ -197,7 +197,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -297,7 +297,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             } else {
                 exists = true;
                 let warningMessage = this.getVariMessage(this.vari[0].ENTER_VALID_LOGIN_ID);
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     .then(() => {
                         this.focusGridLoginIdField();
                     });
@@ -321,7 +321,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     if (data.message == "ENTER_VALID_LOGIN_ID") {
-                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             .then(() => {
                                 this.focusGridLoginIdField();
                             });
@@ -348,7 +348,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
                 "queryLbu":     this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.programToPlanApprovalRelationFormViewService.getGdProgramToLoginList(params))
+            return firstValueFrom(this.programToPlanApprovalRelationFormViewService.getGdProgramToLoginList(params));
                 .then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -390,12 +390,12 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
 	}
 
     disabledCreateRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
+        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly();
             || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation() {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() 
+        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly();
             || this.disableDeleteButton || (this.selectedRelation && this.userData.businessUnit != this.selectedRelation.businessUnit);
     }
 
@@ -461,7 +461,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

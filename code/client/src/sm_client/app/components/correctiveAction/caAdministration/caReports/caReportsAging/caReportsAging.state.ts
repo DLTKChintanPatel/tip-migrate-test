@@ -12,7 +12,7 @@ import {CaReportsAging} from './caReportsAging.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {CaReportsAging} from './caReportsAging.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/careportsaging'])
+// this.router.navigate(['/careportsaging']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caReportsAging')])
+// this.router.navigate([this.navigationService.getRouteForState('caReportsAging')]);

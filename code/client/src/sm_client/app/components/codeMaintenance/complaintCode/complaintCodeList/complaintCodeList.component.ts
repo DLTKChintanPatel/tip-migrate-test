@@ -81,7 +81,7 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.activate();
     }
@@ -115,10 +115,10 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
             superOnContentReady(e);
             this.complaintCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.complaintCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-               changeRecordSelection: this.updateGridRow.bind(this)
+               changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.complaintCodeGridDataSource.storeState(e.component, this.domain.setComplaintCodeGridState.bind(this.domain));

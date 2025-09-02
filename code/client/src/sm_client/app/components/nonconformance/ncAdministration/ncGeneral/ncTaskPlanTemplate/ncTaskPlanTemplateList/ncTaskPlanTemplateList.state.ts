@@ -12,7 +12,7 @@ import {NcTaskPlanTemplateList} from './ncTaskPlanTemplateList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {NcTaskPlanTemplateList} from './ncTaskPlanTemplateList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/nctaskplantemplatelist'])
+// this.router.navigate(['/nctaskplantemplatelist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTaskPlanTemplateList')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTaskPlanTemplateList')]);

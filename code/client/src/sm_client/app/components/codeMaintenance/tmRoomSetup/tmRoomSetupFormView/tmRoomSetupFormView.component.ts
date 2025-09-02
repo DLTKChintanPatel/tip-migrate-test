@@ -73,13 +73,13 @@ export class TmRoomSetupFormView extends BaseComponentController implements OnIn
             "businessUnit":    this.userData.businessUnit
         };
 
-        this.tmRoomSetupFormViewService.saveUpdateTmRoomSetup( params )
+        this.tmRoomSetupFormViewService.saveUpdateTmRoomSetup( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmRoomSetup: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     message = message.replace("%1%", this.vari[0].TRAINING_ROOM_SETUP);
-                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.record = data.roomSetupRecord;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
@@ -102,7 +102,7 @@ export class TmRoomSetupFormView extends BaseComponentController implements OnIn
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

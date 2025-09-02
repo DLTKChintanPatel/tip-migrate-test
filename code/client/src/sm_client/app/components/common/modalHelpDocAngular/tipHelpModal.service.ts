@@ -134,7 +134,7 @@ export class TipHelpModalService {
         });
 
         this.modalRef.onHidden
-          .pipe(first())
+          .pipe(first());
           .subscribe(() => {
             this.modalVisible = false;
             this.resetFocus();

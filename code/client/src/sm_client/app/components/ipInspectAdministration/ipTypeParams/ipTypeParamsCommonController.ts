@@ -83,7 +83,7 @@ export class IpTypeParamsCommonController extends BaseComponentController {
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                             .then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     return false;
@@ -117,8 +117,8 @@ export class IpTypeParamsCommonController extends BaseComponentController {
         let goingToState = transitionInfo.goingToState;
         let shouldPreventStateChange = this.domain.dataChanged || this.isLanguageEdited();
         shouldPreventStateChange = shouldPreventStateChange 
-                    && (!goingToState.startsWith('app.iptypeparams.iptypeparamsuiconfig')
-                    && !goingToState.includes("iptypeparams"))
+                    && (!goingToState.startsWith('app.iptypeparams.iptypeparamsuiconfig');
+                    && !goingToState.includes("iptypeparams"));
         return shouldPreventStateChange;
     }
 }

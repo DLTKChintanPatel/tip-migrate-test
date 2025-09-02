@@ -435,7 +435,7 @@ export class LoginIdCommonController extends BaseComponentController {
         if (this.domain.isCreatingNew) {
             param.securityGroups = this.domain.securityGroupGridData.map(item => Object.assign({}, item, {
                 "allowMaintainPublicGrids": item.allowMaintainPublicGrids ? 'T' : 'F'
-            }));
+            });
         }
 
         let receiveEmailCheckboxes = [
@@ -472,14 +472,14 @@ export class LoginIdCommonController extends BaseComponentController {
                     let erroneousTab = data.message.split(":").length > 1 ? data.message.split(":")[1] : null;
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     if (message === "LOGIN_ID_REACTIVATE_CONFIRM") {
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.activateDuplicateLoginIdRecord.call(this);
                                 }
                             });
                     } else if (message === "A_PERSONNEL_MASTER_RECORD_WITH_SAME_LOGIN_ID") {
-                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.activatePersonnelIdModified.call(this);
@@ -577,7 +577,7 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     deleteData() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.activateOrDeleteLoginId.call(this);
@@ -586,7 +586,7 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     reactivateLoginId() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].LOGIN_ID_REACTIVATE_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(this.vari[0].LOGIN_ID_REACTIVATE_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.activateOrDeleteLoginId.call(this);
@@ -724,7 +724,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 "businessUnit": "???"
             };
 
-            this.loginIdService.getMemoText( loginIdCommentTextParams )
+            this.loginIdService.getMemoText( loginIdCommentTextParams );
                 .subscribe( data => {
                     this.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = false;
                     this.domain.currentSelectedLoginIdDetail.acIdsCommentText = data.text;
@@ -742,7 +742,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 "businessUnit": this.domain.currentBusinessUnitDetail.businessUnit
             };
 
-            this.loginIdService.getMemoText(currentBusinessUnitCommentTextParams)
+            this.loginIdService.getMemoText(currentBusinessUnitCommentTextParams);
                 .subscribe( data => {
                     this.domain.currentBusinessUnitDetail.commentTextUpdated = false;
                     this.domain.currentBusinessUnitDetail.commentText = data.text;
@@ -767,7 +767,7 @@ export class LoginIdCommonController extends BaseComponentController {
             this.domain.currentBusinessUnitDetail = lodash.cloneDeep(this.domain.preserveCurrentBusinessUnitDetail);
             this.triggerDisablePersonnelId();
             this.domain.dispatchEvent('CANCEL_EDIT_MODE');
-            this.updateHeaderInfo(this.domain.currentSelectedLoginIdRecord)
+            this.updateHeaderInfo(this.domain.currentSelectedLoginIdRecord);
         });
     }
     clearHeaderInfo(){
@@ -944,7 +944,7 @@ export class LoginIdCommonController extends BaseComponentController {
     if (params) {
           this.domain.savedQuery = lodash.cloneDeep(params);
       }
-      return firstValueFrom(this.loginIdService.getLoginIdListQueryResult(params))
+      return firstValueFrom(this.loginIdService.getLoginIdListQueryResult(params));
           .then((data) => {
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
               let warningMessage = this.getVariMessage(data.message);
@@ -984,7 +984,7 @@ export class LoginIdCommonController extends BaseComponentController {
         let leavingState = transitionInfo.leavingState;
         const freeSwitchableStates = [ "app.accesscontrol.loginid.currentbusinessunit", "app.accesscontrol.loginid.loginiddetails", "app.accesscontrol.loginid.loginidsecuritygrouplist" ];
 
-        return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState) 
+        return !(freeSwitchableStates.includes(leavingState) && freeSwitchableStates.includes(goingToState);
                 && leavingState !== "app.accesscontrol.loginid.loginidsecuritygrouplist");
     }
 
@@ -997,7 +997,7 @@ export class LoginIdCommonController extends BaseComponentController {
             this.loginIdService.validatePersonnelId(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)                
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.personnelIdRecord = data.personnelMasterRecord;
                     this.updateLoginIdRecord();
@@ -1061,7 +1061,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.currentLoggedInUserAuthenticated = false;
-                    this.doFocus("passWord")
+                    this.doFocus("passWord");
                 } else {
                     this.currentLoggedInUserAuthenticated = true;
                 }
@@ -1090,7 +1090,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 let shouldPreventStateChange =  this.domain.isEditMode && this.checkShouldPreventStateChange(transitionInfo);
                 if ( shouldPreventStateChange ) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                  else if (transitionInfo.leavingState == 'app.accesscontrol.loginid.loginiddetails') {
@@ -1123,7 +1123,7 @@ export class LoginIdCommonController extends BaseComponentController {
         }
     }
     navigationClicked(data): void {
-        this.selectGridRow(data)
+        this.selectGridRow(data);
     }
     selectGridRow(data): void {
         if (data.index > -1) {

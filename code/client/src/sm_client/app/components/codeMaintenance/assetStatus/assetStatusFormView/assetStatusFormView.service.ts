@@ -16,7 +16,7 @@ export class AssetStatusFormViewService {
     }
 
     saveUpdateAssetStatus(params: AssetStatusRequestDTO) {
-        return this.angularDataService.saveUpdateAssetStatus(params)
+        return this.angularDataService.saveUpdateAssetStatus(params);
             .pipe(map(response => response.body));
     }
 }

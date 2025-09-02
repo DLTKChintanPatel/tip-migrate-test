@@ -29,7 +29,7 @@ export class CaClosureService {
             }
 
             return data;
-        }));
+        });
     }
 
     getMemoText(request: MemoRequestDTO) {

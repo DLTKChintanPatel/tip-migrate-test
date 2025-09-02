@@ -15,7 +15,7 @@ export class FederalSupplyCodeFormViewService {
     }
 
     saveOrUpdateFederalSupplyCode(params: GtFedSupplyCodeRequestDTO) {
-        return this.angularDataService.saveOrUpdateFederalSupplyCode(params)
+        return this.angularDataService.saveOrUpdateFederalSupplyCode(params);
             .pipe(map(response => response.body));
     }
 }

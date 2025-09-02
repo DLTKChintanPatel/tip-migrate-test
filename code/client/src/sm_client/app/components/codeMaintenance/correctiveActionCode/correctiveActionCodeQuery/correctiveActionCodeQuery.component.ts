@@ -77,7 +77,7 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
             "businessUnit":    this.userData.businessUnit,
             "queryLbu":        this.domain.userData.usingChildren
         };
-        this.correctiveActionCodeQueryService.getCorrectiveActionCodeList( params ).toPromise()
+        this.correctiveActionCodeQueryService.getCorrectiveActionCodeList( params ).toPromise();
             .then( data => {
                 // TODO: Fix hlog usage - $log.info( 'getCorrectiveActionCodeList: ', data );
                 if ( data.message ) {

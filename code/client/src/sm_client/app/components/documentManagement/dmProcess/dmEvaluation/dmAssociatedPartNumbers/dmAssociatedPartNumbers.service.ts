@@ -34,12 +34,12 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
     }
 
     saveSupplierDMRelRecord(params: GDmVendorRelRequestDTO) {
-        return this.angularDataService.updateSavedmAssociateRecord(params)
+        return this.angularDataService.updateSavedmAssociateRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: GDmItemMasterRel) {
-        return this.angularDataService.deleteAssociatePartNumRecord(params)
+        return this.angularDataService.deleteAssociatePartNumRecord(params);
             .pipe(map(response => response.body));
     }
 

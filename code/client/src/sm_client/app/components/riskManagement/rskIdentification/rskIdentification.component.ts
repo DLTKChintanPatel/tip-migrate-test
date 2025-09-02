@@ -524,7 +524,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     setDefaultValues(): void {
         if (this.domain.isRskCreating) {
-            this.angularDataService.getCurrentDBTime()
+            this.angularDataService.getCurrentDBTime();
                 .subscribe(data => {
                     if (data.currentDate) {
                         this.rskRecord.rskDateCreat = frmtDateToDate(data.currentDate);
@@ -587,7 +587,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "RSK", this.rskRecord.rsksn, 
                         this.rskRecord.rsksn, this.rskRecord.rskPn);
                 }
-                this.saveCustomElementsData(this.domain.getRskRecord())
+                this.saveCustomElementsData(this.domain.getRskRecord());
                     .then(() => {
                         this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
                         if (rskRecordParams.isCreating) {
@@ -637,7 +637,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 }
             }
             supplierList.sort();
-            this.rskRecord.supplierList = supplierList.map(r => ({id: r, name: r}));
+            this.rskRecord.supplierList = supplierList.map(r => ({id: r, name: r});
             this.updateSiteCode(this.lookUpUIElementById.has('siteCode') ? this.lookUpUIElementById.get('siteCode').isReadOnly: false);
         }
     }
@@ -666,7 +666,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                     this.rskRecord.siteCode = "";
                 }
-                this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r ? r : " ", id: r ? r : " "}));
+                this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r ? r : " ", id: r ? r : " "});
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
@@ -679,8 +679,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 "businessUnit": this.userData.businessUnit,
                 "supplier":     this.rskRecord.rskSupplier
             };
-            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
-                .then(result => result.body)
+            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params));
+                .then(result => result.body);
                 .then(data => {
                     let siteCodeList = [];
                     if (data.siteCodeList) {
@@ -691,13 +691,13 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                         this.rskRecord.siteCode = "";
                     }
-                    this.rskRecord.siteCodeList = siteCodeList.map(r => ({ name: r , id: r }));
+                    this.rskRecord.siteCodeList = siteCodeList.map(r => ({ name: r , id: r });
                 });
         }
     }
 
     openPoNumberFindForm(): void {
-        this.poNumberFindForm.loadComponent()
+        this.poNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(this, false);
             })
@@ -722,7 +722,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     openSupPartFindForm(): void {
         this.focusId = 'rskSupPn';
-        this.alternateFindForm.loadComponent()
+        this.alternateFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false, this.rskRecord.rskPn);
             })
@@ -730,7 +730,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     openMfgPartFindForm(): void {
         this.focusId = 'mfgPartNumber';
-        this.alternateFindForm.loadComponent()
+        this.alternateFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false, this.rskRecord.rskPn);
             })
@@ -754,7 +754,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openPartNumberFindForm(): void {
-        this.partNumberFindForm.loadComponent()
+        this.partNumberFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -790,7 +790,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openProductGroupFindForm(): void {
-        this.productGroupFindForm.loadComponent()
+        this.productGroupFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -806,7 +806,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openProductSubGroupFindForm(): void {
-        this.productSubGroupFindForm.loadComponent()
+        this.productSubGroupFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -822,7 +822,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
     
     openContractFindForm(): void {
-        this.contractFindForm.loadComponent()
+        this.contractFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -841,7 +841,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     projectFindForm(): void {
-        this.projectFindFormComponent.loadComponent()
+        this.projectFindFormComponent.loadComponent();
             .then(element => {
                 element.showFindForm(false);
             })
@@ -895,7 +895,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = "F";
         findFormParams.project = this.rskRecord.rskProject ? this.rskRecord.rskProject : '';
-        this.programFindForm.loadComponent()
+        this.programFindForm.loadComponent();
             .then(element => {
                 element.showFindForm(findFormParams, false);
             })
@@ -911,7 +911,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openCustomerFindForm(): void {
-        this.customerFindForm.loadComponent()
+        this.customerFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -928,7 +928,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openLoginIdFindForm(): void {
-        this.loginIdFindForm.loadComponent()
+        this.loginIdFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -959,7 +959,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openSupplierFindForm(): void {
-        this.supplierFindForm.loadComponent()
+        this.supplierFindForm.loadComponent();
             .then(element => {
                 element.showFindForm();
             })
@@ -979,7 +979,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     lookupPartNumber (): void {
         if (this.rskRecord && this.rskRecord.rskPn) {
-            this.loadPartNumberDetails(this.rskRecord.rskPn)
+            this.loadPartNumberDetails(this.rskRecord.rskPn);
                 .then(() => this.dataModified());
         } else {
             this.partInfoFromItemMaster({});
@@ -987,8 +987,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openAddDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element))
+        this.dataSegmentFindForm.loadComponent();
+            .then(element => super.addDataSegment(element));
     }
 
     drilldownBuyer(): void {
@@ -1018,7 +1018,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.infoDrillDown.loadComponent()
+            this.infoDrillDown.loadComponent();
                 .then(element => {
                     let params: InfoDrilldownRequestDTO = {
                         "drilldownValue":  fieldData,
@@ -1049,7 +1049,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             "planner":        this.makeRskTypeValidationFieldsObject("lockPlannerFld", null, null, null),
             "rskBuyer":       this.makeRskTypeValidationFieldsObject("lockBuyerFld", null, null, null),
             "customerNumber": this.makeRskTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null, null),
-            "customerName":   this.makeRskTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null, null)
+            "customerName":   this.makeRskTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null, null);
         };
     }
 
@@ -1822,7 +1822,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                             let warningMessage = "";
                             if (this.domain.getRskType()?.poNumberValidate === 'L') {
                                 warningMessage = this.getVariMessage(message) + " " + this.getVariMessage('WOULD_YOU_LIKE_TO_CONTINUE');
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             this.poValidationSuccess(data);

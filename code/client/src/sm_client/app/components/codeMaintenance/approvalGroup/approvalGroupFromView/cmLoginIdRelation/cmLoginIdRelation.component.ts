@@ -140,7 +140,7 @@ export class CmLoginIdRelationComponent extends ApprovalGroupCommonController im
                 "queryLbu":      this.domain.usingChildren
             };
 
-            this.relationService.getRelationRecordList(params)
+            this.relationService.getRelationRecordList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('gridData: ', data);
                 if (data.message) {

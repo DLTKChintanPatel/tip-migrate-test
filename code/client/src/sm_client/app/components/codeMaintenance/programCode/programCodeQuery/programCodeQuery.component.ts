@@ -75,7 +75,7 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
             "businessUnit":        this.userData.businessUnit,
             "queryLbu":            this.domain.userData.usingChildren
         };
-        this.programCodeQueryService.getProgramCodeList( params )
+        this.programCodeQueryService.getProgramCodeList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getProgramCodeList: ', data );
                 if ( data.message ) {

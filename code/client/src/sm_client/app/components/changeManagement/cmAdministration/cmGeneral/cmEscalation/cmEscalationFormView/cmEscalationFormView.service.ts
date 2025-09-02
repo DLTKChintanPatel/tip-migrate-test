@@ -16,7 +16,7 @@ export class CmEscalationFormViewService {
     }
 
     saveCmEscalationData(params: SaveCmEscalationDataRequestDTO) {
-        return this.angularDataService.saveCmEscalationData(params)
+        return this.angularDataService.saveCmEscalationData(params);
             .pipe(map(response => response.body));
     }
 

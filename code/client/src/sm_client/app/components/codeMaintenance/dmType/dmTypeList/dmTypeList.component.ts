@@ -80,7 +80,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 			let params = {
 				"businessUnit": this.userData.businessUnit
 			};
-			this.dmTypeListService.getDMTypeList(params)
+			this.dmTypeListService.getDMTypeList(params);
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
@@ -149,7 +149,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]);
                 }
             }
         };

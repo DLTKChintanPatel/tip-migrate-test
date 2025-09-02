@@ -113,7 +113,7 @@ import { map } from 'rxjs/operators';
         };
         params.apprReject.rStatus = rStatus;
 
-        this.angularDataService.updateSaveApprReject( params ).pipe(map(response => response.body))
+        this.angularDataService.updateSaveApprReject( params ).pipe(map(response => response.body));
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'apprReject: ', data );
                 if ( data.message ) {

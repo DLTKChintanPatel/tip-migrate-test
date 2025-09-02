@@ -45,7 +45,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
     getGSetup() : void {
         let params = {
         };
-        this.tipSharedService.angularDataService.getGSetup(params).pipe(map(response => response.body))
+        this.tipSharedService.angularDataService.getGSetup(params).pipe(map(response => response.body));
             .subscribe(result => {
                 if (result.message) {
                     this.showWarningMessage(result.message);
@@ -68,7 +68,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = !transitionInfo.goingToState.includes('globalproductparameters') && this.domain.recordEdited;
                 if (shouldPreventStateChange) {

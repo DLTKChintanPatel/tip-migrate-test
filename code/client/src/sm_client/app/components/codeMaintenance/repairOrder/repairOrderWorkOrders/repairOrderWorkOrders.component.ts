@@ -126,7 +126,7 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
         };
         
         gridConfig.stateStoring = this.repairOrderWorkOrdersGridHelper.initGridStateStoring(this.domain.getWorkOrderGridState());
-        gridConfig.toolbar = this.repairOrderWorkOrdersGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.repairOrderWorkOrdersGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 

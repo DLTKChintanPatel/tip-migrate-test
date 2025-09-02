@@ -357,7 +357,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         };
 
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            return firstValueFrom(this.ipDefaultCriteriaService.getMemoText(memoTextReqDto))
+            return firstValueFrom(this.ipDefaultCriteriaService.getMemoText(memoTextReqDto));
                 .then(data => {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.instructionMemoText = data.memoHtml;
@@ -778,18 +778,18 @@ export default class IpDefaultCriteria extends BaseComponentController implement
             isValid = false;
             let warningMessage = this.vari[0].ENTER_CLASSIFICATION_CODE;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-             this.warnClickOK()
+             this.warnClickOK();
             })
         } else if (this.critRecord.planCode == '1916' && !this.critRecord.inspectionLevel) {
             isValid = false;
             let warningMessage = this.vari[0].ENTER_INSPECTION_LEVEL;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.warnClickOK()
+                this.warnClickOK();
                })
         } else if (this.checkIfNoMethodSpecified()) {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.warnClickOK()
+                this.warnClickOK();
                })
             isValid = false;
         } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
@@ -800,7 +800,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
                  warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
             }
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-               this.warnClickOK()
+               this.warnClickOK();
             })
             isValid = false;
         } else if (this.critRecord.planCode == '1916'
@@ -808,13 +808,13 @@ export default class IpDefaultCriteria extends BaseComponentController implement
              && this.levelElementArrayList.length > 0 && this.critRecord.inspectionLevel == this.levelElementArrayList[this.levelElementArrayList.length - 1].value) {
             let warningMessage = this.getVariMessage('CLASSCODE_REQUIRED_1916');
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.warnClickOK()
+                this.warnClickOK();
                })
             isValid = false;
         } else if (this.critRecord.preloadQtyType == 'S' && (!this.critRecord.numberRowsPerPiece || this.critRecord.numberRowsPerPiece < 1)) {
             let warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.warnClickOK()
+                this.warnClickOK();
                })
             isValid = false;
         }
@@ -920,7 +920,7 @@ export default class IpDefaultCriteria extends BaseComponentController implement
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

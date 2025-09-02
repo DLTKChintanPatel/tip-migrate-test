@@ -70,7 +70,7 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
             "loginId":      this.domain.userData.loginId,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.programToPlanApprovalRelationQueryService.getProgramCodeList(params)
+        this.programToPlanApprovalRelationQueryService.getProgramCodeList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;

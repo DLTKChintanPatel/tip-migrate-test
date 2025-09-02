@@ -401,7 +401,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = customDataToAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = customDataToAttachSettings.attachmentGrp;
 
-			return firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
+			return firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO));
 				.then(result => {
 					this.attachmentGrp = result;
 				});
@@ -548,7 +548,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 	handleDefaultDiscrepanyData(discrepancyDesc: string): Promise<void> {
 		if (!this.caTypeDiscrepancyLoaded) {
 			this.caTypeDiscrepancyLoaded = true;
-			return this.getDefaultDiscrepancyDescData(discrepancyDesc)
+			return this.getDefaultDiscrepancyDescData(discrepancyDesc);
 				.then((discrepancyDescData)=>{
 					this.discrepSourceMtsn = discrepancyDescData.standardTextMtsn;
 					this.setStandardTextAttachSettings(discrepancyDescData);
@@ -571,7 +571,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			"rStatus":      'A'
 		};
 
-		return firstValueFrom(this.tipSharedService.angularDataService.getStandardTextList(params).pipe(map(response => response.body)))
+		return firstValueFrom(this.tipSharedService.angularDataService.getStandardTextList(params).pipe(map(response => response.body)));
 			.then(result => {
 				if (result.message) {
 					let warningMessage = result.message;
@@ -609,7 +609,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
 			copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
 
-			return firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
+			return firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO));
 				.then(result => {
 					this.attachmentGrp = result;
 				});

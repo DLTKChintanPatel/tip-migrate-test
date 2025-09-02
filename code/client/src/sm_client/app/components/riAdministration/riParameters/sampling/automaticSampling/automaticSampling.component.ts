@@ -80,13 +80,13 @@ export class AutomaticSampling extends RiParametersCommonController implements O
         this.riInitAutoLevelOptions = [];
         if (this.domain && this.domain.autoInspectionList) {
             this.riInitAutoLevelOptions = lodash.cloneDeep(this.domain.autoInspectionList
-                .filter(level => level.sampleType == 'AUTO')
+                .filter(level => level.sampleType == 'AUTO');
                 .map(level => {
                     return {
                         "label": level.autoLevel + (isNullOrEmpty(level.autoLevelDesc) ? "" : ' - ' + level.autoLevelDesc),
                         "level": level.autoLevel
                     };
-                }));
+                });
             this.riInitAutoLevelOptions.sort((a, b) => (a.label > b.label) ? 1 : -1);
         }
         this.z14InitSampLvlOptions = [
@@ -104,22 +104,22 @@ export class AutomaticSampling extends RiParametersCommonController implements O
         //     });
         // Filter inspection level with '1916...' #WR-VI-35484-0073.03
         this.initMinorSampLvl1916Options = lodash.cloneDeep(this.domain.inspectionLevelList
-            .filter(level => level.planCode == '1916')
+            .filter(level => level.planCode == '1916');
             .map(level => {
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
                 };
-            }));
+            });
         this.initMinorSampLvl1916Options.sort((a, b) => (a.label > b.label) ? 1 : -1);
         this.initMajorSampLvl1916Options = lodash.cloneDeep(this.domain.inspectionLevelList
-            .filter(level => level.planCode == '1916')
+            .filter(level => level.planCode == '1916');
             .map(level => {
                 return {
                     "label": level.inspectionLevel + ' - ' + level.inspLevelName,
                     "level": level.inspectionLevel
                 };
-            }));
+            });
         this.initMajorSampLvl1916Options.sort((a, b) => (a.label > b.label) ? 1 : -1);
     }
 }

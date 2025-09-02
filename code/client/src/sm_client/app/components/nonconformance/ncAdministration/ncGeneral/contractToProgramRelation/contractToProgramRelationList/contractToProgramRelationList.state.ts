@@ -12,7 +12,7 @@ import {ContractToProgramRelationList} from './contractToProgramRelationList.com
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ContractToProgramRelationList} from './contractToProgramRelationList.com
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/contracttoprogramrelationlist'])
+// this.router.navigate(['/contracttoprogramrelationlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('contractToProgramRelationList')])
+// this.router.navigate([this.navigationService.getRouteForState('contractToProgramRelationList')]);

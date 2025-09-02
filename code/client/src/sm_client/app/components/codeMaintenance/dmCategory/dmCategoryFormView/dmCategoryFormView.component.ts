@@ -88,7 +88,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.fetchDmCategoryDataFromDb(this.domain.currentSelectedRecord)
+            this.fetchDmCategoryDataFromDb(this.domain.currentSelectedRecord);
                 .then(() => {
                     this.setGridDataSource();
                     this.refreshDmCategoryGrid();
@@ -124,7 +124,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             this.getCurrentRecordIndex.bind(this),
             this.setCurrentGridResults.bind(this),
             this.setCurrentSelectedRecord.bind(this),
-            this.setCurrentRecordIndex.bind(this)
+            this.setCurrentRecordIndex.bind(this);
         );
     }
 
@@ -262,7 +262,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO);
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -382,7 +382,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                 "dmCategory":   approvalGroupData.dmCategory,
                 "businessUnit": this.userData.businessUnit,
             };
-            return firstValueFrom(this.dmCategoryFormViewService.getDMCatToApprovalList(params))
+            return firstValueFrom(this.dmCategoryFormViewService.getDMCatToApprovalList(params));
                 .then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -431,7 +431,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     disabledDeleteRelation() {
-        return this.domain.relationDataEdited  || this.domain.isViewOnly()
+        return this.domain.relationDataEdited  || this.domain.isViewOnly();
             || !this.currentDmCategoryApprovalGridData || this.currentDmCategoryApprovalGridData.length == 0 
             || !this.selectedRelation 
             || !this.isRelationGridEditable();
@@ -547,7 +547,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                 "businessUnit":     this.userData.businessUnit,
                 "isNew":            this.domain.newRecord,
             };
-            this.dmCategoryFormViewService.saveDmCategoryData(params)
+            this.dmCategoryFormViewService.saveDmCategoryData(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateDmCategory: ', data);
                     if (data.message) {
@@ -571,7 +571,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -594,7 +594,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     isRelationGridEditable() {
-        return !this.readOnly && !this.domain.isRecordEdited() && !this.domain.isNewRecord()
+        return !this.readOnly && !this.domain.isRecordEdited() && !this.domain.isNewRecord();
             && (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().businessUnit === this.userData.businessUnit);
     }
 }

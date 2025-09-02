@@ -15,7 +15,7 @@ export class RepairOrderService {
   }
 
   saveUpdateRepairOrder(params: RepairOrderUpdateRequestDTO) {
-    return this.angularDataService.saveUpdateRepairOrder(params)
+    return this.angularDataService.saveUpdateRepairOrder(params);
       .pipe(map(response => response.body));
   }
 }

@@ -13,12 +13,12 @@ export class ChangeManagementModuleService{
     }
 
     getModuleSetupDataForCM(params) {
-        return this.angularDataService.getModuleSetupDataForCM(params)
+        return this.angularDataService.getModuleSetupDataForCM(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateChangeManagementModule(params) {
-        return this.angularDataService.saveOrUpdateChangeManagementModule(params)
+        return this.angularDataService.saveOrUpdateChangeManagementModule(params);
             .pipe(map(response => response.body));
     }
 }

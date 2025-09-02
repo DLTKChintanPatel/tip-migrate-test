@@ -102,7 +102,7 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
         };
         params.productGroupRecord.rstatus = "I";
 
-        this.productGroupService.deleteOrReactivateProductGroup( params )
+        this.productGroupService.deleteOrReactivateProductGroup( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'productGroup: ', data );
                 if ( data.message ) {
@@ -119,7 +119,7 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_GROUP);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
@@ -130,7 +130,7 @@ export class ProductGroup extends ProductGroupCommonController implements OnInit
                     };
                     params.productGroupRecord.rstatus = "A";
 
-                    this.productGroupService.deleteOrReactivateProductGroup( params )
+                    this.productGroupService.deleteOrReactivateProductGroup( params );
                         .subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'productGroup: ', data );
                             if ( data.message ) {

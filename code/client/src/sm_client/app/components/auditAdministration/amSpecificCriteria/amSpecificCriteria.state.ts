@@ -13,7 +13,7 @@ import {AmSpecificCriteria} from './amSpecificCriteria.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {AmSpecificCriteria} from './amSpecificCriteria.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/amspecificcriteria'])
+// this.router.navigate(['/amspecificcriteria']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amSpecificCriteria')])
+// this.router.navigate([this.navigationService.getRouteForState('amSpecificCriteria')]);

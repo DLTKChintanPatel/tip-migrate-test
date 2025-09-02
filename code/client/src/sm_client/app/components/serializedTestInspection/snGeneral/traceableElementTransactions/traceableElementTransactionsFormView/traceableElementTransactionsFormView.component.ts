@@ -325,7 +325,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         this.subscribeToEventQueueService(this.sfeDomain,  'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTransaction) {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist')]);
             }
         } );
 
@@ -449,7 +449,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -512,7 +512,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             };
 
             if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto)
+                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto);
                     .subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
@@ -539,7 +539,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             };
 
             if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto)
+                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto);
                     .subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.record.overrideText = data.text;
@@ -676,7 +676,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             };
 
             if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto)
+                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto);
                     .subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snCommentsHist = data.memoHtml;
@@ -779,7 +779,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     openProjectFindFormModal() {
         this.projectFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1715,8 +1715,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             "isFromSfe":                   this.isFromSfe
         };
         setTimeout(() => {
-            this.linkedNcCreationPrompt.loadComponent()
-                .then(element => element.openLinkedNcCreationPrompt(params))
+            this.linkedNcCreationPrompt.loadComponent();
+                .then(element => element.openLinkedNcCreationPrompt(params));
         }, 0);
     }
 
@@ -1744,7 +1744,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 "workOrder":     this.record.workOrder,
                 "businessUnit":  this.userData.businessUnit
             };
-            this.traceableElementTransactionsFormViewService.getShopRecordToolsData(params)
+            this.traceableElementTransactionsFormViewService.getShopRecordToolsData(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -1859,7 +1859,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         //call server to validate tool and skill.
         return this.traceableElementTransactionsFormViewService.validateToolNumber(toolNum, gageValidate).pipe(map(result => {
             return { "validated": result.validated, "message": result.message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
-        }));
+        });
     }
 
     saveTool(sfeToolUsageRec: SFEToolUsageDTO) {

@@ -122,8 +122,8 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     ngAfterViewInit(): void {
         this.apqApprovalsGridHelper = new GridHelper(this.angularDataService, this.apqApprovalsGridContainer, this.apqApprovalsGridGenericName, this.apqApprovalsGrid.getGridInstance());
         this.apqApprovalsGridConfig = this.getApprovalsGridConfig();
-        this.setEditorConfigForComments(this.instructionsMemo)
-        this.setEditorConfigForComments(this.instructionsMemoForModal)
+        this.setEditorConfigForComments(this.instructionsMemo);
+        this.setEditorConfigForComments(this.instructionsMemoForModal);
     }
 
     activate() {
@@ -260,7 +260,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     addRequirement() {
         this.lockApq(this.apqRecord.apqsn);
-        this.reassignFindForm.loadComponent()
+        this.reassignFindForm.loadComponent();
             .then(element => {
                 this.addApprovalGrp = true;
                 element.showPersonApprovalFindForm(false);
@@ -268,9 +268,9 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     }
 
     approvalGroupFindFormGridClickCancel() {
-        this.reassignFindForm.loadComponent()
+        this.reassignFindForm.loadComponent();
             .then(element => {
-                element.assigneeModelClickCancel()
+                element.assigneeModelClickCancel();
             })
         this.unlockApq(this.apqRecord.apqsn);
     }
@@ -290,7 +290,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
                 "apqsn":        this.apqRecord.apqsn,
                 "businessUnit": this.userData.businessUnit,
                 "presp":        newApprovalGroupOrLoginId,
-                "asmntOrder":   this.getAsmntOrder()
+                "asmntOrder":   this.getAsmntOrder();
             },
             "businessUnit": this.userData.businessUnit
         };
@@ -617,7 +617,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent()
+            .loadComponent();
             .then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,

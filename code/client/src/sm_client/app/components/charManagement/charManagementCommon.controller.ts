@@ -263,13 +263,13 @@ export class CharManagementCommonController extends BaseComponentController {
                 partNumberRelList
             };
 
-            return firstValueFrom(this.charManagementService.saveOrUpdateCharManagement(params))
+            return firstValueFrom(this.charManagementService.saveOrUpdateCharManagement(params));
                 .then(data => {
                     if (data.message && data.message != "PREVIOUS_PART_NUM_ASSOCIATION_WILL_BE_USED") {
                         if (data.message == "DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS" && self.domain.bubbleList
                             && self.domain.bubbleList.length > 0) {
                             let message = self.getVariMessage("EXISTING_PRIOR_REVISION_DRAWING_EXIST_VIEW_DIFFERENCES");
-                            self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
+                            self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL);
                                 .then(response => {
                                     if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
                                         if (compareDrawings) {
@@ -344,7 +344,7 @@ export class CharManagementCommonController extends BaseComponentController {
                 : "DELETE_RECORD_CONFIRM";
             message = this.getVariMessage(message);
         } else {
-            message = (self.domain.currentSelectedRecord.isComplete === 'T') ? this.getVariMessage("REACTIVATE_ENTIRE_DRAWING_WHILE_COMPLETED_DRAWING_REACTIVATION")
+            message = (self.domain.currentSelectedRecord.isComplete === 'T') ? this.getVariMessage("REACTIVATE_ENTIRE_DRAWING_WHILE_COMPLETED_DRAWING_REACTIVATION");
                 : this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("DRAWING_NO"));
         }
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
@@ -551,8 +551,8 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     getPartRevision(inspectionType: string, partRevision: string): string {
-        return this.checkIgnorePartRev(inspectionType) || !partRevision?.trim()
-            ? this.getSubstPartRev(inspectionType)
+        return this.checkIgnorePartRev(inspectionType) || !partRevision?.trim();
+            ? this.getSubstPartRev(inspectionType);
             : partRevision;
     }
 
@@ -659,8 +659,8 @@ export class CharManagementCommonController extends BaseComponentController {
         this.domain.bubbleList.filter(bubble => bubble.rStatus == 'A' &&
                 bubble.bubbleState == 'N' &&
                 lodash
-                    .get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", [])
-                    .includes(partNumberRow.gCharMngmntPartNumRelPk))
+                    .get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", []);
+                    .includes(partNumberRow.gCharMngmntPartNumRelPk));
             .forEach(bubble => {
                 lodash.remove(lodash.get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", []),
                     a => a == partNumberRow.gCharMngmntPartNumRelPk);
@@ -669,8 +669,8 @@ export class CharManagementCommonController extends BaseComponentController {
         this.domain.bubbleList.filter(bubble => bubble.rStatus == 'A' &&
             bubble.bubbleState == 'A' &&
             lodash
-                .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])
-                .includes(partNumberRow.gCharMngmntPartNumRelPk))
+                .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", []);
+                .includes(partNumberRow.gCharMngmntPartNumRelPk));
             .forEach(bubble => {
                 lodash.remove(lodash.get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", []),
                     a => a == partNumberRow.gCharMngmntPartNumRelPk);
@@ -682,7 +682,7 @@ export class CharManagementCommonController extends BaseComponentController {
                     formViewScope.stage.update();
                     bubble.bubbleAdditionalProperties.deselectedPartNumberPkList = lodash.filter(partNumList, (rec) => {
                         return !lodash
-                            .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])
+                            .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", []);
                             .includes(rec.gCharMngmntPartNumRelPk) && rec.gCharMngmntPartNumRelPk != partNumberRow.gCharMngmntPartNumRelPk;
                     }).map(element => element.gCharMngmntPartNumRelPk);
                     bubble.bubbleAdditionalProperties.selectedPartNumberPkList = [];
@@ -748,7 +748,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openPartNumberFindForm() {
-        this.domain.partNumberFindForm.loadComponent()
+        this.domain.partNumberFindForm.loadComponent();
         .then(component => {
             component.showFindForm();
         });
@@ -766,7 +766,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openSupplierFindForm() {
-        this.domain.supplierFindForm.loadComponent()
+        this.domain.supplierFindForm.loadComponent();
         .then(component => {
             component.showFindForm();
         });
@@ -790,7 +790,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openCustomerFindForm() {
-        this.domain.customerFindForm.loadComponent()
+        this.domain.customerFindForm.loadComponent();
         .then(component => {
             component.showFindForm();
         });
@@ -805,7 +805,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openManufacturerFindForm() {
-        this.domain.manufacturerFindForm.loadComponent()
+        this.domain.manufacturerFindForm.loadComponent();
         .then(component => {
             component.showFindForm();
         });
@@ -820,7 +820,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     insertPoNumber() {
-        this.domain.poNumberFindForm.loadComponent()
+        this.domain.poNumberFindForm.loadComponent();
         .then(component => {
             component.showFindForm();
         });
@@ -835,7 +835,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openOperationFindForm() {
-        this.domain.operationFindForm.loadComponent()
+        this.domain.operationFindForm.loadComponent();
         .then(component => {
             component.showFindForm();
         });
@@ -850,7 +850,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openProcessCodeFindForm() {
-        this.domain.processFindForm.loadComponent()
+        this.domain.processFindForm.loadComponent();
         .then(component => {
             component.showFindForm();
         });

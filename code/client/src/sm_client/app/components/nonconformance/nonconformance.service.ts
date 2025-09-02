@@ -238,7 +238,7 @@ export class NonconformanceService {
     }
 
     saveOrUpdateNcType(params: NcTypeSaveRequestDTO) {
-        return this.angularDataService.saveOrUpdateNcType(params)
+        return this.angularDataService.saveOrUpdateNcType(params);
             .pipe(map(response => response.body));
     }
 

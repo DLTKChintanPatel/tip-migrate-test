@@ -15,7 +15,7 @@ export class AssetCriticalityCodeService {
   }
 
   deleteAssetCriticality( params: GtToolCriticalityRequestDTO ) {
-    return this.angularDataService.deleteAssetCriticality(params)
+    return this.angularDataService.deleteAssetCriticality(params);
       .pipe(map(response => response.body));
   }
 }

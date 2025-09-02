@@ -29,7 +29,7 @@ export class NcSubscriptionDataSource implements TipProcessSubscriptionDataSourc
             "ncsn": parentInfo.ncsn,
             "businessUnit": businessUnit
         };
-        const result = await firstValueFrom(this.angularDataService.getNcSubscriptionList(params))
+        const result = await firstValueFrom(this.angularDataService.getNcSubscriptionList(params));
         const data = result.body;
         if (data.message) {
             throw data.message;

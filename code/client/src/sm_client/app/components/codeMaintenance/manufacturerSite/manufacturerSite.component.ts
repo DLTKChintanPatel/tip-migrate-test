@@ -59,7 +59,7 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
@@ -81,7 +81,7 @@ export class ManufacturerSite extends BaseComponentController implements OnInit,
             "businessUnit":        this.userData.businessUnit,
             "isReactivating":      isReactivating
         };
-        this.manufacturerSiteService.deleteReactiveManufacturerSite( params )
+        this.manufacturerSiteService.deleteReactiveManufacturerSite( params );
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);

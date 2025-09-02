@@ -16,7 +16,7 @@ export class QualitativeIndicatorQueryService {
   }
 
   getQICCodesList(params: CodeRequestDTO) {
-    return this.angularDataService.getQICCodesList(params)
+    return this.angularDataService.getQICCodesList(params);
         .pipe(map(response => response.body));
   }
 }

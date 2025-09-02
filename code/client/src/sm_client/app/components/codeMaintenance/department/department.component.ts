@@ -67,7 +67,7 @@ export class Department extends DepartmentCommonController implements OnInit, On
             "isNew": this.domain.newRecord
         };
 
-        this.departmentService.saveUpdateDeleteOrReactivateDepartmentRecord(params)
+        this.departmentService.saveUpdateDeleteOrReactivateDepartmentRecord(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -116,7 +116,7 @@ export class Department extends DepartmentCommonController implements OnInit, On
 
     openDeleteConfirmModal() {
         this.warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
@@ -127,7 +127,7 @@ export class Department extends DepartmentCommonController implements OnInit, On
     reactivateSelectedRecord() {
         let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
         warningMessage = warningMessage.replace("%1%", this.getVariMessage('DEPARTMENT'));
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : SaveCodeMaintenanceDepartmentListRequestDTO = {
@@ -139,7 +139,7 @@ export class Department extends DepartmentCommonController implements OnInit, On
                         "isReactivating": true
                     };
 
-                    this.departmentService.saveUpdateDeleteOrReactivateDepartmentRecord(params)
+                    this.departmentService.saveUpdateDeleteOrReactivateDepartmentRecord(params);
                         .subscribe(data => {
                         if (data.message) {
                             let warningMessage = this.getVariMessage(data.message);
@@ -162,7 +162,7 @@ export class Department extends DepartmentCommonController implements OnInit, On
             "isNew": false
         };
 
-        this.departmentService.saveUpdateDeleteOrReactivateDepartmentRecord(params)
+        this.departmentService.saveUpdateDeleteOrReactivateDepartmentRecord(params);
             .subscribe(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);

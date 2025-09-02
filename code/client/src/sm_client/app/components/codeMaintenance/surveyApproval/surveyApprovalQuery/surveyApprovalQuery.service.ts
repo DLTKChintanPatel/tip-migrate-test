@@ -16,7 +16,7 @@ export class SurveyApprovalQueryService {
   }
 
   getSurveyApprovalClass(params: CodeRequestDTO) {
-    return this.angularDataService.getSurveyApprovalClass(params)
+    return this.angularDataService.getSurveyApprovalClass(params);
         .pipe(map(response => response.body));
   }
 }

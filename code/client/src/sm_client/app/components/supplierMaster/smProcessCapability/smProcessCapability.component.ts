@@ -248,7 +248,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         gridConfig.columns = this.smProcessCapabilityService.getListGridColumns(this.vari[0], this.capabilityCodes);
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": this.isGridEditable.bind(this)
+            "allowUpdating": this.isGridEditable.bind(this);
         };
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<ProcessCapabilityDTO, ProcessCapabilityDTO>) => {
             // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);

@@ -17,7 +17,7 @@ export class SpecificCriteriaUsageService {
     }
 
     getIpCriteriaUsageList(params: CriteriaUsageListRequestDTO) {
-        return this.angularDataService.getIpCriteriaUsageList(params)
+        return this.angularDataService.getIpCriteriaUsageList(params);
             .pipe(map(response => response.body));
     }
 

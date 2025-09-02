@@ -141,7 +141,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": !this.isFieldReadOnly()
+            "allowUpdating": !this.isFieldReadOnly();
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -178,7 +178,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
     }
 
     relPartsListGetGridConfig () : TipGridConfig<GItemMaster> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.eventSegmentRelPartsListGridContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.eventSegmentRelPartsListGridContainer);
         gridConfig.columns = this.getEventSegmentRelPartsListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -316,7 +316,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                 "dataType":      'string',
                 "allowEditing":  false,
                 "caption":       lang['SEGMENT_TYPE'],
-                "customizeText": (e) => this.lookUpElementType(lang, e.value)
+                "customizeText": (e) => this.lookUpElementType(lang, e.value);
             },
             {
                 "alignment":          'center',
@@ -344,7 +344,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                 "dataType":      'string',
                 "allowEditing":  false,
                 "caption":       lang['FORM_DATA'],
-                "customizeText": (e) => this.lookUpFormData(lang, e.value)
+                "customizeText": (e) => this.lookUpFormData(lang, e.value);
             },
             {
                 "alignment":    'center',
@@ -415,7 +415,7 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

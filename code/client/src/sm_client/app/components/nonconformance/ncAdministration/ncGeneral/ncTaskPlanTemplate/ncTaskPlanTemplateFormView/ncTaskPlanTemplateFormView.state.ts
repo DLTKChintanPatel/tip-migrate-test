@@ -12,7 +12,7 @@ import { NcTaskPlanTemplateFormView } from "./ncTaskPlanTemplateFormView.compone
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { NcTaskPlanTemplateFormView } from "./ncTaskPlanTemplateFormView.compone
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/nctaskplantemplateformview'])
+// this.router.navigate(['/nctaskplantemplateformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTaskPlanTemplateFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTaskPlanTemplateFormView')]);

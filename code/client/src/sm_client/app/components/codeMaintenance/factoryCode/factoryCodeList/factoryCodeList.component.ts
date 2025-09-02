@@ -79,7 +79,7 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentFactoryCodeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();    
     }
@@ -132,10 +132,10 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
             if (this.domain.originalGridData.length > 0) {
                 this.factoryCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.updateGridRow.bind(this)
+                    changeRecordSelection: this.updateGridRow.bind(this);
                 });
                 this.factoryCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.updateGridRow.bind(this)
+                    changeRecordSelection: this.updateGridRow.bind(this);
                 });
             }
             e.component.endUpdate();

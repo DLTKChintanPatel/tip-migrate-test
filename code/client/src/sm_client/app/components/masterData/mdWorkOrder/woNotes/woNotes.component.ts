@@ -125,7 +125,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     isScreenReadOnly() {
         return this.domain.screenIsViewOnly == true || !this.domain.active
             || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit)
-            || this.checkWorkOrderCancelled(this.domain.selectedListRow)
+            || this.checkWorkOrderCancelled(this.domain.selectedListRow);
             || this.checkIfWorkOrderIsNotApproved();
     }
 
@@ -137,7 +137,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.woNotesService.getWorkOrderNotes(request)
+            this.woNotesService.getWorkOrderNotes(request);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
@@ -165,7 +165,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                 "attachmentGrp": this.workOrderAttachSettings.attachmentGrp
             };
 
-            this.woNotesService.updateWorkOrderNotes(request)
+            this.woNotesService.updateWorkOrderNotes(request);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
@@ -200,7 +200,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

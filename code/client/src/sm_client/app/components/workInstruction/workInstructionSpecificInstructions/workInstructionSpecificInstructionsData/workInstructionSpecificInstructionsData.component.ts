@@ -281,8 +281,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
         ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
         this.domain.workInstructions.selectedRouting.planNumber === 0)
-        && this.isEditableBasedOnHoldStep()
-        && this.isEditableBasedOnOpStep()
+        && this.isEditableBasedOnHoldStep();
+        && this.isEditableBasedOnOpStep();
         && !this.isAuditTrailScreen;
     }
 
@@ -434,7 +434,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         && (record.workOrder == header.workOrder))
         && (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && self.domain.canEditCurrentOperationStep)
         && (self.domain.workInstructions.selectedWo && (self.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || self.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
-        ) && self.isEditableBasedOnHoldStep()
+        ) && self.isEditableBasedOnHoldStep();
         && self.isEditableBasedOnOpStep();
     }
 
@@ -1277,7 +1277,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 self.mapSource.sort(sortOptions ? sortOptions : null);
                 self.currentSpecificInstructionAuditTrailGridResults = self.mapSource.store()._array;
                 if (filter || sortOptions) {
-                    self.mapSource.load()
+                    self.mapSource.load();
                         .done(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.currentSpecificInstructionAuditTrailGridResults = items;
@@ -2044,7 +2044,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     deleteElement ( element ) {
-        this.messageDialogBoxService.show(this.getVariMessage("CONFIRM_CUSTOM_ELEMENT_DELETE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.getVariMessage("CONFIRM_CUSTOM_ELEMENT_DELETE"), this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);

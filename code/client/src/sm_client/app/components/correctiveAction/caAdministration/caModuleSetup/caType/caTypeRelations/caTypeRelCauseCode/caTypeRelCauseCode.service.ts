@@ -14,17 +14,17 @@ export class CaTypeRelCauseCodeService implements RelationTabServiceInterface {
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getCaTypeCauseCdRelList(params)
+        return this.angularDataService.getCaTypeCauseCdRelList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateSaveCaTypeCauseCdRelRecord(params)
+        return this.angularDataService.updateSaveCaTypeCauseCdRelRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.deleteCaTypeCauseCdRelRecord(params)
+        return this.angularDataService.deleteCaTypeCauseCdRelRecord(params);
             .pipe(map(response => response.body));
     }
 

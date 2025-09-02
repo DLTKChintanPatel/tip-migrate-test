@@ -12,7 +12,7 @@ import { SnParamsTraceableConfigReport } from "./snParamsTraceableConfigReport.c
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { SnParamsTraceableConfigReport } from "./snParamsTraceableConfigReport.c
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/snparamstraceableconfigreport'])
+// this.router.navigate(['/snparamstraceableconfigreport']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('snParamsTraceableConfigReport')])
+// this.router.navigate([this.navigationService.getRouteForState('snParamsTraceableConfigReport')]);

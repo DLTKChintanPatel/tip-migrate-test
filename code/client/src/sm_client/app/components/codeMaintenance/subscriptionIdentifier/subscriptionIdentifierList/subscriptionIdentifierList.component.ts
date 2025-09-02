@@ -77,7 +77,7 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentSubscriptionIdentifierGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
 
         this.loadData();
@@ -118,10 +118,10 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
             superOnContentReady(e);
             this.subscriptionIdentifierGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.subscriptionIdentifierGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.subscriptionIdentifierGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
@@ -133,7 +133,7 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

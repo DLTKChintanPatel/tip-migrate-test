@@ -92,7 +92,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            this.serialNumAssignmentsService.getSnPwAdmin(params)
+            this.serialNumAssignmentsService.getSnPwAdmin(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('getSnPwAdmin: ', data);
                     if (data.message) {
@@ -158,7 +158,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     }
 
     deleteWarning(): void {
-        this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRecord();

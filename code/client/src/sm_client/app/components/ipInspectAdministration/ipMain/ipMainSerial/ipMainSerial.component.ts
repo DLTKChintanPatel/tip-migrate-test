@@ -71,7 +71,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
     }
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.ipSerialGenericName,
-          this.serialGridComponent.getGridInstance() )
+          this.serialGridComponent.getGridInstance() );
         this.ipMaintenanceSerialGridConfig = this.getSerialGridConfig();
 
     }
@@ -290,7 +290,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
-                let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum}));
+                let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum});
                 this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                 let serialNum = '';
                 for (let i = 0; i < data.serialNumbers.length; i++) {
@@ -346,7 +346,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                             this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
                         }
                     } else {
-                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum}));
+                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNum});
                         this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.traceBySerialGridData.push({
@@ -419,7 +419,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.inspectDetails = data;
-                this.domain.origDetails = lodash.cloneDeep(this.domain.inspectDetails)
+                this.domain.origDetails = lodash.cloneDeep(this.domain.inspectDetails);
                 this.domain.recordEdited = false;
                 this.domain.inspectDetails.assignedSerialNumbers = this.domain.inspectDetails.serialList.map(serial => {
                     if (serial.mrpStatus == "0") {
@@ -445,7 +445,7 @@ export class IpMainSerialComponent extends IpMainCommonController implements OnI
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

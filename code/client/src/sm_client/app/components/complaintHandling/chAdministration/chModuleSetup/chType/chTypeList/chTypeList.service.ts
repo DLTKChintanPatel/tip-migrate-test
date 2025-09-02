@@ -16,7 +16,7 @@ export class ChTypeListService {
     }
 
     getChTypeCurrentList(params: ChTypeListRequestDTO): Observable<ChTypeListResponseDTO> {
-        return this.angularDataService.getChTypes(params)
+        return this.angularDataService.getChTypes(params);
             .pipe(map(response => response.body));
     }
 

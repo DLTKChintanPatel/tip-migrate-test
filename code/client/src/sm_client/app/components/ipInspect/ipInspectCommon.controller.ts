@@ -734,7 +734,7 @@ export class IpInspectCommonController extends BaseComponentController {
             } else {
                 this.setIpInspectMessage( message );
             }
-            this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 .then(()=> {
                     this.warningClickOk();
                 });
@@ -777,7 +777,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataWarningMsgs = [];
                 this.setIpInspectMessage( errorMsg );
-                this.tipSharedService.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(errorMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
                     .then(()=> {
                         this.warningClickOk();
                     });
@@ -969,7 +969,7 @@ export class IpInspectCommonController extends BaseComponentController {
             return this.getIPInspectDTO(params).then(data => {
                 if ( data.message ) {
                     this.setIpInspectMessage( this.getVariMessage( data.message ) );
-                    this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         .then(()=> {
                             this.warningClickOk();
                         });
@@ -2127,7 +2127,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "ngClickEvent":  this.openWorkOrderFind.bind(this),
                 "maxlength":     50,
                 "ngChangeEvent": this.workOrderChanged.bind(this),
-                "ngBlurEvent":   this.getWorkOrderData.bind(this)
+                "ngBlurEvent":   this.getWorkOrderData.bind(this);
             },
             {
                 "id":             "partNumber",
@@ -2327,7 +2327,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "drawRedBorder":     false,
                 "dataSource":    this.newRec,
                 "bindValue":         "reinspect",
-                "ngChangeEvent": this.reinspectChanged.bind(this)
+                "ngChangeEvent": this.reinspectChanged.bind(this);
             },
             {
                 "id":             "salesOrderNumber",
@@ -2401,7 +2401,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "drawRedBorder":  false,
                 "dataSource":     this.newRec,
                 "bindValue":      "partCriticalityCode",
-                "ngClickEvent":   this.openPartCriticalityFindForm.bind(this)
+                "ngClickEvent":   this.openPartCriticalityFindForm.bind(this);
             },
             {
                 "id":                "commRefNum",
@@ -2587,7 +2587,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "dataSource":          this.newRec,
                 "bindValue":           "startedBy",
                 "isDrilldown":         true,
-                "drilldownClickEvent": this.drilldownStartedBy.bind(this)
+                "drilldownClickEvent": this.drilldownStartedBy.bind(this);
             },
             {
                 "id":                  "workSupervisor",
@@ -2627,7 +2627,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "drawRedBorder":  false,
                 "dataSource":     this.newRec,
                 "bindValue":      "mfgPartNumber",
-                "ngClickEvent":   this.openMfgPartFindForm.bind(this)
+                "ngClickEvent":   this.openMfgPartFindForm.bind(this);
             },
             {
                 "id":             "supplierPartNumber",
@@ -2640,7 +2640,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "drawRedBorder":  false,
                 "dataSource":     this.newRec,
                 "bindValue":      "supplierPartNumber",
-                "ngClickEvent":   this.openSupPartFindForm.bind(this)
+                "ngClickEvent":   this.openSupPartFindForm.bind(this);
             },
             {
                 "id":             "projectDesc",
@@ -3471,7 +3471,7 @@ export class IpInspectCommonController extends BaseComponentController {
                         this.traceBySerialGridData = [];
                         if (ipType.woValidate == "V" || ipType.woValidate == "N") {
                             this.setIpInspectMessage( this.vari[0][data.message] ? this.vari[0][data.message] : data.message);
-                            this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                            this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 .then(()=> {
                                     this.warningClickOk();
                                 });
@@ -3629,7 +3629,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
                 },
-                "onClickOkInPrompt": () => this.clearRecordChanged()
+                "onClickOkInPrompt": () => this.clearRecordChanged();
             });
         }
     }
@@ -3644,11 +3644,11 @@ export class IpInspectCommonController extends BaseComponentController {
             "supplierNumber": null,
             "securityGroups": this.userData.securityGroups
         };
-        this.ipInspectService.getNcRecord( reqParams )
+        this.ipInspectService.getNcRecord( reqParams );
             .subscribe( data => {
                 if ( data.message ) {
                     this.setIpInspectMessage( data.message );
-                    this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.domain.ipInspectMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     .then(()=> {
                         this.warningClickOk();
                     });
@@ -3908,7 +3908,7 @@ export class IpInspectCommonController extends BaseComponentController {
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = customDataToAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = customDataToAttachSettings.attachmentGrp;
 
-            responsePromise = firstValueFrom(this.ipInspectService.copyAttachments( copyAttachmentsDTO ))
+            responsePromise = firstValueFrom(this.ipInspectService.copyAttachments( copyAttachmentsDTO ));
                 .then( data => {
                     this.attachmentGrp = data;
                 } );

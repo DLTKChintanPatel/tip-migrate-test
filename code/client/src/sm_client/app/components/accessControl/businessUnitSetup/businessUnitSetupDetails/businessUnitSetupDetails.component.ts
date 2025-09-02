@@ -142,7 +142,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
                 "businessUnit": this.domain.currentBuRecord.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.businessUnitSetupDetailsService.getMemo( memoRequestDto )
+                this.businessUnitSetupDetailsService.getMemo( memoRequestDto );
                     .subscribe( data => {
                         this.commentsText = data.memoHtml;
                     } );
@@ -287,7 +287,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
     getImageHeader(): string {
          
          let img: any = `data:image/*;base64,${this.domain.buHeaderImage}`;
-         img = this.domSanitizer.bypassSecurityTrustResourceUrl(img)
+         img = this.domSanitizer.bypassSecurityTrustResourceUrl(img);
          return img;
 
     }
@@ -304,7 +304,7 @@ export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonCo
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

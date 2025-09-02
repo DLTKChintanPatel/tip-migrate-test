@@ -15,7 +15,7 @@ export const riPartGroupListState: Ng2StateDeclaration = { // declares that 'con
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ export const riPartGroupListState: Ng2StateDeclaration = { // declares that 'con
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ripartgrouplist'])
+// this.router.navigate(['/ripartgrouplist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riPartGroupList')])
+// this.router.navigate([this.navigationService.getRouteForState('riPartGroupList')]);

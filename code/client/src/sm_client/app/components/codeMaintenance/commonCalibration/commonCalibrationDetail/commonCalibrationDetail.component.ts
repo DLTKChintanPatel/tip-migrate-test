@@ -697,7 +697,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
                 this.loadAuditInstructionMemoText(e.data);
             }
         };
-        gridConfig.stateStoring = this.commonCalibrationHistoryListGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.commonCalibrationHistoryListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.commonCalibrationHistoryListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
@@ -840,7 +840,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited || this.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showWarningMessage("SAVE_DATA_WARNING", MESSAGE_DIALOG_BOX.OK);

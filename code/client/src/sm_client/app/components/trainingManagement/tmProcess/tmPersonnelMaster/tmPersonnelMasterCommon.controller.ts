@@ -91,14 +91,14 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
                 "isNewBuRecord":          this.domain.newBuRecord,
             };
             params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
-            this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
+            this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params);
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
                     if (data.message) {
                         if (data.message == "WARN_LOGIN_ID_PERSONNEL_MASTER") {
                             let warningMessage = this.getVariMessage('WARN_LOGIN_ID_PERSONNEL_MASTER');
                             warningMessage = warningMessage.replace('%1%', record.loginid);
-                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+                            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
                                 .then(response => {
                                     if (response == MESSAGE_DIALOG_BOX.YES) {
                                         this.isDeleteLoginIdRecords = true;
@@ -249,7 +249,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
             let fieldName = savedDataWarningMsgs.pop();
             let errorMsg = this.getVariMessage('YES_NO_VARIABLE');
             errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.showNextWarningMessage(savedDataWarningMsgs, record);

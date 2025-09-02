@@ -13,7 +13,7 @@ import { CmTypeComponent } from "./cmType.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { CmTypeComponent } from "./cmType.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmtype'])
+// this.router.navigate(['/cmtype']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmType')])
+// this.router.navigate([this.navigationService.getRouteForState('cmType')]);

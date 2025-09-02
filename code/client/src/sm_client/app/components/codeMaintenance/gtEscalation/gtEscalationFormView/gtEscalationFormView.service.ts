@@ -21,12 +21,12 @@ export class GtEscalationFormViewService {
     }
 
     saveGtEscalationData(params: SaveGtEscalationDataRequestDTO) {
-        return this.angularDataService.saveGtEscalationData(params)
+        return this.angularDataService.saveGtEscalationData(params);
             .pipe(map(response => response.body));
     }
 
     getGtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO) {
-        return this.angularDataService.getGtMasterPreventiveMaintenance(params)
+        return this.angularDataService.getGtMasterPreventiveMaintenance(params);
             .pipe(map(response => response.body));
     }
 

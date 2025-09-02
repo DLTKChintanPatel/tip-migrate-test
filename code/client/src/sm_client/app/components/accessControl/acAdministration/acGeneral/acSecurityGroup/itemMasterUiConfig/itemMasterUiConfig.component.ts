@@ -209,7 +209,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     // createNewUiConfig() {
     //     this.itemmasteruiconfigdomain.setDefaults(this.userData);
     //     this.dataModified();
-    //     this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupactivation.general')]), { queryParams: { "focus": "uiConfigFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' } });
+    //     this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupactivation.general')]), { queryParams: { "focus": "uiConfigFld" }, { reload: 'app.nctypesetup.nctypesetupactivation.general' } });
     // }
 
     // deleteRecord() {
@@ -383,7 +383,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //     this.warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
     //     angular.element("#parentWarningMess").modal("show");
     //     this.preventWarningMessageClickOk = function() {
-    //         this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupcodeusage.force')]));
+    //         this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupcodeusage.force')]);
     //     };
     //     return false;
     // }

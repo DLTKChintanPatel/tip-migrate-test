@@ -232,7 +232,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         if (limitOpMethods) {
             params.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : [];
         }
-        return  firstValueFrom(this.mdManufacturingPlanRoutingService.getRoutingData(params))
+        return  firstValueFrom(this.mdManufacturingPlanRoutingService.getRoutingData(params));
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
@@ -253,7 +253,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        return this.angularDataservice.getSFEPwAdmin(params).pipe(map(response => response.body ))
+        return this.angularDataservice.getSFEPwAdmin(params).pipe(map(response => response.body ));
             .subscribe(data => {
                 if (this.isNullOrEmptyString(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
@@ -265,7 +265,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     allowCreate() {
         let result = true;
         if (this.domain.routeRecordEdited == true
-            || !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+            || !this.objectIsEmpty(this.domain.routingData.gRouteCode);
             || this.domain.routeScreenReadOnly
             || this.domain.findRoutingStart
             || this.domain.currentSelectedRecord.planApprovalStatus != 'NEW'
@@ -353,7 +353,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "mrpRouteRev":       routeData.mrpRouteRev
 
         };
-        this.mdManufacturingPlanRoutingService.getRoutingAuditList(params)
+        this.mdManufacturingPlanRoutingService.getRoutingAuditList(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
@@ -430,7 +430,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "planRevision":      routeData.planRevision,
             "mrpRouteRev":       routeData.mrpRouteRev
         };
-        this.mdManufacturingPlanRoutingService.getRoutingData(params)
+        this.mdManufacturingPlanRoutingService.getRoutingData(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
@@ -445,7 +445,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     // plan related functionalities
 
     allowUpdatingRoute() {
-        return !this.domain.findRoutingStart && !this.domain.routeScreenReadOnly && !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+        return !this.domain.findRoutingStart && !this.domain.routeScreenReadOnly && !this.objectIsEmpty(this.domain.routingData.gRouteCode);
         && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW';
     }
 
@@ -468,7 +468,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     canCopyPlan() {
         return !this.domain.routeScreenReadOnly && !this.domain.findRoutingStart
-            && !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+            && !this.objectIsEmpty(this.domain.routingData.gRouteCode);
             && this.domain.routingData.gRouteCode.planNumber == this.domain.currentSelectedRecord.planNumber
             && this.domain.routingData.gRouteCode.planRevision == this.domain.currentSelectedRecord.planRevision
             && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
@@ -593,8 +593,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     addToPlan() {
-        this.warnMismatchPlanNumber()
-            .then(res => res ? this.warnMismatchAlternate() : this.enums.MESSAGE_DIALOG_BOX.CANCEL)
+        this.warnMismatchPlanNumber();
+            .then(res => res ? this.warnMismatchAlternate() : this.enums.MESSAGE_DIALOG_BOX.CANCEL);
             .then(res => {
                 if (!this.validateOperationStepsList(this.domain.routingData.operationSteps)) {
                     return;
@@ -608,7 +608,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                         "businessUnit":           this.userData.businessUnit,
                         "overwritePlanAlternate": res == this.enums.MESSAGE_DIALOG_BOX.YES
                     };
-                    this.mdManufacturingPlanRoutingService.addRouteToPlanForMfg(params)
+                    this.mdManufacturingPlanRoutingService.addRouteToPlanForMfg(params);
                         .subscribe(data => {
                             if (data.message) {
                                 this.warningMessage = data.message;
@@ -691,7 +691,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.userData.businessUnit
         };
-        this.mdManufacturingPlanRoutingService.removeRoutingFromPlanForMfg(params)
+        this.mdManufacturingPlanRoutingService.removeRoutingFromPlanForMfg(params);
             .subscribe(data => {
                 if (data.message) {
                     this.warningMessage = data.message;

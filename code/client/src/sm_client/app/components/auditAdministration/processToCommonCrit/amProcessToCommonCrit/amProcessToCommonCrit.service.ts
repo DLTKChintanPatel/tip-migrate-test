@@ -18,12 +18,12 @@ export class AmProcessToCommonCritService {
     }
 
     saveProcessToCommonCritData(params : AmProcessToCritSaveOrUpdateRequestDTO){
-        return this.angularDataService.saveProcessToCommonCritData(params)
+        return this.angularDataService.saveProcessToCommonCritData(params);
             .pipe(map(response => response.body));
     }
 
     getAmProcessToCommonCriteriaList(params : GetAmProcessCodesToCommonCritListRequestDTO){
-        return this.angularDataService.getAmProcessToCommonCriteriaList(params)
+        return this.angularDataService.getAmProcessToCommonCriteriaList(params);
             .pipe(map(response => response.body));
     }
 

@@ -116,7 +116,7 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.motdListService.getMemoText( motdTextParams )
+            this.motdListService.getMemoText( motdTextParams );
                 .subscribe( data => {
                     this.domain.selectedRow.motdTextUpdated = false;
                     this.domain.selectedRow.motdCommentText = data.text;

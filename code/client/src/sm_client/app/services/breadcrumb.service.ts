@@ -33,7 +33,7 @@ export class BreadcrumbService {
     this.router.events
       .pipe(
         filter(event => event instanceof NavigationEnd),
-        map(() => this.buildBreadcrumbs())
+        map(() => this.buildBreadcrumbs());
       )
       .subscribe(breadcrumbs => {
         this.breadcrumbsSubject.next(breadcrumbs);
@@ -91,8 +91,8 @@ export class BreadcrumbService {
    */
   private formatPathToBreadcrumb(path: string): string {
     return path
-      .split('-')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .split('-');
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1));
       .join(' ');
   }
 

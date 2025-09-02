@@ -949,13 +949,13 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang);
             },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
                 "caption":   lang["OPERATION_METHOD"],
-                "calculateCellValue": (rowData) => this.calculateOperationMethodCellDislayValue(rowData, lang)
+                "calculateCellValue": (rowData) => this.calculateOperationMethodCellDislayValue(rowData, lang);
             },
             {
                 "alignment": 'center',
@@ -2506,13 +2506,13 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang['OPERATION_STATUS'],
-                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang);
             },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
                 "caption":   lang['OPERATION_METHOD'],
-                "calculateCellValue": (rowData) => this.calculateOperationMethodCellDislayValue(rowData, lang)
+                "calculateCellValue": (rowData) => this.calculateOperationMethodCellDislayValue(rowData, lang);
             },
             {
                 "alignment": 'center',
@@ -2774,7 +2774,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'operationStatus',
                 "caption":      lang["OPERATION_STATUS"],
-                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang)
+                "calculateCellValue": (rowData) => this.calculateOperationStatusCellDislayValue(rowData, lang);
             },
             {
                 "alignment": 'center',

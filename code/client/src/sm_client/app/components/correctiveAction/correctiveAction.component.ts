@@ -203,8 +203,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     ngAfterViewInit(): void {
-        this.caSubscriptionListGridHelper = new GridHelper(this.angularDataService, this.caSubscriptionGridContainer, this.caSubscriptionGridGenericName, this.caSubscriptionGrid.getGridInstance())
-        this.caTypeListGridHelper = new GridHelper(this.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance())
+        this.caSubscriptionListGridHelper = new GridHelper(this.angularDataService, this.caSubscriptionGridContainer, this.caSubscriptionGridGenericName, this.caSubscriptionGrid.getGridInstance());
+        this.caTypeListGridHelper = new GridHelper(this.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeGrid.getGridInstance());
         this.caSubscriptionListGridConfig = this.getCaSubscriptionGridConfig();
         this.setEditorConfigDocRev();
         this.auditTrailComponent.loadComponent();
@@ -221,7 +221,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                 "businessUnit": this.userData.businessUnit
             };
             return new Promise((resolve, reject) => {
-                this.correctiveActionService.getCaPwAdmin(params)
+                this.correctiveActionService.getCaPwAdmin(params);
                     .subscribe(data => {
                         // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                         if (data?.message) {
@@ -252,8 +252,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.domain.getCaRecord()?.caStatus != 'CLS' &&  this.domain.getCaRecord()?.caStatus != 'VD' &&
         !this.domain.lockedByOther &&
         this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T' &&
-        ((this.domain.getCaType() && this.domain.getCaType()?.limitReassignToAuthor == "T")
-            ? this.userData.loginId == this.domain.getCaRecord()?.caInspector : true)
+        ((this.domain.getCaType() && this.domain.getCaType()?.limitReassignToAuthor == "T");
+            ? this.userData.loginId == this.domain.getCaRecord()?.caInspector : true);
         && this.domain.relatedCaTypeAllowsEdit;
     }
 
@@ -513,7 +513,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     canCreateCorrectiveAction () {
-        return (  this.domain.getCaPwadmin() && this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' )
+        return (  this.domain.getCaPwadmin() && this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' );
             && (this.userData.menuAccessMap.CAtsDiscrepancy336 && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType != 'N'));
     }
 
@@ -550,7 +550,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 
 	saveChanges () {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-			this.domain.dispatchEvent("CA_RECORD_SAVE")
+			this.domain.dispatchEvent("CA_RECORD_SAVE");
         });
     }
 
@@ -561,7 +561,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
            this.getCaTaskPlanGridDataAndValidate();
         }else{
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.domain.dispatchEvent("CA_RECORD_PROCESS")
+                this.domain.dispatchEvent("CA_RECORD_PROCESS");
             });
         }
     }
@@ -569,7 +569,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     createCorrectiveAction (): void {
         //Clear domain data
         this.caTypeListGridConfig = this.getCaTypeListGrid(this.caTypeListGridContainer, this.caTypeGrid, this.caTypeListGridHelper);
-        this.correctiveActionService.getCaTypeList()
+        this.correctiveActionService.getCaTypeList();
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data?.message ) {
@@ -604,7 +604,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         showCCLoginFld: this.domain.getCaPwadmin().allowReassignEmailCc == 'T'
                     }
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.caRecord.caSupplier, this.caRecord.siteCode, true, true, true);
-                    this.reassignFindForm.loadComponent()
+                    this.reassignFindForm.loadComponent();
                     .then(element => {
                         element.openReassignModal(false, supplierRestObj);
                     })
@@ -640,9 +640,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent()
+        this.auditTrailComponent.loadComponent();
             .then(element => {
-                element.showAuditTrail("CA", this.domain.getCaRecord()?.casn, this.domain.getCaRecord()?.businessUnit)
+                element.showAuditTrail("CA", this.domain.getCaRecord()?.casn, this.domain.getCaRecord()?.businessUnit);
             })
     }
 
@@ -791,7 +791,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         }
 
         let reportTypeRelList = this.domain.caTypeToCaProcessReportList
-            .filter(item => selectedCaType.includes(item.caType))
+            .filter(item => selectedCaType.includes(item.caType));
             .map(item => item.caRptType);
 
         this.reportTypeList = this.domain.caProcessTypeList.map(item => item);
@@ -1059,7 +1059,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             }
         };
         gridConfig.stateStoring = this.caSubscriptionListGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.caSubscriptionListGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.caSubscriptionListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -1445,7 +1445,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    this.domain.setIsCaUpdating(true)
+                    this.domain.setIsCaUpdating(true);
                 }
             });
             removeFontOnPasteFromHtml(quillInstane);
@@ -1518,9 +1518,9 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         if (!this.caSubscriptionModified || this.getFilteredCaSubscriptionData()[rowIndex].caSubscriptionRelationPk == this.caSubscriptionModifiedRow.caSubscriptionRelationPk) {
             this.loginIdRowIndex = rowIndex;
             let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain?.caData?.caResults?.caSupplier, this.domain?.caData?.caResults?.siteCode, this.domain.supplierRestrictionObj?.supplierRestricted, true, true);
-            this.loginFindForm.loadComponent()
+            this.loginFindForm.loadComponent();
                 .then( component => {
-                    component.showFindForm(supplierRestObj, false)
+                    component.showFindForm(supplierRestObj, false);
                 })
         }
     }
@@ -1571,7 +1571,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             "businessUnit": this.userData.businessUnit
         };
 
-        this.correctiveActionService.getVendorContactInfoForMassEmail(params)
+        this.correctiveActionService.getVendorContactInfoForMassEmail(params);
             .subscribe( data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1601,7 +1601,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         "letter": null
     };
     
-    this.angularDataService.getCaTaskPlans( params ).pipe(map(result => result.body))
+    this.angularDataService.getCaTaskPlans( params ).pipe(map(result => result.body));
     .subscribe(data => {
         // TODO: Fix hlog usage - $log.info('Received: ', data);
         let message = data?.message;
@@ -1661,7 +1661,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             this.tipSharedService.messageDialogBoxService.show(validationMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }else if(isNullOrEmpty(validationMessage)){
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.domain.dispatchEvent("CA_RECORD_PROCESS")
+                this.domain.dispatchEvent("CA_RECORD_PROCESS");
             });
         }
     }

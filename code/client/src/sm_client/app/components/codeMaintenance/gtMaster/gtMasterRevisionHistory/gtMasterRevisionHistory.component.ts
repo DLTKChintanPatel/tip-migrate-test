@@ -72,7 +72,7 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
             "toolNum":      this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.userData.businessUnit
         };
-        this.gtMasterRevisionHistoryService.getgtMasterRevisiomHistory(params)
+        this.gtMasterRevisionHistoryService.getgtMasterRevisiomHistory(params);
             .subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

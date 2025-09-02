@@ -102,7 +102,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     }
 
     ngAfterViewInit(): void {
-		this.setEditorConfig()
+		this.setEditorConfig();
 	}
 
     setEditorConfig() {
@@ -172,7 +172,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
                 popupId:            popupId,
                 screenIsViewOnly:   true,
                 isPreview:          true,
-                additionalParams:   this.prepareAdditionalParamsForPopup(popupId)
+                additionalParams:   this.prepareAdditionalParamsForPopup(popupId);
             }
             element.openTipPopup(params);
          });
@@ -387,7 +387,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         let params: GDllFormsRequestDTO = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "module":       "CA",
-            "dllFormSnList": this.caTypeCaPopUpService.getCaPopupIds()
+            "dllFormSnList": this.caTypeCaPopUpService.getCaPopupIds();
         };
         this.caTypeCaPopUpService.getPopupListData(params).subscribe(data =>{
             if (data.message) {
@@ -432,16 +432,16 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
         additionalParams.modalWidth = "1200px";
         additionalParams.dropDownData = {
             "validationRequiredList": this.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VALIDATION_REQUIRED && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VALIDATION_REQUIRED && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "verifiedList": this.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VERIFIED && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_VERIFIED && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "caEffectivityRequiredList": this.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_CA_EFFECTIVITY_REQUIRED && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_CA_EFFECTIVITY_REQUIRED && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
             "adverseEffectOnDeviceList": this.popupCodeSetupData.gDllCodes
-                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_ADVERSE_EFFECT_ON_DEVICE && code.rstatus == 'A')
+                                .filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.CA_CONCLUSION_POPUP_ADVERSE_EFFECT_ON_DEVICE && code.rstatus == 'A');
                                 .map((code) => {return {"name": code.codeId, "description": code.codeDesc}}),
         };
     }

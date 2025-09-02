@@ -541,9 +541,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     return true;
                 } else if (this.name == "traceableResultRI") {
                     if (isNullOrEmpty(criteria.serialNum) && (
-                        !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().lotCode) 
-                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().heatCode) 
-                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().dateCode))
+                        !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().lotCode);
+                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().heatCode);
+                        || !isNullOrEmpty(this.domain.getcurrentRiTraceableResultRecord().dateCode));
                     ) {
                         return true;
                     } else if (this.domain.riSetup.requireSerialMeasurements == 'F') {
@@ -681,7 +681,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             } else if (this.domain.riSetup.toolNumbersEntered == 'M') {
                 let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN");
                 warningMessage = warningMessage.replace("%1%", [...critCodeMap.keys()].join(","));
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.inspectionComplete(true);
@@ -904,8 +904,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                                                     }
                                                     if (name) {
                                                         rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER_AND_NAME
-                                                            .replace('%1%', rulesViolatedText)
-                                                            .replace('%2%', this.spcSetup.riEmailRecipient)
+                                                            .replace('%1%', rulesViolatedText);
+                                                            .replace('%2%', this.spcSetup.riEmailRecipient);
                                                             .replace('%3%', name);
                                                     } else {
                                                         rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.riEmailRecipient);
@@ -1472,7 +1472,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         this.showWarningMessages(err);
                         reject(err);
                     });
-                }));
+                });
                 promiseList.push(new Promise((resolve, reject) => {
                     this.getMemoText(criterion.resultMtsn).then(data => {
                         criterion.resultText = data;
@@ -1481,7 +1481,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         this.showWarningMessages(err);
                         reject(err);
                     });
-                }));
+                });
             }
             Promise.all(promiseList).then(() => {
                 if (this.failedCriteriaListGridData.length > 1) {
@@ -2016,7 +2016,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             let warningMessage = this.getVariMessage('ONE_OR_MORE_SERIAL_NUMBERS_NOT_ASSOCIATED_TO_FAILED_CRITERIA_CODE');
             warningMessage += "\n";
             failedSerials.forEach(serial => warningMessage += "\n" + serial);
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.actuallyGenerateNc(qtyInsp, qtyMrb, true);

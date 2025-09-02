@@ -370,7 +370,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             return;
         }
         if (this.checkAuthenticationMulti()) {
-            this.angularDataService.getCurrentDBTime()
+            this.angularDataService.getCurrentDBTime();
                 .subscribe(data => this.insertNewClockedInRecordInGrid(data.currentDate));
         }
     }
@@ -493,7 +493,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     checkAuthenticationMulti() {
         if (!this.loginAuthenticated) {
-            this.messageDialogBoxService.show(getVariMessage(this.lang, "PLEASE_AUTHENTICATE_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.messageDialogBoxService.show(getVariMessage(this.lang, "PLEASE_AUTHENTICATE_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 .then(() => $("#pwInput").trigger('focus'));
             return false;
         }
@@ -641,7 +641,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         } else {
             stepListToClockIn.push(lodash.find(this.selectedStepInSfeClockModalGrid, data => {
                 return this.areStepsEqual(data, stepListToGetClockState[index]) && data.modified && data.onFlag && data.timeChargeType === 'L';
-            }));
+            });
             this.onlyProcessNotClockedInSteps(stepListToGetClockState, stepListToClockIn, index + 1);
         }
     }
@@ -809,7 +809,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             clockInDataList = [];
         }
         let promises = clockInDataList.map(sfeClock => this.sfeMultiCLockSaveForInternalSingleClockIn(sfeClock));
-        return Promise.all(promises)
+        return Promise.all(promises);
             .then(responses => {
                 const clockedOnOperationStatus = responses.map(r => r.clockedOnOperationStatus).reduce((previous, current) => current == null ? previous : current,
                     null);
@@ -1529,7 +1529,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 if (this.userData.businessUnitObj?.activateTimeCharging == "T") {
                     this.clockMulti(true, false);
                 } else {
-                    this.messageDialogBoxService.show(this.lang[0].BEGIN_CHARGING_FOR_OPERATION, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    this.messageDialogBoxService.show(this.lang[0].BEGIN_CHARGING_FOR_OPERATION, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.clockMulti(true, false);
@@ -1569,7 +1569,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                                 this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
                             } else {
                                 let warningMessage = getVariMessage(this.lang, "CLOCK_ONTO_ALL_STEPS_WITHIN_THIS_GROUP");
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);

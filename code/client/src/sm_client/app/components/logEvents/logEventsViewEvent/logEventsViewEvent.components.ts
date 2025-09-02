@@ -134,7 +134,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-		this.dataSegmentFindForm.componentSetter(element)
+		this.dataSegmentFindForm.componentSetter(element);
 	}
 
     serialAssignFindForm = new LazyLoadedChildHelper<SerialAssignFindFormComponent>();
@@ -301,7 +301,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     }
 
     addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
+        this.dataSegmentFindForm.loadComponent();
             .then(element => {
                 let findFormParams = {
                     "forEventType":              this.uiconfigdomain.currentSelectedRecord.eventType,
@@ -521,7 +521,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 return false;
             }
             if (element.isCustomElement) {
-                if (element.isRequired && (isNullOrEmpty(this.customElementData[element.elementId]))) {
+                if (element.isRequired && (isNullOrEmpty(this.customElementData[element.elementId])) {
                     this.validCustomaData = false;
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
@@ -1320,7 +1320,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isFromUIConfig && this.uiconfigdomain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

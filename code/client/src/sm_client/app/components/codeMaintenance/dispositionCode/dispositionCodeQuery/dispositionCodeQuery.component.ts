@@ -69,7 +69,7 @@ export class DispositionCodeQuery extends BaseComponentController implements OnI
             "markNoNaAppr":          prepareCheckboxParams(this.domain.userData, 'markNoNaAppr'),
             "queryLbu":              this.domain.userData.usingChildren,
         };
-        this.dispositionCodeQueryService.findDispositionCodeList(params)
+        this.dispositionCodeQueryService.findDispositionCodeList(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'dispositionCodeList: ', data );
                 if (data.message) {

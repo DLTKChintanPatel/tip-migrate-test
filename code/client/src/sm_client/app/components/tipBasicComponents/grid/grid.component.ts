@@ -1041,7 +1041,7 @@ function dragHandler(e) {
 	)[0];
 
 	let headerContentWidth = parseFloat(
-		getComputedStyle(headerContent, null).width.replace("px", "")
+		getComputedStyle(headerContent, null).width.replace("px", "");
 	);
 
 	let boundingClientRect = getBoundingRect(headerContent);
@@ -1067,7 +1067,7 @@ function scrollTo(component, diff) {
 		scrollLeft = scrollable.scrollLeft(),
 		scrollWidth = scrollable.scrollWidth(),
 		separator = component
-			.element()
+			.element();
 			.querySelectorAll(".dx-datagrid-columns-separator")[0],
 		step = diff === 0 ? -10 : 10;
 	if (separator !== undefined)

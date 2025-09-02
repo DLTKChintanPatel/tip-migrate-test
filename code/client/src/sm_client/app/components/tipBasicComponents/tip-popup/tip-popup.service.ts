@@ -123,7 +123,7 @@ export class TipPopupService {
             } else if (self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_9) {
                 emptyCodeListName = this.validateNcPredispPopup9Data(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_CUSTOMER_INTERFACE_POPUP_2) {
-                emptyCodeListName = this.validateNcCustInterfacePopupData(self)
+                emptyCodeListName = this.validateNcCustInterfacePopupData(self);
             } else if (self.popupId == TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP) {
                 emptyCodeListName = this.validateCaCustInterfacePopupData(self);
             } else if(self.popupId == TIP_POPUP_IDS.NC_PREDISP_POPUP_13){

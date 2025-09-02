@@ -72,7 +72,7 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
 
     triggerDelete() {
         let warningMessage = this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
@@ -89,7 +89,7 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
         };
         params.correctiveRecord.RStatus = "I";
 
-        this.correctiveActionCodeService.saveUpdateCorrectiveActionCode( params ).toPromise()
+        this.correctiveActionCodeService.saveUpdateCorrectiveActionCode( params ).toPromise();
             .then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.message ) {
@@ -105,7 +105,7 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
@@ -116,7 +116,7 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
                     };
                     params.correctiveRecord.RStatus = "A";
 
-                    this.correctiveActionCodeService.saveUpdateCorrectiveActionCode( params ).toPromise()
+                    this.correctiveActionCodeService.saveUpdateCorrectiveActionCode( params ).toPromise();
                         .then( data => {
                             // TODO: Fix hlog usage - $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                             if ( data.message ) {

@@ -78,7 +78,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
             this.changeRecordTo(this.domain.currentSelectedRecord);
             this.setMemoAndAttachment();
         }
-        this.setEditorConfig()
+        this.setEditorConfig();
     }
 
     ngOnInit(): void {
@@ -88,7 +88,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
             this.setMemoAndAttachment();
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_END_USE_PART_MODEL_CHANGES", () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]);
                 .then(() => {
                     this.changeRecordTo(this.domain.currentSelectedRecord);
                     this.setMemoAndAttachment();
@@ -106,7 +106,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
             this.setMemoAndAttachment();
         });
         this.subscribeToEventQueueService(this.domain, "SAVE_END_USE_PART_MODEL_CHANGES", () => {
-            TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
+            TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]);
                 .then(() => {
                     this.saveData();
                 });
@@ -188,7 +188,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
             "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         lodash.get(this.record, 'modelNumberMtsn', 0),
-            "businessUnit": lodash.get(this.record, 'businessUnit', '')
+            "businessUnit": lodash.get(this.record, 'businessUnit', '');
         };
 
         if (memoTextRequestDTO.mtsn != null && memoTextRequestDTO.mtsn != 0) {
@@ -279,7 +279,7 @@ export class EndUsePartModelFormView extends EndUsePartModelCommonController imp
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

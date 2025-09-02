@@ -105,7 +105,7 @@ export class OperationFindFormComponent implements OnInit {
 
             this.ocMRU = this.angularDataService.getMRUList( "operationMRU" );
             this.addOperationMethodOption("","");
-            this.addOperationMethodOption("I",  this.lang.IP_INSPECTION)
+            this.addOperationMethodOption("I",  this.lang.IP_INSPECTION);
             this.addOperationMethodOption("S", this.lang.SIMPLE_PF_INSPECT);
 
             if (!(this.lookupParams?.launchExternalTypeList && this.lookupParams?.launchExternalTypeList?.length > 0)) {

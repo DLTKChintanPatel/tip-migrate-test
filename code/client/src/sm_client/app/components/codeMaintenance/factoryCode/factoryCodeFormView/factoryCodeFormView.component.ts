@@ -115,14 +115,14 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
             isReactivating: false
         };
 
-        this.factoryCodeFormViewService.saveUpdateFactoryCode( params )
+        this.factoryCodeFormViewService.saveUpdateFactoryCode( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let factoryRecord = data.factoryRecord;
                     if (this.domain.newRecord) {
@@ -159,7 +159,7 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

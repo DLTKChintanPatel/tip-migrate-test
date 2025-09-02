@@ -15,17 +15,17 @@ export class DmTypeApprovalGroupService implements RelationTabServiceInterface {
     }
 
     getRelationRecordList(params: DmTypeRequestDTO) {
-        return this.angularDataService.getDmTypeToAprovalsList(params)
+        return this.angularDataService.getDmTypeToAprovalsList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: DmTypeToAprovalsRequestDTO) {
-        return this.angularDataService.saveOrUpdateDmTypeToApprovals(params)
+        return this.angularDataService.saveOrUpdateDmTypeToApprovals(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: DmTypeToAprovals) {
-        return this.angularDataService.deleteDmTypeToApprovals(params)
+        return this.angularDataService.deleteDmTypeToApprovals(params);
             .pipe(map(response => response.body));
     }
 

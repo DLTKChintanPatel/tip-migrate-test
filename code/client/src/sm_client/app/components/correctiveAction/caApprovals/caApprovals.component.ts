@@ -377,7 +377,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-				this.caApprovalsGridResult = (this.mapSource.store() as any)_array.slice();
+				this.caApprovalsGridResult = (this.mapSource.store() as any)._array.slice();
 				if (filter || sortOptions) {
                     this.mapSource.load().then((items)=>{
                         // TODO: Fix hlog usage - $log.info('filtered datasource', items);
@@ -417,7 +417,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"mtsn": this.caRecord.approvalMtsn ? this.caRecord.approvalMtsn : 0,
 			"businessUnit": this.userData.businessUnit
 		};
-		this.caApprovalsService.getMemoText(descriptionMemoReqDto)
+		this.caApprovalsService.getMemoText(descriptionMemoReqDto);
 			.subscribe(data => {
 				this.caData.descriptionText = data.text;
 			});
@@ -428,7 +428,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"casn": this.caData.caResults.casn,
 			"businessUnit": this.userData.businessUnit,
 		};
-		this.caApprovalsService.getCAApprovalsData(param)
+		this.caApprovalsService.getCAApprovalsData(param);
 			.subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('Received: ', data);
 				if (data.message) {
@@ -512,7 +512,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"rStatus": "A",
 			"businessUnit": this.userData.businessUnit
 		};
-		this.caApprovalsService.getApprRejectList(params)
+		this.caApprovalsService.getApprRejectList(params);
 			.subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('apprRejectList: ', data);
 				if (data.message) {
@@ -565,7 +565,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				} else {
 					this.warningMessage = this.vari[0][message];
 				}
-				this.showCaApprovalsWarning(this.warningMessage)
+				this.showCaApprovalsWarning(this.warningMessage);
 			} else {
 				this.caData.caResults = data.caRecord;
 				this.domain.setSelectedListRow( this.caData.caResults );
@@ -592,7 +592,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	showMarkAsApprovedMessage(markAsApprovalMsg: string): void {
-		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO);
 			.then(response => {
 				if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 					this.yesMarkAsApproved();
@@ -603,7 +603,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 	}
 
 	showMarkAsRejectMessage(markAsApprovalMsg: string): void {
-		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO);
 			.then(response => {
 				if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 					this.requestApprReject();
@@ -619,7 +619,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	addRequirement(): void {
 		this.lockCaRecord(this.caRecord.casn);
-		this.reassignFindForm.loadComponent()
+		this.reassignFindForm.loadComponent();
 			.then(element => {
 				this.addApprovalGrp = true;
 				element.showPersonApprovalFindForm(false);
@@ -630,10 +630,10 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.lockCaRecord(this.caRecord.casn);
 		if (this.selectedRowData.datetimeAppr != null) {
 			this.warningMessage = "This approval has already been marked.";
-			this.showCaApprovalsWarning(this.warningMessage)
+			this.showCaApprovalsWarning(this.warningMessage);
 		} else {
 			let infoMessage = "Do you wish to mark as 'Not Applicable' the line assigned to " + this.selectedRowData.presp + " ?";
-			this.tipSharedService.messageDialogBoxService.show(infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+			this.tipSharedService.messageDialogBoxService.show(infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
 				.then(response => {
 					if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 						this.yesMarkNotAppli();
@@ -658,7 +658,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"isInsert": false,
 			"reassignTo": reassignTo,
 		};
-		this.caApprovalsService.markNotApplicable(params)
+		this.caApprovalsService.markNotApplicable(params);
 			.subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('Received: ', data);
 				if (data.message) {
@@ -681,7 +681,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
-					this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')]), { queryParams: { 'canAutoProcess': true }, { "reload": 'app.correctiveaction.caapprovals' } });
+					this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')]), { queryParams: { 'canAutoProcess': true }, { reload: 'app.correctiveaction.caapprovals' } });
 				}
 			});
 	}
@@ -698,7 +698,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				"responsibleForAppr": this.selectedRowData.presp,
 				"moduleName": "CA"
 			};
-			this.caApprovalsService.validateApprovedGrp(params)
+			this.caApprovalsService.validateApprovedGrp(params);
 				.subscribe(data => {
 					// TODO: Fix hlog usage - $log.info('Received: ', data);
 					if (data.message) {
@@ -747,7 +747,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				"responsibleForAppr": this.selectedRowData.presp,
 				"moduleName": "CA"
 			};
-			this.caApprovalsService.validateApprovedGrp(params)
+			this.caApprovalsService.validateApprovedGrp(params);
 				.subscribe(data => {
 					// TODO: Fix hlog usage - $log.info('Received: ', data);
 					if (data.message) {
@@ -797,7 +797,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 "userChanged":        true,
                 "moduleName":         "CA"
             };
-            this.caApprovalsService.validateApprovedGrp( params )
+            this.caApprovalsService.validateApprovedGrp( params );
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
@@ -854,7 +854,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"isInsert": false,
 			"reassignTo": reassignTo,
 		};
-		this.caApprovalsService.markNotApplicable(params)
+		this.caApprovalsService.markNotApplicable(params);
 			.subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('Received: ', data);
 				if (data.message) {
@@ -878,7 +878,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					this.domain.setHeaderInfo(this.caData.caResults);
 					super.unlockCa(this.caRecord.casn);
 					this.domain.nextRowIndex = (this.caApprovalsGridResult.indexOf(this.selectedRowData) + 1) % this.caApprovalsGridResult.length;
-					this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')]), { queryParams: { 'canAutoProcess': true }, { "reload": 'app.correctiveaction.caapprovals' } });
+					this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')]), { queryParams: { 'canAutoProcess': true }, { reload: 'app.correctiveaction.caapprovals' } });
 				}
 			});
 	}
@@ -904,7 +904,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"apprRejectReason": this.apprRejectReason,
 			"apprRejectComment": this.apprRejectComment
 		};
-		this.caApprovalsService.markNotApplicable(params)
+		this.caApprovalsService.markNotApplicable(params);
 			.subscribe(data => {
 				// TODO: Fix hlog usage - $log.info('Received: ', data);
 				if (data.message) {
@@ -1003,7 +1003,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
             "businessUnit":        this.userData.businessUnit,
             "caRecord":            coRecordParams
         };
-        this.caApprovalsService.updateApprovalComment( descriptionMemoReqDto )
+        this.caApprovalsService.updateApprovalComment( descriptionMemoReqDto );
             .subscribe( data => {
                 this.domain.setCaRecord( data.caRecord );
                 this.yesMarkAsReject();
@@ -1103,7 +1103,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 "businessUnit":        this.userData.businessUnit,
                 "caRecord":            coRecordParams
             };
-            this.caApprovalsService.updateApprovalComment(descriptionMemoReqDto)
+            this.caApprovalsService.updateApprovalComment(descriptionMemoReqDto);
                 .subscribe(data => {
 					this.domain.setCaRecord( data.caRecord );
                     super.unlockCa( this.caRecord.casn );
@@ -1209,7 +1209,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			"businessUnit": this.userData.businessUnit,
 			"caApprList": this.caApprovalsGridData
 		};
-		this.caApprovalsService.sortApprovals(sortApprovalsReqDto)
+		this.caApprovalsService.sortApprovals(sortApprovalsReqDto);
 			.subscribe(() => {
 				this.loadCAApprovalsGrid();
 			});
@@ -1269,7 +1269,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 
 	viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent()
+            .loadComponent();
             .then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,

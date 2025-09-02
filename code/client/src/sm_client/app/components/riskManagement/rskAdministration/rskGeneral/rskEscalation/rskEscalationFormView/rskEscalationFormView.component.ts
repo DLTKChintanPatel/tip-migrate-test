@@ -87,7 +87,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
                 businessUnit:   this.userData.businessUnit,
                 selectedStatus: this.domain.userData.selectedStatus,
             };
-            this.rskEscalationFormViewService.saveRskEscalationData(params)
+            this.rskEscalationFormViewService.saveRskEscalationData(params);
                 .subscribe(data => {
                     if (data.message) {
                         let warningMessage = data.message;
@@ -138,7 +138,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -164,7 +164,7 @@ export class RskEscalationFormView extends BaseComponentController implements On
     }
 
     openLoginIdFindForm() {
-        this.loginIdFindFormComponent.showFindForm()
+        this.loginIdFindFormComponent.showFindForm();
     }
 
     loginIdFindFormClickOk(data) {

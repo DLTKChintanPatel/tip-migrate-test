@@ -98,7 +98,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
             this.angularDataService.addMRUEntry('partNumberMRU', params.partNumber);
         }
 
-        this.ipSkipLotQueryService.getIpSkipLotList(params)
+        this.ipSkipLotQueryService.getIpSkipLotList(params);
             .subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

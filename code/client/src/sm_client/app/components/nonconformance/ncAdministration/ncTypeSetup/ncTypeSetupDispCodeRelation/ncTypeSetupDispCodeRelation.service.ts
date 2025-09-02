@@ -18,17 +18,17 @@ export class NcTypeSetupDispCodeRelationService implements RelationTabServiceInt
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getNcTypeToDispositionCodeList(params)
+        return this.angularDataService.getNcTypeToDispositionCodeList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: CreateUpdateDeleteNcTypeToDispCodeRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.createUpdateDeleteNcTypeToDispCodeList(params)
+        return this.angularDataService.createUpdateDeleteNcTypeToDispCodeList(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.createUpdateDeleteNcTypeToDispCodeList(params)
+        return this.angularDataService.createUpdateDeleteNcTypeToDispCodeList(params);
             .pipe(map(response => response.body));
     }
 

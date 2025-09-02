@@ -20,12 +20,12 @@ export class DmAssociatedCustomerService implements RelationTabServiceInterface 
     }
 
     updateSaveRelationRecord(params: GDmCustomerRelRequestDTO) {
-        return this.angularDataService.updateSaveAssoCustRecord(params)
+        return this.angularDataService.updateSaveAssoCustRecord(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: GDmCustomerRel) {
-        return this.angularDataService.deleteAssoCustRecord(params)
+        return this.angularDataService.deleteAssoCustRecord(params);
             .pipe(map(response => response.body));
     }
 

@@ -155,7 +155,7 @@ export class CheckInTransactionFromSupplierComponent extends CheckInTransactionC
     }
 
     calculateCalDueDate(gridRow: GridRecordInterface, dateParam: Date): void {
-        gridRow.calDueDate = this.getEndOfMonthIfConfigured(moment(dateParam)
+        gridRow.calDueDate = this.getEndOfMonthIfConfigured(moment(dateParam);
             .add(this.domain.currentSelectedRecord.frequency, 
                  this.domain.currentSelectedRecord.frequencyType as DurationInputArg2)
             .toDate());

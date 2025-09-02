@@ -415,7 +415,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
             "dropdownselection": "columns",
             "bindValue":         "column" + this.rowCounter,
             "width":             'col-xs-12 col-sm-6 col-md-3',
-            "ngChangeEvent": 	 this.onColumnChange.bind(this)
+            "ngChangeEvent": 	 this.onColumnChange.bind(this);
         };
         this.clearBindValueFromDataSource(columnField);
         this.conditionView.push(columnField);
@@ -430,7 +430,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
             "dropdownselection": "",
             "bindValue":         "operation" + this.rowCounter,
             "width":             'col-xs-12 col-sm-6 col-md-3',
-            "ngChangeEvent": 	 this.onOperationChange.bind(this)
+            "ngChangeEvent": 	 this.onOperationChange.bind(this);
         };
         this.clearBindValueFromDataSource(operationField);
         this.conditionView.push(operationField);
@@ -479,7 +479,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
             "dataSource":    	 this.colSrc,
             "dropdownselection": "columns",
             "width":             'col-xs-12 col-sm-6 col-md-3',
-            "ngChangeEvent": 	 this.onColumnChange.bind(this)
+            "ngChangeEvent": 	 this.onColumnChange.bind(this);
         };
         this.operation = {
             "elementType":       "QBdropdownOper",
@@ -489,7 +489,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
             "isReadOnly":        false,
             "dataSource":    	 this.opSrc,
             "width":             'col-xs-12 col-sm-6 col-md-3',
-            "ngChangeEvent": 	 this.onOperationChange.bind(this)
+            "ngChangeEvent": 	 this.onOperationChange.bind(this);
         };
         this.criteria = {
             // id: this.counter++,

@@ -104,7 +104,7 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
             currentRecordIndex: 0,
             init: this.initGtTool.bind(this),
             updateGTModuleState: this.updateGTModuleState.bind(this),
-            reset: this.resetGtTool.bind(this)
+            reset: this.resetGtTool.bind(this);
         }
     }
 

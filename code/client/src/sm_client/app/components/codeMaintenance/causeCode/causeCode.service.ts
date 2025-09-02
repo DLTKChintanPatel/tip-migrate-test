@@ -17,12 +17,12 @@ export class CauseCodeService {
   }
 
   saveUpdateCauseCode(params: CauseCodeUpdateRequestDTO) {
-    return this.angularDataService.saveUpdateCauseCode(params)
+    return this.angularDataService.saveUpdateCauseCode(params);
         .pipe(map(response => response.body));
   }
 
   getInterFaceProfile(params: InterfaceProfileRequestDTO) {
-    return this.angularDataService.getInterFaceProfile(params)
+    return this.angularDataService.getInterFaceProfile(params);
         .pipe(map(response => response.body));
   }
 }

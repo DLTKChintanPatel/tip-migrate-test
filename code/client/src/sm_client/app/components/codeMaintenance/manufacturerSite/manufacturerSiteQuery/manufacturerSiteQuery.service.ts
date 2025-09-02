@@ -16,7 +16,7 @@ export class ManufacturerSiteQueryService {
   }
 
   getManufacturerSiteList(params: ManufacturerSiteListRequestDTO) {
-    return this.angularDataService.getManufacturerSiteListForCodeMaintenance(params)
+    return this.angularDataService.getManufacturerSiteListForCodeMaintenance(params);
         .pipe(map(response => response.body));
   }
 }

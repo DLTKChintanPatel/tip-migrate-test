@@ -114,7 +114,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
 
             if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
                 this.tmCourseTemplateCourseService
-                    .getMemoText( memoTextReqDto )
+                    .getMemoText( memoTextReqDto );
                     .subscribe( data => {
                         if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                             this.memoText = data.memoHtml;
@@ -221,7 +221,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
             this.dataChanged();
         }
         setTimeout(function() {
-            $("#instructorId").focus()
+            $("#instructorId").focus();
             ;
         }, 200);
     }
@@ -270,7 +270,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

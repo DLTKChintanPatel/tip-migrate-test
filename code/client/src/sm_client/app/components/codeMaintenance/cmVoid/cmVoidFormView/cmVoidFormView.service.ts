@@ -16,7 +16,7 @@ export class CmVoidFormViewService {
     }
 
     voidCm(params: CmVoidRequestDTO) {
-        return this.angularDataService.voidCm(params)
+        return this.angularDataService.voidCm(params);
         .pipe(map(response => response.body));
     }
 }

@@ -83,7 +83,7 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
             "onlyWithPartNumber": true
         };
         this.updateMRUs();
-        this.riPriorityByPartNumberQueryService.getRiPriorityList( params )
+        this.riPriorityByPartNumberQueryService.getRiPriorityList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {

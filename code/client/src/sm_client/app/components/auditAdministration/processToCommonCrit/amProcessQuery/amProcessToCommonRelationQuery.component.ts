@@ -70,7 +70,7 @@ export class ProcessToCommonRelationQuery extends BaseComponentController implem
             "usingChildren":          this.domain.userData.usingChildren
         };
 
-        this.processToCommonRelationQueryService.getProcessListForCommToCommonRel(params)
+        this.processToCommonRelationQueryService.getProcessListForCommToCommonRel(params);
             .subscribe(data =>{
             if ( data.message ) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

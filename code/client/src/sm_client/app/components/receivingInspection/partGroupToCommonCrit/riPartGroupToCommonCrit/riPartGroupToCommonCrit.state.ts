@@ -14,7 +14,7 @@ export const RiPartGroupToCommonCritState: Ng2StateDeclaration = { // declares t
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ export const RiPartGroupToCommonCritState: Ng2StateDeclaration = { // declares t
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ripartgrouptocommoncrit'])
+// this.router.navigate(['/ripartgrouptocommoncrit']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('RiPartGroupToCommonCrit')])
+// this.router.navigate([this.navigationService.getRouteForState('RiPartGroupToCommonCrit')]);

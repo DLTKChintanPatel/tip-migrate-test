@@ -12,7 +12,7 @@ import { IpInspectInspect } from "../../../ipInspect/ipInspectInspect/ipInspectI
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { IpInspectInspect } from "../../../ipInspect/ipInspectInspect/ipInspectI
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfeipinspectinspect'])
+// this.router.navigate(['/sfeipinspectinspect']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeIpInspectInspect')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeIpInspectInspect')]);

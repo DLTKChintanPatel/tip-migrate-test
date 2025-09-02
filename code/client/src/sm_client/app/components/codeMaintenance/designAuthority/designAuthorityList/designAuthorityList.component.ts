@@ -81,7 +81,7 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentDesignAuthorityGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -131,10 +131,10 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
             superOnContentReady(e);
             this.designAuthorityGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.designAuthorityGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
 
             e.component.endUpdate();

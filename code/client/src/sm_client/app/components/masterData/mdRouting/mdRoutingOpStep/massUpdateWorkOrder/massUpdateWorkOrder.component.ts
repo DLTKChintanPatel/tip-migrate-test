@@ -122,7 +122,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "businessUnit":   this.userData.businessUnit
         };
 
-        this.angularDataService.getSFEInstructionData(request).pipe(map(response => response.body))
+        this.angularDataService.getSFEInstructionData(request).pipe(map(response => response.body));
             .subscribe(data => {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -231,7 +231,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "routeNumber":  this.routeCode.routeNumber,
             "businessUnit": this.routeCode.businessUnit
         };
-        return this.angularDataService.getOpenWorkOrdersForRoutingScreenMassUpdate(params).pipe(map(response => response.body))
+        return this.angularDataService.getOpenWorkOrdersForRoutingScreenMassUpdate(params).pipe(map(response => response.body));
             .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -329,7 +329,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
                     "businessUnit": businessUnit
                 };
                 //marker3
-                this.angularDataService.getMemo(params).pipe(map(response => response.body))
+                this.angularDataService.getMemo(params).pipe(map(response => response.body));
                     .subscribe(data => {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -605,7 +605,7 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "newRouteCodeRev": this.newRouteCodeRev
         };
         //marker3
-        this.angularDataService.massUpdateRoutingForWorkOrder(params).pipe(map(response => response.body))
+        this.angularDataService.massUpdateRoutingForWorkOrder(params).pipe(map(response => response.body));
             .subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

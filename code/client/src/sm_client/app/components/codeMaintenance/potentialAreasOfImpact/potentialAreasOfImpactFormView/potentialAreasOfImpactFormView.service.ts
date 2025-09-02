@@ -16,7 +16,7 @@ export class PotentialAreasOfImpactFormViewService {
     }
 
     saveRskPotentialAreasOfImpactRecord(params : PotentialAreasOfImpactSaveUpdateRequestDTO) {
-        return this.angularDataService.updateSaveRskPotentialAreasOfImpactRecord(params)
+        return this.angularDataService.updateSaveRskPotentialAreasOfImpactRecord(params);
             .pipe(map(response => response.body));
     }
 }

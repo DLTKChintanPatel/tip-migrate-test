@@ -558,8 +558,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
                 }, 100);
             }
             if (this.currentSelectedUpperRow && this.currentSelectedUpperRow.supplierRevision) {
-                this.loadDataForLowerGrid(this.currentActiveTab.name)
-                    .then(() => dataGrid.selectRows([this.currentSelectedLowerRow], false))
+                this.loadDataForLowerGrid(this.currentActiveTab.name);
+                    .then(() => dataGrid.selectRows([this.currentSelectedLowerRow], false));
                     .catch(() => console.log("Could not load data for the tab"));
             }
         }
@@ -567,7 +567,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
 
     getGeneralTabData(): Promise<BaseSupplierHistoryListResponseDTO> {
         return Promise.resolve({
-            "historyRecordList": this.upperListGridData.filter(r => r.supplierRevision == this.currentSelectedUpperRow.supplierRevision)
+            "historyRecordList": this.upperListGridData.filter(r => r.supplierRevision == this.currentSelectedUpperRow.supplierRevision);
         });
     }
 
@@ -1536,8 +1536,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         this.srCategory = srCategory;
         this.activateSupplierBySiteCode = activateSupplierBySiteCode;
         showModal(this.supplierAuditTrailModal.nativeElement);
-        this.loadDataForUpperGrid()
-            .then(success => success ? this.getPnCertParams() : Promise.resolve(false))
+        this.loadDataForUpperGrid();
+            .then(success => success ? this.getPnCertParams() : Promise.resolve(false));
             .then(success => success && this.loadTab(this.tabs[0], true));
     }
 }// Missing CommonModule export

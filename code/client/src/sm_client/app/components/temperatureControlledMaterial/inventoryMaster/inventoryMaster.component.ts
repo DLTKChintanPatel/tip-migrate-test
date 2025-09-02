@@ -226,26 +226,26 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params)
+        this.tipSharedService.angularDataService.getInventoryStatusByStatusType(params);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.allInventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
                     this.domain.activeStatuses = this.domain.allInventoryStatusList
-                        .filter(row => row.status == INVENTORY_STATUS_TYPES.INV)
-                        .map(row => row.title)
+                        .filter(row => row.status == INVENTORY_STATUS_TYPES.INV);
+                        .map(row => row.title);
                         .sort();
                     this.domain.statusListForChangeStatus = this.domain.allInventoryStatusList
-                        .filter(row => row.status != INVENTORY_STATUS_TYPES.OUT)
-                        .map(row => row.title)
+                        .filter(row => row.status != INVENTORY_STATUS_TYPES.OUT);
+                        .map(row => row.title);
                         .sort();
                     this.domain.allInventoryStatusListForChangeStatus = this.domain.allInventoryStatusList
-                        .map(row => row.title)
+                        .map(row => row.title);
                         .sort();
                     this.domain.outStatusListForChangeStatus = this.domain.allInventoryStatusList
-                        .filter(row => row.status == INVENTORY_STATUS_TYPES.OUT)
-                        .map(row => row.title)
+                        .filter(row => row.status == INVENTORY_STATUS_TYPES.OUT);
+                        .map(row => row.title);
                         .sort();
                 }
             });
@@ -255,7 +255,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.inventoryMasterService.getTcmImSetup(params)
+        this.inventoryMasterService.getTcmImSetup(params);
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -272,7 +272,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "moduleType":   'TCM'
             };
 
-            this.inventoryMasterService.getModuleSetupData(params)
+            this.inventoryMasterService.getModuleSetupData(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -372,7 +372,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
             this.formateBeforeSaving(params);
 
-            this.inventoryMasterService.saveOrUpdateInventory(params)
+            this.inventoryMasterService.saveOrUpdateInventory(params);
                 .subscribe((data) => {
                     this.updateDmWhereUsedList(false);
                     Object.assign(this.domain.currentSelectedIM, data.inventory);
@@ -399,7 +399,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "moduleType":   'TCM',
                 "businessUnit": this.userData.businessUnit
             };
-            this.inventoryMasterService.getMemo(params)
+            this.inventoryMasterService.getMemo(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -529,7 +529,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "moduleType":   'TCM',
                 "businessUnit": this.userData.businessUnit
             };
-            this.inventoryMasterService.getMemo(params)
+            this.inventoryMasterService.getMemo(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -766,7 +766,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     deleteWarning() {
         let warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord();
@@ -877,7 +877,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             }
         } else if (this.domain.currentSelectedIM.workOrder) {
             let params = this.getWorkOrderBasedInventoryRecordListQueryParams();
-            return firstValueFrom(this.inventoryMasterService.getTcmInventoryList(params))
+            return firstValueFrom(this.inventoryMasterService.getTcmInventoryList(params));
                 .then(data => {
                     if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                         this.warningMessage = data.message;
@@ -967,13 +967,13 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         if (Number.isInteger(this.domain.numberOfCopies)) {
             if (!(minNumber <= this.domain.numberOfCopies && this.domain.numberOfCopies <= maxNumber)) {
                 validateResult.validation = false;
-                validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_RANGE_MIN_MAX").replace('%1%', minNumber.toString())
+                validateResult.warningMessage = this.getVariMessage("INVALID_NUMERIC_RANGE_MIN_MAX").replace('%1%', minNumber.toString());
                     .replace('%2%', maxNumber.toString());
             } else {
                 if (!isNullOrEmpty(this.associatedRecordValue)
                     && this.domain.grandTotal >  this.domain.associatedRecordQty) {
                     validateResult.validation = false;
-                    validateResult.warningMessage = this.getVariMessage("TOTAL_CONTAINER_QTY_GREATER_THAN_ASSOCIATED_QTY")
+                    validateResult.warningMessage = this.getVariMessage("TOTAL_CONTAINER_QTY_GREATER_THAN_ASSOCIATED_QTY");
                         .replace('%1%', this.domain.grandTotal.toString()).replace('%2%', this.domain.associatedRecordQty.toString());
                 } else {
                     let containerList = this.domain.copyRecordGenerateList.map(item => item.container);
@@ -1117,11 +1117,11 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     updateCopyModalCalculation(previousValue: number, newValue: number) {
-        this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
+        this.domain.gridListTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal);
             + this.convertToProperDecimalValueForQty(newValue) - this.convertToProperDecimalValueForQty(previousValue));
-        this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal)
-            + this.convertToProperDecimalValueForQty(this.domain.associatedContainerQty)
-            + this.convertToProperDecimalValueForQty(this.domain.currentSelectedIM.initialContainerQty)
+        this.domain.grandTotal = this.convertToProperDecimalValueForQty(this.convertToProperDecimalValueForQty(this.domain.gridListTotal);
+            + this.convertToProperDecimalValueForQty(this.domain.associatedContainerQty);
+            + this.convertToProperDecimalValueForQty(this.domain.currentSelectedIM.initialContainerQty);
             - this.convertToProperDecimalValueForQty(this.domain.duplicateAssociatedContainerQty));
     }
 
@@ -1145,7 +1145,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     showAuditTrail() {
         this.auditTrailComponent.loadComponent().then(element => {
-            element.showAuditTrail('TCM', this.domain.currentSelectedIM.tcmInventoryPk, this.userData.businessUnit)
+            element.showAuditTrail('TCM', this.domain.currentSelectedIM.tcmInventoryPk, this.userData.businessUnit);
         });
     }
 

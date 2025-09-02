@@ -72,7 +72,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.userData.usingChildren
         };
-        this.taskCodeQueryService.getTaskCodeList( params )
+        this.taskCodeQueryService.getTaskCodeList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTaskCodeList: ', data );
                 if ( data.message ) {

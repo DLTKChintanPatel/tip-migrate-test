@@ -90,7 +90,7 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
         gridConfig['onContentReady'] = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e); 
-            e.component.selectRowsByIndexes([0])
+            e.component.selectRowsByIndexes([0]);
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);

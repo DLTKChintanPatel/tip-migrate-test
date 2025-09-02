@@ -12,7 +12,7 @@ import { RskTypeNotificationComponent } from "./rskTypeNotification.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RskTypeNotificationComponent } from "./rskTypeNotification.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rsktypenotification'])
+// this.router.navigate(['/rsktypenotification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeNotification')])
+// this.router.navigate([this.navigationService.getRouteForState('rskTypeNotification')]);

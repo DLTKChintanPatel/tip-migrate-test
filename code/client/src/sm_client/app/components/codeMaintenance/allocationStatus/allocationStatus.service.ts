@@ -16,7 +16,7 @@ export class AllocationStatusService {
   }
 
   deactivateOrActivateAllocationStatus(params: TCMAllocationStatusDTO) {
-    return this.angularDataService.deactivateOrActivateAllocationStatus(params)
+    return this.angularDataService.deactivateOrActivateAllocationStatus(params);
       .pipe(map(response => response.body));
   }
 }

@@ -26,7 +26,7 @@ import { TransferComponent } from "./transfer.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -36,7 +36,7 @@ import { TransferComponent } from "./transfer.component";
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage: // this.router.navigate(['/transfer'])
+// Navigation usage: // this.router.navigate(['/transfer']);
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('transfer')])
+// this.router.navigate([this.navigationService.getRouteForState('transfer')]);

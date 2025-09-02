@@ -189,7 +189,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
             "loginId":      this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
         };
-        return this.operationCodeservice.getSFEPwAdmin(params)
+        return this.operationCodeservice.getSFEPwAdmin(params);
             .subscribe(data => {
                 if (isNullOrEmpty(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
@@ -295,7 +295,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
     reactiveOperationCode() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].OPERATION_CODE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.domain.currentSelectedOperationRecord.rstatus = "A";
@@ -496,7 +496,7 @@ export class OperationCodeComponent extends  BaseComponentController implements 
             "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
             "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
             "planNumber":    lodash.get(this.mdManufacturingPlanDomain, 'currentSelectedRecord.planNumber', 0),
-            "planRevision":  lodash.get(this.mdManufacturingPlanDomain, 'currentSelectedRecord.planRevision', 0)
+            "planRevision":  lodash.get(this.mdManufacturingPlanDomain, 'currentSelectedRecord.planRevision', 0);
         };
         this.operationCodeservice.getOperationCodeAuditTrail( params ).subscribe( data =>{
             if ( data.message ) {

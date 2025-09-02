@@ -20,7 +20,7 @@ import { DashboardComponent } from './dashboard.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/app/dashboard'])
+// this.router.navigate(['/app/dashboard']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('app.dashboard')])
+// this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);

@@ -61,7 +61,7 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].STOCK_ROOM_LOCATION);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
@@ -90,7 +90,7 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
             params.rstatus = 'I';
         }
 
-        this.stockRoomLocationService.deleteStockRoomLocation( params )
+        this.stockRoomLocationService.deleteStockRoomLocation( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'deleteStockRoomLocation: ', data );
                 if ( data?.message ) {

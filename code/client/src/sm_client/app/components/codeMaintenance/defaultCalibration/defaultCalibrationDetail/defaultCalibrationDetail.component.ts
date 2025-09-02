@@ -613,7 +613,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
             "mode": "virtual"
         };
         gridConfig.height = 300;
-        gridConfig.stateStoring = this.defaultCalibrationGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.defaultCalibrationGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.defaultCalibrationGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }

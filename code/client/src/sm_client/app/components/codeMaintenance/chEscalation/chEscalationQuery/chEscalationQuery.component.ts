@@ -145,7 +145,7 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
                 "selectedChStatus": this.domain.userData.selectedStatus,
                 "businessUnit":     this.userData.businessUnit
             };
-            this.chEscalationQueryService.getChEscalationList(params)
+            this.chEscalationQueryService.getChEscalationList(params);
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info('chEscalationList: ', data);
                     if ( data.message ) {

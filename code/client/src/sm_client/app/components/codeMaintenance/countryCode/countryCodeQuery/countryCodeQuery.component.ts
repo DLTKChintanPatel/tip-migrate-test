@@ -58,7 +58,7 @@ export class CountryCodeQuery extends BaseComponentController {
             rstatus: this.domain.userData.rstatus
         };
 
-        this.countryCodeQueryService.getCountryCodeList(params)
+        this.countryCodeQueryService.getCountryCodeList(params);
             .subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

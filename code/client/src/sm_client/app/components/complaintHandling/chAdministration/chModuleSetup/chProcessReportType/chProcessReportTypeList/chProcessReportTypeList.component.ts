@@ -80,9 +80,9 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
         if (!this.domain.originalGridData || this.domain.originalGridData.length < 1) {
             let params : ChProcessReportListRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "queryLbu":     this.showChildBUCheckBox()
+                "queryLbu":     this.showChildBUCheckBox();
             };
-            this.chProcessReportTypeListService.getChProcessReportList(params)
+            this.chProcessReportTypeListService.getChProcessReportList(params);
                 .subscribe(data => {
                 if (data.message) {
                     this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -107,7 +107,7 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.gridListConfig = this.getListGridConfigs(this);
     }
@@ -120,7 +120,7 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
     }
 
     getListGridConfigs (self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = this.chProcessReportTypeListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
@@ -135,10 +135,10 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
             superOnContentReady(e);
             this.chProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.chProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.chProcessReportTypeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

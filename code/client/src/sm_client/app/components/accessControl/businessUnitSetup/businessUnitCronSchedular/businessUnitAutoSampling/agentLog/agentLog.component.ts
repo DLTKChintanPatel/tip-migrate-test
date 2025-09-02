@@ -109,7 +109,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
                         "processType":  SERVICE_TYPE,
                         "agentType":    AGENT_TYPE
                     };
-                    return firstValueFrom(this.agentLogService.getAgentLog(params))
+                    return firstValueFrom(this.agentLogService.getAgentLog(params));
                         .then((data) => {
                             if (data.message) {
                                 this.showWarningMessage(data.message);
@@ -179,7 +179,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
             "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
         };
 
-    this.agentLogService.changeAgentStatus(params)
+    this.agentLogService.changeAgentStatus(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -197,7 +197,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
                 "businessUnit":  this.domain.agentData.businessUnit,
                 "interfaceType": this.domain.agentData.interfaceType,
             };
-            this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params)
+            this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params);
                 .subscribe(data => {
                     this.showWarningMessage(data.message);
                     if (data.messageType == 'INFO') {
@@ -219,7 +219,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
             "agentStatusPk": this.domain.agentData.agentStatusPk,
             "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit
         };
-        this.agentLogService.getAgentInfo(params)
+        this.agentLogService.getAgentInfo(params);
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);

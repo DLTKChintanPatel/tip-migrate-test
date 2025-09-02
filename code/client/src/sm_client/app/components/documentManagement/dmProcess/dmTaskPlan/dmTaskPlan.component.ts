@@ -148,7 +148,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "isReadOnly":    false,
             "dataSource":    this,
             "bindValue":     "taskPlanText",
-            "ngChangeEvent": this.updateTaskPlanText.bind(this)
+            "ngChangeEvent": this.updateTaskPlanText.bind(this);
         };
         
         this.taskResultElement = {
@@ -156,7 +156,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "isReadOnly":    false,
             "dataSource":    this,
             "bindValue":     "resultsText",
-            "ngChangeEvent": this.updateResultText.bind(this)
+            "ngChangeEvent": this.updateResultText.bind(this);
         };
     }
 
@@ -327,7 +327,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 GridHelper.disableCheckboxes(
                     e,
                     currentSelectedRows,
-                    (row) => this.isTaskCompleted(row)
+                    (row) => this.isTaskCompleted(row);
                 );
             }
         }
@@ -444,7 +444,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "sn":                 this.domain.dmData.dmRecord.dmsn,
             "moduleType":         'DM'
         };
-        this.dmTaskPlanService.getGTaskPlanGridData(params)
+        this.dmTaskPlanService.getGTaskPlanGridData(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let message = data.message;
@@ -488,7 +488,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                         "rowBu":        this.dmData.dmRecord.businessUnit,
                         "businessUnit": this.userData.businessUnit,
                     };
-                    this.dmProcessService.getDmRecord(request)
+                    this.dmProcessService.getDmRecord(request);
                         .subscribe(data => {
                             if (!data.message || data.messageType === 'INFO') {
                                 this.domain.setDmData(data);
@@ -575,7 +575,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "businessUnit": this.userData.businessUnit
         };
         if (taskPlanTextReqDto.mtsn != null && taskPlanTextReqDto.mtsn != 0) {
-            this.dmTaskPlanService.getMemoText(taskPlanTextReqDto)
+            this.dmTaskPlanService.getMemoText(taskPlanTextReqDto);
                 .subscribe(data => {
                     this.taskPlanText = data.text;
                 });
@@ -590,7 +590,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "businessUnit": this.userData.businessUnit
         };
         if (resultTextReqDto.mtsn != null && resultTextReqDto.mtsn != 0) {
-            this.dmTaskPlanService.getMemoText(resultTextReqDto)
+            this.dmTaskPlanService.getMemoText(resultTextReqDto);
                 .subscribe(data => {
                     this.resultsText = data.text;
                 });
@@ -620,7 +620,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     "loginId": this.userData.loginId,
                     "gTaskPlans": this.dmTaskPlanGridData,
                 };
-                firstValueFrom(this.dmTaskPlanService.saveGTaskPlans(request, hideLoadPanel))
+                firstValueFrom(this.dmTaskPlanService.saveGTaskPlans(request, hideLoadPanel));
                     .then(data => {
                         // TODO: Fix hlog usage - $log.info('Received saveDmTaskPlans: ', data);
                         let message = data.message;
@@ -830,7 +830,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     "gTaskPlans":   selectedRowsCopy
                 };
 
-                this.dmTaskPlanService.completeOrReopenTasks(request)
+                this.dmTaskPlanService.completeOrReopenTasks(request);
                     .subscribe(data => {
                         let message = data.message;
                         if (message) {
@@ -938,7 +938,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = firstValueFrom(this.dmTaskPlanService.copyAttachments(copyAttachmentsDTO))
+                let promise = firstValueFrom(this.dmTaskPlanService.copyAttachments(copyAttachmentsDTO));
                     .then(result => {
                         rowData.attachGrpTaskPlan = result;
                     });
@@ -954,7 +954,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     "businessUnit": rowData.businessUnit
                 };
                 if (dmTaskCodeTextReqDto.mtsn != null && dmTaskCodeTextReqDto.mtsn != 0) {
-                    let promise = firstValueFrom(this.dmTaskPlanService.getMemoText(dmTaskCodeTextReqDto))
+                    let promise = firstValueFrom(this.dmTaskPlanService.getMemoText(dmTaskCodeTextReqDto));
                         .then(data => {
                             rowData.dmTaskCodeText = data.text;
                         });
@@ -1021,7 +1021,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 "businessUnit": rowData.businessUnit
             };
             if (dmTaskCodeTextReqDto.mtsn != null && dmTaskCodeTextReqDto.mtsn != 0) {
-                this.dmTaskPlanService.getMemoText(dmTaskCodeTextReqDto)
+                this.dmTaskPlanService.getMemoText(dmTaskCodeTextReqDto);
                     .subscribe(data => {
                         this.dmTaskCodeText = data.text;
                     });
@@ -1054,7 +1054,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             "appliesToDM":  "T",
             "businessUnit": this.userData.businessUnit
         };
-        this.dmTaskPlanService.getTaskPlanTemplate(request)
+        this.dmTaskPlanService.getTaskPlanTemplate(request);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: taskPlanTemplates', data);
                 if (data.message) {
@@ -1118,7 +1118,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                 "businessUnit": this.userData.businessUnit
             };
             if (dmTaskTemplateCodeTextReqDto.mtsn != null && dmTaskTemplateCodeTextReqDto.mtsn != 0) {
-                this.dmTaskPlanService.getMemoText(dmTaskTemplateCodeTextReqDto)
+                this.dmTaskPlanService.getMemoText(dmTaskTemplateCodeTextReqDto);
                     .subscribe(data => {
                         rowData.dmTaskCodeText = data.text;
                         this.dmTaskTemplateCodeText = data.text;
@@ -1140,7 +1140,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
@@ -1187,7 +1187,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
         this.zoomElement.isReadOnly = this.isSelectedTaskViewOnly();
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     openPersonApprovalGroupModal(rowIndex: number) {
@@ -1202,7 +1202,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             context: this,
             approvalOnly: false
         }
-        this.domain.reassignFindForm.loadComponent()
+        this.domain.reassignFindForm.loadComponent();
             .then(element => {
                 element.showPersonApprovalFindForm(false);
             })
@@ -1263,7 +1263,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     openDmTaskCodeFindForm(rowIndex: number): void {
         let datagrid = this.dmTaskPlanGrid.getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
-        this.dmTaskCodeFindForm.loadComponent().then(element => element.showFindForm("DM", false))
+        this.dmTaskCodeFindForm.loadComponent().then(element => element.showFindForm("DM", false));
     }
 
     dmTaskCodeFindFormGridClickOK(data: DmTaskCodeFindFormEvent): void {
@@ -1296,7 +1296,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     businessUnit:    this.resultsAttachment.settings.businessUnit,
                     critTaskSerial:  savedRow.taskCode,
                     attachBarName:   "Disposition Task Instructions",
-                    seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString()
+                    seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString();
                 });
             }
             if (!prevRow || savedRow.attachGrpTaskResult != prevRow.attachGrpTaskResult) {
@@ -1308,7 +1308,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                     businessUnit:    this.resultsAttachment.settings.businessUnit,
                     critTaskSerial:  savedRow.taskCode,
                     attachBarName:   "Task Plan Results",
-                    seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString()
+                    seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString();
                 });
             }
         };

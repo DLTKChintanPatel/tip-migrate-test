@@ -17,7 +17,7 @@ export class AssetStatusService {
   }
 
   deleteOrReactivateAssetStatus(params: AssetStatusRequestDTO) {
-    return this.angularDataService.deleteAssetStatus(params)
+    return this.angularDataService.deleteAssetStatus(params);
         .pipe(map(response => response.body));
   }
 }

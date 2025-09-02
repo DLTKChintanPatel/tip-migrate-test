@@ -105,7 +105,7 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
             "businessUnit":         this.userData.businessUnit,
             "queryLbu":             this.domain.userData.usingChildren
         };
-        this.repairOrderQueryService.getRepairOrderList(params)
+        this.repairOrderQueryService.getRepairOrderList(params);
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getRepairOrderList: ', data );
                 if (data.message) {

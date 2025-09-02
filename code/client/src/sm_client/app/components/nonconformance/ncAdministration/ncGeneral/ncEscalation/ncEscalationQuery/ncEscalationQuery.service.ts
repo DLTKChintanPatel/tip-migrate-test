@@ -16,12 +16,12 @@ export class NcEscalationQueryService {
   }
 
   getNcTypeListForCodeMaintenance( params: NcTypeRequestDTO ) {
-    return this.angularDataService.getNcTypeListForCodeMaintenance(params)
+    return this.angularDataService.getNcTypeListForCodeMaintenance(params);
       .pipe(map(response => response.body));
   }
 
   getNcListForEsca( params: NcListEscalationRequestDTO ) {
-    return this.angularDataService.getNcListForEsca(params)
+    return this.angularDataService.getNcListForEsca(params);
       .pipe(map(response => response.body));
   }
 }

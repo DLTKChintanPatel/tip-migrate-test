@@ -65,7 +65,7 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
             "businessUnit":       this.userData.businessUnit,
             "queryLbu":           this.domain.usingChildren
         };
-        this.tmPersonnelClassQueryService.getTmPersonnelClassList( params )
+        this.tmPersonnelClassQueryService.getTmPersonnelClassList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTmPersonnelClassList: ', data );
                 if ( data.message ) {

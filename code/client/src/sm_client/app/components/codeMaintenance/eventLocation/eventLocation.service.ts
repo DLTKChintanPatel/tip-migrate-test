@@ -17,7 +17,7 @@ export class EventLocationService {
   }
 
   deleteReactiveEventLocation(params: EventLocationUpdateRequestDTO) {
-    return this.angularDataService.saveOrUpdateEventLocation(params)
+    return this.angularDataService.saveOrUpdateEventLocation(params);
         .pipe(map(response => response.body));
   }
 }

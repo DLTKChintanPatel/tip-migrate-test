@@ -282,7 +282,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.domain.isGtMasterUpdating = false;
         this.domain.newRecord = false;
         this.updateViews();
-        // this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.chlist')]));
+        // this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.chlist')]);
         // super.navigateToPage('chlist');
     }
 
@@ -1136,7 +1136,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
     openOwningContractFindForm() {
         this.contractFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1149,7 +1149,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
     openCustomerFind() {
         this.customerFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1162,7 +1162,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
     openOwningDepartmentFindForm() {
         this.departmentFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1175,7 +1175,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
     showWarningMessageWithFocus(message: string) {
         this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.warningClickOk()
+            this.warningClickOk();
         });
     }
 }// Missing CommonModule export

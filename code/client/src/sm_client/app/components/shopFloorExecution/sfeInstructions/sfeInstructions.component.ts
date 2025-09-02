@@ -260,7 +260,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 'goperationHistPk':       this.domain.currentOperationInfo.woOperationStepRecord.goperationHistPk
             };
 
-            this.sfeInstructionsService.getSFEInstructionData( request )
+            this.sfeInstructionsService.getSFEInstructionData( request );
                 .subscribe( data => {
                     if ( data.message && data.messageType == 'ERROR' ) {
                         // this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -379,7 +379,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
         this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps  || this.domain.readonlyGroupOpStep
             || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch.status == 'C' || this.domain.batchLockedByOther)) || this.domain.sfeViewOnly
-            || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
+            || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn));
             || !this.doesUserHaveSkill();
         this.initializeCustomDataMeasurementVariables();
         if (this.customDataCaptureInstView != null) {
@@ -2143,7 +2143,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     batchCreateDisable(): boolean {
         return this.domain.currentOperationInfo.woOperationStepRecord.stepQty <= 1 || this.domain.isBatchRecordEdited || this.domain.orderQty === this.domain.totalBatchQty
         || this.domain.sfeViewOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
-        || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
+        || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn));
         || this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill();
     }
 }

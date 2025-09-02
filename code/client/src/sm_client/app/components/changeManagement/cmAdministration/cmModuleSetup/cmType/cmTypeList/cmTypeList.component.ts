@@ -78,7 +78,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCmTypeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -139,13 +139,13 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
             }
             this.cmTypeListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.cmTypeListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.cmTypeListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.cmTypeListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         gridConfig.stateStoring = this.cmTypeListGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.cmTypeListGridHelper.getToolBarConfig(gridConfig.columns);

@@ -106,7 +106,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                 "updateOptions":  false,
                 "agentServer":    this.agentInfoListEmail.agentServer
             };
-            this.emailIntegrationSmtpConfigurationService.saveAgentsInfo(params)
+            this.emailIntegrationSmtpConfigurationService.saveAgentsInfo(params);
                 .subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
@@ -205,7 +205,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             "smtpUserAuth": this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth),
             "smtpUseTls":   this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS),
         };
-        this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params)
+        this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params);
             .subscribe(data => {
                 this.showWarningMessage(data.message);
             });
@@ -221,7 +221,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

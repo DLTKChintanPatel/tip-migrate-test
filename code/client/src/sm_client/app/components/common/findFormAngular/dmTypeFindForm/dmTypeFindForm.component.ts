@@ -40,7 +40,7 @@ export class DmTypeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
@@ -84,7 +84,7 @@ export class DmTypeFindFormComponent implements OnInit {
             "typeDesc":     this.findFormData.typeDesc ? this.findFormData.typeDesc : null
         };
 
-        this.angularDataService.findDmTypeList(params)
+        this.angularDataService.findDmTypeList(params);
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
@@ -97,7 +97,7 @@ export class DmTypeFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

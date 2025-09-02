@@ -27,7 +27,7 @@ export class DmSubscriptionDataSource implements TipProcessSubscriptionDataSourc
             "dmsn": parentInfo.dmsn,
             "businessUnit": businessUnit
         };
-        const result = await firstValueFrom(this.angularDataService.getDocumentSubscriptionRel(params))
+        const result = await firstValueFrom(this.angularDataService.getDocumentSubscriptionRel(params));
         const data = result.body;
         if (data.message) {
             throw data.message;

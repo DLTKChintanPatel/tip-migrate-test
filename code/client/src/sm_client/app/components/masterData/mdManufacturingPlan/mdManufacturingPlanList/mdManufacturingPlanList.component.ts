@@ -230,7 +230,7 @@ export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonC
                 if (GridHelper.isNewFilterOrSortApplied(this.filter, newFilter, this.sortOptions, newSortOptions)) {
                     this.filter = newFilter;
                     this.sortOptions = newSortOptions;
-                    this.mapSource.load()
+                    this.mapSource.load();
                         .then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.manufacturingPlanListGridDataResult = items;

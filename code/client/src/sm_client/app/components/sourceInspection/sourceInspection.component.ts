@@ -244,7 +244,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         let params: SiCreateBeginRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.sourceInspectionService.getSIConfig(params)
+        this.sourceInspectionService.getSIConfig(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
@@ -263,7 +263,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             "businessUnit": this.userData.businessUnit
         };
 
-        this.sourceInspectionService.getSiPwAdmin(params)
+        this.sourceInspectionService.getSiPwAdmin(params);
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
@@ -394,7 +394,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             "releaseNum":     this.releaseNum,
             "reqPoLineNumSi": this.poLineReq
         };
-        this.siPoRecord = firstValueFrom(this.sourceInspectionService.getSIRecordData(requestData))
+        this.siPoRecord = firstValueFrom(this.sourceInspectionService.getSIRecordData(requestData));
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.disableSupplierField = false;
@@ -572,7 +572,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             "releaseNum":   this.releaseNum,
             "overrideWarn": false
         };
-         firstValueFrom(this.sourceInspectionService.setSICreateData(params))
+         firstValueFrom(this.sourceInspectionService.setSICreateData(params));
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let promise;
@@ -775,7 +775,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                     var params = { "auditDTO": siRecord, "fromState": this.fromState };
                     this.setHeaderInfo(siRecord);
                     // TODO: Fix hlog usage - $log.info('navigateToAuditIdentification', params);
-                    this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceidentification')]), { queryParams: params });
+                    this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceidentification')], { queryParams: params });
                 }
             }
         });
@@ -793,7 +793,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
                 case "M":
                     this.infoMessage = this.vari[0].NON_SERIALIZED_WARN_MSG;
-                    this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
             }
         }

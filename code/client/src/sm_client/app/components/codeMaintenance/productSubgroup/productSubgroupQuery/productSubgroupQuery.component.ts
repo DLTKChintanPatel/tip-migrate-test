@@ -73,7 +73,7 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
             "businessUnit":        this.userData.businessUnit,
             "queryLbu":            this.domain.userData.usingChildren
         };
-        this.productSubgroupQueryService.getProductSubgroupList( params )
+        this.productSubgroupQueryService.getProductSubgroupList( params );
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'productSubgroupList: ', data );
                 if ( data.message ) {

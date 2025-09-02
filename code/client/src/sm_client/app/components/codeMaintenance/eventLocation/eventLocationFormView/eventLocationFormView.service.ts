@@ -16,7 +16,7 @@ export class EventLocationFormViewService {
     }
 
     saveEventLocation(params: EventLocationUpdateRequestDTO) {
-        return this.angularDataService.saveOrUpdateEventLocation(params)
+        return this.angularDataService.saveOrUpdateEventLocation(params);
             .pipe(map(response => response.body));
     }
 }

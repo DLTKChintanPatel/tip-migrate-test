@@ -126,7 +126,7 @@ export class LoginIdSupplierAccessService {
 
     getLoginIdSupplierAccess(params: BaseLoginIdRequestDTO) {
         return this.angularDataService
-            .getLoginIdSupplierAccess(params)
+            .getLoginIdSupplierAccess(params);
             .pipe(
                 map(response => response.body)
             );
@@ -134,7 +134,7 @@ export class LoginIdSupplierAccessService {
 
     getLoginIdSupplierAccessAuditTrail(params: LoginIdSupplierAccessHistoryRequestDTO) {
         return this.angularDataService
-            .getLoginIdSupplierAccessAuditTrail(params)
+            .getLoginIdSupplierAccessAuditTrail(params);
             .pipe(
                 map(response => response.body)
             );
@@ -142,7 +142,7 @@ export class LoginIdSupplierAccessService {
 
     getLoginIdSupplierAccessAllBusinessUnits(params: LoginIdSupplierAccessAllBusinessUnitsRequestDTO) {
         return this.angularDataService
-            .getLoginIdSupplierAccessAllBusinessUnits(params)
+            .getLoginIdSupplierAccessAllBusinessUnits(params);
             .pipe(
                 map(response => response.body)
             );

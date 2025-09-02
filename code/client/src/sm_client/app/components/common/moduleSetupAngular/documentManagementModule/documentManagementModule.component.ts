@@ -164,7 +164,7 @@ export class DocumentManagementModuleComponent {
         let params = {
             "dmPwadmin": requestdocumentManagement
         };
-        this.documentManagementModuleService.saveOrUpdateDocumentManagementModule(params)
+        this.documentManagementModuleService.saveOrUpdateDocumentManagementModule(params);
             .subscribe(data => {
                 if (data) {
                     hideModal("#documentManagementModule");

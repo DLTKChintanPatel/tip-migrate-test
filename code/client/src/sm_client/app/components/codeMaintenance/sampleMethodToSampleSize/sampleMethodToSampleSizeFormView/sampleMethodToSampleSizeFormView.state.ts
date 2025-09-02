@@ -12,7 +12,7 @@ import { SampleMethodToSampleSizeFormView } from "./sampleMethodToSampleSizeForm
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { SampleMethodToSampleSizeFormView } from "./sampleMethodToSampleSizeForm
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/samplemethodtosamplesizeformview'])
+// this.router.navigate(['/samplemethodtosamplesizeformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sampleMethodToSampleSizeFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('sampleMethodToSampleSizeFormView')]);
