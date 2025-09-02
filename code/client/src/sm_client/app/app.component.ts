@@ -1227,7 +1227,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 this.angularDataService.updateLoggedInUsers("ServiceCall", true);
                 sessionStorage.removeItem("overageCountExceededParams");
 			    if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
-					sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds});
+					sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));
 				}
                 this.router.navigate([this.navigationService.getRouteForState('app.transfer')], { queryParams: {"workFlowChangedFromFavorite": fromFavorite}, queryParamsHandling: 'merge' }).then(() => window.location.reload());
                 this.prepareModuleAccessMap();
@@ -1682,7 +1682,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     openOperationFind() {
         let findFormParams: any = {};
         findFormParams.appliesTo = [ 'APPLIES_TO_NC', 'APPLIES_TO_IP', 'APPLIES_TO_ROUTING', 'APPLIES_TO_SPC', 'APPLIES_TO_TC' ];
-        this.operationFindForm.loadComponent();
+        this.operationFindForm.loadComponent()
         .then(component => {
             component.showFindForm();
         });
@@ -1705,7 +1705,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             "businessUnit": this.userData.businessUnit
         };
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-            this.angularDataService.getMemoText(memoTextReqDto).pipe(map(response => response.body));
+            this.angularDataService.getMemoText(memoTextReqDto).pipe(map(response => response.body))
                 .subscribe(data => {
                     if (data && data.text !== null && data.text !== "") {
                         this.buHomeScreenComment = data.text;
@@ -5251,9 +5251,9 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "moduleAccess": 'GTfrmCheckOut'
                             },
                             {
-                                "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233');
-                                    || this.userCanEditPageForGt('GTfrmCheckInEmp233');
-                                    || this.userCanEditPageForGt('GTfrmCheckInSupplier233');
+                                "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
+                                    || this.userCanEditPageForGt('GTfrmCheckInEmp233')
+                                    || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
                                     || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
                                 "name":       lang.TRANSACTION_IN,
                                 "url":        "app.gtcheckintransaction.transferinbyemployee",

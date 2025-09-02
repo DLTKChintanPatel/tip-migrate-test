@@ -185,10 +185,10 @@ class BaseComponentController {
     deregisterAllEvents() {
         const deregisterFunctions = [this.deregisterTransitionOnStart]
         deregisterFunctions
-            .filter(func => Boolean(func));
+            .filter(func => Boolean(func))
             .forEach(func => func());
         this.eventQueueServiceSubscriptions
-            .filter(subscription => !subscription.closed);
+            .filter(subscription => !subscription.closed)
             .forEach(subscription => subscription.unsubscribe());
 
         this.cleanUpHelpModal();
@@ -218,8 +218,8 @@ class BaseComponentController {
             if (!hasLangObj || (!this.angularDataService.getUser() && !this.hasLanguageLoadedForUnAuthenticated)) {
                 let loginId = this.angularDataService.getUser() ? this.angularDataService.getUser().getUserData().loginId : null;
                 let loginIdObj = { "loginId": loginId, "authenticated": !!this.angularDataService.getUser() };
-                return firstValueFrom(this.angularDataService.getLanguagePreferanceFromDB(loginIdObj);
-                    .pipe(map(response => (response as any).body)));
+                return firstValueFrom(this.angularDataService.getLanguagePreferanceFromDB(loginIdObj)
+                    .pipe(map(response => (response as any).body)))
                     .then((result: any) => {
                         let tempLData = null;
                         let availablelanguages = result.langList;
@@ -237,8 +237,8 @@ class BaseComponentController {
                         };
                         this.locale = selectedLanguage;
                         tempLData = { "workorder": [], "language": selectedLanguage };
-                        return firstValueFrom(this.angularDataService.getLanguage(langObj);
-                            .pipe(map(response => (response as any).body)));
+                        return firstValueFrom(this.angularDataService.getLanguage(langObj)
+                            .pipe(map(response => (response as any).body)))
                             .then((resultLang: any) => {
                                 this.language = resultLang;
                                 this.angularDataService.setLanguage(this.language); //alert("usersvc",this.language);
@@ -259,7 +259,7 @@ class BaseComponentController {
         }
     }
 
-    waitForLanguage(loop) {
+    waitForLanguage(loop: number) {
         // TODO: Fix hlog usage - $log.info("waitForLanguage", loop);
         if (!this.angularDataService.returnLanguage() && loop < 20) {
             setTimeout(() => {
@@ -270,11 +270,11 @@ class BaseComponentController {
         }
     }
 
-    languageReady() {
+    languageReady(): void {
         this.appDomain.dispatchEvent('LANGUAGE_READY');
     }
 
-    setLanguage() {
+    setLanguage(): void {
         this.vari = this.angularDataService.returnLanguage();
     }
 
@@ -283,7 +283,7 @@ class BaseComponentController {
      *
      * Try to use the util method instead
      */
-    objectIsNullOrEmpty(obj) {
+    objectIsNullOrEmpty(obj: any): boolean {
         return isObjectNullOrEmpty(obj);
     }
 
@@ -1301,7 +1301,7 @@ class BaseComponentController {
                 while (opStepIndex < opStepsList.length && currentStepOrder === opStepsList[opStepIndex].stepOrder) {
                     if (opStepsList[opStepIndex].stepOrderSub > 1 && opStepsList[opStepIndex].fromHost === 'T') {
                         let warningMessage = this.vari[0].VALIDATE_OPERATION_STEP_RELATION_FOR_PARENT_OPERATION;
-                        warningMessage = warningMessage.replace(/%1%/g, currentStepOrder);
+                        warningMessage = warningMessage.replace(/%1%/g, currentStepOrder)
                             .replace(/%2%/g, opStepsList[opStepIndex].stepOrderSub);
                         warningMessages.push(warningMessage);
                     }
@@ -2083,7 +2083,7 @@ class BaseComponentController {
         onClickOkInPrompt: null,
         messageDialogBoxService: null,
     }, hideLoadPanel?: boolean) {
-        return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel);
+        return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)
             .then((data: any) => {
                 if (data.message) {
                     if (messageDialogBoxService) {

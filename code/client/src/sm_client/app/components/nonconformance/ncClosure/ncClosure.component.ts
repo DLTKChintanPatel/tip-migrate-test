@@ -690,7 +690,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.ncLineItem.ncDesc = this.getNcDescription(this.ncLineItem.ncLetter);
 
             if (this.checkPopupId(this.ncType.typeClsPopup)
-                && !this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls, null, this.ncType.typeClsPopup);
+                && !this.isPopupComplete(this.ncType.frcCmpltClsPop, this.ncData.nclinesCls, null, this.ncType.typeClsPopup)
             ) {
                 return false;
             }
@@ -711,7 +711,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     return false;
                 } else if (this.ncType.mustEnterClosureComment == "M" && !continueWithEmptyComments) {
                     this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.ncData.nclinesCls[i].letterAndLine + ". ";
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.validateNcLinesData(true);
@@ -905,11 +905,11 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
             "alreadyCheckedPopupData":    this.ncType.typeClsPopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
-        this.ncClosureService.processToNextNcStatus(params);
+        this.ncClosureService.processToNextNcStatus(params)
             .subscribe(data => {
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED"
                     && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED"
-                    && !this.IsJsonString(data.message);
+                    && !this.IsJsonString(data.message)
                     && data.message != "OPERATION_COMPLETED"
                     && data.message != "COMPLETE_LINKED_FAI_FROM_IP" &&
                     data.message != "COMPLETE_LINKED_FAI_FROM_RI"
@@ -1131,7 +1131,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 this.ncLineItem.clsCommentsText = clMemoText;
                 return Promise.resolve();
             } else {
-                return firstValueFrom(this.ncClosureService.getMemoText(descriptionMemoReqDto));
+                return firstValueFrom(this.ncClosureService.getMemoText(descriptionMemoReqDto))
                     .then(data => {
                         this.ncLineItem.clsCommentsText = data.text;
                         this.domain.setMemoText(descriptionMemoReqDto.mtsn, data.text);
@@ -1521,7 +1521,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "ncLetter":     this.ncLineItem.ncLetter,
                 "lineNumber":   this.ncLineItem.lineNumber
             };
-            this.ncClosureService.getAllocatedBasedOnLetterForCls(params);
+            this.ncClosureService.getAllocatedBasedOnLetterForCls(params)
                 .subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1558,7 +1558,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         let params: NcSerialClsListDTO = {
             "ncSerialClsList": ncSerialClsList
         };
-        this.ncClosureService.saveNcSerialClsPerLetterPerTraceability(params);
+        this.ncClosureService.saveNcSerialClsPerLetterPerTraceability(params)
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1584,7 +1584,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         let params: NcSerialClsListDTO = {
             "ncSerialClsList": ncSerialClsList
         };
-        this.ncClosureService.deleteNcSerialCls(params);
+        this.ncClosureService.deleteNcSerialCls(params)
             .subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

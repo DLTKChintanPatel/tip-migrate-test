@@ -499,7 +499,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             let listFilteredByWO = this.domain.completeGroupListingData.filter((wo) => {
                 return ((!this.domain.selectedWorkOrderData.workOrder || wo.workOrder == this.domain.selectedWorkOrderData.workOrder) && wo.groupStatus == "O");
             });
-            let mappedOpListGroupedNotCompleted = listFilteredByWO.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub });
+            let mappedOpListGroupedNotCompleted = listFilteredByWO.map(row => ({ "stepOrder": row.stepOrder, "stepOrderSub": row.stepOrderSub }));
             this.domain.stepsToColorGroups.push(...mappedOpListGroupedNotCompleted);
             for (let i = 0; i < listFilteredByWO.length; i++) {
                 this.domain.stepsToDisable.push(listFilteredByWO[i].stepSn);
@@ -1075,7 +1075,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.stepsToColor = [];
 
         if (stepsThatAreChangedInApprovedChangeEvent && stepsThatAreChangedInApprovedChangeEvent.length > 0) {
-            let mappedOpListModifiedNotApproved = stepsThatAreChangedInApprovedChangeEvent.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub });
+            let mappedOpListModifiedNotApproved = stepsThatAreChangedInApprovedChangeEvent.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
             this.domain.stepsToColor.push(...mappedOpListModifiedNotApproved);
         }
     }
@@ -1470,7 +1470,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
             allSubPromises.push(this.getSavedElementsDataAllForOpCompletion(null, groupManagementInfo));
             Promise.all(allSubPromises).then(() => {
-                this.preCompletionValidation(this.domain.workOrderSerialNumbers, completeAll, groupManagementInfo, this.isStepAlreadyReversedFromComplete);
+                this.preCompletionValidation(this.domain.workOrderSerialNumbers, completeAll, groupManagementInfo, this.isStepAlreadyReversedFromComplete)
                     .then(() => {
                         if (this.domain.workOrderSerializable) {
                             if (completeAll) {
@@ -1759,10 +1759,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 'opcodeRevision':         operationStepObj.opcodeRevision,
                 'goperationHistPk':       operationStepObj.goperationHistPk,
                 'checkChangeEventNumber': this.isCurrentSelectedWorkOrderInProcessOfChangeEvent(workOrderObj),
-                'changeEventNumber':      this.getChangeEventNumberForFetchingSpecInst(workOrderObj);
+                'changeEventNumber':      this.getChangeEventNumberForFetchingSpecInst(workOrderObj)
             };
 
-            return firstValueFrom(this.shopFloorExecutionService.getSFEInstructionData(request));
+            return firstValueFrom(this.shopFloorExecutionService.getSFEInstructionData(request))
                 .then(data => {
                     if ( data.message && data.messageType == 'ERROR' ) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -1892,7 +1892,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     } else if (this.domain.snSetup.toolNumbersEntered == 'M') {
                         let warningMessage = this.getVariMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN_FOR_OPERATION");
                         warningMessage = warningMessage.replace("%1%", operationCode);
-                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
+                        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == MESSAGE_DIALOG_BOX.YES) {
                                     this.completions(completeAll, true);
@@ -2706,7 +2706,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             };
             this.fromStartTimeStamp = fromStartTimeStamp;
             this.currentElementRecord = element;
-            this.shopFloorExecutionService.getMaterialAllocationListWithBlankDataSegment(params);
+            this.shopFloorExecutionService.getMaterialAllocationListWithBlankDataSegment(params)
                 .subscribe(data => {
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
@@ -2735,7 +2735,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                                         'Inventory Status: ' + row.inventoryStatus;
                                     });
                                     warningMessage = warningMessage.replace('%1%', replaceMessage);
-                                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
+                                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                                         .then(response => {
                                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                                 this.customElementMaterialAllocation.set(element.id, materialAllocationList);
@@ -3335,7 +3335,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "elementId":    this.elementIdSn
         };
         this.fromStartTimeStamp = true;
-        this.shopFloorExecutionService.getMaterialAllocationListWithBlankDataSegment(params);
+        this.shopFloorExecutionService.getMaterialAllocationListWithBlankDataSegment(params)
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessageOk(data.message);
@@ -3488,9 +3488,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     setCurrentBatchSerialNumbers(groupManagementInfo?: OperationStepBatchDTO): void {
         let currentBatch = objectIsEmpty(groupManagementInfo) ? this.domain.currentSelectedBatch : groupManagementInfo;
         if (!objectIsEmpty(currentBatch)
-            && this.domain.batchToSerialNumsMap.has(currentBatch.batchNumber);
+            && this.domain.batchToSerialNumsMap.has(currentBatch.batchNumber)
             && this.domain.batchToSerialNumsMap.get(currentBatch.batchNumber).length > 0) {
-            let serialAssignPks = this.domain.batchToSerialNumsMap.get(currentBatch.batchNumber);
+            let serialAssignPks = this.domain.batchToSerialNumsMap.get(currentBatch.batchNumber)
                 .map(x => x.gSerialAssignPk);
             this.domain.currentBatchSerialNumbers = this.domain.workOrderSerialNumbers.filter(x => {
                 return serialAssignPks.includes(x.gserialAssignPk);
@@ -4094,7 +4094,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             "workOrder":    objectIsEmpty(groupManagementInfo) ? this.domain.selectedWorkOrderData.workOrder : groupManagementInfo.workOrder,
             "businessUnit": this.userData.businessUnit
         };
-        this.shopFloorExecutionService.getMaterialAllocationListWithBlankDataSegment(params);
+        this.shopFloorExecutionService.getMaterialAllocationListWithBlankDataSegment(params)
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessageOk(data.message);
@@ -4187,7 +4187,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                 warningMessage = warningMessage.replace('%1%', '\n\nInventory Item Number: ' + this.tempInventoryGridData.inventoryItemNumber + '\n' +
                                                                         'Part Number: ' + this.tempInventoryGridData.partNumber + '\n' +
                                                                         'Inventory Status: ' + this.tempInventoryGridData.inventoryStatus);
-                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
+                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
                                         if (response == MESSAGE_DIALOG_BOX.YES) {
                                             this.addMaterialToCustomElement();
@@ -4427,8 +4427,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     getTheSumOfOrderQtyForDistinctWOrkOrders(distinctWorkOrders: any[] = []): number {
         return distinctWorkOrders
-            .map(workOrderString => this.tcWorkOrderMap.get(workOrderString));
-            .map(workOrder => workOrder ? workOrder.orderQty : 0);
+            .map(workOrderString => this.tcWorkOrderMap.get(workOrderString))
+            .map(workOrder => workOrder ? workOrder.orderQty : 0)
             .reduce((sum, qty) =>  sum + qty, 0);
     }
 
@@ -6183,7 +6183,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     //process
                     this.enableDisableSubmenuElementsBasedOnSelectedRow(selectedRow);
                     this.domain.currentOperationInfo.isOperationEditable = (selectedRow.operationStatus != "C" && this.domain.selectedWorkOrderData.rstatus != "I" && !this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData));
-                    this.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || this.domain.selectedWorkOrderData.rstatus == "I" || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData);
+                    this.domain.currentOperationInfo.isOperationReadOnly = (selectedRow.operationStatus == "C" || this.domain.selectedWorkOrderData.rstatus == "I" || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData)
                         || selectedRow.isStepReversedFromComplete == "T");
                     this.domain.currentOperationInfo.isOperationNotesReadOnly = selectedRow.operationStatus == "C" || this.domain.selectedWorkOrderData.rstatus == "I"
                         || this.checkWorkOrderNotOpen(this.domain.selectedWorkOrderData);

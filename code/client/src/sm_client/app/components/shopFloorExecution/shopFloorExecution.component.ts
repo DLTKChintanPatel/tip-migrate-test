@@ -1628,7 +1628,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            return firstValueFrom(this.shopFloorExecutionService.getSFEPwAdmin(params));
+            return firstValueFrom(this.shopFloorExecutionService.getSFEPwAdmin(params))
                 .then(data => {
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
@@ -1658,7 +1658,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     //get SnSetup Data
     getSnSetup() {
         if (objectIsEmpty(this.domain.snSetup)) {
-            return this.shopFloorExecutionService.getSnSetup();
+            return this.shopFloorExecutionService.getSnSetup()
                 .subscribe(data => {
                     if (data.message) {
                         this.showWarningMessageOk(data.message);
@@ -1688,7 +1688,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "mtsn":         mtsn,
             "businessUnit": this.userData.businessUnit
         };
-        this.shopFloorExecutionService.getMemoText(descriptionMemoReqDto);
+        this.shopFloorExecutionService.getMemoText(descriptionMemoReqDto)
             .subscribe(data => {
                 if (rowData.witnessCommentMtsn > 0) {
                     this.domain.parentScope.witnessHistComments = data.text;
@@ -1921,7 +1921,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             "comments":              this.overrideComments,
                             "workOrder":             this.domain.selectedWorkOrderData.workOrder,
                             "inventoryItemNumber":   this.tempInventoryGridData.inventoryItemNumber,
-                            "dateApproved":          data.currentDate.toString();
+                            "dateApproved":          data.currentDate.toString()
                         };
                         this.materialExpirSupOverrides.push(params);
                         if (!this.expirationWarningFromMaterialAllocationLoad) {
@@ -1931,7 +1931,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                 warningMessage = warningMessage.replace('%1%', '\n\nInventory Item Number: ' + this.tempInventoryGridData.inventoryItemNumber + '\n' +
                                     'Part Number: ' + this.tempInventoryGridData.partNumber + '\n' +
                                     'Inventory Status: ' + this.tempInventoryGridData.inventoryStatus);
-                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
+                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
                                         if (response == MESSAGE_DIALOG_BOX.YES) {
                                             this.addMaterialToCustomElement();
@@ -4691,7 +4691,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     restorePreviousAttachMentsOnOperationNoteChangeCancel(): void {
-        let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? lodash.get(this, "domain.selectedGroupManagementWoTabListingRow", null);
+        let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? lodash.get(this, "domain.selectedGroupManagementWoTabListingRow", null)
             : lodash.get(this, "domain.currentOperationInfo.woOperationStepRecord", null);
 
         if (!objectIsEmpty(operationStepObj)) {
@@ -4819,7 +4819,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else {
                 selectedRows.forEach((row, index) => {
                     if (row.llPartNumber == firstRow.llPartNumber
-                        && !this.shouldTreatInventoryAsSingleItem(row);
+                        && !this.shouldTreatInventoryAsSingleItem(row)
                         && this.checkIfTraceableInformationIsSame(row, firstRow)) {
                         allowedSelectedRows.push(row);
                     } else {

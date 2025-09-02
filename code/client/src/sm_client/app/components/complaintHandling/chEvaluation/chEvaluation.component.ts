@@ -203,15 +203,15 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord.chType);
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
             });
         }
         this.creatingCH = false;
@@ -253,14 +253,14 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
             // Activate not needed, state.go reloads the page & data already
             // this.activate();
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of CH Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_MODIFY_KEY_DATA_UPDATED", () => {
@@ -307,7 +307,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         })
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
     }
 
@@ -1178,7 +1178,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     "chsn":         this.chRecord.chsn,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.chEvaluationService.validateSerialAllotment( params );
+                this.chEvaluationService.validateSerialAllotment( params )
                     .subscribe( data =>{
                         if ( data.message ) {
                             this.warningMessage = data.avaliableSerialNums + " " + this.vari[0].UNASSIGNED_SERIAL_NUMS + " " + data.unassignedSerialNums + " " + this.vari[0].NOT_ALLOCATED;
@@ -1216,7 +1216,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 return Promise.resolve( [] );
             } else {
                 this.updateMemosTextForLetter();
-                return firstValueFrom(this.chEvaluationService.saveChEvaluation( params ));
+                return firstValueFrom(this.chEvaluationService.saveChEvaluation( params ))
                     .then( data => {
                         console.log( 'Received: ', data );
                         let message = data.message;
@@ -1290,7 +1290,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
-         || this.isNullOrEmpty(this.customElementData[element.bindValue])) { 
+         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -1353,7 +1353,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             "businessUnit":  self.userData.businessUnit,
                             "approvalGroup": self.nextStatusAssignee
                         };
-                        self.chEvaluationService.getApprovalData( params2 );
+                        self.chEvaluationService.getApprovalData( params2 )
                             .subscribe( result => {
                                 if ( result.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
@@ -1397,7 +1397,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             "chWhoResp":                  this.chRecord.chWhoResp,
             "userAcceptedAllWarnings":    this.userAcceptedAllWarnings
         };
-        this.chEvaluationService.processToNextChStatus( params );
+        this.chEvaluationService.processToNextChStatus( params )
             .subscribe( data =>{
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     this.handleValidationErrors(data.message);
@@ -1422,7 +1422,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                             "chsn":           data.chRecord.chsn,
                             "securityGroups": self.userData.securityGroups
                         };
-                        self.chEvaluationService.getChRecord( reqParams );
+                        self.chEvaluationService.getChRecord( reqParams )
                             .subscribe( chData => {
                                 if ( chData.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(chData.message), MESSAGE_DIALOG_BOX.OK);
@@ -1739,7 +1739,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     this.chData.chEvaluation[lineIndex].commentsText = memoText;
                     return Promise.resolve([]);
                 } else {
-                    return firstValueFrom(this.chEvaluationService.getMemoText( memoTextReqDto ));
+                    return firstValueFrom(this.chEvaluationService.getMemoText( memoTextReqDto ))
                         .then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
                                 this.chData.chEvaluation[lineIndex].commentsText = data.text;
@@ -1854,7 +1854,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     this.setIsStatusViewOnly( true );
                     this.letterHighest = '';
                 } else {
-                    let userCanEdit = ( this.domain.userHasEditAccess && this.userCanEditEvaluation();
+                    let userCanEdit = ( this.domain.userHasEditAccess && this.userCanEditEvaluation()
                                             && this.chRecord && this.chRecord.chStatus
                                             && !this.chData.recordAlreadyLocked && this.domain.relatedChTypeAllowsEdit );
                     this.canEditWithoutReverse = false;
@@ -2022,7 +2022,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 "businessUnit": this.userData.businessUnit,
                 "chLetter":     this.chEvaluation.chLetter
             };
-            this.chEvaluationService.getAllocatedBasedOnLetterForEvaluation( params );
+            this.chEvaluationService.getAllocatedBasedOnLetterForEvaluation( params )
                 .subscribe( data => {
                     if ( data.message ) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -2181,7 +2181,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     this.chData.chRecord = data.chRecord;
                     this.chRecord = data.chRecord;
                     super.setHeaderInfo( this.chRecord);
-                    this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')])).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]).then(() => window.location.reload());
                 }
             } );
         }
@@ -2191,7 +2191,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         this.zoomElement = element;
         this.zoomMemoFormComponent.loadComponent().then(zoomMemoFindFrom => {
             zoomMemoFindFrom.openZoomMemoForm(element);
-        })
+        });
+    }
     }
 
     displayErrorMessage ( message: string ): void {
