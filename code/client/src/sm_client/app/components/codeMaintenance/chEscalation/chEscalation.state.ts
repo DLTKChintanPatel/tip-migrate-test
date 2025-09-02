@@ -13,5 +13,5 @@ export const chEscalationRoute: Route = {
 UI-Router: name: "app.chescalation"
 UI-Router: url: "/chescalation"
 UI-Router: abstract: true
-Angular Router: path: "chescalation" with children array
+Angular Router: path: "chescalation" with children []
 */

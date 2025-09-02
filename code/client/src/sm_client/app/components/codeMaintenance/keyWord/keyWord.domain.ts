@@ -16,10 +16,10 @@ export type KeyWordDomainEventTypes = DomainEventTypes;
 })
 export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GKeyword, KeyWordDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (GKeyword) [];
+    currentGridResults: (GKeyword) array;
     recordEdited: boolean;
     currentSelectedRecord: GKeyword;
-    originalGridData: (GKeyword) [];
+    originalGridData: (GKeyword) array;
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; keyword: string;};
     userData: { active: boolean; usingChildren: boolean; keyword: string;};
@@ -28,7 +28,7 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    tabInfoList: TabInfoarray;
     viewOnly: boolean;
 
     constructor () {
@@ -60,8 +60,8 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
         };
         this.recordEdited = false;
         this.newRecord = false;
-        this.originalGridData = [];
-        this.currentGridResults = [];
+        this.originalGridData = array;
+        this.currentGridResults = array;
         this.currentSelectedRecord = null;
     }
 
@@ -85,11 +85,11 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: GKeyword[]) {
+    setOriginalGridData(originalGridData: GKeywordarray) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: GKeyword[]) {
+    setCurrentGridResults(currentGridResults: GKeywordarray) {
         this.currentGridResults = currentGridResults;
     }
 

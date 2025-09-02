@@ -13,5 +13,5 @@ export const complaintCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.complaintcode"
 UI-Router: url: "/complaintcode"
 UI-Router: abstract: true
-Angular Router: path: "complaintcode" with children array
+Angular Router: path: "complaintcode" with children []
 */

@@ -40,7 +40,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipInfoDrilldownModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])  // Modal component - no routing needed,
+        RouterModule.forChild(array)  // Modal component - no routing needed,
         SpecificCriteriaFormView
     ],
     exports: [

@@ -148,7 +148,7 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
                         if (response == MESSAGE_DIALOG_BOX.OK) {
                             this.doFocus('partGroup');
                         }
-                    });;
+                    });
                 } else {
                     let partGroup = data.partGroup;
                     if (this.domain.newRecord) {

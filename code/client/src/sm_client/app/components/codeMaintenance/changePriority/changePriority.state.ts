@@ -13,5 +13,5 @@ export const changePriorityRoute: Route = {
 UI-Router: name: "app.codemaintenance.changepriority"
 UI-Router: url: "/changepriority"
 UI-Router: abstract: true
-Angular Router: path: "changepriority" with children array
+Angular Router: path: "changepriority" with children []
 */

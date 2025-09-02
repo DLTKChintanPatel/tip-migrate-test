@@ -190,7 +190,7 @@ export class WarehousePartNumber extends WarehouseCommonController implements On
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentWarehouseRelationGridResults = self.mapSource.store()._array;
+                self.domain.currentWarehouseRelationGridResults = self.mapSource.store()._[];
 
                 if (filter || sortOptions) {
                     self.mapSource.load()

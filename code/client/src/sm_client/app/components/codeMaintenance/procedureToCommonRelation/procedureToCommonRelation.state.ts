@@ -13,5 +13,5 @@ export const procedureToCommonRelationRoute: Route = {
 UI-Router: name: "app.proceduretocommonrelation"
 UI-Router: url: "/proceduretocommonrelation"
 UI-Router: abstract: true
-Angular Router: path: "proceduretocommonrelation" with children array
+Angular Router: path: "proceduretocommonrelation" with children []
 */

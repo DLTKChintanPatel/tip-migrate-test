@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class KeyWord extends BaseComponentController implements OnInit, OnDestroy{
     keyWordService: KeyWordService;
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     domain: KeyWordDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;

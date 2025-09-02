@@ -351,8 +351,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     
     }
 
-    singleValueFromArray(array, field) {
-        return array && array.length > 0 && array[0][field] != undefined && array[0][field] != null ? array[0][field] : "";
+    singleValueFromArray([], field) {
+        return [] && [].length > 0 && [][0][field] != undefined && [][0][field] != null ? [][0][field] : "";
     }
 
     getDefaultContacts() {

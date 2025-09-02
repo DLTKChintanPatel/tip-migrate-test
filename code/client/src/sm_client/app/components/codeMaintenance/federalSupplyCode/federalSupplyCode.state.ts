@@ -13,5 +13,5 @@ export const federalSupplyCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.federalsupplycode"
 UI-Router: url: "/federalsupplycode"
 UI-Router: abstract: true
-Angular Router: path: "federalsupplycode" with children array
+Angular Router: path: "federalsupplycode" with children []
 */

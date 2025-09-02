@@ -13,5 +13,5 @@ export const gtEscalationRoute: Route = {
 UI-Router: name: "app.gtescalation"
 UI-Router: url: "/gtescalation"
 UI-Router: abstract: true
-Angular Router: path: "gtescalation" with children array
+Angular Router: path: "gtescalation" with children []
 */

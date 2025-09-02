@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
 import * as lodash from 'lodash';
-import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
+import  { Enums } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -130,7 +130,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                     "store":    lodash.cloneDeep(this.processSubscriptionGridData),
                     "paginate": false
                 });
-                this.currentGridResults = this.mapSource.store()._array;
+                this.currentGridResults = this.mapSource.store()._[];
                 if(this.processSubscriptionGrid) {
                     this.processSubscriptionGrid.getGridInstance().refresh();
                 }
@@ -274,7 +274,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                         if (this.currentSubscriptionIndex != -1) {
                             lastSelectedRow = this.currentGridResults[this.currentSubscriptionIndex];
                         }
-                        this.currentGridResults = this.mapSource.store() ? this.mapSource.store()._array : [];
+                        this.currentGridResults = this.mapSource.store() ? this.mapSource.store()._[] : [];
                         if (newFilter || newSortOptions) {
                             this.mapSource.load()
                                 .done( (items) => {

@@ -866,7 +866,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
         }
     }
 
@@ -993,9 +993,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
             this.clearSelectedLetterAndLine();
             super.navigateToPage( 'ncclosure' , { "autoDisplayPopup84": false }, true );
             if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-                this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
             } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
             }
             if (this.domain.isShopFloorNc) {
                 this.tipSharedService.appDomain.dispatchEvent('UPDATE_STEP_NC_STATUS');
@@ -1307,9 +1307,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "currentNumber":    this.currentLetterScope.currentNumber
             };
             if (this.domain.isShopFloorNc) {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfenctaskplan')]), { queryParams: params });
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfenctaskplan')], { queryParams: params });
             } else {
-                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.nctaskplan')]), { queryParams: params });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.nctaskplan')], { queryParams: params });
             }
         });
     }

@@ -794,7 +794,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         this.colsrc = {};
         this.columns = [];
         this.colsrc.columns = this.columns;
-        this.ops = new Map(); // group name, then array of operations for that group
+        this.ops = new Map(); // group name, then [] of operations for that group
         this.opsrc = {};
         this.valsrc = {};
         this.queryView = [];

@@ -228,7 +228,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
             "autoProcessSupplierApproved": 'F',
             "activateArchiveData":         'F',
             "useCode39Extended":           'F',
-            "uidOutputDirectory":          '\\',
+            "uidOutputDirectory":          '\',
             "contractTypeValidate":        'O',
             "serialLotAssignmentAt":       'Receipt',
             "activateOutboundIpInspect":   'F',
