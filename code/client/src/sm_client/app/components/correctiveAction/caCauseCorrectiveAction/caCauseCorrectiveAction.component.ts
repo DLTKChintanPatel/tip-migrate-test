@@ -1719,7 +1719,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], true).then(response => {
                         if(response) {
                             if (this.getMenuAccessMatch('CAtsApprovals336') == 'N') {
-                                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()], { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
+                                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
                             } else {
                                 this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caapprovals')], { queryParams: params });
                             }

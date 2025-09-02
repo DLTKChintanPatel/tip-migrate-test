@@ -321,7 +321,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 if (self.mapSource) {
                     self.mapSource.filter(self.filter ? self.filter : null);
                     self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._[].slice() : []);
+                    self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : []);
 
                     let self_ = this;
                     if (self.filter || self.sortOptions) {
@@ -351,7 +351,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                         self.mapSource.filter(self.filter ? self.filter : null);
                         self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
-                        self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._[].slice() : []);
+                        self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : []);
                         let self_ = this;
                         if (newFilter || newSortOptions) {
                             self_.mapSource.load()
@@ -603,7 +603,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     openMassCommentReass(): void {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             let allSelectRows = this.caListGrid.getGridInstance().getSelectedRowsData();
-            let selectRows = this.[]Unique(allSelectRows);
+            let selectRows = this.getUnique(allSelectRows);
             if (!listNullOrEmpty(selectRows)) {
                 let selectedRowData = [];
                 this.paramsForRecLock = {
@@ -637,7 +637,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         }, 0);
     }
 
-    []Unique(arr: any[]): any[] {
+    getUnique(arr: any[]): any[] {
         return arr.filter((item, index) => arr.indexOf(item) >= index);
     }
 

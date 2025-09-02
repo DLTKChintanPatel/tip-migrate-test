@@ -1634,7 +1634,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             if (destination == "app.correctiveaction.caidentification") {
                 this.router.navigate([this.navigationService.getRouteForState(destination)], { queryParams: { "casn": this.domain.caReturnStateCasn } }).then(() => window.location.reload());
             } else if (!isNullOrEmptyString(this.domain.getStateToReturnFromParent())) {
-                this.router.navigate([this.navigationService.getRouteForState(destination)], { queryParams: {"stateToReturn": this.domain.getStateToReturnFromParent( })});
+                this.router.navigate([this.navigationService.getRouteForState(destination)], { queryParams: {"stateToReturn": this.domain.getStateToReturnFromParent() }});
             } else {
                 this.router.navigate([this.navigationService.getRouteForState(destination)]);
             }
@@ -1710,7 +1710,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     //     return doLogout;
     // }
 
-    openPopup82(isScreenViewOnly: boolean, caRecord, isRequired, letter) {
+    openPopup82(isScreenViewOnly: boolean, caRecord: any, isRequired: any, letter: any) {
         return new Promise((resolve, reject) => {
             this.domain.popup5WhyComponent.loadComponent().then((element) => {
                 let params = {
