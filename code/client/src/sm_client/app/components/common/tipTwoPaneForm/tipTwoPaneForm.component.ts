@@ -48,13 +48,13 @@ export class TipTwoPaneFormComponent implements OnInit {
         this.userData = this.angularDataService.getUser().getUserData();
     }
 
-    moveItems ( arrayFrom, arrayTo, selectedOpts ) {
+    moveItems ( []From, []To, selectedOpts ) {
         if ( selectedOpts ) {
             for ( let i = 0;i < selectedOpts.length;i++ ) {
-                let elementIndex = arrayFrom.indexOf( selectedOpts[i].value );
+                let elementIndex = []From.indexOf( selectedOpts[i].value );
                 if ( elementIndex > -1 ) {
-                    arrayTo.push( arrayFrom[elementIndex] );
-                    arrayFrom.splice( elementIndex, 1 );
+                    []To.push( []From[elementIndex] );
+                    []From.splice( elementIndex, 1 );
                 }
             }
         }

@@ -51,7 +51,7 @@ export class TraceableBOMCommonController extends BaseComponentController {
 
     setAccess() {
        this.validateUnAuthorizedAccess("SNfrmSnBOM5", "NOT_AUTHORIZED");
-       this.domain.accessType =  this.userData.menuAccessMap.SNfrmSnBOM5.accessType;;
+       this.domain.accessType =  this.userData.menuAccessMap.SNfrmSnBOM5.accessType;
        this.domain.isScreenReadOnly = (this.domain.accessType != 'E' ||
        (this.domain && this.domain.currentSelectedRecord && lodash.get(this.domain.currentSelectedRecord, "businessUnit", "") != this.userData.businessUnit));
     }

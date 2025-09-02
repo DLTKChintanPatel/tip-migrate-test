@@ -166,7 +166,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.auditTypeCritList = this.mapSource.store()._array;
+            this.domain.auditTypeCritList = this.mapSource.store()._[];
             if (filter || sortOptions) {
                 this.mapSource.load()
                     .done((items) => {

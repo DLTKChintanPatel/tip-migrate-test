@@ -13,5 +13,5 @@ export const gtTypeRoute: Route = {
 UI-Router: name: "app.gttype"
 UI-Router: url: "/gttype"
 UI-Router: abstract: true
-Angular Router: path: "gttype" with children array
+Angular Router: path: "gttype" with children []
 */

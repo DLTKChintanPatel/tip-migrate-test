@@ -98,7 +98,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
 	}
 	ngOnDestroy(): void {
-		super.onDestroy();;
+		super.onDestroy();
 	}
 	
 	ngAfterViewInit(): void {

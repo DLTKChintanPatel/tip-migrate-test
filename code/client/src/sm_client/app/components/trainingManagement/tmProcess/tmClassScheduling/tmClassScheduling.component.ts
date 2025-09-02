@@ -386,7 +386,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         this.classPurposeHistAttachments.attachmentGrp = record.attachmentGrp;
         this.instructorHistCommentsAttachSettings.attachmentGrp = record.attachmentGrp2;
         if (record.tiMtsn && record.tiMtsn != 0) {
-            let, params: MemoRequestDTO = {
+            let  params: MemoRequestDTO = {
                 "moduleType":   "TM",
                 "rStatus":      "A",
                 "mtsn":         record.tiMtsn,

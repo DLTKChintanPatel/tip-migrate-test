@@ -25,7 +25,7 @@ export class KeyWordList extends BaseComponentController implements OnInit, OnDe
     keyWordListService: KeyWordListService;
     domain: KeyWordDomain;
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     gridInfo: CodeMaintenanceGridInfo<GKeyword> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

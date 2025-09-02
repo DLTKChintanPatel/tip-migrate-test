@@ -862,19 +862,19 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.angularDataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
             this.hasSelectedSerials = true;
             $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
-            this.router.navigate([this.navigationService.getRouteForState('app.wostatus')], { queryParams: {}, { "reload": 'app.wostatus' } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState('app.wostatus')], { queryParams: {}, queryParamsHandling: 'merge' }).then(() => window.location.reload());
             hideModal("#selectSerials");
             $('#woStatus').addClass('active');
             $('#dashboard').removeClass('active');
         }
     }
 
-    clickSNSelectedSN () {
+    clickSNSelectedSN (): void {
         console.log("clickSNSelectedSN invoked");
         this.allowSubmit = this.serialNumberList.some(element => element.Selected);
     }
 
-    logout (deleteFiles = true)  {
+    logout (deleteFiles = true): void {
         // TODO: Fix hlog usage - $log.info("app.controller logout");
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
             this.sfePreventCheckFrom = "logout";
@@ -884,7 +884,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     }
 
-    extendSession ()  {
+    extendSession (): void {
         console.log("extendSession", this);
         this.sessionTimoutCounter = -1;
         this.angularDataService.getCurrentDBTime().subscribe(data => {
@@ -895,7 +895,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         });
     }
 
-    goHome () { //Called from session timeout logout modal dialog.
+    goHome (): void { //Called from session timeout logout modal dialog.
         // TODO: Fix hlog usage - $log.info('Redirect to home.html.');
         this.cleanup(); //Remove listeners.
         let link = window.location.href;
@@ -910,11 +910,11 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     }
 
-    openAddChartModal (data)  {
+    openAddChartModal (data: any): void {
         this.domain.dispatchEvent('DASHBOARD_MENU_ITEM.OPEN_ADD_CHART_MODAL', data);
     }
 
-    newBUSubmit (toBusinessUnit?: any, navigateToState?: any, navigateWithStateParams?: any) {
+    newBUSubmit (toBusinessUnit?: any, navigateToState?: any, navigateWithStateParams?: any): void {
         this.newBU = toBusinessUnit ? toBusinessUnit : this.newBU;
         if (this.newBU !== this.userData.businessUnit) {
             let buObj = {
@@ -1027,11 +1027,11 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     };
 
-    activate() {
+    activate(): void {
         // TODO: Fix hlog usage - $log.info("Activate");
     }
 
-    initiateChangeBU()  {
+    initiateChangeBU(): void {
         this.selectedBuOnChildGrid = this.userData.businessUnit;
         if (this.userData.menuAccessMap.SFEfrmSfeProcess822 && (this.userData.moduleId == this.enums.MODULE_NAME.SFE)) {
             this.sfePreventCheckFrom = "changeBu";
@@ -1041,7 +1041,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     }
 
-    updateBU(BU) {
+    updateBU(BU: any): void {
         this.newBU = BU;
         console.log("NEW BU", this.newBU);
         if (this.newBU == this.userData.businessUnit) {
@@ -1053,7 +1053,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     }
 
-    changeBU() {
+    changeBU(): void {
         this.updateBU(this.userData.businessUnit);
 
         this.angularDataService.getBUList({ "loginId": this.angularDataService.getUser().getUserData().loginId }).subscribe(result => {
@@ -1084,7 +1084,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         showModal("#selectBU");
     }
 
-    checkNavigatePermissionToState(menuAccessMap, menuItem) {
+    checkNavigatePermissionToState(menuAccessMap: any, menuItem: any): boolean {
         if (!isNullOrEmpty(menuAccessMap) && !isNullOrEmpty(menuItem)
             && menuAccessMap[menuItem] && menuAccessMap[menuItem].accessType !== 'N') {
             return true;
@@ -1094,7 +1094,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         return false;
     }
 
-    openAboutModal() {
+    openAboutModal(): void {
         if (this.tipQaVersion && this.tipQaBuildDate) {
             showModal("#aboutTipQA");
         } else {
@@ -1113,7 +1113,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     }
 
-    getSfeUserGuide() {
+    getSfeUserGuide(): void {
         let path = 'sfe/downloadUserGuide';
         let form = this.constructDownloadForm(path);
         form.submit();
@@ -1121,7 +1121,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         return;
     }
 
-    getSqmUserGuide() {
+    getSqmUserGuide(): void {
         let path = 'sqm/downloadUserGuide';
         let form = this.constructDownloadForm(path);
         form.submit();
@@ -1129,18 +1129,18 @@ export default class AppComponent extends BaseComponentController implements OnI
         return;
     }
 
-    launchNewTab() {
+    launchNewTab(): void {
         window.localStorage.setItem('tabWorkFlow', this.tabWorkFlow);
         window.localStorage.setItem('isSamlUser', this.userData.samlUser?.toString());
         window.open("index.spa.html#!/app/transfer", '_blank');
     }
 
-    updateDocumentTitleDefault() {
+    updateDocumentTitleDefault(): void {
         document.title = "TIPQA";
         this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
     }
 
-    switchApplication(fromFavorite?: boolean) {
+    switchApplication(fromFavorite?: boolean): void {
         if (this.userData.moduleId == 'SFE') {
             this.loadUserOnSwitching("TIPQA", fromFavorite);
         } else {
@@ -1153,7 +1153,7 @@ export default class AppComponent extends BaseComponentController implements OnI
         }
     }
 
-    loadUserOnSwitching(newModuleId, fromFavorite?: boolean) {
+    loadUserOnSwitching(newModuleId: string, fromFavorite?: boolean): void {
         let self = this;
         let buObj = {
             "businessUnit": this.userData.businessUnit,
@@ -1229,7 +1229,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 			    if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
 					sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));
 				}
-                this.router.navigate([this.navigationService.getRouteForState('app.transfer')], { queryParams: {"workFlowChangedFromFavorite": fromFavorite}, { "reload": 'app.transfer' } }).then(() => window.location.reload());
+                this.router.navigate([this.navigationService.getRouteForState('app.transfer')], { queryParams: {"workFlowChangedFromFavorite": fromFavorite}, queryParamsHandling: 'merge' }).then(() => window.location.reload());
                 this.prepareModuleAccessMap();
             }
         });

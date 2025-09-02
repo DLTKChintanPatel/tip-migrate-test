@@ -13,5 +13,5 @@ export const mdTaskCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.mdtaskcode"
 UI-Router: url: "/mdtaskcode"
 UI-Router: abstract: true
-Angular Router: path: "mdtaskcode" with children array
+Angular Router: path: "mdtaskcode" with children []
 */

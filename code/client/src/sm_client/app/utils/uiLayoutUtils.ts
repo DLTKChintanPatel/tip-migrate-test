@@ -94,7 +94,7 @@ class UiLayoutUtils {
     * loadUILayout and saveUILayout load and save non-grid tipqaUI html field components - critical, standard, and adminDrawer for a particular screen, type, and BU.
     * If these two methods get more complex than a few lines, please refactor into their own service.
     */
-    /** getViewElementWithoutDataSources removes object references from the view array so these object instances are not stored on the server. */
+    /** getViewElementWithoutDataSources removes object references from the view [] so these object instances are not stored on the server. */
     getViewWithoutDataSources(view: TipQaUiElement[], clearAdditionalComponents: boolean = false): TipQaUiElement[] {
         let viewWithoutDataSources = [];
         if (view) {
@@ -114,7 +114,7 @@ class UiLayoutUtils {
         }
         return viewWithoutDataSources;
     }
-    /** getViewElementWithoutDataSources removes object references from a view array element. */
+    /** getViewElementWithoutDataSources removes object references from a view [] element. */
     getViewElementWithoutDataSources(element: TipQaUiElement): TipQaUiElement {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
@@ -148,7 +148,7 @@ class UiLayoutUtils {
         let defaultLayoutTemp = defaultLayout.map(element => element.id);
         let missingElementInSavedLayout = new Array();
         for (let i = 0; i < defaultLayoutTemp.length; i++) {
-            //Before adding into missing array, need to check if element is present in other sections
+            //Before adding into missing [], need to check if element is present in other sections
             if (savedLayoutIds.indexOf(defaultLayoutTemp[i]) == -1 && !allSavedElements.get(defaultLayoutTemp[i])) {
                 //It means element is newly added in current section which is not available in saved layout
                 missingElementInSavedLayout.push(defaultLayoutTemp[i]);
@@ -278,7 +278,7 @@ class UiLayoutUtils {
     }
 
     getAllAttachmentBarComponents(elementComponentList: QueryList<TipQaUiComponent>): TipAttachmentBarComponent[] {
-        let, attachmentBarComponentList: TipAttachmentBarComponent[] = [];
+        let  attachmentBarComponentList: TipAttachmentBarComponent[] = [];
         elementComponentList.forEach(component => {
             if (component.getElement().elementType.startsWith("attachmentbar")) {
                 attachmentBarComponentList.push(component.getAttachmentBarComponent());
@@ -288,7 +288,7 @@ class UiLayoutUtils {
     }
 
     getAttachmentBarComponentsByElementIdList(elementComponentList: QueryList<TipQaUiComponent>, elementIdList: (string|number)[]): TipAttachmentBarComponent[] {
-        let, attachmentBarComponentList: TipAttachmentBarComponent[] = [];
+        let  attachmentBarComponentList: TipAttachmentBarComponent[] = [];
         elementIdList.forEach(elementId => {
             let attachmentBarComponent = this.getAttachmentBarComponentByElementId(elementComponentList, elementId);
             if (attachmentBarComponent) {

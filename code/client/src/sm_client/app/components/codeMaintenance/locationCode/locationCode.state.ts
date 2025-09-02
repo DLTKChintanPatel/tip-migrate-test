@@ -13,5 +13,5 @@ export const locationCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.locationcode"
 UI-Router: url: "/locationcode"
 UI-Router: abstract: true
-Angular Router: path: "locationcode" with children array
+Angular Router: path: "locationcode" with children []
 */

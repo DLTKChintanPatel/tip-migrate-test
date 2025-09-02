@@ -157,7 +157,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, 'GT_PROCESS_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()})
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())], { "reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
         this.stdToolNumGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_CONTAINER;
         this.stdToolNumGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_GENERIC_NAME;
@@ -669,7 +669,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         };
         this.supplierFindFormComponent.loadComponent().then(component => {
             component.showFindForm(this, params);
-        })
+        });
     }
 
     supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent): void {
@@ -708,7 +708,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         };
         this.standardTextFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, copyToAttachmentDTO, "appliesToGtResult");
-        })
+        });
     }
 
     standardTextFindFormGridClickOK (standardText: StandardTextFindFormOkClickEvent): void {
@@ -1222,7 +1222,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             };
             this.linkedNcCreationPrompt.loadComponent().then(component => {
                 component.openLinkedNcCreationPrompt(params);
-            })
+            });
         });
     }
 

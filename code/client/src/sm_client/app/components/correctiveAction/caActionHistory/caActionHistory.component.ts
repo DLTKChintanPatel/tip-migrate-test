@@ -187,7 +187,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 				let params = {
 					"mtsn": e.data.agingMtsn,
 					"businessUnit": e.data.businessUnit
-				};;
+				};
 				this.setSelectedRow(e.data);
 			}
 		};

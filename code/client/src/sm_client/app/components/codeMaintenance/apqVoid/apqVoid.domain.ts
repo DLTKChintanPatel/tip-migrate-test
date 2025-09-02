@@ -19,9 +19,9 @@ export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, an
     memoMap: Map<any,any>;
     active: boolean;
     userData:  Query;
-    originalGridData: (ApqVoidDTO) [];
-    currentGridResults: (ApqVoidDTO) [];
-    booleanFields: (string)[];
+    originalGridData: (ApqVoidDTO) array;
+    currentGridResults: (ApqVoidDTO) array;
+    booleanFields: (string)array;
     currentSelectedRecord: ApqVoidDTO;
     saveDataDisable: boolean;
     currentRecordIndex: number;
@@ -65,11 +65,11 @@ export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, an
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: ApqVoidDTO[]) {
+    setOriginalGridData(originalGridData: ApqVoidDTOarray) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: ApqVoidDTO[]) {
+    setCurrentGridResults(currentGridResults: ApqVoidDTOarray) {
         this.currentGridResults = currentGridResults;
     }
 
@@ -108,8 +108,8 @@ export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, an
         });
     }
     clear() {
-        this.originalGridData = [];
-        this.currentGridResults = [];
+        this.originalGridData = array;
+        this.currentGridResults = array;
         this.currentSelectedRecord = {};
         this.currentRecordIndex = -1;
     }

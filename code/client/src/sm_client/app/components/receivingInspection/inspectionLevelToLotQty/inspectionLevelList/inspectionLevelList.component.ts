@@ -146,7 +146,7 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.inspectionLevelGridResults = self.domain.mapSource.store()._array;
+                self.domain.inspectionLevelGridResults = self.domain.mapSource.store()._[];
 
                 if (filter || sortOptions || self.isFilteredOrSorted) {
                     self.isFilteredOrSorted = filter || sortOptions;

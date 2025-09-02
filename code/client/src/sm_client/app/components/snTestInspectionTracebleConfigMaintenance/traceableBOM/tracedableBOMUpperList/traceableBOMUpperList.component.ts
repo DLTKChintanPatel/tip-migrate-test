@@ -135,7 +135,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.traceableBOMUpperGridResults = this.domain.mapSource.store() ? (this.domain.mapSource.store() as any)._array : [];
+                this.domain.traceableBOMUpperGridResults = this.domain.mapSource.store() ? (this.domain.mapSource.store() as any)._[] : [];
 
                 if (filter || sortOptions) {
                     this.domain.mapSource.load()
@@ -165,7 +165,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
-                    this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.findIndex(item => item.snBomUpperPk == e.data.snBomUpperPk);;
+                    this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.findIndex(item => item.snBomUpperPk == e.data.snBomUpperPk);
                     setTimeout(() => {
                         this.loadTraceableConfiguration();
                     }, 350);

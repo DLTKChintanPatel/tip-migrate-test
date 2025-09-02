@@ -117,7 +117,7 @@ export default class TaskPlanUtil {
     }
 
     static isDeleteDisabledForSingle<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
-        let, selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
+        let selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
         if (selectedRowsData.length === 0) {
             return true;
         }
@@ -132,7 +132,7 @@ export default class TaskPlanUtil {
     }
     
     static isSelectedTaskViewOnly<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
-        let, selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
+        let selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
         if (selectedRowsData.length === 0) {
             return true;
         }

@@ -13,5 +13,5 @@ export const commodityCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.commoditycode"
 UI-Router: url: "/commoditycode"
 UI-Router: abstract: true
-Angular Router: path: "commoditycode" with children array
+Angular Router: path: "commoditycode" with children []
 */

@@ -5,7 +5,7 @@ import { EventsComponent } from './events.component';
 export const eventsRoute: Route = {
   path: 'events',
   component: EventsComponent,
-  children: [] // Abstract state converted to parent route with children
+  children: array // Abstract state converted to parent route with children
 };
 
 // Original UI-Router state (converted):
