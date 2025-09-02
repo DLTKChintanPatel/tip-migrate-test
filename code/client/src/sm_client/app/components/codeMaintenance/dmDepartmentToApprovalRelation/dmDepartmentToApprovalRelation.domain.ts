@@ -17,10 +17,10 @@ export type DmDepartmentToApprovalRelationDomainEventTypes = DomainEventTypes;
 })
 export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDepartmentToApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GDepartments, DmDepartmentToApprovalRelationDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (GDepartments) [];
+    currentGridResults: (GDepartments) array;
     recordEdited: boolean;
     currentSelectedRecord: GDepartments;
-    originalGridData: (GDepartments) [];
+    originalGridData: (GDepartments) array;
     newRecord: boolean;
     queryData: DmDepartmentToApprovalRelationQuery; //Add properties, or create a separate type for queryData
     businessUnit: string;
@@ -28,14 +28,14 @@ export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDe
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    tabInfoList: TabInfoarray;
     viewOnly: boolean;
-    originalRelationGridData: GDepartmentToAprovalRelationsDetailsDTO[];
+    originalRelationGridData: GDepartmentToAprovalRelationsDetailsDTOarray;
     currentSelectedRelation: any;
-    currentRelationGridResults: GDepartmentToAprovalRelationsDetailsDTO[];
+    currentRelationGridResults: GDepartmentToAprovalRelationsDetailsDTOarray;
     currentSelectedRelationIndex: number;
     relationGridSettings: any;
-    originalRelationData: any[];
+    originalRelationData: anyarray;
 
     constructor () {
         super();
@@ -63,12 +63,12 @@ export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDe
         this.clearQueryData();
         this.recordEdited = false;
         this.newRecord = false;
-        this.originalGridData = [];
-        this.currentGridResults = [];
+        this.originalGridData = array;
+        this.currentGridResults = array;
         this.currentSelectedRecord = null;
-        this.originalRelationGridData = [];
+        this.originalRelationGridData = array;
         this.currentSelectedRelation = {};
-        this.currentRelationGridResults = [];
+        this.currentRelationGridResults = array;
     }
 
     getOriginalGridData() {
@@ -91,11 +91,11 @@ export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDe
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: GDepartments[]) {
+    setOriginalGridData(originalGridData: GDepartmentsarray) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: GDepartments[]) {
+    setCurrentGridResults(currentGridResults: GDepartmentsarray) {
         this.currentGridResults = currentGridResults;
     }
 
@@ -189,11 +189,11 @@ export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDe
         return this.currentSelectedRelationIndex;
     }
 
-    setOriginalRelationGridData(originalRelationGridData: any[]) {
+    setOriginalRelationGridData(originalRelationGridData: anyarray) {
         this.originalRelationGridData = originalRelationGridData;
     }
 
-    setCurrentRelationGridResults(currentRelationGridResults: GDepartmentToAprovalRelationsDetailsDTO[]) {
+    setCurrentRelationGridResults(currentRelationGridResults: GDepartmentToAprovalRelationsDetailsDTOarray) {
         this.currentRelationGridResults = currentRelationGridResults;
     }
 

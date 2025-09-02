@@ -38,7 +38,7 @@ export class EventsFormViewComponent extends EventsCommonController implements O
     auditGenericName: string;
     auditGridListConfig: TipGridConfig<SnEventHist>;
     gridHelper: GridHelper;
-    auditGridData: SnEventHist[];
+    auditGridData: SnEventHistarray;
 
     firstLoad: boolean;
     auditGridSettings: any;
@@ -71,7 +71,7 @@ export class EventsFormViewComponent extends EventsCommonController implements O
 
         this.auditGridListContainer = GRID_CONTAINERS_GENERIC_NAMES.EVENTS_AUDIT_LIST_GRID_CONTAINER;
         this.auditGenericName = GRID_CONTAINERS_GENERIC_NAMES.EVENTS_AUDIT_LIST_GENERIC_NAME;
-        this.auditGridData = [];
+        this.auditGridData = array;
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, (data: any) => {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);

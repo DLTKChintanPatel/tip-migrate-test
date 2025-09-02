@@ -377,7 +377,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 				this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-				this.caApprovalsGridResult = (this.mapSource.store() as any)._array.slice();
+				this.caApprovalsGridResult = (this.mapSource.store() as any)_array.slice();
 				if (filter || sortOptions) {
                     this.mapSource.load().then((items)=>{
                         // TODO: Fix hlog usage - $log.info('filtered datasource', items);

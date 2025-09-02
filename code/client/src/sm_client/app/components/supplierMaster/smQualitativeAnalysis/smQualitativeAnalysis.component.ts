@@ -114,7 +114,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
                 }
             }
             this.selectedQaRowIndex = -1;
@@ -136,7 +136,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
                 }
             }
             this.selectedQaRowIndex = -1;

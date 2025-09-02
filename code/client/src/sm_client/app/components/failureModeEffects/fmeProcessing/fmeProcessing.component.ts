@@ -70,7 +70,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
 
     ngOnInit(): void {
         super.onInit();
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;;
+        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.isFromUIConfig = false;
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypeuiconfig')) {
             this.isFromUIConfig = true;

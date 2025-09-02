@@ -236,7 +236,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 if(this.mapSource){
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-                this.domain.currentSpecificInstructionGridResults = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
+                this.domain.currentSpecificInstructionGridResults = this.mapSource.store() ? (this.mapSource.store() as any)_array : [];
                 let self_ = this;
                 if (filter || sortOptions) {
                     self_.mapSource.load()

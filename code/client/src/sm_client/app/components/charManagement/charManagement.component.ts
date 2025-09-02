@@ -161,7 +161,7 @@ export class CharManagement extends CharManagementCommonController implements On
                 this.showLoadPanel();
                 try {
                     const langRes = await fetch("./scripts/gdt_model_17.traineddata");
-                    const langData = new Uint8Array(await langRes.arrayBuffer());
+                    const langData = new Uint8Array(await langRes.[]Buffer());
                     await this.domain.tesseractWorker.FS("writeFile", ["gdt_model_17.traineddata", langData]);
                     await this.domain.tesseractWorker.load();
                     // await this.domain.tesseractWorker.loadLanguage('gdt_model_17');

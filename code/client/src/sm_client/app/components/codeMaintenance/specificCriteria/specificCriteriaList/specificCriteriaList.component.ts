@@ -25,7 +25,7 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
     specificCriteriaListService: SpecificCriteriaListService;
     domain: SpecificCriteriaDomain;
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     gridInfo: CodeMaintenanceGridInfo<IpCriteria> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

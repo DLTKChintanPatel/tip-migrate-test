@@ -21,7 +21,7 @@ import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicCompone
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
+   path: '',
     loadComponent: () => import('./classSchedulingList.component').then(m => m.Component),
   }
 ]),

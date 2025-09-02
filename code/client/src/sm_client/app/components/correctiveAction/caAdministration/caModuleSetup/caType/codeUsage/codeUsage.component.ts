@@ -149,7 +149,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 
 			this.caTypeCodeUsageService.getCaProcessCodeListForCodeUsage(params).subscribe(data => {
 				if (data?.message) {
-					let warningMessage = this.getVariMessage(data.message);;
+					let warningMessage = this.getVariMessage(data.message);
 					this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					if (data?.processCodeList != null && data.processCodeList.length > 0) {

@@ -110,7 +110,7 @@ export class WarehousePartNumberService {
                 "lookup":    {
                     "dataSource": {
                         "store": {
-                            "type": 'array',
+                            "type": '[]',
                             "data": [
                                 { "id": 'M', "name": lang.MANUFACTURING },
                                 { "id": 'E', "name": lang.ENGINEERING },

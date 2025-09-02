@@ -156,7 +156,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
                 }
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                this.domain.fmeTypeGridResults = (this.domain.mapSource.store() as any)._array.slice();
+                this.domain.fmeTypeGridResults = (this.domain.mapSource.store() as any)_array.slice();
                 if (filter || sortOptions || this.isFilteredOrSorted) {
                     this.isFilteredOrSorted = filter || sortOptions;
                     this.domain.mapSource.load().then((items) => {

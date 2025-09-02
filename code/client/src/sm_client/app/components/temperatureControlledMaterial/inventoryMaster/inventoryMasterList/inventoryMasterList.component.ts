@@ -326,7 +326,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentInventoryMasterListGridResults = (this.mapSource.store() as any)._array.slice();
+                this.domain.currentInventoryMasterListGridResults = (this.mapSource.store() as any)_array.slice();
 
                 if (filter || sortOptions) {
                     this.mapSource.load()

@@ -13,5 +13,5 @@ export const procedureCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.procedurecode"
 UI-Router: url: "/procedurecode"
 UI-Router: abstract: true
-Angular Router: path: "procedurecode" with children array
+Angular Router: path: "procedurecode" with children []
 */

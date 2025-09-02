@@ -35,7 +35,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
+   path: '',
     loadComponent: () => import('./tmClass.component').then(m => m.Component),
   }
 ]),

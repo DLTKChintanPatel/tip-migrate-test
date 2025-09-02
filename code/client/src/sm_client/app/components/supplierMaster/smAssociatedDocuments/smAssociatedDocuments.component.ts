@@ -1,4 +1,5 @@
 import * as lodash from 'lodash';
+import * as $ from 'jquery';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -132,13 +133,13 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
                 this.isSmAssocViewOnly = !this.userCanEdit;
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             }
             this.loadSMAssociatedDocumentsGrid();
@@ -149,13 +150,13 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
                 this.isSmAssocViewOnly = !this.userCanEdit;
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             }
             this.loadSMAssociatedDocumentsGrid();
@@ -631,7 +632,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                             hideModal('#submitDocument');
                             this.loadSMAssociatedDocumentsGrid();
                         } else {
-                            //pass next obj from array
+                            //pass next obj from []
                             this.saveAttachedDocs(this.smDocumentsSubmittalGridData[0]);
                         }
                     }
@@ -661,4 +662,4 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     disableDeleteButton(): boolean {
         return !(this.smAssociatedDocumentsGridData && this.smAssociatedDocumentsGridData.length > 0) || (this.smRowData && this.domain.currentSupplierNumber != this.smRowData.associatedSupplier && this.smRowData.allowViewFromPortal === 'T');
     }
-}// Missing CommonModule export
+}

@@ -118,7 +118,7 @@ export class DmAssociatedChildDocument extends DmProcessCommonController impleme
     }
 
     selectedRecordChanged(): void {
-        this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+        this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
         this.updateParentDocument();
     }
 

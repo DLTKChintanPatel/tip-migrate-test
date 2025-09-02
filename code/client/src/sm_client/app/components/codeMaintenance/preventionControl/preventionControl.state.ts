@@ -13,5 +13,5 @@ export const preventionControlRoute: Route = {
 UI-Router: name: "app.codemaintenance.preventioncontrol"
 UI-Router: url: "/preventioncontrol"
 UI-Router: abstract: true
-Angular Router: path: "preventioncontrol" with children array
+Angular Router: path: "preventioncontrol" with children []
 */

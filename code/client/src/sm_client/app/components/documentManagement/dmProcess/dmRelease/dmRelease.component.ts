@@ -101,7 +101,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         this.notificationEdited = false;
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.domain,'DM_PROCESS_SAVE', () => {
@@ -122,7 +122,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
         });
 	}
 	
@@ -278,7 +278,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 
     openTaskPlanning(): void {
         this.saveData();
-        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmtaskplan')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmtaskplan')]);
     }
 
     process(): void {
@@ -307,11 +307,11 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                         this.domain.selectedListRow = currentGridResult[index];
                     }
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]);
                     }
                 }
             });

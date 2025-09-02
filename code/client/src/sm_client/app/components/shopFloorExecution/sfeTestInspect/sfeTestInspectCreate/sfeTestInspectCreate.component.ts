@@ -1647,13 +1647,13 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         showModal("#serialCompletionModal");
     }
 
-    manageAssignedUnassignedSerials(arrayFrom: string[], arrayTo: string[], selectedOpts: JQuery<HTMLOptionElement>): void {
+    manageAssignedUnassignedSerials([]From: string[], []To: string[], selectedOpts: JQuery<HTMLOptionElement>): void {
         if (selectedOpts) {
             for (let i = 0; i < selectedOpts.length; i++) {
-                let elementIndex = arrayFrom.indexOf(selectedOpts[i].value);
+                let elementIndex = []From.indexOf(selectedOpts[i].value);
                 if (elementIndex > -1) {
-                    arrayTo.push(arrayFrom[elementIndex]);
-                    arrayFrom.splice(elementIndex, 1);
+                    []To.push([]From[elementIndex]);
+                    []From.splice(elementIndex, 1);
                 }
             }
             this.dataObject.inspQty = this.domain.assignedSerialNumbers.length;
@@ -2221,7 +2221,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             }
         }
         if (index > -1) {
-            const deletedAsset: SFEToolUsageDTO[] = this.shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            const deletedAsset: SFEToolUsageDTO[] = this.shopToolsGridData.splice(index, 1); //Delete tool from tool storage [].
             const assetIndex = this.shopToolsAdded.findIndex((assetItem) => assetItem.toolNum === deletedAsset[0].toolNum);
             if (assetIndex !== -1) {
                 this.shopToolsAdded.splice(assetIndex, 1);

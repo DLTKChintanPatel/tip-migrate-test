@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import * as lodash from 'lodash';
+import * as $ from 'jquery';
 import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -34,7 +35,6 @@ import { SiteDetailsReactivateRequestDTO } from "src/sm_client/app/common/datase
 import { SiteDetailsResultDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsResultDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model";
-import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     templateUrl: './smAddress.html',
@@ -73,6 +73,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     disableDelete: boolean;
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(e);
@@ -136,7 +137,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             }
             this.gotoAddress();
@@ -168,7 +169,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             }
             this.gotoAddress();
@@ -215,7 +216,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
         }
         this.initUISortingOptions();
-        this.loadUILayout().then(()=> {
+        this.loadUILayout().then(() => {
             if (!this.isFromSupplierCategoryUIConfig) {
                 this.loadSMAddressData();
                 if (this.activateBySiteCode) {
@@ -769,8 +770,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
         ];
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
-            [ ...this.criticalView
-    ]
+            [...this.criticalView]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.supplierCategoryDomain.localizationService;
@@ -1181,7 +1181,6 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smRecord.iacEanUcc8 = 'F';
         this.smRecord.iacEanUcc9 = 'F';
         this.smRecord.codeUsedForUid = 'F';
-        this.smRecord.codeUsedForUid = 'F';
         this.smRecord.gvendorSitesPk = 0;
         this.smRecord.supplier = this.domain.currentSupplierNumber;
         this.smRecord.supplierName = this.domain.currentSupplier.supplierName;
@@ -1451,13 +1450,13 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
     drilldownInternalContact1(): void {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(this.smRecord.defaultInternalContact1, this.getVariMessage('INTERNAL_CONTACT'), INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            element.viewInfoDrilldown(this.smRecord.defaultInternalContact1, this.getVariMessage('INTERNAL_CONTACT'), INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 
     drilldownInternalContact2(): void {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(this.smRecord.defaultInternalContact2, this.getVariMessage('INTERNAL_CONTACT2'), INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            element.viewInfoDrilldown(this.smRecord.defaultInternalContact2, this.getVariMessage('INTERNAL_CONTACT2'), INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 

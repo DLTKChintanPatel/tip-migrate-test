@@ -13,5 +13,5 @@ export const commonCalibrationRoute: Route = {
 UI-Router: name: "app.commoncalibration"
 UI-Router: url: "/commoncalibration"
 UI-Router: abstract: true
-Angular Router: path: "commoncalibration" with children array
+Angular Router: path: "commoncalibration" with children []
 */

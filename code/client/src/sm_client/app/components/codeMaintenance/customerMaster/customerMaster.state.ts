@@ -13,5 +13,5 @@ export const customerMasterRoute: Route = {
 UI-Router: name: "app.codemaintenance.customermaster"
 UI-Router: url: "/customermaster"
 UI-Router: abstract: true
-Angular Router: path: "customermaster" with children array
+Angular Router: path: "customermaster" with children []
 */

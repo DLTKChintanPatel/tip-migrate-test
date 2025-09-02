@@ -1402,7 +1402,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     buildQuickEntry(lang: Map<string, string>): void {
         if (this.domain.QEChoices) {
-            this.domain.QEChoices.splice(0, this.domain.QEChoices.length); // clear array
+            this.domain.QEChoices.splice(0, this.domain.QEChoices.length); // clear []
         } else {
             this.domain.QEChoices = [];
         }
@@ -1469,20 +1469,20 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     workCenterFindFormGridClickOK(selectedRows: WorkCenterFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.QEValue = selectedRows[0].workCenter; // if not multi-select then selectedRows is a work order object; not an array
+            this.QEValue = selectedRows[0].workCenter; // if not multi-select then selectedRows is a work order object; not an []
             this.addQEMRUEntry(this.QEValue);
         }
     }
 
     projectFindFormOkClicked(selectedRows: ProjectFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.QEValue = selectedRows[0].project; // if not multi-select then selectedRows is a work order object; not an array
+            this.QEValue = selectedRows[0].project; // if not multi-select then selectedRows is a work order object; not an []
             this.addQEMRUEntry(this.QEValue);
         }
     }
 
     selectWorkOrderFindSingle(selectedRow: WorkOrderFindFormEvent): void {
-        this.QEValue = selectedRow.workOrder; // if not multi-select then selectedRows is a work order object; not an array
+        this.QEValue = selectedRow.workOrder; // if not multi-select then selectedRows is a work order object; not an []
         this.addQEMRUEntry(this.QEValue);
     }
 
@@ -2838,7 +2838,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.shopFloorExecutionService.deleteSFEAssetUsageTool(params).subscribe(result => {
                 this.startOperationIfNotStarted();
             }); //Delete from database.
-            shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            shopToolsGridData.splice(index, 1); //Delete tool from tool storage [].
             this.reqToolSatisfied();
         }
     }
@@ -2918,7 +2918,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.opMapSource.filter(filter ? filter : null);
                 this.domain.opMapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.opGridResults = (this.domain.opMapSource.store() as any)._array.slice();
+                this.domain.opGridResults = (this.domain.opMapSource.store() as any)_array.slice();
 
                 if (filter || sortOptions) {
                     this.domain.opMapSource.load()
@@ -5681,7 +5681,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     createTc() {
         this.tccData = {};
-        let dataGrid = this.serialNumbersDataGrid.getGridInstance();;
+        let dataGrid = this.serialNumbersDataGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         this.tccTopView = this.getTccTop();
         this.tccMiddleView = this.getTccMiddle();
@@ -11126,7 +11126,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     /**
      *
-     * @param workOrders array of work order object (must have the following properties: workOrder, orderQty)
+     * @param workOrders [] of work order object (must have the following properties: workOrder, orderQty)
      * @returns false if none of the work orders has any active open traceable configurations
      * Otherwise will return true
      */
@@ -11777,7 +11777,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
                 this.actionItemMapSource.filter(filter ? filter : null);
                 this.actionItemMapSource.sort(sortOptions ? sortOptions : null);
-                this.actionItemResultList = (this.actionItemMapSource.store() as any)._array.slice();
+                this.actionItemResultList = (this.actionItemMapSource.store() as any)_array.slice();
                 if (filter || sortOptions) {
                     this.actionItemMapSource.load().then((items) => {
                         this.actionItemResultList = items;
@@ -11821,7 +11821,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "paginate": false
         });
 
-        this.actionItemResultList = (this.actionItemMapSource.store() as any)._array.slice();
+        this.actionItemResultList = (this.actionItemMapSource.store() as any)_array.slice();
     }
 
     toggleShowCurrentOperationActionItems(): void {

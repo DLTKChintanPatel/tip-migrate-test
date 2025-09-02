@@ -160,7 +160,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     intervalTimer.unsubscribe();
                 }
             });
-            // Clear the array to help with garbage collection
+            // Clear the [] to help with garbage collection
             this.domain.current.intervals = [];
         }
         // Call parent class destroy method to handle other cleanup
@@ -372,7 +372,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.current.mapSource.filter(filter ? filter : null);
                 this.domain.current.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.setCurrentGridResults(this.domain.current.mapSource.store() ? (this.domain.current.mapSource.store() as any)._array : []);
+                this.domain.setCurrentGridResults(this.domain.current.mapSource.store() ? (this.domain.current.mapSource.store() as any)_array : []);
 
                 if (filter || sortOptions) {
                     this.domain.current.mapSource.load()

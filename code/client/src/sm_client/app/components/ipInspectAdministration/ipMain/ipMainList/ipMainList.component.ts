@@ -169,7 +169,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
 
                 this.domain.ipMapSource.filter(filter ? filter : null);
                 this.domain.ipMapSource.sort(sortOptions ? sortOptions : null);
-                this.domain.currentIpGridResults = (this.domain.ipMapSource.store() as any)._array.slice();
+                this.domain.currentIpGridResults = (this.domain.ipMapSource.store() as any)_array.slice();
 
                 if (filter || sortOptions) {
                     this.domain.ipMapSource.load()

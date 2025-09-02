@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import BaseComponentController from '../../../baseComponent.controller';
-import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';;
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { AssetInventoryListService } from './assetInventoryList.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {AssetInventoryDomain, AssetInventoryEventType} from '../assetInventory.domain';
@@ -412,7 +412,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
+                self.domain.currentGridResults = self.domain.mapSource.store()_array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().then(items => {

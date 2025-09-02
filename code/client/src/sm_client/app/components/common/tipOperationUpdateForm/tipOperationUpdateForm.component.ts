@@ -473,11 +473,11 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
         "routeCodeTemplateList": [],
         "operationRecord":       this.operationRecord
     };
-    let arrayOfSelectedRowIndexes = [];
+    let []OfSelectedRowIndexes = [];
     for ( let i = 0; i < this.routeCodeTemplateListGridData.length;i++ ) {
         if ( this.routeCodeTemplateListGridData[i].selected == "T") {
             params.routeCodeTemplateList.push( this.routeCodeTemplateListGridData[i] );
-            arrayOfSelectedRowIndexes.push( i );
+            []OfSelectedRowIndexes.push( i );
         }
     }
     let numberOfSelectedRecords = params.routeCodeTemplateList.length;
@@ -491,9 +491,9 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
                 if ( data.routeCodeTemplateList ) {
                     this.routeCodeTemplateListGridData = data.routeCodeTemplateList;
                     this.routeCodeOrOpenWOUpdated = true;
-                    for ( let i = 0 ;i < arrayOfSelectedRowIndexes.length;i++ ) {
-                        this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
-                        this.routeCodeTemplateListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
+                    for ( let i = 0 ;i < []OfSelectedRowIndexes.length;i++ ) {
+                        this.routeCodeTemplateListGridData[[]OfSelectedRowIndexes[i]].selected = "T";
+                        this.routeCodeTemplateListGridData[[]OfSelectedRowIndexes[i]].updated = "T";
                     }
                 }
             }
@@ -526,11 +526,11 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
           "openWOWaitingOperationRoutingList": [],
           "operationRecord":                   this.operationRecord
       };
-      let arrayOfSelectedRowIndexes = [];
+      let []OfSelectedRowIndexes = [];
       for ( let i = 0; i < this.openWorkOrderListGridData.length;i++ ) {
           if ( ( this.openWorkOrderListGridData[i].selected == "T") && ( this.openWorkOrderListGridData[i].updated == "F") ) {
               params.openWOWaitingOperationRoutingList.push( this.openWorkOrderListGridData[i] );
-              arrayOfSelectedRowIndexes.push( i );
+              []OfSelectedRowIndexes.push( i );
           }
       }
       let numberOfSelectedRecords = params.openWOWaitingOperationRoutingList.length;
@@ -544,9 +544,9 @@ export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
                   if ( data.openWOWaitingOperationRoutingList ) {
                       this.openWorkOrderListGridData = data.openWOWaitingOperationRoutingList;
                       this.routeCodeOrOpenWOUpdated = true;
-                      for ( let i = 0 ;i < arrayOfSelectedRowIndexes.length;i++ ) {
-                          this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].selected = "T";
-                          this.openWorkOrderListGridData[arrayOfSelectedRowIndexes[i]].updated = "T";
+                      for ( let i = 0 ;i < []OfSelectedRowIndexes.length;i++ ) {
+                          this.openWorkOrderListGridData[[]OfSelectedRowIndexes[i]].selected = "T";
+                          this.openWorkOrderListGridData[[]OfSelectedRowIndexes[i]].updated = "T";
                       }
                   }
               }

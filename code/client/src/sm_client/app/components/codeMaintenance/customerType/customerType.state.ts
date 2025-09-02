@@ -13,5 +13,5 @@ export const customerTypeRoute: Route = {
 UI-Router: name: "app.codemaintenance.customertype"
 UI-Router: url: "/customertype"
 UI-Router: abstract: true
-Angular Router: path: "customertype" with children array
+Angular Router: path: "customertype" with children []
 */
