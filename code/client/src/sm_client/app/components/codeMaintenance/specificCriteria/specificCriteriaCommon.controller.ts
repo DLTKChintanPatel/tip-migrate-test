@@ -19,7 +19,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 export class SpecificCriteriaCommonController extends BaseComponentController {
     domain: SpecificCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    dateTypes: string[];
+    dateTypes: stringarray;
     specificCriteriaService: SpecificCriteriaService;
     instructionAttachmentBar: TipAttachmentBarComponent;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
@@ -69,7 +69,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.requiredToolsList = data.ipCritRequiredToolsList ? data.ipCritRequiredToolsList : [];
+                    this.domain.requiredToolsList = data.ipCritRequiredToolsList ? data.ipCritRequiredToolsList : array;
                 }
             });
         }
@@ -149,7 +149,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 });
                 return;
             }
-            this.domain.userAcceptedWarnings = [];
+            this.domain.userAcceptedWarnings = array;
             this.checkCustomTolerance(true);
         }
     }
@@ -356,8 +356,8 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             this.warningMessage = '' ;
             this.domain.focusId = "";
             this.validData = true;
-            this.domain.savedDataWarningMsgs = [];
-            this.domain.userAcceptedWarnings = [];
+            this.domain.savedDataWarningMsgs = array;
+            this.domain.userAcceptedWarnings = array;
 
             let str = "";
             let errorMsg = "";
@@ -385,7 +385,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
 
             if ( !this.validData ) {
                 // If there are Errors, user cannot continue.
-                this.domain.savedDataWarningMsgs = [];
+                this.domain.savedDataWarningMsgs = array;
                 let warningMessage = this.vari[0][errorMsg] ? this.vari[0][errorMsg] : errorMsg;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
@@ -439,7 +439,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 this.doFocus('numberRowsPerPiece');
                 break;
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
-                this.domain.userAcceptedWarnings = [];
+                this.domain.userAcceptedWarnings = array;
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
                 this.createCritFromWizard();

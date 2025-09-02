@@ -13,5 +13,5 @@ export const dmCategoryRoute: Route = {
 UI-Router: name: "app.dmcategory"
 UI-Router: url: "/dmcategory"
 UI-Router: abstract: true
-Angular Router: path: "dmcategory" with children array
+Angular Router: path: "dmcategory" with children []
 */

@@ -60,7 +60,7 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
             usingChildren: false,
             productSubgroup: "",
             productSubgroupDesc: ""
-        };;
+        };
         this.domain.active = true;
     }
 

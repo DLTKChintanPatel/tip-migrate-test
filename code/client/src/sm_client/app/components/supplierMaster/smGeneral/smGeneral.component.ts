@@ -168,7 +168,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             }
         });
@@ -186,7 +186,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {} }).then(() => window.location.reload());
                 }
             }
         });
@@ -1563,7 +1563,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         } else if (this.domain.currentSupplierNumber) {
             this.loadGVendor();
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.supplierquery')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.supplierquery')]);
         }
         this.smRecord.isCommentsRevised = "F";
         this.domain.setCurrentSiteCode(this.tempCurrSiteCode);

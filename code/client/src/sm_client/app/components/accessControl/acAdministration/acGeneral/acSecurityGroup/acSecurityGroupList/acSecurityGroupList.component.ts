@@ -116,7 +116,7 @@ export class AcSecurityGroupListComponent extends BaseComponentController implem
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.originalGridData = self.mapSource.store()._array;
+                self.domain.originalGridData = self.mapSource.store()._[];
 
                 let self_ = this;
                 if (filter || sortOptions) {

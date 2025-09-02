@@ -451,9 +451,9 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     }
 
     deleteToolUsage(assetRow) {
-        this.pruneAssetList(this.assetRecordedGridData, assetRow);          // Delete tool from local array
-        this.pruneAssetList(this.newAssetRecordedData, assetRow);           // Delete tool from newly added tools' array
-        if (this.pruneAssetList(this.allAssetsRecordedData, assetRow)) {    // Delete tool from tool storage array.
+        this.pruneAssetList(this.assetRecordedGridData, assetRow);          // Delete tool from local []
+        this.pruneAssetList(this.newAssetRecordedData, assetRow);           // Delete tool from newly added tools' []
+        if (this.pruneAssetList(this.allAssetsRecordedData, assetRow)) {    // Delete tool from tool storage [].
             this.deletedAssetRecordedData.push(assetRow);
         }
     }

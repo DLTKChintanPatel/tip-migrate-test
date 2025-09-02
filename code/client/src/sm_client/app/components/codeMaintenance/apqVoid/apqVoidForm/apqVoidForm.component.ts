@@ -40,14 +40,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any;
-    vari: any[];
+    vari: anyarray;
     readOnly: boolean;
     segmentRecord: any;
     viewOnly: boolean;
     dataChanged: boolean;
     userData: any;
     query: any;
-    criticalView: TipQaUiElement[];
+    criticalView: TipQaUiElementarray;
     commentsAttachSettings?: TipAttachmentSettings;
     apqType?: ApqTypeHist;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;

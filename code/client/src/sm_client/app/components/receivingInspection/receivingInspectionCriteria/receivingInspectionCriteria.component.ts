@@ -2202,19 +2202,19 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
     }
 
-    isSerialPiecePairMember(array, pair) {
-        for (let i = 0; i < array.length; i++) {
-            if (array[i].serialNumber == pair.serialNumber && array[i].piece == pair.piece) {
+    isSerialPiecePairMember([], pair) {
+        for (let i = 0; i < [].length; i++) {
+            if ([][i].serialNumber == pair.serialNumber && [,i].piece == pair.piece) {
                 return true;
             }
         }
         return false;
     }
 
-    removeSerialPiecePairFromArray(array, pair) {
-        for (let i = 0; i < array.length; i++) {
-            if (array[i].serialNumber == pair.serialNumber && array[i].piece == pair.piece) {
-                array.splice(i, 1);
+    removeSerialPiecePairFromArray([], pair) {
+        for (let i = 0; i < [].length; i++) {
+            if ([][i].serialNumber == pair.serialNumber && [,i].piece == pair.piece) {
+                [].splice(i, 1);
                 break;
             }
         }

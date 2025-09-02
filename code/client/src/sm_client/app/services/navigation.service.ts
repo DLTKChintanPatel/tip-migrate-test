@@ -1925,7 +1925,7 @@ export class NavigationService {
   reload(): Promise<boolean> {
     const currentUrl = this.router.url;
     return this.router.navigateByUrl('/', { skipLocationChange: true })
-      .then(() => this.router.navigate([currentUrl]);
+      .then(() => this.router.navigate([currentUrl]));
   }
 
   /**

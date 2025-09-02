@@ -13,5 +13,5 @@ export const departmentRoute: Route = {
 UI-Router: name: "app.codemaintenance.department"
 UI-Router: url: "/department"
 UI-Router: abstract: true
-Angular Router: path: "department" with children array
+Angular Router: path: "department" with children []
 */

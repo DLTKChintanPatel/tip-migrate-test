@@ -3437,7 +3437,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     autoAllocateExistingLetters(): void {
         if (this.chData.chProductComplaint && this.chData.chProductComplaint.length > 1
             && !this.preventAutoAllocateExistingLetters) {
-            // The first letter is already included in the moveData array.
+            // The first letter is already included in the moveData [].
             for (let i = 1; i < this.chData.chProductComplaint.length; i++) {
                 let chProductComplaint = lodash.cloneDeep(this.chData.chProductComplaint[i]);
                 let tempMoveData = lodash.cloneDeep(this.moveData[0]);

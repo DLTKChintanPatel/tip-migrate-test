@@ -256,7 +256,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
-            let, instance: dxHtmlEditor = e.component;
+            let  instance: dxHtmlEditor = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
@@ -273,7 +273,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
-            let, instance: dxHtmlEditor = e.component;
+            let  instance: dxHtmlEditor = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
@@ -289,7 +289,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     loadClassPurpose(record: TmTrainingClassRecord): void {
         if (record.tcMtsn && record.tcMtsn > 0) {
-            let, params: MemoRequestDTO = {};
+            let  params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
             params.mtsn = record.tcMtsn;
@@ -311,7 +311,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     loadInstCommnets(record: TmTrainingClassRecord): void {
         if (record.tiMtsn && record.tiMtsn > 0) {
-            let, params: MemoRequestDTO = {};
+            let  params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
             params.mtsn = record.tiMtsn;
@@ -377,7 +377,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: INFO_DRILLDOWN_TYPE): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            let, params: InfoDrilldownRequestDTO = {
+            let  params: InfoDrilldownRequestDTO = {
                 "drilldownValue":  "",
                 "drilldownValue2": fieldData,
                 "businessUnit":    this.userData.businessUnit,
@@ -536,7 +536,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     async copyAttachmentGroup(attachmentGrp: number): Promise<number> {
-        let, copyToAttachmentDTO: AttachmentRequestDTO = {
+        let  copyToAttachmentDTO: AttachmentRequestDTO = {
             "moduleType":    this.classPurposeAttachSettings.moduleType,
             "rStatus":       "A",
             "businessUnit":  this.classPurposeAttachSettings.businessUnit,
@@ -556,7 +556,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     async getMemoText(mtsn: number, businessUnit: string): Promise<any> {
-        let, params: MemoRequestDTO = {};
+        let  params: MemoRequestDTO = {};
         params.moduleType = "TM";
         params.rStatus = "A";
         params.mtsn = mtsn;
@@ -650,7 +650,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     getFailedPersonnelIds(personnelIdList: string[]): string {
         let failedPersonnelIds: string  = '' + personnelIdList[0];
-        for (let, i: number = 1; i < personnelIdList.length; i++) {
+        for (let  i: number = 1; i < personnelIdList.length; i++) {
             failedPersonnelIds += (', ' + personnelIdList[i]);
         }
         return failedPersonnelIds;

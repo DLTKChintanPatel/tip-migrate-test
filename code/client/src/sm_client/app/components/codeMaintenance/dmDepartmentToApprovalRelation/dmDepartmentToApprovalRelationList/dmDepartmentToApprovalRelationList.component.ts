@@ -24,7 +24,7 @@ export class DmDepartmentToApprovalRelationList extends BaseComponentController 
     dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService;
     domain: DmDepartmentToApprovalRelationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     gridInfo: CodeMaintenanceGridInfo<GDepartments> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

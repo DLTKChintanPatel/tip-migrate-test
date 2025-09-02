@@ -13,5 +13,5 @@ export const potentialAreasOfImpactRoute: Route = {
 UI-Router: name: "app.codemaintenance.potentialareasofimpact"
 UI-Router: url: "/potentialareasofimpact"
 UI-Router: abstract: true
-Angular Router: path: "potentialareasofimpact" with children array
+Angular Router: path: "potentialareasofimpact" with children []
 */

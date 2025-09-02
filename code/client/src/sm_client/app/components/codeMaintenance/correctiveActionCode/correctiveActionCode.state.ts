@@ -13,5 +13,5 @@ export const correctiveActionCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.correctiveactioncode"
 UI-Router: url: "/correctiveactioncode"
 UI-Router: abstract: true
-Angular Router: path: "correctiveactioncode" with children array
+Angular Router: path: "correctiveactioncode" with children []
 */

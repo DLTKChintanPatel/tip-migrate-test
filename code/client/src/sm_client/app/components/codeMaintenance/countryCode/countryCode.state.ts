@@ -13,5 +13,5 @@ export const countryCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.countrycode"
 UI-Router: url: "/countrycode"
 UI-Router: abstract: true
-Angular Router: path: "countrycode" with children array
+Angular Router: path: "countrycode" with children []
 */

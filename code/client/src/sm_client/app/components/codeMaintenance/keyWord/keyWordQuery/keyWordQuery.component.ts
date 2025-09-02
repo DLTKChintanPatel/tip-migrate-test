@@ -30,7 +30,7 @@ import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/commo
 export class KeyWordQuery extends BaseComponentController {
     keyWordQueryService: KeyWordQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     domain: KeyWordDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -57,7 +57,7 @@ export class KeyWordQuery extends BaseComponentController {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.gKeywordList || [];
+                    this.domain.originalGridData = data.gKeywordList || array;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);

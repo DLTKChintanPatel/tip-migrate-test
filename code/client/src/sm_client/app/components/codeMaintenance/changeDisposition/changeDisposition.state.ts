@@ -13,5 +13,5 @@ export const changeDispositionRoute: Route = {
 UI-Router: name: "app.codemaintenance.changedisposition"
 UI-Router: url: "/changedisposition"
 UI-Router: abstract: true
-Angular Router: path: "changedisposition" with children array
+Angular Router: path: "changedisposition" with children []
 */

@@ -13,5 +13,5 @@ export const dispositionCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.dispositioncode"
 UI-Router: url: "/dispositioncode"
 UI-Router: abstract: true
-Angular Router: path: "dispositioncode" with children array
+Angular Router: path: "dispositioncode" with children []
 */

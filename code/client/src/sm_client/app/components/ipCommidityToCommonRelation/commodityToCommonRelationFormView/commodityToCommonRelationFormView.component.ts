@@ -46,7 +46,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     selectedRelation: IpCommodityToCommonCritResponseDTO;
     selectedRelationCopy: IpCommodityToCommonCritResponseDTO;
     relationDataEdited: boolean;
-    relationNewRecord: boolean;;
+    relationNewRecord: boolean;
     disableDeleteForIpCriteriaRel: boolean;
     gridListHelper: GridHelper;
     gridListConfig:  TipGridConfig<IpCommodityToCommonCritResponseDTO>;

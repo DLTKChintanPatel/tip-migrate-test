@@ -13,5 +13,5 @@ export const industrialSecurityClassificationRoute: Route = {
 UI-Router: name: "app.codemaintenance.industrialsecurityclassification"
 UI-Router: url: "/industrialsecurityclassification"
 UI-Router: abstract: true
-Angular Router: path: "industrialsecurityclassification" with children array
+Angular Router: path: "industrialsecurityclassification" with children []
 */
