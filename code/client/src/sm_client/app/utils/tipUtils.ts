@@ -22,7 +22,7 @@ export function getVariMessage(vari: any, keyFori18nTranslation: string): string
 
 export function getRestrictSupplierParamInfoObj(supplier: string, siteCode: string, supplierRestricted: boolean, 
     includeInternalContact: boolean, forceCloseWhenNoData: boolean): SupplierRestrictOptions {
-    let, supplierParamObj: SupplierRestrictOptions = {};
+    let  supplierParamObj: SupplierRestrictOptions = {};
     if (!supplierRestricted) {
         return supplierParamObj;
     }
@@ -114,7 +114,7 @@ export function getListDelimiters(): string {
 }
 
 export function getStringValueForTriStateCheckbox(value: TipTriStateCheckbox): string {
-    let, checkboxValue: string;
+    let  checkboxValue: string;
     if(value == true) {
         checkboxValue = "T";
     } else if (value == false) {

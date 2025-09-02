@@ -13,5 +13,5 @@ export const dmTaskPlanTemplateRoute: Route = {
 UI-Router: name: "app.dmtaskplantemplate"
 UI-Router: url: "/dmtaskplantemplate"
 UI-Router: abstract: true
-Angular Router: path: "dmtaskplantemplate" with children array
+Angular Router: path: "dmtaskplantemplate" with children []
 */

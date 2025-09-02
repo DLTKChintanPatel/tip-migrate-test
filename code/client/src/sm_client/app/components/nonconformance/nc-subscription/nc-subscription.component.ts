@@ -1,7 +1,7 @@
 import { Component, Input, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
+import  { Enums } from "src/sm_client/app/components/common/enums-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NcSubscriptionDataSource, NcSubscriptionParentInfo } from "./nc-subscription-data-source";
 import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";

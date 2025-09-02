@@ -171,7 +171,7 @@ export function addElementsToAuditTrail(customElements: SfeTipQaUiElement[], ang
     for (let i=0; i < customElements.length; i++) {
         let element = customElements[i];
         if (!objectIsEmpty(element)) {
-            let, spanId: string = element.elementId.toString();
+            let spanId: string = element.elementId.toString();
             let dsSpanElementInstance = document.getElementById(spanId);
 
             const instWithDsElement = renderer.createElement("spec-inst-with-ds-element");
@@ -252,7 +252,7 @@ export function getFirstTinyMCEEditorHtmlElement() {
 }
 
 export function removeSpanElementIfRedundant(htmlContent: string, id: string | number, alreadyMarkedRedundantIds: any[], customDataCaptureView: SfeTipQaUiElement[]): boolean {
-    let, needToRemoveSpan: boolean = false;
+    let needToRemoveSpan: boolean = false;
     if(alreadyMarkedRedundantIds.includes(id)) {
         needToRemoveSpan = true;
     } else {
@@ -301,7 +301,7 @@ export function divideHtmlStringIntoSegmentsBySpan(html: string): {, instruction
     let instructionStringsPartionedBySpan = [];
     let customElementSpanIds = [];
     let tempString: string = '';
-    let, spanStack: number[] = [];
+    let spanStack: number[] = [];
     let isCustomElement : boolean = false;
 
     for (let idx = 0; idx < html.length; idx++) {
@@ -349,7 +349,7 @@ export function divideHtmlStringIntoSegmentsBySpan(html: string): {, instruction
 function checkForSpanTag (html: string, index: number): boolean {
     if ((index+3) < html.length) {
         let targetString: string = "span";
-        let, sourceString: string = html.substring(index, index+4);
+        let sourceString: string = html.substring(index, index+4);
 
         if (sourceString === targetString) {
             return true;
@@ -362,7 +362,7 @@ function checkForSpanTag (html: string, index: number): boolean {
 function checkForIdOfTag (html: string, index: number): boolean {
     if ((index+2) < html.length) {
         let targetString: string = "id=";
-        let, sourceString: string = html.substring(index, index+3);
+        let sourceString: string = html.substring(index, index+3);
 
         if (sourceString === targetString) {
             return true;
@@ -373,7 +373,7 @@ function checkForIdOfTag (html: string, index: number): boolean {
 }
 
 function getIdFromHtmlTag(html: string, index: number): number {
-    let, id: number = 0;
+    let id: number = 0;
     while (html[index] != '"') {
         id = (id*10) + parseInt(html[index], 10);
         index++;

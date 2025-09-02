@@ -13,5 +13,5 @@ export const defectLocationRoute: Route = {
 UI-Router: name: "app.codemaintenance.defectlocation"
 UI-Router: url: "/defectlocation"
 UI-Router: abstract: true
-Angular Router: path: "defectlocation" with children array
+Angular Router: path: "defectlocation" with children []
 */

@@ -50,7 +50,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     queryButton: boolean;
-    partGroupToCommonCriteriaGridContainer : string;;
+    partGroupToCommonCriteriaGridContainer : string;
     partGroupToCommonCriteriaGenericName : string;
     partGroupToCommonCriteriaGridCanEdit : boolean;
     partGroupToCommonCriteriaGridData : PartGroupToCommonCriteriaResponseDTO[];

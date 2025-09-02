@@ -13,5 +13,5 @@ export const endUsePartModelRoute: Route = {
 UI-Router: name: "app.codemaintenance.endusepartmodel"
 UI-Router: url: "/endusepartmodel"
 UI-Router: abstract: true
-Angular Router: path: "endusepartmodel" with children array
+Angular Router: path: "endusepartmodel" with children []
 */

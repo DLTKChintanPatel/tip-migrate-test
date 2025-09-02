@@ -41,7 +41,7 @@ export class CharManagementQuery extends CharManagementCommonController implemen
         this.charManagementQueryService = charManagementQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = charManagementDomain;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;;
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
     }

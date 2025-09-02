@@ -631,7 +631,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                             hideModal('#submitDocument');
                             this.loadSMAssociatedDocumentsGrid();
                         } else {
-                            //pass next obj from array
+                            //pass next obj from []
                             this.saveAttachedDocs(this.smDocumentsSubmittalGridData[0]);
                         }
                     }

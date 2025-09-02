@@ -1075,8 +1075,8 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (self.domain.fileRef && self.domain.fileRef.name.endsWith("pdf")) {
             let fileReader = new FileReader();
             fileReader.onload = function() {
-                let typedarray = this.result;
-                self.renderPdf(typedarray);
+                let typed[] = this.result;
+                self.renderPdf(typed[]);
             };
             fileReader.readAsArrayBuffer(self.domain.fileRef);
         } else if (self.domain.fileRef) {
@@ -1118,11 +1118,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
         image.src = url;
     }
 
-    renderPdf(typedarray) {
+    renderPdf(typed[]) {
         let self = this;
         pdfjsLib.GlobalWorkerOptions.workerSrc = './scripts/pdf.worker.min.mjs';
 
-        let loadingTask = pdfjsLib.getDocument(typedarray);
+        let loadingTask = pdfjsLib.getDocument(typed[]);
         loadingTask.promise.then((pdf) => {
             console.log('PDF loaded');
             self.totalPage = pdf.numPages;
@@ -1759,7 +1759,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                     } else {
                         let file = response.body;
                         if (file) {
-                            const buffer = await new Response(file).arrayBuffer();
+                            const buffer = await new Response(file).[]Buffer();
                             if (this.charManagementRecord.fileName.endsWith("pdf")) {
                                 self.renderPdf(buffer);
                             } else {
@@ -2362,7 +2362,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     parseNotes(text) {
-        let matches = text.match(/([a-z][a-z]([a-z]|\s)*)/ig);
+        let matches = text.match(/([a-z,a-z]([a-z]|\s)*)/ig);
         return matches && matches.length > 0 ? matches[0] : "";
     }
 

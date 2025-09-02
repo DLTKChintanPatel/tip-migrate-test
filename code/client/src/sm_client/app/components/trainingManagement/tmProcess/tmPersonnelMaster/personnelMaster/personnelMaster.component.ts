@@ -202,7 +202,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: InfoDrillDownType) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            let, params: InfoDrilldownRequestDTO = {
+            let  params: InfoDrilldownRequestDTO = {
                 "drilldownValue": fieldData,
                 "businessUnit":   this.userData.businessUnit,
                 "drilldownType":  type

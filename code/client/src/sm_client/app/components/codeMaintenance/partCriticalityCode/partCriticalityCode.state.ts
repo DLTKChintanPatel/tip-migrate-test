@@ -13,5 +13,5 @@ export const partCriticalityCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.partcriticalitycode"
 UI-Router: url: "/partcriticalitycode"
 UI-Router: abstract: true
-Angular Router: path: "partcriticalitycode" with children array
+Angular Router: path: "partcriticalitycode" with children []
 */

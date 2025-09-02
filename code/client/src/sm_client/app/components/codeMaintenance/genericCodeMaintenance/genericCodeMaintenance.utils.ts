@@ -44,7 +44,7 @@ export class GenericCodeMaintenanceUtils {
      * getCustomTabInfoList can generate a large amount of tabs when needed by the user. Simply declare a list of tab settings and a base URL
      * provide it to this method and apply it to the tabInfoList of generic module.
      * @param baseUrl the state url of the parent module, i.e. countryCode.module
-     * @param settings Settings array for the tabs to be displayed.
+     * @param settings Settings [] for the tabs to be displayed.
      */
     static getCustomTabInfoList(baseUrl: string, settings: CustomTabInfoListSettings) {
         let baseScreenName = baseUrl.split(".").pop();

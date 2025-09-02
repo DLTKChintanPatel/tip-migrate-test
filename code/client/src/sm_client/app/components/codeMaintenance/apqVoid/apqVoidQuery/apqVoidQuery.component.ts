@@ -23,12 +23,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
   export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
+    vari: anyarray;
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     query: any;
-    criticalView: TipQaUiElement[];
+    criticalView: TipQaUiElementarray;
     lookUpUIElementById: any;
     constructor(apqVoidQueryService: ApqVoidQueryService, angularDataService: AngularDataService, 
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -62,7 +62,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
     newQuery() {
         let obj = {
-            "statusList": [],
+            "statusList": array,
         };
         obj.statusList = this.buildStatusList();
         return obj;
@@ -184,7 +184,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     }
 
     clearAPQStatus() {
-        this.query.apqStatus = [];
+        this.query.apqStatus = array;
     }
 }
 

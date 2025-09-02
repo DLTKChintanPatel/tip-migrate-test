@@ -382,7 +382,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]);
                 } else {
                     this.domain.currentApqRecordIndex = 0;
-                    this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqlist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqlist')]);
                 }
             }
         });

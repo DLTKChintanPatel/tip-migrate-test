@@ -13,5 +13,5 @@ export const findingCodeRoute: Route = {
 UI-Router: name: "app.codemaintenance.findingcode"
 UI-Router: url: "/findingcode"
 UI-Router: abstract: true
-Angular Router: path: "findingcode" with children array
+Angular Router: path: "findingcode" with children []
 */

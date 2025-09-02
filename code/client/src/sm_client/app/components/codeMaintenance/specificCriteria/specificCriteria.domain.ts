@@ -22,11 +22,11 @@ export type SpecificCriteriaDomainEventTypes = DomainEventTypes ;
 })
 export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<IpCriteria, SpecificCriteriaDomainEventTypes> {
     currentRecordIndex: number;
-    currentGridResults: (IpCriteria) [];
+    currentGridResults: (IpCriteria) array;
     recordEdited: boolean;
     currentSelectedRecord: IpCriteria;
     record: IpCriteria;
-    originalGridData: (IpCriteria) [];
+    originalGridData: (IpCriteria) array;
     newRecord: boolean;
     queryData: SpecificCriteriaQueryData;
     userData: SpecificCriteriaQueryData;
@@ -35,32 +35,32 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    tabInfoList: TabInfoarray;
     viewOnly: boolean;
-    partNumberMRUValues: string[];
-    customerNumberMRUValues: string[];
-    siteCodeList: string[];
+    partNumberMRUValues: stringarray;
+    customerNumberMRUValues: stringarray;
+    siteCodeList: stringarray;
     memoText: string;
     memoTextEdited: boolean;
     customTabSettings: CustomTabInfoListSettings;
     segmentRecord: CustomElementDTO;
     disableCopyHeader: boolean;
-    requiredToolsList: IpCritRequiredTools[];
+    requiredToolsList: IpCritRequiredToolsarray;
     copycurrentSelectedRecord: IpCriteria;
     requiredToolChanged: boolean;
     ipSetup: IpSetup;
     ipPwadmin: IpPwadmin;
     copyWizQuery: SpecificCriteriaCopyWizardData;
     newHeaderObj: SpecificCriteriaCopyWizardData;
-    userAcceptedWarnings: string[];
+    userAcceptedWarnings: stringarray;
     customDataEdited: boolean;
     charDimPropertiesChanged: boolean;
     charDimProperties: { dimXMax?: string; dimXMin?: string; dimYMax?: string; dimYMin?: string; };
     focusId: string;
-    savedDataWarningMsgs: string[][];
+    savedDataWarningMsgs: stringarrayarray;
     workInstructions: any;
     isCritCreated: boolean;
-    newSpecCritList: IpCriteria[];
+    newSpecCritList: IpCriteriaarray;
     fromWorkInstruction: boolean;
 
     constructor () {
@@ -113,7 +113,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
         }
     }
     
-    getTabInfoForWorkInstruction(baseUrl: string): TabInfo[] {
+    getTabInfoForWorkInstruction(baseUrl: string): TabInfoarray {
         return [
             {
                 title:  'LIST',
@@ -151,8 +151,8 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
         this.recordEdited = false;
         this.newRecord = false;
         this.fromWorkInstruction = false;
-        this.originalGridData = [];
-        this.currentGridResults = [];
+        this.originalGridData = array;
+        this.currentGridResults = array;
         this.record = {};
         this.copyWizQuery = {};
         this.newHeaderObj = {};
@@ -179,11 +179,11 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
         return this.gridSettings;
     }
 
-    setOriginalGridData(originalGridData: IpCriteria[]) {
+    setOriginalGridData(originalGridData: IpCriteriaarray) {
         this.originalGridData = originalGridData;
     }
 
-    setCurrentGridResults(currentGridResults: IpCriteria[]) {
+    setCurrentGridResults(currentGridResults: IpCriteriaarray) {
         this.currentGridResults = currentGridResults;
     }
 
@@ -223,7 +223,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     getNewRecord(userData: any): IpCriteria {
         this.copyWizQuery = {};
         this.newHeaderObj = {};
-        this.requiredToolsList = [];
+        this.requiredToolsList = array;
         return {
             critCode:                   '',
             critDesc:                   '',

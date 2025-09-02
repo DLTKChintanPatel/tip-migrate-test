@@ -214,7 +214,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.commodityCritList = (this.mapSource.store() as any)._array;
+            this.domain.commodityCritList = (this.mapSource.store() as any)._[];
 
             let self_ = this;
             if (filter || sortOptions) {

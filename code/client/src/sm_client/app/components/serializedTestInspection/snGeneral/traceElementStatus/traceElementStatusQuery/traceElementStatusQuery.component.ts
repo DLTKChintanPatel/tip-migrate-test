@@ -80,7 +80,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
         this.workOrderFindFormComponent.componentSetter(element);
     }
 
-    operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();;
+    operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();
     @ViewChild(OperationFindFormComponent) set operationFindFormComponentInit(e: OperationFindFormComponent) {
         this.operationFindFormComponent.componentSetter(e);
     }

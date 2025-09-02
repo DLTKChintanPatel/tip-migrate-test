@@ -1196,12 +1196,12 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
     generateMessageUsingMultipleKeys(commaSeperatedKeys) {
         if (commaSeperatedKeys.includes(",")) {
-            let str_array = commaSeperatedKeys.split(',');
-            for (let i = 0; i < str_array.length; i++) {
-                str_array[i] = str_array[i].replace(" ", "");
-                str_array[i] = this.vari[0][str_array[i]] ? this.vari[0][str_array[i]] : str_array[i];
+            let str_[] = commaSeperatedKeys.split(',');
+            for (let i = 0; i < str_[].length; i++) {
+                str_[][i] = str_[][i].replace(" ", "");
+                str_[][i] = this.vari[0][str_[][i]] ? this.vari[0][str_[][i]] : str_[][i];
             }
-            let strValue = str_array.join();
+            let strValue = str_[].join();
             return strValue;
         } else {
             let value = this.vari[0][commaSeperatedKeys] ? this.vari[0][commaSeperatedKeys] : commaSeperatedKeys;
