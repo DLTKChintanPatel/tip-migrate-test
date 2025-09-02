@@ -1892,7 +1892,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 "businessUnit": this.userData.businessUnit
             };
             this.traceableElementTransactionsFormViewService.sfeDeleteTool(params).subscribe(result => result); //Delete from database.
-            shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            shopToolsGridData.splice(index, 1); //Delete tool from tool storage [].
         }
     }
 

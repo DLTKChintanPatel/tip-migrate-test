@@ -34,14 +34,14 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     apqVoidListService: ApqVoidListService;
     apqVoidListGridContainer: string;
     apqVoidListGenericName: string;
-    originalGridData: any[];
+    originalGridData: anyarray;
     originalGridDataSource: TipGridDataSource<any>;
     domain: ApqVoidDomain;
     apqVoidListGridConfig: TipGridConfig<any>;
     apqVoidGridHelper: GridHelper;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    vari: any[];
+    vari: anyarray;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(apqVoidListService: ApqVoidListService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -50,7 +50,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         this.apqVoidListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TYPE_LIST_GRID_CONTAINER;
         this.apqVoidListGenericName = GRID_CONTAINERS_GENERIC_NAMES.APQ_VOID_LIST_GENERIC_NAME;
         this.apqVoidListService = apqVoidListService;
-        this.originalGridData = [];
+        this.originalGridData = array;
         this.domain = apqVoidDomain;
         this.navigationService = navigationService;
         this.angularDataService = angularDataService;
@@ -87,8 +87,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         if (this.domain.originalGridData && this.domain.originalGridData.length > 0) {
             this.originalGridData = this.domain.originalGridData;
         } else {
-            this.originalGridData = [];
-            this.domain.originalGridData = [];
+            this.originalGridData = array;
+            this.domain.originalGridData = array;
         }
         this.apqVoidListGridConfig = this.getListGridConfig();
     }
@@ -145,7 +145,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
     changeSelectedRow() {
         let dataGrid = this.domain.dataGrid.getGridInstance();
-        dataGrid.selectRows(this.domain.currentSelectedRecord as any[], false);
+        dataGrid.selectRows(this.domain.currentSelectedRecord as anyarray, false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid);
     }
 

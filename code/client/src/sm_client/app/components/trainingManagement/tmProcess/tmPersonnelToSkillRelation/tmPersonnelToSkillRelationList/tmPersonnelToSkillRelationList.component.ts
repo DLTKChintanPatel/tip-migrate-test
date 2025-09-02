@@ -115,7 +115,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
             "store":    this.domain.tmPersonnelToSkillRelGridData.slice(),
             "paginate": false
         });
-        this.domain.currentGridResults = (this.mapSource.store() as any)._array.slice();
+        this.domain.currentGridResults = (this.mapSource.store() as any)._[].slice();
         this.sortOptions = null;
         this.filter = null;
     }

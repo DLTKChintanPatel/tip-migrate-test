@@ -291,7 +291,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             this.mapSource.filter(filter ? filter : null);
             this.mapSource.sort(sortOptions ? sortOptions : null);
-            this.domain.tmSkillRelationListData = (this.mapSource.store() as any)._array;
+            this.domain.tmSkillRelationListData = (this.mapSource.store() as any)._[];
 
             if (filter || sortOptions) {
                 this.mapSource.load().then((items) => {
@@ -523,7 +523,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     skillLevelFindFormGridClickOK(selectedRowData: SkillLevelFindFormEvent | GInspSkillLevel[]) {
 
         for(let i=0; i < selectedRowData.length; i++) {
-            let, frequencyObject: FrequencyObject = {
+            let  frequencyObject: FrequencyObject = {
                 "frequency": selectedRowData[i].frequency,
                 "frequencyType": selectedRowData[i].frequencyType,
             }
@@ -1003,7 +1003,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     onSkillLevelValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData) {
         options.setValue(e.value ? e.value.toUpperCase() : '');
         this.dataChanged();
-        let, params: FindFormSkillLevelRequestDTO = {
+        let  params: FindFormSkillLevelRequestDTO = {
             "skillLevel":   options.value,
             "businessUnit": this.userData.businessUnit
         };
@@ -1042,7 +1042,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     validFrequncy(skillLevel: string, businessUnit: string): boolean {
         let params: FindFormSkillLevelRequestDTO;
-        let, skillLevelBu: string = skillLevel +'_' + businessUnit;
+        let  skillLevelBu: string = skillLevel +'_' + businessUnit;
         params = {
             "skillLevel":   skillLevel,
             "businessUnit": this.userData.businessUnit

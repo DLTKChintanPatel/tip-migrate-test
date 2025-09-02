@@ -13,5 +13,5 @@ export const ipCommonCriteriaRoute: Route = {
 UI-Router: name: "app.ipcommoncriteria"
 UI-Router: url: "/ipcommoncriteria"
 UI-Router: abstract: true
-Angular Router: path: "ipcommoncriteria" with children array
+Angular Router: path: "ipcommoncriteria" with children []
 */

@@ -2143,7 +2143,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             }
         }
         if (index > -1) {
-            const deletedAsset: SFEToolUsageDTO[] = this.shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            const deletedAsset: SFEToolUsageDTO[] = this.shopToolsGridData.splice(index, 1); //Delete tool from tool storage [].
             const assetIndex = this.shopToolsAdded.findIndex((assetItem) => assetItem.toolNum === deletedAsset[0].toolNum);
             if (assetIndex !== -1) {
                 this.shopToolsAdded.splice(assetIndex, 1);
@@ -2286,13 +2286,13 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
     }
 
-    manageAssignedUnassignedSerials(arrayFrom: string[], arrayTo: string[], selectedOpts: JQuery<HTMLOptionElement>): void {
+    manageAssignedUnassignedSerials([]From: string[], []To: string[], selectedOpts: JQuery<HTMLOptionElement>): void {
         if (selectedOpts) {
             for (const opt of selectedOpts) {
-                let elementIndex = arrayFrom.indexOf(opt.value);
+                let elementIndex = []From.indexOf(opt.value);
                 if (elementIndex > -1) {
-                    arrayTo.push(arrayFrom[elementIndex]);
-                    arrayFrom.splice(elementIndex, 1);
+                    []To.push([]From[elementIndex]);
+                    []From.splice(elementIndex, 1);
                 }
             }
             this.dataObject.inspQty = this.assignedSerialNumbers.length;
@@ -2345,12 +2345,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
     }
 
-    manageAssignedUnassignedSerialsInput(arrayFrom: string[], arrayTo: string[], selectedOpts: HTMLOptionElement): void {
+    manageAssignedUnassignedSerialsInput([]From: string[], []To: string[], selectedOpts: HTMLOptionElement): void {
         if (selectedOpts) {
-            let elementIndex: number = arrayFrom.indexOf(selectedOpts.value);
+            let elementIndex: number = []From.indexOf(selectedOpts.value);
             if (elementIndex > -1) {
-                arrayTo.push(arrayFrom[elementIndex]);
-                arrayFrom.splice(elementIndex, 1);
+                []To.push([]From[elementIndex]);
+                []From.splice(elementIndex, 1);
             }
         }
     }

@@ -17,7 +17,7 @@ import { FormsModule } from '@angular/forms';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
+   path: '',
     loadComponent: () => import('./tmSetupValidation').then(m => m.Component),
   }
 ]),

@@ -107,7 +107,7 @@ export class ProcessCodeList extends ProcessCodeCommonController implements OnIn
     //         "store":    this.domain.originalGridData.slice(),
     //         "paginate": false
     //     });
-    //     this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
+    //     this.domain.gridDataResults = this.domain.mapSource.store()._[].slice();
     //     this.sortOptions = null;
     //     this.filter = null;
     // }

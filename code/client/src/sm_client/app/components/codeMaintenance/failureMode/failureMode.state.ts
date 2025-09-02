@@ -13,5 +13,5 @@ export const failureModeRoute: Route = {
 UI-Router: name: "app.codemaintenance.failuremode"
 UI-Router: url: "/failuremode"
 UI-Router: abstract: true
-Angular Router: path: "failuremode" with children array
+Angular Router: path: "failuremode" with children []
 */

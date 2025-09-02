@@ -467,7 +467,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                         let p3 = this.customerMasterPartNumberService.getValidateSerialPattern(params3).subscribe(data =>{
                             if (data.message) {
                                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                Promise.reject();;
+                                Promise.reject();
                             } else if (data.messageText) {
                                 this.messageDialogBoxService.show(data.messageText, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                     $( '#endSer' ).focus();
@@ -508,11 +508,11 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                 case '^':
                 case '?':
                 case '|':
-                case '\\':
+                case '\':
                 case '(':
                 case ')':
                 case '/':
-                    t = '\\' + slist[i];
+                    t = '\' + slist[i];
                     break;
                 default:
                     t = slist[i];

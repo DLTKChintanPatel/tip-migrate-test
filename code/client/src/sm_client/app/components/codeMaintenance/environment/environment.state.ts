@@ -13,5 +13,5 @@ export const environmentRoute: Route = {
 UI-Router: name: "app.codemaintenance.environment"
 UI-Router: url: "/environment"
 UI-Router: abstract: true
-Angular Router: path: "environment" with children array
+Angular Router: path: "environment" with children []
 */

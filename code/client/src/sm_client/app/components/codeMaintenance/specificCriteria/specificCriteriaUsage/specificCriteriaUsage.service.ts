@@ -22,7 +22,7 @@ export class SpecificCriteriaUsageService {
     }
 
     getSpecificCriteriaUsageGridColumns(lang: Map<string, string>) {
-        let columns: TipGridColumn[] = [
+        let columns: TipGridColumnarray = [
             {
                 "alignment": 'center',
                 "dataField": 'critCode',

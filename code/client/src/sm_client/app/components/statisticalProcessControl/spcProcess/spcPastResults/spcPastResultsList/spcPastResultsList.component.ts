@@ -137,7 +137,7 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.gridDataResults = self.domain.mapSource.store()._array;
+                self.domain.gridDataResults = self.domain.mapSource.store()._[];
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()

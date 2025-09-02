@@ -522,7 +522,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     deleteRelation (record: TmpersonnelJobDTO) {
         let locList = [];
         locList.push(record);
-        let, params: TmPersonnelJobListDTO = {
+        let  params: TmPersonnelJobListDTO = {
             "isDeleting":        true,
             "tmpersonnelJobDTO": locList,
             "businessUnit":      this.userData.businessUnit,
@@ -616,7 +616,7 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
     showInfoDrilldownFrom(fieldData: string, caption: string, type: InfoDrillDownType) {
         setTimeout(() => {
             if (!isNullOrEmpty(fieldData) && type != null) {
-                let, params: InfoDrilldownRequestDTO = {
+                let  params: InfoDrilldownRequestDTO = {
                     "drilldownValue":  "",
                     "drilldownValue2": fieldData,
                     "businessUnit":    this.userData.businessUnit,

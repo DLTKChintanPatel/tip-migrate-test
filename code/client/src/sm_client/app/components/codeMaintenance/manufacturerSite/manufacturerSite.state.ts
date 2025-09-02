@@ -13,5 +13,5 @@ export const manufacturerSiteRoute: Route = {
 UI-Router: name: "app.codemaintenance.manufacturersite"
 UI-Router: url: "/manufacturersite"
 UI-Router: abstract: true
-Angular Router: path: "manufacturersite" with children array
+Angular Router: path: "manufacturersite" with children []
 */

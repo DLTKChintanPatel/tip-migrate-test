@@ -187,7 +187,7 @@ export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implem
 
             let filter = dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? this.dataGrid.getGridInstance().getDataSource().sort() : null;
-            this.gridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : [];
+            this.gridData  = this.mapSource.store() ? (this.mapSource.store() as any)._[].slice() : [];
             if (filter || sortOptions) {
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);

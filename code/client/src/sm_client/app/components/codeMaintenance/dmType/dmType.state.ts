@@ -13,5 +13,5 @@ export const dmTypeRoute: Route = {
 UI-Router: name: "app.dmtype"
 UI-Router: url: "/dmtype"
 UI-Router: abstract: true
-Angular Router: path: "dmtype" with children array
+Angular Router: path: "dmtype" with children []
 */
